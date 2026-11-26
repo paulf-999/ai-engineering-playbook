@@ -65,6 +65,7 @@ def test_rule_evals_file_override_picks_the_cases(tmp_path, monkeypatch, capsys)
         (4, 5, None),
         (2, 2, "no effect"),
         (3, 1, "no effect"),
+        (5, 0, "no effect"),
         (0, 4, None),
         (1, 3, None),
     ],

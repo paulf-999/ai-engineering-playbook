@@ -1,6 +1,6 @@
 # 🏛️ TOGAF project architecture handbook
 
-**Purpose:** a reusable, TOGAF-based handbook, so every architecture change starts from a proven checklist, not a blank page, and ends in a one-page decision for leaders.
+**Purpose:** a reusable handbook based on TOGAF (The Open Group Architecture Framework), so every architecture change starts from a proven checklist, not a blank page, and ends in a one-page decision for leaders.
 
 **Version:** 0.2.0
 
@@ -10,14 +10,14 @@
 
 1. [Who it's for](#-1-who-its-for)
 2. [Questions to answer first](#-2-questions-questions-to-answer-first)
-3. [The flow, and the pages](#️-3-the-flow)
+3. [The flow and the pages](#️-3-the-flow-and-the-pages)
 4. [How to use it](#-4-how-to-use-it)
 5. [What this project kept](#️-5-tailor-what-this-project-kept)
 6. [TOGAF terms](#-6-togaf-terms)
 
 ## 👥 1. Who it's for
 
-A tool to aid anyone leading an architecture or migration project, with no TOGAF (The Open Group Architecture Framework) knowledge needed. It helps most when a change touches more than one system, team or data source, and you can use as much or as little of it as you like.
+A tool to aid anyone leading an architecture or migration project, with no TOGAF knowledge needed. It helps most when a change touches more than one system, team or data source. Use as much or as little of it as you like.
 
 Others on the team don't need to use it themselves:
 
@@ -27,7 +27,7 @@ Others on the team don't need to use it themselves:
 
 ## ❓ 2. QUESTIONS: Questions to answer first
 
-Start here. A short answer to each question drafts the section it fills. If you don't know yet, note who will find out and by when.
+Start here. A short answer to each question drafts the section it fills. If you don't know yet, note who will find out and by when. Phase letters in the comments refer to TOGAF's cycle, shown in section 3.
 
 **🔄 2.1 The change:**
 
@@ -84,7 +84,7 @@ Start here. A short answer to each question drafts the section it fills. If you 
 
 </details>
 
-## 🗺️ 3. The flow
+## 🗺️ 3. The flow and the pages
 
 TOGAF's step-by-step cycle (the Architecture Development Method, or ADM) runs in phases. This handbook groups them into five pages, worked through in order. Requirements are captured throughout, not at one point.
 
@@ -109,6 +109,8 @@ flowchart LR
   R(("5. Requirements<br/>(throughout)"))
 ```
 
+Each page lists its section IDs, the capitalised names in its headings, such as `SCOPE`, which you use to pick sections:
+
 | Page | What you decide | Section IDs | TOGAF phases |
 |---|---|---|---|
 | 🧭 [1. Set up](01_set_up.md) | What the work covers, what success looks like, who cares and the rules for deciding | `SCOPE`, `VISION`, `STAKEHOLDERS`, `PRINCIPLES` | Preliminary, A |
@@ -121,17 +123,17 @@ flowchart LR
 ## 🧰 4. How to use it
 
 1. Copy this folder into the project's own space, leaving the master copy as it is for the next project.
-2. Answer the questions above.
-3. Keep the sections that help, by their IDs from the table above. For a small change, a few lines each in `SCOPE`, `VISION`, `STAKEHOLDERS`, `REQ_CONSTRAINTS`, `RISKS_MIGRATION` and `REVIEW_CHECKPOINTS` usually cover the essentials.
-4. Keep every page, so links still work. Under each section you skip, replace its contents with "Not needed:" and the reason, then fill in the tailoring note below.
+2. Answer the questions in section 2.
+3. Keep the sections that help, by their IDs from the table in section 3. For a small change, a few lines each in `SCOPE`, `VISION`, `STAKEHOLDERS`, `REQ_CONSTRAINTS`, `RISKS_MIGRATION` and `REVIEW_CHECKPOINTS` usually cover the essentials.
+4. Keep every page, so links still work. Under each section you skip, replace its contents with "Not needed:" and the reason. Then fill in the tailoring note in section 5.
 5. Replace the `{{placeholder}}`s, starting from your answers. Any left over show what's still to do. Fields only known during delivery, such as checkpoint outcomes, start as "Pending".
-6. Write each page's summary, then the executive summary from those, and share the pages with the owner and approver before work starts. Refresh the executive summary at each checkpoint.
+6. Write each page's summary, then build the executive summary from them. Share the pages with the owner and approver before work starts, and refresh the executive summary at each checkpoint.
 
 With Claude, steps 1 to 4 can be one request, such as "copy the TOGAF project architecture handbook, here are my answers to its questions, keep the sections they need".
 
 ## ✂️ 5. TAILOR: What this project kept
 
-(TOGAF: tailoring, in the Preliminary phase.) Worth keeping, so readers know what was skipped on purpose.
+(TOGAF: tailoring, in the Preliminary phase.) Fill this in so readers know what was skipped on purpose.
 
 | Field | Value |
 |---|---|
@@ -141,4 +143,4 @@ With Claude, steps 1 to 4 can be one request, such as "copy the TOGAF project ar
 
 ## 📚 6. TOGAF terms
 
-For the formal meaning of a TOGAF term, see [The Open Group's definitions](https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap03.html), a public draft of TOGAF 9 from 2008, so some wording is older than the current standard.
+For the formal meaning of a TOGAF term, see [The Open Group's definitions](https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap03.html). They come from a 2008 public draft of TOGAF 9, so some wording is older than the current standard.

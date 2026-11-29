@@ -6,7 +6,7 @@
 
 ## 📌 Summary
 
-This is the only place these lines are written, and the executive summary copies them. Fill in "What changes", "Decision needed" and "Effort and cost" from your day-one answers, and the rest once the sections below are done.
+These lines are written only here, and the executive summary copies them. Fill in "What changes", "Decision needed" and "Effort and cost" from your answers to the starting questions. Fill in the rest once the sections below are done.
 
 - 🔄 **What changes:** {{what_changes}}
 - 💡 **Why:** {{why}}
@@ -43,7 +43,7 @@ This is the only place these lines are written, and the executive summary copies
 
 ## 👥 STAKEHOLDERS: Who cares about it
 
-(TOGAF: Stakeholder Management.) List the people and teams who are affected or have a say, and how closely to involve each. Name one owner, who runs the work, and who signs it off.
+(TOGAF: Stakeholder Management.) List the people and teams who are affected or have a say, and how closely to involve each. Name the owner, who runs the work, and the approver, who signs it off.
 
 | Name or team | Role | What they care about | Involvement |
 |---|---|---|---|

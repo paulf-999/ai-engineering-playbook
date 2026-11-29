@@ -15,7 +15,7 @@ Fill this in once the sections below are done, listing up to three top risks. Th
 
 ## 🧭 OPTIONS: Ways to make the change
 
-(TOGAF: Opportunities and Solutions.) List the realistic options, always including doing nothing, and say which was chosen and why.
+(TOGAF: Opportunities and Solutions.) List the realistic options, including doing nothing, and say which was chosen and why.
 
 | Option | Pros | Cons | Effort and cost | Chosen? |
 |---|---|---|---|---|
@@ -26,17 +26,19 @@ Fill this in once the sections below are done, listing up to three top risks. Th
 
 ## ⚠️ RISKS_MIGRATION: Risks and migration plan
 
-(TOGAF: Risk Management, and the transition steps of Migration Planning.) Name the risks and how to reduce each, then the steps in order. Each step should leave things working and have a way back if it fails.
+(TOGAF: Risk Management, and the transition steps of Migration Planning.) Name the risks and how to reduce each, then the steps in order. Aim for steps that each leave things working and can be rolled back.
 
 | Risk | Likelihood | Impact | How we reduce it | Owner |
 |---|---|---|---|---|
 | ⚠️ {{risk}} | {{likelihood}} | {{impact}} | {{mitigation}} | {{owner}} |
 
+The steps, in order:
+
 | Order | Step | Owner | Depends on | Done when | Roll back by | Target date |
 |---|---|---|---|---|---|---|
 | 1️⃣ | {{transition_step}} | {{owner}} | {{dependency}} | {{done_when}} | {{rollback}} | {{date}} |
 
-For a data move, "done when" should include checking that the new data matches the old, such as row counts and totals, before the old system is switched off.
+For a data move, "done when" is a good place to check that the new data matches the old, such as row counts and totals, before the old system is switched off.
 
 <details>
 <summary>How to rate likelihood and impact</summary>

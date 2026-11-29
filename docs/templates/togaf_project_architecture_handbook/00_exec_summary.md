@@ -4,7 +4,7 @@
 
 [Back to the overview](README.md)
 
-Fill this page in before plan approval, copying from the summary at the top of each page, and refresh it at each checkpoint. To change a line here, change that page's summary first, so the two never disagree.
+Fill this page in before plan approval by copying the summary at the top of each page. Refresh it at each checkpoint. To change a line here, change that page's summary first, so the two never disagree.
 
 **🗓️ Last updated:** {{date}}
 

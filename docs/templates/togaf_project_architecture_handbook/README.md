@@ -31,39 +31,39 @@ Start here. A short answer to each question drafts the section it fills. If you 
 
 **🔄 2.1 The change:**
 
-| Question | Your answer | Fills |
-|---|---|---|
-| 🔄 What is changing, in one sentence? | {{answer}} | [Set up summary](01_set_up.md#-summary) |
-| 💡 Why now, and how will you know it worked? | {{answer}} | [`VISION`](01_set_up.md#-vision-what-success-looks-like) |
-| 🕰️ How does it work today? | {{answer}} | [`BASELINE_TARGET`](02_current_and_target.md#-baseline_target-today-target-and-gap) |
+| Question | Your answer | Fills | Comments |
+|---|---|---|---|
+| 🔄 What is changing, in one sentence? | {{answer}} | [Set up summary](01_set_up.md#-summary) | The headline of the architecture vision, TOGAF's short statement of the change (Phase A). |
+| 💡 Why now, and how will you know it worked? | {{answer}} | [`VISION`](01_set_up.md#-vision-what-success-looks-like) | The business case and success measure, also part of the architecture vision. |
+| 🕰️ How does it work today? | {{answer}} | [`BASELINE_TARGET`](02_current_and_target.md#-baseline_target-today-target-and-gap) | Relates to the baseline architecture, i.e. the current-state architecture (Phases B to D). |
 
 **👥 2.2 People and decisions:**
 
-| Question | Your answer | Fills |
-|---|---|---|
-| 👥 Which people and teams are affected or have a say, who owns the work and who signs it off? | {{answer}} | [`STAKEHOLDERS`](01_set_up.md#-stakeholders-who-cares-about-it) |
-| ✅ What decision do you need, from whom, by when? | {{answer}} | [Set up summary](01_set_up.md#-summary) |
-| 🔎 Who checks the work before and after it goes live? | {{answer}} | [`REVIEW_CHECKPOINTS`](04_deliver_and_govern.md#-review_checkpoints-when-the-work-gets-checked) |
+| Question | Your answer | Fills | Comments |
+|---|---|---|---|
+| 👥 Which people and teams are affected or have a say, who owns the work and who signs it off? | {{answer}} | [`STAKEHOLDERS`](01_set_up.md#-stakeholders-who-cares-about-it) | Stakeholder management: who to involve, and how closely. |
+| ✅ What decision do you need, from whom, by when? | {{answer}} | [Set up summary](01_set_up.md#-summary) | The sign-off leaders give; it heads the executive summary. |
+| 🔎 Who checks the work before and after it goes live? | {{answer}} | [`REVIEW_CHECKPOINTS`](04_deliver_and_govern.md#-review_checkpoints-when-the-work-gets-checked) | Relates to implementation governance, the checks made during delivery (Phase G). |
 
 **🔭 2.3 Scope and effort:**
 
-| Question | Your answer | Fills |
-|---|---|---|
-| 🔭 Which systems, data and teams are in scope, and what's left out? | {{answer}} | [`SCOPE`](01_set_up.md#-scope-what-the-work-covers) |
-| 💰 Roughly how much time and spend, and from which teams? | {{answer}} | [Set up summary](01_set_up.md#-summary) |
+| Question | Your answer | Fills | Comments |
+|---|---|---|---|
+| 🔭 Which systems, data and teams are in scope, and what's left out? | {{answer}} | [`SCOPE`](01_set_up.md#-scope-what-the-work-covers) | The scope of the architecture work: its breadth, depth, time period and layers. |
+| 💰 Roughly how much time and spend, and from which teams? | {{answer}} | [Set up summary](01_set_up.md#-summary) | The resources the work needs, part of TOGAF's statement of architecture work. |
 
 **🚧 2.4 Requirements and constraints:**
 
-| Question | Your answer | Fills |
-|---|---|---|
-| 📋 What must the result do, including what it must keep doing? | {{answer}} | [`REQ_CONSTRAINTS`](05_requirements.md#-req_constraints-must-haves-and-limits) |
-| 🚧 What can't change, such as a deadline, budget or system that must keep running? | {{answer}} | [`REQ_CONSTRAINTS`](05_requirements.md#-req_constraints-must-haves-and-limits) |
+| Question | Your answer | Fills | Comments |
+|---|---|---|---|
+| 📋 What must the result do, including what it must keep doing? | {{answer}} | [`REQ_CONSTRAINTS`](05_requirements.md#-req_constraints-must-haves-and-limits) | Relates to requirements, which TOGAF manages throughout the cycle. |
+| 🚧 What can't change, such as a deadline, budget or system that must keep running? | {{answer}} | [`REQ_CONSTRAINTS`](05_requirements.md#-req_constraints-must-haves-and-limits) | Relates to constraints, the fixed limits the target architecture must respect. |
 
 **⚠️ 2.5 Risks:**
 
-| Question | Your answer | Fills |
-|---|---|---|
-| ⚠️ What breaks, and for whom, if the change goes wrong? | {{answer}} | [`RISKS_MIGRATION`](03_plan_the_change.md#️-risks_migration-risks-and-migration-plan) |
+| Question | Your answer | Fills | Comments |
+|---|---|---|---|
+| ⚠️ What breaks, and for whom, if the change goes wrong? | {{answer}} | [`RISKS_MIGRATION`](03_plan_the_change.md#️-risks_migration-risks-and-migration-plan) | Relates to risk management, which shapes the migration plan (Phase F). |
 
 <details>
 <summary>Example answers, for a pipeline scheduler upgrade</summary>

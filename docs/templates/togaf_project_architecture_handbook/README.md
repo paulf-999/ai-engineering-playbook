@@ -8,11 +8,17 @@
 
 ## 👥 Who it's for
 
-Any team planning a change that touches more than one system, team or data source. The pages give the work a set order, so nothing important is skipped, and each page opens with its summary so busy readers can stop there.
+The person leading the architecture work on a project fills in this handbook. It suits any change that touches more than one system, team or data source, and gives the work a set order so nothing important is skipped.
+
+Other people aren't expected to use the handbook themselves:
+
+- 🧑‍💼 **Leaders:** read the [executive summary](00_exec_summary.md), and stop there unless they want detail.
+- 👥 **Stakeholders:** answer the lead's questions, and review the pages that affect them.
+- 🛠️ **Delivery teams:** work from the agreed plan and checkpoints, not from the handbook.
 
 ## ❓ QUESTIONS: Questions to answer first
 
-After copying the template, answer these before opening the other pages. Short answers are fine, since each one becomes the first draft of the section it fills. Write "not yet known", with who will find out and by when, rather than leave one blank.
+After copying the template, the lead answers these before opening the other pages, asking stakeholders where needed. Short answers are fine, since each one becomes the first draft of the section it fills. Write "not yet known", with who will find out and by when, rather than leave one blank.
 
 | Question | Your answer | Fills |
 |---|---|---|

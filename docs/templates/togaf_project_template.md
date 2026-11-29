@@ -2,9 +2,9 @@
 
 **Purpose:** a master architecture doc for one project, cloned per project with only the sections it needs. It draws on TOGAF, The Open Group's enterprise architecture framework.
 
-**Version:** 0.1.0
+**Version:** 0.1.1
 
-TOGAF terms follow [The Open Group's definitions](https://pubs.opengroup.org/togaf-standard/introduction/chap03.html), which need a free Open Group sign-in.
+TOGAF terms follow [The Open Group's definitions](https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap03.html), from an older public draft of TOGAF 9.
 
 ## 🧭 How to use it
 
@@ -12,7 +12,7 @@ TOGAF terms follow [The Open Group's definitions](https://pubs.opengroup.org/tog
 2. Pick the sections by ID, for example: "clone the TOGAF template, keep SCOPE, STAKEHOLDERS, REQ_CONSTRAINTS and BASELINE_TARGET".
 3. Delete the sections you didn't pick, and fill in the TAILOR note with what was kept and why.
 4. Replace every `{{placeholder}}`. A placeholder left behind means the doc isn't finished.
-5. Get the doc reviewed by its Key Players before work starts.
+5. Get the doc reviewed by its main stakeholders before work starts.
 
 With Claude, steps 1 to 3 can be a single request that names the template and the section IDs.
 

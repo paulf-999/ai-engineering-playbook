@@ -1,8 +1,9 @@
 # 🏛️ Project Architecture Handbook (TOGAF)
 
-**Purpose:** a reusable handbook based on TOGAF (The Open Group Architecture Framework), so every architecture change starts from a proven checklist, not a blank page, and ends in a one-page decision for leaders.
+**Purpose:** a reusable handbook based on TOGAF (The Open Group Architecture Framework), so every architecture change:
 
-**Version:** 0.2.0
+- 📋 **Starts from a proven checklist:** not a blank page.
+- 📊 **Ends in a one-page decision:** for leaders to sign off.
 
 **📊 For leaders:** the [executive summary](00_executive_summary.md) gives the whole project on one page.
 

@@ -17,7 +17,7 @@
 
 ## 👥 Who it's for
 
-A tool to help whoever leads the architecture work on a project think a change through and share it, with no TOGAF (The Open Group Architecture Framework) knowledge needed. It helps most when a change touches more than one system, team or data source, and you can use as much or as little of it as you like.
+A tool to aid anyone leading an architecture or migration project, with no TOGAF (The Open Group Architecture Framework) knowledge needed. It helps most when a change touches more than one system, team or data source, and you can use as much or as little of it as you like.
 
 Others on the team don't need to use it themselves:
 

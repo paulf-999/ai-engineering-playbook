@@ -1,0 +1,107 @@
+# 🏛️ Project architecture template
+
+**Purpose:** a set of pages that walks a team through planning and running an architecture change, such as moving to a new platform. It follows TOGAF (The Open Group Architecture Framework), but you don't need to know TOGAF to use it.
+
+**Version:** 0.2.0
+
+**📊 For leaders:** the [executive summary](00_exec_summary.md) gives the whole project on one page.
+
+## 👥 Who it's for
+
+Any team planning a change that touches more than one system, team or data source. The pages give the work a set order, so nothing important is skipped, and each page opens with its summary so busy readers can stop there.
+
+## ❓ QUESTIONS: Questions to answer first
+
+After copying the template, answer these before opening the other pages. Short answers are fine, since each one becomes the first draft of the section it fills. Write "not yet known", with who will find out and by when, rather than leave one blank.
+
+| Question | Your answer | Fills |
+|---|---|---|
+| 🔄 What is changing, in one sentence? | {{answer}} | [`SCOPE`](01_set_up.md#-scope-what-the-work-covers) |
+| 💡 Why now, and how will you know it worked? | {{answer}} | [`VISION`](01_set_up.md#-vision-what-success-looks-like) |
+| ✅ What decision do you need, from whom, by when? | {{answer}} | [Set up summary](01_set_up.md#-summary) |
+| 👥 Which people and teams are affected or have a say, who owns the work and who signs it off? | {{answer}} | [`STAKEHOLDERS`](01_set_up.md#-stakeholders-who-cares-about-it) |
+| 🔭 Which systems, data and teams are in scope, and what's left out? | {{answer}} | [`SCOPE`](01_set_up.md#-scope-what-the-work-covers) |
+| 💰 Roughly how much time and spend, and from which teams? | {{answer}} | [`SCOPE`](01_set_up.md#-scope-what-the-work-covers) |
+| 🕰️ How does it work today? | {{answer}} | [`BASELINE_TARGET`](02_current_and_target.md#-baseline_target-today-target-and-gap) |
+| 📋 What must the result do, including what it must keep doing? | {{answer}} | [`REQ_CONSTRAINTS`](05_requirements.md#-req_constraints-must-haves-and-limits) |
+| 🚧 What can't change, such as a deadline, budget or system that must keep running? | {{answer}} | [`REQ_CONSTRAINTS`](05_requirements.md#-req_constraints-must-haves-and-limits) |
+| ⚠️ What breaks, and for whom, if the change goes wrong? | {{answer}} | [`RISKS_MIGRATION`](03_plan_the_change.md#️-risks_migration-risks-and-migration-plan) |
+| 🔎 Who checks the work before and after it goes live? | {{answer}} | [`REVIEW_CHECKPOINTS`](04_deliver_and_govern.md#-review_checkpoints-when-the-work-gets-checked) |
+
+<details>
+<summary>Example answers, for a pipeline scheduler upgrade</summary>
+
+| Question | Example answer |
+|---|---|
+| 🔄 What is changing? | Upgrading the pipeline scheduler to its next major version |
+| 💡 Why now? | The current version loses support next year; success is every pipeline running on time for a month |
+| ✅ Decision needed? | Approve the upgrade plan and two weeks of platform team time, from the head of data, by month-end |
+| 👥 Who is affected? | Data engineering owns and builds it, analytics uses the data, the platform team hosts it; the head of data signs off |
+| 🔭 In scope? | All production pipelines and both environments; rewriting pipeline logic is left out |
+| 💰 Time and spend? | Six weeks of one data engineer, two weeks of platform team time, no new licences |
+| 🕰️ How does it work today? | 120 pipelines run nightly on the old version, on one shared server |
+| 📋 Must do? | Keep running every existing pipeline unchanged, and alert on failures within 15 minutes |
+| 🚧 Can't change? | The old scheduler keeps running until the switch-over; finish before the financial year-end |
+| ⚠️ What breaks? | Finance's daily sales report, if overnight pipelines fail |
+| 🔎 Who checks? | The platform lead before go-live; the analytics manager a month after |
+
+</details>
+
+## 🗺️ The flow
+
+TOGAF's step-by-step cycle (the Architecture Development Method, or ADM) runs in phases. This template groups them into five pages, worked through in order. Requirements are captured throughout, not at one point.
+
+```mermaid
+flowchart LR
+  subgraph S1["1. Set up"]
+    P["Ground rules<br/>(Preliminary)"] --> A["Vision<br/>(A)"]
+  end
+  subgraph S2["2. Current and target"]
+    B["Business<br/>(B)"] --> C["Data and applications<br/>(C)"] --> D["Technology<br/>(D)"]
+  end
+  subgraph S3["3. Plan the change"]
+    E["Options<br/>(E)"] --> F["Migration plan<br/>(F)"]
+  end
+  subgraph S4["4. Deliver and govern"]
+    G["Delivery checks<br/>(G)"] --> H["Change control<br/>(H)"]
+  end
+  A --> B
+  D --> E
+  F --> G
+  H -. next change .-> A
+  R(("5. Requirements<br/>(throughout)"))
+```
+
+| Page | What you decide | Section IDs | TOGAF phases |
+|---|---|---|---|
+| 🧭 [1. Set up](01_set_up.md) | What the work covers, what success looks like, who cares and the rules for deciding | `SCOPE`, `VISION`, `STAKEHOLDERS`, `PRINCIPLES` | Preliminary, A |
+| 🔀 [2. Current and target](02_current_and_target.md) | How things work today, how they should work after, and the gap | `BASELINE_TARGET` | B, C, D |
+| 🛤️ [3. Plan the change](03_plan_the_change.md) | Which way to make the change, what could go wrong, and the steps from today to the target | `OPTIONS`, `RISKS_MIGRATION` | E, F |
+| 🚦 [4. Deliver and govern](04_deliver_and_govern.md) | When the work gets checked, and how later changes are recorded | `REVIEW_CHECKPOINTS`, `CHANGE_LOG` | G, H |
+| 📋 [5. Requirements](05_requirements.md) | What the work must do, and the limits on how it's done | `REQ_CONSTRAINTS` | Requirements Management |
+| 📊 [Executive summary](00_exec_summary.md) | Nothing new: it sums up the pages above for leaders | `EXEC_SUMMARY` | None |
+
+## 🧰 How to use it
+
+1. Copy this folder into the project's own space. Never edit the master copy.
+2. Answer the questions above.
+3. Pick the sections the project needs by their IDs, from the table above. Even a small change should keep `SCOPE`, `VISION`, `STAKEHOLDERS`, `REQ_CONSTRAINTS`, `RISKS_MIGRATION` and `REVIEW_CHECKPOINTS`, if only a few lines each.
+4. Keep every page, so links still work. Under each section you don't need, replace its contents with "Not needed:" and the reason, then fill in the tailoring note below.
+5. Replace every `{{placeholder}}`, starting from your answers. A placeholder left behind means the page isn't finished. Fields only known during delivery, such as checkpoint outcomes, start as "Pending".
+6. Write each page's summary, then the executive summary from those, and have the owner and approver review the pages before work starts. Refresh the executive summary at each checkpoint.
+
+With Claude, steps 1 to 4 can be one request, such as "copy the TOGAF project template, here are my answers to its questions, keep the sections they need".
+
+## ✂️ TAILOR: What this project kept
+
+(TOGAF: tailoring, in the Preliminary phase.) Always kept, so readers know what was left out on purpose.
+
+| Field | Value |
+|---|---|
+| ✅ Sections kept | {{sections_kept}} |
+| 🚫 Sections marked "Not needed" | {{sections_not_needed}} |
+| 💬 Why | {{reason}} |
+
+## 📚 TOGAF terms
+
+For the formal meaning of a TOGAF term, see [The Open Group's definitions](https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap03.html), a public draft of TOGAF 9 from 2008, so some wording is older than the current standard.

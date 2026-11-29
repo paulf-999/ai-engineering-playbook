@@ -45,26 +45,7 @@ Start with the [questions to answer first](questions_to_answer_first.md), groupe
 
 TOGAF's step-by-step cycle (the Architecture Development Method, or ADM) runs in phases. This handbook groups them into five pages, worked through in order. Requirements are captured throughout, not at one point.
 
-```mermaid
-flowchart LR
-  subgraph S1["1. Architecture vision"]
-    P["Ground rules<br/>(Preliminary)"] --> A["Vision<br/>(A)"]
-  end
-  subgraph S2["2. Baseline and target architecture"]
-    B["Business<br/>(B)"] --> C["Data and applications<br/>(C)"] --> D["Technology<br/>(D)"]
-  end
-  subgraph S3["3. Migration planning"]
-    E["Options<br/>(E)"] --> F["Migration plan<br/>(F)"]
-  end
-  subgraph S4["4. Implementation governance"]
-    G["Delivery checks<br/>(G)"] --> H["Change control<br/>(H)"]
-  end
-  A --> B
-  D --> E
-  F --> G
-  H -. next change .-> A
-  R(("5. Requirements management<br/>(throughout)"))
-```
+See the [TOGAF cycle diagram](togaf_adm_cycle_diagram.md) for how the phases map to the pages.
 
 Each page lists its section IDs, the capitalised names in its headings, such as `SCOPE`, which you use to pick sections:
 

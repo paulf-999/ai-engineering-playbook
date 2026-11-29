@@ -27,7 +27,7 @@ Others on the team don't need to use it themselves:
 
 ## ❓ QUESTIONS: Questions to answer first
 
-A good place to start, after copying the handbook: a few questions, grouped by theme, that the lead can answer with stakeholders' help. Short answers are fine, since each one becomes the first draft of the section it fills. Write "not yet known", with who will find out and by when, rather than leave one blank.
+Start here. A short answer to each question drafts the section it fills. If you don't know yet, note who will find out and by when.
 
 ### 🔄 The change
 

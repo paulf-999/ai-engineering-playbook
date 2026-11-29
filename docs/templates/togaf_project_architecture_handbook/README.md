@@ -19,13 +19,13 @@
 
 ## 🎯 1. Why use it
 
-Architecture and migration projects often start from a blank page. Stakeholders, risks and data checks turn up late, and leaders are asked to decide from long documents. This handbook fixes that:
+Architecture and migration projects often start from a blank page. They usually begin with a request and little context. Constraints, stakeholders and risks then only become visible partway through. This handbook brings them out early:
 
-- ⏱️ **A faster start:** 11 short questions draft most of the pages on day one.
-- 🧭 **Nothing important missed:** stakeholders, options, rollback, data checks and handover are all prompted.
-- 📊 **Quicker decisions:** leaders get a one-page executive summary they can sign off.
+- 🔍 **Context from day one:** the starting questions turn a bare request into scope, stakeholders and goals.
+- 🚧 **Constraints in the open:** deadlines, limits and dependencies are captured up front, not discovered mid-way.
+- 🧭 **Nothing important missed:** options, risks, rollback, data checks and handover are all prompted.
+- 📊 **A one-page decision:** leaders get a short summary of what's needed from them.
 - 🏛️ **A recognised standard:** it follows TOGAF, the widely used enterprise architecture framework, so the approach carries weight.
-- 🧩 **Only what helps:** keep the sections a project needs, and mark the rest "Not needed".
 
 ## 👥 2. Who it's for
 
@@ -39,7 +39,7 @@ Others on the team don't need to use it themselves:
 
 ## ❓ 3. Questions to answer first
 
-Start with the [questions to answer first](questions_to_answer_first.md): 11 short questions in five themes, whose answers draft the other pages.
+Start with the [questions to answer first](questions_to_answer_first.md), grouped in five themes. Their answers draft the other pages.
 
 ## 🗺️ 4. The flow and the pages
 

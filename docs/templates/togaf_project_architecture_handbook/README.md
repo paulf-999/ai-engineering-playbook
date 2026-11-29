@@ -27,38 +27,60 @@ Others on the team don't need to use it themselves:
 
 ## ❓ QUESTIONS: Questions to answer first
 
-After copying the template, the lead answers these before opening the other pages, asking stakeholders where needed. Short answers are fine, since each one becomes the first draft of the section it fills. Write "not yet known", with who will find out and by when, rather than leave one blank.
+A good place to start, after copying the handbook: a few questions, grouped by theme, that the lead can answer with stakeholders' help. Short answers are fine, since each one becomes the first draft of the section it fills. Write "not yet known", with who will find out and by when, rather than leave one blank.
+
+### 🔄 The change
 
 | Question | Your answer | Fills |
 |---|---|---|
 | 🔄 What is changing, in one sentence? | {{answer}} | [Set up summary](01_set_up.md#-summary) |
 | 💡 Why now, and how will you know it worked? | {{answer}} | [`VISION`](01_set_up.md#-vision-what-success-looks-like) |
-| ✅ What decision do you need, from whom, by when? | {{answer}} | [Set up summary](01_set_up.md#-summary) |
+| 🕰️ How does it work today? | {{answer}} | [`BASELINE_TARGET`](02_current_and_target.md#-baseline_target-today-target-and-gap) |
+
+### 👥 People and decisions
+
+| Question | Your answer | Fills |
+|---|---|---|
 | 👥 Which people and teams are affected or have a say, who owns the work and who signs it off? | {{answer}} | [`STAKEHOLDERS`](01_set_up.md#-stakeholders-who-cares-about-it) |
+| ✅ What decision do you need, from whom, by when? | {{answer}} | [Set up summary](01_set_up.md#-summary) |
+| 🔎 Who checks the work before and after it goes live? | {{answer}} | [`REVIEW_CHECKPOINTS`](04_deliver_and_govern.md#-review_checkpoints-when-the-work-gets-checked) |
+
+### 🔭 Scope and effort
+
+| Question | Your answer | Fills |
+|---|---|---|
 | 🔭 Which systems, data and teams are in scope, and what's left out? | {{answer}} | [`SCOPE`](01_set_up.md#-scope-what-the-work-covers) |
 | 💰 Roughly how much time and spend, and from which teams? | {{answer}} | [Set up summary](01_set_up.md#-summary) |
-| 🕰️ How does it work today? | {{answer}} | [`BASELINE_TARGET`](02_current_and_target.md#-baseline_target-today-target-and-gap) |
+
+### 🚧 Requirements and constraints
+
+| Question | Your answer | Fills |
+|---|---|---|
 | 📋 What must the result do, including what it must keep doing? | {{answer}} | [`REQ_CONSTRAINTS`](05_requirements.md#-req_constraints-must-haves-and-limits) |
 | 🚧 What can't change, such as a deadline, budget or system that must keep running? | {{answer}} | [`REQ_CONSTRAINTS`](05_requirements.md#-req_constraints-must-haves-and-limits) |
+
+### ⚠️ Risks
+
+| Question | Your answer | Fills |
+|---|---|---|
 | ⚠️ What breaks, and for whom, if the change goes wrong? | {{answer}} | [`RISKS_MIGRATION`](03_plan_the_change.md#️-risks_migration-risks-and-migration-plan) |
-| 🔎 Who checks the work before and after it goes live? | {{answer}} | [`REVIEW_CHECKPOINTS`](04_deliver_and_govern.md#-review_checkpoints-when-the-work-gets-checked) |
 
 <details>
 <summary>Example answers, for a pipeline scheduler upgrade</summary>
 
-| Question | Example answer |
-|---|---|
-| 🔄 What is changing? | Upgrading the pipeline scheduler to its next major version |
-| 💡 Why now? | The current version loses support next year; success is every pipeline running on time for a month |
-| ✅ Decision needed? | Approve the upgrade plan and two weeks of platform team time, from the head of data, by month-end |
-| 👥 Who is affected? | Data engineering owns and builds it, analytics uses the data, the platform team hosts it; the head of data signs off |
-| 🔭 In scope? | All production pipelines and both environments; rewriting pipeline logic is left out |
-| 💰 Time and spend? | Six weeks of one data engineer, two weeks of platform team time, no new licences |
-| 🕰️ How does it work today? | 120 pipelines run nightly on the old version, on one shared server |
-| 📋 Must do? | Keep running every existing pipeline unchanged, and alert on failures within 15 minutes |
-| 🚧 Can't change? | The old scheduler keeps running until the switch-over; finish before the financial year-end |
-| ⚠️ What breaks? | Finance's daily sales report, if overnight pipelines fail |
-| 🔎 Who checks? | The platform lead before go-live; the analytics manager a month after |
+| Question | Theme | Example answer |
+|---|---|---|
+| 🔄 What is changing? | The change | Upgrading the pipeline scheduler to its next major version |
+| 💡 Why now? | The change | The current version loses support next year; success is every pipeline running on time for a month |
+| 🕰️ How does it work today? | The change | 120 pipelines run nightly on the old version, on one shared server |
+| 👥 Who is affected? | People and decisions | Data engineering owns and builds it, analytics uses the data, the platform team hosts it; the head of data signs off |
+| ✅ Decision needed? | People and decisions | Approve the upgrade plan and two weeks of platform team time, from the head of data, by month-end |
+| 🔎 Who checks? | People and decisions | The platform lead before go-live; the analytics manager a month after |
+| 🔭 In scope? | Scope and effort | All production pipelines and both environments; rewriting pipeline logic is left out |
+| 💰 Time and spend? | Scope and effort | Six weeks of one data engineer, two weeks of platform team time, no new licences |
+| 📋 Must do? | Requirements and constraints | Keep running every existing pipeline unchanged, and alert on failures within 15 minutes |
+| 🚧 Can't change? | Requirements and constraints | The old scheduler keeps running until the switch-over; finish before the financial year-end |
+| ⚠️ What breaks? | Risks | Finance's daily sales report, if overnight pipelines fail |
 
 </details>
 

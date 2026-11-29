@@ -6,7 +6,7 @@
 
 ## 📌 Summary
 
-Fill this in once the sections below are done. The executive summary copies these lines.
+This is the only place these lines are written, and the executive summary copies them. Fill in "What changes", "Decision needed" and "Effort and cost" from your day-one answers, and the rest once the sections below are done.
 
 - 🔄 **What changes:** {{what_changes}}
 - 💡 **Why:** {{why}}
@@ -20,13 +20,11 @@ Fill this in once the sections below are done. The executive summary copies thes
 
 | Dimension | Question it answers | Value |
 |---|---|---|
-| 🔄 What changes | What is changing, in one sentence? | {{what_changes}} |
 | ↔️ Breadth | Which teams, systems or data sources does it touch? | {{breadth}} |
 | ↕️ Depth | How much detail does this work go into? | {{depth}} |
 | 📅 Time period | When does it start and finish? | {{time_period}} |
 | 🧩 Layers | Which of business, data, applications and technology change? | {{layers}} |
 | 🔗 Depends on | Which other teams or projects must deliver something first? | {{dependencies}} |
-| 💰 Effort and cost | How much time from each team, and what spend? | {{effort_and_cost}} |
 | 🚫 Out of scope | What is deliberately left out? | {{out_of_scope}} |
 
 ## 🎯 VISION: What success looks like

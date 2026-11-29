@@ -1,6 +1,6 @@
-# 🏛️ Project architecture template
+# 🏛️ TOGAF project architecture handbook
 
-**Purpose:** a set of pages that walks a team through planning and running an architecture change, such as moving to a new platform. It follows TOGAF (The Open Group Architecture Framework), but you don't need to know TOGAF to use it.
+**Purpose:** a reusable handbook that walks a team through planning and running an architecture change, such as moving to a new platform. It follows TOGAF (The Open Group Architecture Framework), the widely used standard for enterprise architecture, but you don't need to know TOGAF to use it.
 
 **Version:** 0.2.0
 
@@ -16,12 +16,12 @@ After copying the template, answer these before opening the other pages. Short a
 
 | Question | Your answer | Fills |
 |---|---|---|
-| 🔄 What is changing, in one sentence? | {{answer}} | [`SCOPE`](01_set_up.md#-scope-what-the-work-covers) |
+| 🔄 What is changing, in one sentence? | {{answer}} | [Set up summary](01_set_up.md#-summary) |
 | 💡 Why now, and how will you know it worked? | {{answer}} | [`VISION`](01_set_up.md#-vision-what-success-looks-like) |
 | ✅ What decision do you need, from whom, by when? | {{answer}} | [Set up summary](01_set_up.md#-summary) |
 | 👥 Which people and teams are affected or have a say, who owns the work and who signs it off? | {{answer}} | [`STAKEHOLDERS`](01_set_up.md#-stakeholders-who-cares-about-it) |
 | 🔭 Which systems, data and teams are in scope, and what's left out? | {{answer}} | [`SCOPE`](01_set_up.md#-scope-what-the-work-covers) |
-| 💰 Roughly how much time and spend, and from which teams? | {{answer}} | [`SCOPE`](01_set_up.md#-scope-what-the-work-covers) |
+| 💰 Roughly how much time and spend, and from which teams? | {{answer}} | [Set up summary](01_set_up.md#-summary) |
 | 🕰️ How does it work today? | {{answer}} | [`BASELINE_TARGET`](02_current_and_target.md#-baseline_target-today-target-and-gap) |
 | 📋 What must the result do, including what it must keep doing? | {{answer}} | [`REQ_CONSTRAINTS`](05_requirements.md#-req_constraints-must-haves-and-limits) |
 | 🚧 What can't change, such as a deadline, budget or system that must keep running? | {{answer}} | [`REQ_CONSTRAINTS`](05_requirements.md#-req_constraints-must-haves-and-limits) |
@@ -49,7 +49,7 @@ After copying the template, answer these before opening the other pages. Short a
 
 ## 🗺️ The flow
 
-TOGAF's step-by-step cycle (the Architecture Development Method, or ADM) runs in phases. This template groups them into five pages, worked through in order. Requirements are captured throughout, not at one point.
+TOGAF's step-by-step cycle (the Architecture Development Method, or ADM) runs in phases. This handbook groups them into five pages, worked through in order. Requirements are captured throughout, not at one point.
 
 ```mermaid
 flowchart LR
@@ -83,14 +83,14 @@ flowchart LR
 
 ## 🧰 How to use it
 
-1. Copy this folder into the project's own space. Never edit the master copy.
+1. Copy this folder into the project's own space. Never edit the master copy, which every project starts from.
 2. Answer the questions above.
 3. Pick the sections the project needs by their IDs, from the table above. Even a small change should keep `SCOPE`, `VISION`, `STAKEHOLDERS`, `REQ_CONSTRAINTS`, `RISKS_MIGRATION` and `REVIEW_CHECKPOINTS`, if only a few lines each.
 4. Keep every page, so links still work. Under each section you don't need, replace its contents with "Not needed:" and the reason, then fill in the tailoring note below.
 5. Replace every `{{placeholder}}`, starting from your answers. A placeholder left behind means the page isn't finished. Fields only known during delivery, such as checkpoint outcomes, start as "Pending".
 6. Write each page's summary, then the executive summary from those, and have the owner and approver review the pages before work starts. Refresh the executive summary at each checkpoint.
 
-With Claude, steps 1 to 4 can be one request, such as "copy the TOGAF project template, here are my answers to its questions, keep the sections they need".
+With Claude, steps 1 to 4 can be one request, such as "copy the TOGAF project architecture handbook, here are my answers to its questions, keep the sections they need".
 
 ## ✂️ TAILOR: What this project kept
 

@@ -6,7 +6,7 @@
 
 ## 📌 Summary
 
-These lines are written only here, and the executive summary copies them. Fill in "What changes", "Decision needed" and "Effort and cost" from your answers to the starting questions. Fill in the rest once the sections below are done.
+These lines are written only here, and the executive summary copies them. Fill in "What changes", "Decision needed" and "Effort and cost" from your answers to the [questions to answer first](questions_to_answer_first.md). Fill in the rest once the sections below are done.
 
 - 🔄 **What changes:** {{what_changes}}
 - 💡 **Why:** {{why}}

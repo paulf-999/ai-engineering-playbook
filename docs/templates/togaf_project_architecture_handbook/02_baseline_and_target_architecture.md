@@ -1,8 +1,8 @@
-# 🔀 2. Current and target
+# 🔀 2. Baseline and target architecture
 
 **Purpose:** describe how things work today, how they should work after the change, and the gap between them, in four layers. (TOGAF: Phases B, C and D, the Business, Information Systems and Technology Architectures.)
 
-[Back to the overview](README.md) · Previous: [1. Set up](01_set_up.md) · Next: [3. Plan the change](03_plan_the_change.md)
+[Back to the overview](README.md) · Previous: [1. Architecture vision](01_architecture_vision.md) · Next: [3. Migration planning](03_migration_planning.md)
 
 ## 📌 Summary
 

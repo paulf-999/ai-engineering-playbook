@@ -1,8 +1,8 @@
-# 🛤️ 3. Plan the change
+# 🛤️ 3. Migration planning
 
 **Purpose:** compare the ways to make the change, list what could go wrong, and lay out the steps from today to the target. (TOGAF: Phase E, Opportunities and Solutions, and Phase F, Migration Planning.)
 
-[Back to the overview](README.md) · Previous: [2. Current and target](02_current_and_target.md) · Next: [4. Deliver and govern](04_deliver_and_govern.md)
+[Back to the overview](README.md) · Previous: [2. Baseline and target architecture](02_baseline_and_target_architecture.md) · Next: [4. Implementation governance](04_implementation_governance.md)
 
 ## 📌 Summary
 

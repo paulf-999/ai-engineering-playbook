@@ -1,8 +1,8 @@
-# 📋 5. Requirements
+# 📋 5. Requirements management
 
 **Purpose:** keep one list of what the work must do and the limits on how it's done, added to at every stage. (TOGAF: Requirements Management, at the centre of the cycle.)
 
-[Back to the overview](README.md) · Previous: [4. Deliver and govern](04_deliver_and_govern.md)
+[Back to the overview](README.md) · Previous: [4. Implementation governance](04_implementation_governance.md)
 
 ## 📌 Summary
 

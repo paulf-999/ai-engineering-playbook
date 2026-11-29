@@ -4,7 +4,7 @@
 
 **Version:** 0.2.0
 
-**📊 For leaders:** the [executive summary](00_exec_summary.md) gives the whole project on one page.
+**📊 For leaders:** the [executive summary](00_executive_summary.md) gives the whole project on one page.
 
 ## 📑 Contents
 
@@ -21,7 +21,7 @@ A tool to aid anyone leading an architecture or migration project, with no TOGAF
 
 Others on the team don't need to use it themselves:
 
-- 🧑‍💼 **Leaders:** can read the [executive summary](00_exec_summary.md), and stop there unless they want detail.
+- 🧑‍💼 **Leaders:** can read the [executive summary](00_executive_summary.md), and stop there unless they want detail.
 - 👥 **Stakeholders:** may be asked a few of the questions, or to look over the pages that affect them.
 - 🛠️ **Delivery teams:** carry on with their usual tools, and pick up the plan where it helps.
 
@@ -33,37 +33,37 @@ Start here. A short answer to each question drafts the section it fills. If you 
 
 | Question | What to give | Your answer | Fills | Comments |
 |---|---|---|---|---|
-| 🔄 What is changing? | One sentence | {{answer}} | [Set up summary](01_set_up.md#-summary) | The headline of the architecture vision, TOGAF's short statement of the change (Phase A). |
-| 💡 Why now, and how will you know it worked? | Two lines: the reason, then one measurable sign of success | {{answer}} | [`VISION`](01_set_up.md#-vision-what-success-looks-like) | The business case and success measure, also part of the architecture vision. |
-| 🕰️ How does it work today? | A short paragraph, or a few bullets | {{answer}} | [`BASELINE_TARGET`](02_current_and_target.md#-baseline_target-today-target-and-gap) | Relates to the baseline architecture, i.e. the current-state architecture (Phases B to D). |
+| 🔄 What is changing? | One sentence | {{answer}} | [Architecture vision summary](01_architecture_vision.md#-summary) | The headline of the architecture vision, TOGAF's short statement of the change (Phase A). |
+| 💡 Why now, and how will you know it worked? | Two lines: the reason, then one measurable sign of success | {{answer}} | [`VISION`](01_architecture_vision.md#-vision-what-success-looks-like) | The business case and success measure, also part of the architecture vision. |
+| 🕰️ How does it work today? | A short paragraph, or a few bullets | {{answer}} | [`BASELINE_TARGET`](02_baseline_and_target_architecture.md#-baseline_target-today-target-and-gap) | Relates to the baseline architecture, i.e. the current-state architecture (Phases B to D). |
 
 **👥 2.2 People and decisions:**
 
 | Question | What to give | Your answer | Fills | Comments |
 |---|---|---|---|---|
-| 👥 Which people and teams are affected or have a say, who owns the work and who signs it off? | A list of names or teams, each with their role | {{answer}} | [`STAKEHOLDERS`](01_set_up.md#-stakeholders-who-cares-about-it) | Stakeholder management: who to involve, and how closely. |
-| ✅ What decision do you need, from whom, by when? | One line: the decision, who makes it and the date | {{answer}} | [Set up summary](01_set_up.md#-summary) | The sign-off leaders give; it heads the executive summary. |
-| 🔎 Who checks the work before and after it goes live? | A name or role for before go-live, and one for after | {{answer}} | [`REVIEW_CHECKPOINTS`](04_deliver_and_govern.md#-review_checkpoints-when-the-work-gets-checked) | Relates to implementation governance, the checks made during delivery (Phase G). |
+| 👥 Which people and teams are affected or have a say, who owns the work and who signs it off? | A list of names or teams, each with their role | {{answer}} | [`STAKEHOLDERS`](01_architecture_vision.md#-stakeholders-who-cares-about-it) | Stakeholder management: who to involve, and how closely. |
+| ✅ What decision do you need, from whom, by when? | One line: the decision, who makes it and the date | {{answer}} | [Architecture vision summary](01_architecture_vision.md#-summary) | The sign-off leaders give; it heads the executive summary. |
+| 🔎 Who checks the work before and after it goes live? | A name or role for before go-live, and one for after | {{answer}} | [`REVIEW_CHECKPOINTS`](04_implementation_governance.md#-review_checkpoints-when-the-work-gets-checked) | Relates to implementation governance, the checks made during delivery (Phase G). |
 
 **🔭 2.3 Scope and effort:**
 
 | Question | What to give | Your answer | Fills | Comments |
 |---|---|---|---|---|
-| 🔭 Which systems, data and teams are in scope, and what's left out? | Two short lists: in scope, and left out | {{answer}} | [`SCOPE`](01_set_up.md#-scope-what-the-work-covers) | The scope of the architecture work: its breadth, depth, time period and layers. |
-| 💰 Roughly how much time and spend, and from which teams? | A rough estimate per team, plus any spend | {{answer}} | [Set up summary](01_set_up.md#-summary) | The resources the work needs, part of TOGAF's statement of architecture work. |
+| 🔭 Which systems, data and teams are in scope, and what's left out? | Two short lists: in scope, and left out | {{answer}} | [`SCOPE`](01_architecture_vision.md#-scope-what-the-work-covers) | The scope of the architecture work: its breadth, depth, time period and layers. |
+| 💰 Roughly how much time and spend, and from which teams? | A rough estimate per team, plus any spend | {{answer}} | [Architecture vision summary](01_architecture_vision.md#-summary) | The resources the work needs, part of TOGAF's statement of architecture work. |
 
 **🚧 2.4 Requirements and constraints:**
 
 | Question | What to give | Your answer | Fills | Comments |
 |---|---|---|---|---|
-| 📋 What must the result do, including what it must keep doing? | A list of must-haves, one per line | {{answer}} | [`REQ_CONSTRAINTS`](05_requirements.md#-req_constraints-must-haves-and-limits) | Relates to requirements, which TOGAF manages throughout the cycle. |
-| 🚧 What can't change, such as a deadline, budget or system that must keep running? | A list of fixed limits, one per line | {{answer}} | [`REQ_CONSTRAINTS`](05_requirements.md#-req_constraints-must-haves-and-limits) | Relates to constraints, the fixed limits the target architecture must respect. |
+| 📋 What must the result do, including what it must keep doing? | A list of must-haves, one per line | {{answer}} | [`REQ_CONSTRAINTS`](05_requirements_management.md#-req_constraints-must-haves-and-limits) | Relates to requirements, which TOGAF manages throughout the cycle. |
+| 🚧 What can't change, such as a deadline, budget or system that must keep running? | A list of fixed limits, one per line | {{answer}} | [`REQ_CONSTRAINTS`](05_requirements_management.md#-req_constraints-must-haves-and-limits) | Relates to constraints, the fixed limits the target architecture must respect. |
 
 **⚠️ 2.5 Risks:**
 
 | Question | What to give | Your answer | Fills | Comments |
 |---|---|---|---|---|
-| ⚠️ What breaks, and for whom, if the change goes wrong? | Up to three risks, each with who it affects | {{answer}} | [`RISKS_MIGRATION`](03_plan_the_change.md#️-risks_migration-risks-and-migration-plan) | Relates to risk management, which shapes the migration plan (Phase F). |
+| ⚠️ What breaks, and for whom, if the change goes wrong? | Up to three risks, each with who it affects | {{answer}} | [`RISKS_MIGRATION`](03_migration_planning.md#️-risks_migration-risks-and-migration-plan) | Relates to risk management, which shapes the migration plan (Phase F). |
 
 <details>
 <summary>Example answers, for a pipeline scheduler upgrade</summary>
@@ -90,35 +90,35 @@ TOGAF's step-by-step cycle (the Architecture Development Method, or ADM) runs in
 
 ```mermaid
 flowchart LR
-  subgraph S1["1. Set up"]
+  subgraph S1["1. Architecture vision"]
     P["Ground rules<br/>(Preliminary)"] --> A["Vision<br/>(A)"]
   end
-  subgraph S2["2. Current and target"]
+  subgraph S2["2. Baseline and target architecture"]
     B["Business<br/>(B)"] --> C["Data and applications<br/>(C)"] --> D["Technology<br/>(D)"]
   end
-  subgraph S3["3. Plan the change"]
+  subgraph S3["3. Migration planning"]
     E["Options<br/>(E)"] --> F["Migration plan<br/>(F)"]
   end
-  subgraph S4["4. Deliver and govern"]
+  subgraph S4["4. Implementation governance"]
     G["Delivery checks<br/>(G)"] --> H["Change control<br/>(H)"]
   end
   A --> B
   D --> E
   F --> G
   H -. next change .-> A
-  R(("5. Requirements<br/>(throughout)"))
+  R(("5. Requirements management<br/>(throughout)"))
 ```
 
 Each page lists its section IDs, the capitalised names in its headings, such as `SCOPE`, which you use to pick sections:
 
 | Page | What you decide | Section IDs | TOGAF phases |
 |---|---|---|---|
-| 🧭 [1. Set up](01_set_up.md) | What the work covers, what success looks like, who cares and the rules for deciding | `SCOPE`, `VISION`, `STAKEHOLDERS`, `PRINCIPLES` | Preliminary, A |
-| 🔀 [2. Current and target](02_current_and_target.md) | How things work today, how they should work after, and the gap | `BASELINE_TARGET` | B, C, D |
-| 🛤️ [3. Plan the change](03_plan_the_change.md) | Which way to make the change, what could go wrong, and the steps from today to the target | `OPTIONS`, `RISKS_MIGRATION` | E, F |
-| 🚦 [4. Deliver and govern](04_deliver_and_govern.md) | When the work gets checked, and how later changes are recorded | `REVIEW_CHECKPOINTS`, `CHANGE_LOG` | G, H |
-| 📋 [5. Requirements](05_requirements.md) | What the work must do, and the limits on how it's done | `REQ_CONSTRAINTS` | Requirements Management |
-| 📊 [Executive summary](00_exec_summary.md) | Nothing new: it sums up the pages above for leaders | `EXEC_SUMMARY` | None |
+| 🧭 [1. Architecture vision](01_architecture_vision.md) | What the work covers, what success looks like, who cares and the rules for deciding | `SCOPE`, `VISION`, `STAKEHOLDERS`, `PRINCIPLES` | Preliminary, A |
+| 🔀 [2. Baseline and target architecture](02_baseline_and_target_architecture.md) | How things work today, how they should work after, and the gap | `BASELINE_TARGET` | B, C, D |
+| 🛤️ [3. Migration planning](03_migration_planning.md) | Which way to make the change, what could go wrong, and the steps from today to the target | `OPTIONS`, `RISKS_MIGRATION` | E, F |
+| 🚦 [4. Implementation governance](04_implementation_governance.md) | When the work gets checked, and how later changes are recorded | `REVIEW_CHECKPOINTS`, `CHANGE_LOG` | G, H |
+| 📋 [5. Requirements management](05_requirements_management.md) | What the work must do, and the limits on how it's done | `REQ_CONSTRAINTS` | Requirements Management |
+| 📊 [Executive summary](00_executive_summary.md) | Nothing new: it sums up the pages above for leaders | `EXEC_SUMMARY` | None |
 
 ## 🧰 4. How to use it
 

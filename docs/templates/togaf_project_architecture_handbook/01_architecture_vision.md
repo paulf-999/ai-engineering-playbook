@@ -1,8 +1,8 @@
-# 🧭 1. Set up
+# 🧭 1. Architecture vision
 
 **Purpose:** agree what the work covers, why it matters, who owns it, who cares about it and the rules for deciding. (TOGAF: the Preliminary phase and Phase A, Architecture Vision.)
 
-[Back to the overview](README.md) · Next: [2. Current and target](02_current_and_target.md)
+[Back to the overview](README.md) · Next: [2. Baseline and target architecture](02_baseline_and_target_architecture.md)
 
 ## 📌 Summary
 

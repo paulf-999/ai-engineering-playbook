@@ -18,14 +18,14 @@ Fill this page in before plan approval by copying the summary at the top of each
 >
 > **👤 Owner:** {{owner}} · **💰 Effort and cost:** {{effort_and_cost}}
 
-Copied from [1. Set up](01_set_up.md#-summary).
+Copied from [1. Architecture vision](01_architecture_vision.md#-summary).
 
 | Stage | In one line | Full page |
 |---|---|---|
-| 🔀 Current and target | {{biggest_gap}} | [2. Current and target](02_current_and_target.md) |
-| 🛤️ Plan the change | {{chosen_option}}, in {{number_of_steps}} steps by {{finish_date}} | [3. Plan the change](03_plan_the_change.md) |
-| 🚦 Deliver and govern | {{status}}; next checkpoint {{next_checkpoint}} | [4. Deliver and govern](04_deliver_and_govern.md) |
-| 📋 Requirements | {{must_haves_met}}; hardest limit {{hardest_constraint}} | [5. Requirements](05_requirements.md) |
+| 🔀 Baseline and target architecture | {{biggest_gap}} | [2. Baseline and target architecture](02_baseline_and_target_architecture.md) |
+| 🛤️ Migration planning | {{chosen_option}}, in {{number_of_steps}} steps by {{finish_date}} | [3. Migration planning](03_migration_planning.md) |
+| 🚦 Implementation governance | {{status}}; next checkpoint {{next_checkpoint}} | [4. Implementation governance](04_implementation_governance.md) |
+| 📋 Requirements management | {{must_haves_met}}; hardest limit {{hardest_constraint}} | [5. Requirements management](05_requirements_management.md) |
 
 Up to three top risks:
 
@@ -35,4 +35,4 @@ Up to three top risks:
 | ⚠️ {{risk_2}} | {{mitigation_2}} |
 | ⚠️ {{risk_3}} | {{mitigation_3}} |
 
-Copied from [3. Plan the change](03_plan_the_change.md#-summary). A stage marked "Not needed" on its page shows "Not needed" here too.
+Copied from [3. Migration planning](03_migration_planning.md#-summary). A stage marked "Not needed" on its page shows "Not needed" here too.

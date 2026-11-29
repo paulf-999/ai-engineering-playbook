@@ -1,8 +1,8 @@
-# 🚦 4. Deliver and govern
+# 🚦 4. Implementation governance
 
 **Purpose:** a light checklist of when the work gets checked, from approving the plan to after go-live, and a log of changes made after approval. (TOGAF: Phase G, Implementation Governance, and Phase H, Architecture Change Management.)
 
-[Back to the overview](README.md) · Previous: [3. Plan the change](03_plan_the_change.md) · Next: [5. Requirements](05_requirements.md)
+[Back to the overview](README.md) · Previous: [3. Migration planning](03_migration_planning.md) · Next: [5. Requirements management](05_requirements_management.md)
 
 ## 📌 Summary
 
@@ -26,7 +26,7 @@ Keep this up to date while the work runs. Status is On track, At risk or Off tra
 
 ## 📝 CHANGE_LOG: Changes after the plan was approved
 
-(TOGAF: Architecture Change Management.) Record each change to scope, target or plan, so later readers know why the work differs from the plan. A large change may need a new pass through the pages, starting at [1. Set up](01_set_up.md).
+(TOGAF: Architecture Change Management.) Record each change to scope, target or plan, so later readers know why the work differs from the plan. A large change may need a new pass through the pages, starting at [1. Architecture vision](01_architecture_vision.md).
 
 | Date | Change | Why | What it affects | Approved by |
 |---|---|---|---|---|

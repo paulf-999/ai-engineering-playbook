@@ -17,13 +17,13 @@
 
 ## 👥 Who it's for
 
-The person leading the architecture work on a project fills in this handbook, with no TOGAF (The Open Group Architecture Framework) knowledge needed. It suits any change that touches more than one system, team or data source, and gives the work a set order so nothing important is skipped.
+A tool to help whoever leads the architecture work on a project think a change through and share it, with no TOGAF (The Open Group Architecture Framework) knowledge needed. It helps most when a change touches more than one system, team or data source, and you can use as much or as little of it as you like.
 
-Other people aren't expected to use the handbook themselves:
+Others on the team don't need to use it themselves:
 
-- 🧑‍💼 **Leaders:** read the [executive summary](00_exec_summary.md), and stop there unless they want detail.
-- 👥 **Stakeholders:** answer the lead's questions, and review the pages that affect them.
-- 🛠️ **Delivery teams:** work from the agreed plan and checkpoints, not from the handbook.
+- 🧑‍💼 **Leaders:** can read the [executive summary](00_exec_summary.md), and stop there unless they want detail.
+- 👥 **Stakeholders:** may be asked a few of the questions, or to look over the pages that affect them.
+- 🛠️ **Delivery teams:** carry on with their usual tools, and pick up the plan where it helps.
 
 ## ❓ QUESTIONS: Questions to answer first
 
@@ -98,18 +98,18 @@ flowchart LR
 
 ## 🧰 How to use it
 
-1. Copy this folder into the project's own space. Never edit the master copy, which every project starts from.
+1. Copy this folder into the project's own space, leaving the master copy as it is for the next project.
 2. Answer the questions above.
-3. Pick the sections the project needs by their IDs, from the table above. Even a small change should keep `SCOPE`, `VISION`, `STAKEHOLDERS`, `REQ_CONSTRAINTS`, `RISKS_MIGRATION` and `REVIEW_CHECKPOINTS`, if only a few lines each.
-4. Keep every page, so links still work. Under each section you don't need, replace its contents with "Not needed:" and the reason, then fill in the tailoring note below.
-5. Replace every `{{placeholder}}`, starting from your answers. A placeholder left behind means the page isn't finished. Fields only known during delivery, such as checkpoint outcomes, start as "Pending".
-6. Write each page's summary, then the executive summary from those, and have the owner and approver review the pages before work starts. Refresh the executive summary at each checkpoint.
+3. Keep the sections that help, by their IDs from the table above. For a small change, a few lines each in `SCOPE`, `VISION`, `STAKEHOLDERS`, `REQ_CONSTRAINTS`, `RISKS_MIGRATION` and `REVIEW_CHECKPOINTS` usually cover the essentials.
+4. Keep every page, so links still work. Under each section you skip, replace its contents with "Not needed:" and the reason, then fill in the tailoring note below.
+5. Replace the `{{placeholder}}`s, starting from your answers. Any left over show what's still to do. Fields only known during delivery, such as checkpoint outcomes, start as "Pending".
+6. Write each page's summary, then the executive summary from those, and share the pages with the owner and approver before work starts. Refresh the executive summary at each checkpoint.
 
 With Claude, steps 1 to 4 can be one request, such as "copy the TOGAF project architecture handbook, here are my answers to its questions, keep the sections they need".
 
 ## ✂️ TAILOR: What this project kept
 
-(TOGAF: tailoring, in the Preliminary phase.) Always kept, so readers know what was left out on purpose.
+(TOGAF: tailoring, in the Preliminary phase.) Worth keeping, so readers know what was skipped on purpose.
 
 | Field | Value |
 |---|---|

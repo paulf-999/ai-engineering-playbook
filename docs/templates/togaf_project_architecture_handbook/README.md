@@ -31,39 +31,39 @@ Start here. A short answer to each question drafts the section it fills. If you 
 
 **🔄 2.1 The change:**
 
-| Question | Your answer | Fills | Comments |
-|---|---|---|---|
-| 🔄 What is changing, in one sentence? | {{answer}} | [Set up summary](01_set_up.md#-summary) | The headline of the architecture vision, TOGAF's short statement of the change (Phase A). |
-| 💡 Why now, and how will you know it worked? | {{answer}} | [`VISION`](01_set_up.md#-vision-what-success-looks-like) | The business case and success measure, also part of the architecture vision. |
-| 🕰️ How does it work today? | {{answer}} | [`BASELINE_TARGET`](02_current_and_target.md#-baseline_target-today-target-and-gap) | Relates to the baseline architecture, i.e. the current-state architecture (Phases B to D). |
+| Question | What to give | Your answer | Fills | Comments |
+|---|---|---|---|---|
+| 🔄 What is changing? | One sentence | {{answer}} | [Set up summary](01_set_up.md#-summary) | The headline of the architecture vision, TOGAF's short statement of the change (Phase A). |
+| 💡 Why now, and how will you know it worked? | Two lines: the reason, then one measurable sign of success | {{answer}} | [`VISION`](01_set_up.md#-vision-what-success-looks-like) | The business case and success measure, also part of the architecture vision. |
+| 🕰️ How does it work today? | A short paragraph, or a few bullets | {{answer}} | [`BASELINE_TARGET`](02_current_and_target.md#-baseline_target-today-target-and-gap) | Relates to the baseline architecture, i.e. the current-state architecture (Phases B to D). |
 
 **👥 2.2 People and decisions:**
 
-| Question | Your answer | Fills | Comments |
-|---|---|---|---|
-| 👥 Which people and teams are affected or have a say, who owns the work and who signs it off? | {{answer}} | [`STAKEHOLDERS`](01_set_up.md#-stakeholders-who-cares-about-it) | Stakeholder management: who to involve, and how closely. |
-| ✅ What decision do you need, from whom, by when? | {{answer}} | [Set up summary](01_set_up.md#-summary) | The sign-off leaders give; it heads the executive summary. |
-| 🔎 Who checks the work before and after it goes live? | {{answer}} | [`REVIEW_CHECKPOINTS`](04_deliver_and_govern.md#-review_checkpoints-when-the-work-gets-checked) | Relates to implementation governance, the checks made during delivery (Phase G). |
+| Question | What to give | Your answer | Fills | Comments |
+|---|---|---|---|---|
+| 👥 Which people and teams are affected or have a say, who owns the work and who signs it off? | A list of names or teams, each with their role | {{answer}} | [`STAKEHOLDERS`](01_set_up.md#-stakeholders-who-cares-about-it) | Stakeholder management: who to involve, and how closely. |
+| ✅ What decision do you need, from whom, by when? | One line: the decision, who makes it and the date | {{answer}} | [Set up summary](01_set_up.md#-summary) | The sign-off leaders give; it heads the executive summary. |
+| 🔎 Who checks the work before and after it goes live? | A name or role for before go-live, and one for after | {{answer}} | [`REVIEW_CHECKPOINTS`](04_deliver_and_govern.md#-review_checkpoints-when-the-work-gets-checked) | Relates to implementation governance, the checks made during delivery (Phase G). |
 
 **🔭 2.3 Scope and effort:**
 
-| Question | Your answer | Fills | Comments |
-|---|---|---|---|
-| 🔭 Which systems, data and teams are in scope, and what's left out? | {{answer}} | [`SCOPE`](01_set_up.md#-scope-what-the-work-covers) | The scope of the architecture work: its breadth, depth, time period and layers. |
-| 💰 Roughly how much time and spend, and from which teams? | {{answer}} | [Set up summary](01_set_up.md#-summary) | The resources the work needs, part of TOGAF's statement of architecture work. |
+| Question | What to give | Your answer | Fills | Comments |
+|---|---|---|---|---|
+| 🔭 Which systems, data and teams are in scope, and what's left out? | Two short lists: in scope, and left out | {{answer}} | [`SCOPE`](01_set_up.md#-scope-what-the-work-covers) | The scope of the architecture work: its breadth, depth, time period and layers. |
+| 💰 Roughly how much time and spend, and from which teams? | A rough estimate per team, plus any spend | {{answer}} | [Set up summary](01_set_up.md#-summary) | The resources the work needs, part of TOGAF's statement of architecture work. |
 
 **🚧 2.4 Requirements and constraints:**
 
-| Question | Your answer | Fills | Comments |
-|---|---|---|---|
-| 📋 What must the result do, including what it must keep doing? | {{answer}} | [`REQ_CONSTRAINTS`](05_requirements.md#-req_constraints-must-haves-and-limits) | Relates to requirements, which TOGAF manages throughout the cycle. |
-| 🚧 What can't change, such as a deadline, budget or system that must keep running? | {{answer}} | [`REQ_CONSTRAINTS`](05_requirements.md#-req_constraints-must-haves-and-limits) | Relates to constraints, the fixed limits the target architecture must respect. |
+| Question | What to give | Your answer | Fills | Comments |
+|---|---|---|---|---|
+| 📋 What must the result do, including what it must keep doing? | A list of must-haves, one per line | {{answer}} | [`REQ_CONSTRAINTS`](05_requirements.md#-req_constraints-must-haves-and-limits) | Relates to requirements, which TOGAF manages throughout the cycle. |
+| 🚧 What can't change, such as a deadline, budget or system that must keep running? | A list of fixed limits, one per line | {{answer}} | [`REQ_CONSTRAINTS`](05_requirements.md#-req_constraints-must-haves-and-limits) | Relates to constraints, the fixed limits the target architecture must respect. |
 
 **⚠️ 2.5 Risks:**
 
-| Question | Your answer | Fills | Comments |
-|---|---|---|---|
-| ⚠️ What breaks, and for whom, if the change goes wrong? | {{answer}} | [`RISKS_MIGRATION`](03_plan_the_change.md#️-risks_migration-risks-and-migration-plan) | Relates to risk management, which shapes the migration plan (Phase F). |
+| Question | What to give | Your answer | Fills | Comments |
+|---|---|---|---|---|
+| ⚠️ What breaks, and for whom, if the change goes wrong? | Up to three risks, each with who it affects | {{answer}} | [`RISKS_MIGRATION`](03_plan_the_change.md#️-risks_migration-risks-and-migration-plan) | Relates to risk management, which shapes the migration plan (Phase F). |
 
 <details>
 <summary>Example answers, for a pipeline scheduler upgrade</summary>

@@ -8,14 +8,14 @@
 
 ## 📑 Contents
 
-1. [Who it's for](#-who-its-for)
-2. [Questions to answer first](#-questions-questions-to-answer-first)
-3. [The flow, and the pages](#️-the-flow)
-4. [How to use it](#-how-to-use-it)
-5. [What this project kept](#️-tailor-what-this-project-kept)
-6. [TOGAF terms](#-togaf-terms)
+1. [Who it's for](#-1-who-its-for)
+2. [Questions to answer first](#-2-questions-questions-to-answer-first)
+3. [The flow, and the pages](#️-3-the-flow)
+4. [How to use it](#-4-how-to-use-it)
+5. [What this project kept](#️-5-tailor-what-this-project-kept)
+6. [TOGAF terms](#-6-togaf-terms)
 
-## 👥 Who it's for
+## 👥 1. Who it's for
 
 A tool to aid anyone leading an architecture or migration project, with no TOGAF (The Open Group Architecture Framework) knowledge needed. It helps most when a change touches more than one system, team or data source, and you can use as much or as little of it as you like.
 
@@ -25,11 +25,11 @@ Others on the team don't need to use it themselves:
 - 👥 **Stakeholders:** may be asked a few of the questions, or to look over the pages that affect them.
 - 🛠️ **Delivery teams:** carry on with their usual tools, and pick up the plan where it helps.
 
-## ❓ QUESTIONS: Questions to answer first
+## ❓ 2. QUESTIONS: Questions to answer first
 
 Start here. A short answer to each question drafts the section it fills. If you don't know yet, note who will find out and by when.
 
-### 🔄 The change
+**🔄 2.1 The change:**
 
 | Question | Your answer | Fills |
 |---|---|---|
@@ -37,7 +37,7 @@ Start here. A short answer to each question drafts the section it fills. If you 
 | 💡 Why now, and how will you know it worked? | {{answer}} | [`VISION`](01_set_up.md#-vision-what-success-looks-like) |
 | 🕰️ How does it work today? | {{answer}} | [`BASELINE_TARGET`](02_current_and_target.md#-baseline_target-today-target-and-gap) |
 
-### 👥 People and decisions
+**👥 2.2 People and decisions:**
 
 | Question | Your answer | Fills |
 |---|---|---|
@@ -45,21 +45,21 @@ Start here. A short answer to each question drafts the section it fills. If you 
 | ✅ What decision do you need, from whom, by when? | {{answer}} | [Set up summary](01_set_up.md#-summary) |
 | 🔎 Who checks the work before and after it goes live? | {{answer}} | [`REVIEW_CHECKPOINTS`](04_deliver_and_govern.md#-review_checkpoints-when-the-work-gets-checked) |
 
-### 🔭 Scope and effort
+**🔭 2.3 Scope and effort:**
 
 | Question | Your answer | Fills |
 |---|---|---|
 | 🔭 Which systems, data and teams are in scope, and what's left out? | {{answer}} | [`SCOPE`](01_set_up.md#-scope-what-the-work-covers) |
 | 💰 Roughly how much time and spend, and from which teams? | {{answer}} | [Set up summary](01_set_up.md#-summary) |
 
-### 🚧 Requirements and constraints
+**🚧 2.4 Requirements and constraints:**
 
 | Question | Your answer | Fills |
 |---|---|---|
 | 📋 What must the result do, including what it must keep doing? | {{answer}} | [`REQ_CONSTRAINTS`](05_requirements.md#-req_constraints-must-haves-and-limits) |
 | 🚧 What can't change, such as a deadline, budget or system that must keep running? | {{answer}} | [`REQ_CONSTRAINTS`](05_requirements.md#-req_constraints-must-haves-and-limits) |
 
-### ⚠️ Risks
+**⚠️ 2.5 Risks:**
 
 | Question | Your answer | Fills |
 |---|---|---|
@@ -84,7 +84,7 @@ Start here. A short answer to each question drafts the section it fills. If you 
 
 </details>
 
-## 🗺️ The flow
+## 🗺️ 3. The flow
 
 TOGAF's step-by-step cycle (the Architecture Development Method, or ADM) runs in phases. This handbook groups them into five pages, worked through in order. Requirements are captured throughout, not at one point.
 
@@ -118,7 +118,7 @@ flowchart LR
 | 📋 [5. Requirements](05_requirements.md) | What the work must do, and the limits on how it's done | `REQ_CONSTRAINTS` | Requirements Management |
 | 📊 [Executive summary](00_exec_summary.md) | Nothing new: it sums up the pages above for leaders | `EXEC_SUMMARY` | None |
 
-## 🧰 How to use it
+## 🧰 4. How to use it
 
 1. Copy this folder into the project's own space, leaving the master copy as it is for the next project.
 2. Answer the questions above.
@@ -129,7 +129,7 @@ flowchart LR
 
 With Claude, steps 1 to 4 can be one request, such as "copy the TOGAF project architecture handbook, here are my answers to its questions, keep the sections they need".
 
-## ✂️ TAILOR: What this project kept
+## ✂️ 5. TAILOR: What this project kept
 
 (TOGAF: tailoring, in the Preliminary phase.) Worth keeping, so readers know what was skipped on purpose.
 
@@ -139,6 +139,6 @@ With Claude, steps 1 to 4 can be one request, such as "copy the TOGAF project ar
 | 🚫 Sections marked "Not needed" | {{sections_not_needed}} |
 | 💬 Why | {{reason}} |
 
-## 📚 TOGAF terms
+## 📚 6. TOGAF terms
 
 For the formal meaning of a TOGAF term, see [The Open Group's definitions](https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap03.html), a public draft of TOGAF 9 from 2008, so some wording is older than the current standard.

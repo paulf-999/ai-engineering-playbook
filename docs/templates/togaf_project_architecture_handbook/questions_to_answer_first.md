@@ -6,7 +6,7 @@
 
 ## ❓ QUESTIONS: Questions to answer first
 
-Short answers are fine. If you don't know yet, note who will find out and by when. Phase letters in the comments refer to TOGAF's cycle, shown in the [overview](README.md#️-3-the-flow-and-the-pages).
+Short answers are fine. If you don't know yet, note who will find out and by when. Phase letters in the comments refer to TOGAF's cycle, shown in the [overview](README.md#️-4-the-flow-and-the-pages).
 
 **🔄 1. The change:**
 

@@ -19,10 +19,10 @@
 
 ## 🎯 1. Why use it
 
-Architecture and migration projects often start from a blank page. They usually begin with a request and little context. Constraints, stakeholders and risks then only become visible partway through. This handbook brings them out early:
+Architecture and migration projects often start from a blank page. They usually begin with a request and little context. Constraints, stakeholders and risks then only become visible partway through, and what's learnt often stays in one person's head. This handbook brings it out early and writes it down:
 
-- 🔍 **Context from day one:** the starting questions turn a bare request into scope, stakeholders and goals.
-- 🚧 **Constraints in the open:** deadlines, limits and dependencies are captured up front, not discovered mid-way.
+- 🔍 **Context from day one:** the starting questions turn a bare request into scope, stakeholders, goals and constraints, so none are discovered mid-way.
+- 📚 **Shared knowledge:** answers, decisions and the reasons behind them live in one place the whole team can read, including people who join later.
 - 🧭 **Nothing important missed:** options, risks, rollback, data checks and handover are all prompted.
 - 📊 **A one-page decision:** leaders get a short summary of what's needed from them.
 - 🏛️ **A recognised standard:** it follows TOGAF, the widely used enterprise architecture framework, so the approach carries weight.

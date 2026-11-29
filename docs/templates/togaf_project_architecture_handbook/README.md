@@ -9,15 +9,15 @@
 
 ## 📑 Contents
 
-1. [Why use it](#-1-why-use-it)
-2. [Who it's for](#-2-who-its-for)
-3. [Questions to answer first](#-3-questions-to-answer-first)
-4. [The flow and the pages](#️-4-the-flow-and-the-pages)
-5. [How to use it](#-5-how-to-use-it)
-6. [What this project kept](#️-6-tailor-what-this-project-kept)
-7. [TOGAF terms](#-7-togaf-terms)
+1. [Why use this handbook?](#-1-why-use-this-handbook)
+2. [Who is this handbook for?](#-2-who-is-this-handbook-for)
+3. [Where do I start?](#-3-where-do-i-start)
+4. [How is the handbook organised?](#️-4-how-is-the-handbook-organised)
+5. [How do I use the handbook?](#-5-how-do-i-use-the-handbook)
+6. [Which sections did this project keep?](#️-6-tailor-which-sections-did-this-project-keep)
+7. [Where can I find TOGAF definitions?](#-7-where-can-i-find-togaf-definitions)
 
-## 🎯 1. Why use it
+## 🎯 1. Why use this handbook?
 
 Architecture and migration projects often start from a blank page. They usually begin with a request and little context. Constraints, stakeholders and risks then only become visible partway through, and what's learnt often stays in one person's head. This handbook brings it out early and writes it down:
 
@@ -27,7 +27,7 @@ Architecture and migration projects often start from a blank page. They usually 
 - 📊 **A one-page decision:** leaders get a short summary of what's needed from them.
 - 🏛️ **A recognised standard:** it follows TOGAF, the widely used enterprise architecture framework, so the approach carries weight.
 
-## 👥 2. Who it's for
+## 👥 2. Who is this handbook for?
 
 A tool to aid anyone leading an architecture or migration project, with no TOGAF knowledge needed. It helps most when a change touches more than one system, team or data source. Use as much or as little of it as you like.
 
@@ -37,11 +37,11 @@ Others on the team don't need to use it themselves:
 - 👥 **Stakeholders:** may be asked a few of the questions, or to look over the pages that affect them.
 - 🛠️ **Delivery teams:** carry on with their usual tools, and pick up the plan where it helps.
 
-## ❓ 3. Questions to answer first
+## ❓ 3. Where do I start?
 
 Start with the [questions to answer first](questions_to_answer_first.md), grouped in five themes. Their answers draft the other pages.
 
-## 🗺️ 4. The flow and the pages
+## 🗺️ 4. How is the handbook organised?
 
 TOGAF's step-by-step cycle (the Architecture Development Method, or ADM) runs in phases. This handbook groups them into five pages, worked through in order. Requirements are captured throughout, not at one point.
 
@@ -78,7 +78,7 @@ Each page lists its section IDs, the capitalised names in its headings, such as 
 | 📋 [5. Requirements management](05_requirements_management.md) | What the work must do, and the limits on how it's done | `REQ_CONSTRAINTS` | Requirements Management |
 | 📊 [Executive summary](00_executive_summary.md) | Nothing new: it sums up the pages above for leaders | `EXEC_SUMMARY` | None |
 
-## 🧰 5. How to use it
+## 🧰 5. How do I use the handbook?
 
 1. Copy this folder into the project's own space, leaving the master copy as it is for the next project.
 2. Answer the [questions to answer first](questions_to_answer_first.md).
@@ -89,7 +89,7 @@ Each page lists its section IDs, the capitalised names in its headings, such as 
 
 With Claude, steps 1 to 4 can be one request, such as "copy the Project Architecture Handbook (TOGAF), here are my answers to its questions, keep the sections they need".
 
-## ✂️ 6. TAILOR: What this project kept
+## ✂️ 6. TAILOR: Which sections did this project keep?
 
 (TOGAF: tailoring, in the Preliminary phase.) Fill this in so readers know what was skipped on purpose.
 
@@ -99,6 +99,6 @@ With Claude, steps 1 to 4 can be one request, such as "copy the Project Architec
 | 🚫 Sections marked "Not needed" | {{sections_not_needed}} |
 | 💬 Why | {{reason}} |
 
-## 📚 7. TOGAF terms
+## 📚 7. Where can I find TOGAF definitions?
 
 For the formal meaning of a TOGAF term, see [The Open Group's definitions](https://www.opengroup.org/architecture/doc-review/protected-d3/htmlclean/chap03.html). They come from a 2008 public draft of TOGAF 9, so some wording is older than the current standard.

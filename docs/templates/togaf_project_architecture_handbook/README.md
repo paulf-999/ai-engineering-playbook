@@ -1,4 +1,4 @@
-# 🏛️ TOGAF project architecture handbook
+# 🏛️ Project Architecture Handbook (TOGAF)
 
 **Purpose:** a reusable handbook based on TOGAF (The Open Group Architecture Framework), so every architecture change starts from a proven checklist, not a blank page, and ends in a one-page decision for leaders.
 
@@ -129,7 +129,7 @@ Each page lists its section IDs, the capitalised names in its headings, such as 
 5. Replace the `{{placeholder}}`s, starting from your answers. Any left over show what's still to do. Fields only known during delivery, such as checkpoint outcomes, start as "Pending".
 6. Write each page's summary, then build the executive summary from them. Share the pages with the owner and approver before work starts, and refresh the executive summary at each checkpoint.
 
-With Claude, steps 1 to 4 can be one request, such as "copy the TOGAF project architecture handbook, here are my answers to its questions, keep the sections they need".
+With Claude, steps 1 to 4 can be one request, such as "copy the Project Architecture Handbook (TOGAF), here are my answers to its questions, keep the sections they need".
 
 ## ✂️ 5. TAILOR: What this project kept
 

@@ -1,14 +1,23 @@
 # 🏛️ TOGAF project architecture handbook
 
-**Purpose:** a reusable handbook that walks a team through planning and running an architecture change, such as moving to a new platform. It follows TOGAF (The Open Group Architecture Framework), the widely used standard for enterprise architecture, but you don't need to know TOGAF to use it.
+**Purpose:** a reusable, TOGAF-based handbook, so every architecture change starts from a proven checklist, not a blank page, and ends in a one-page decision for leaders.
 
 **Version:** 0.2.0
 
 **📊 For leaders:** the [executive summary](00_exec_summary.md) gives the whole project on one page.
 
+## 📑 Contents
+
+1. [Who it's for](#-who-its-for)
+2. [Questions to answer first](#-questions-questions-to-answer-first)
+3. [The flow, and the pages](#️-the-flow)
+4. [How to use it](#-how-to-use-it)
+5. [What this project kept](#️-tailor-what-this-project-kept)
+6. [TOGAF terms](#-togaf-terms)
+
 ## 👥 Who it's for
 
-The person leading the architecture work on a project fills in this handbook. It suits any change that touches more than one system, team or data source, and gives the work a set order so nothing important is skipped.
+The person leading the architecture work on a project fills in this handbook, with no TOGAF (The Open Group Architecture Framework) knowledge needed. It suits any change that touches more than one system, team or data source, and gives the work a set order so nothing important is skipped.
 
 Other people aren't expected to use the handbook themselves:
 

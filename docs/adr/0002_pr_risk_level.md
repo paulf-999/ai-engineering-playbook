@@ -1,12 +1,20 @@
-# 0002: PR risk level
+# ADR 0002: PR risk level
 
 - **Status:** accepted
 - **Date:** 2026-11-30
 - **Risk level:** medium-risk
 
-## 🧩 Context
+## 🧩 Problem
 
 PRs didn't say how much harm a failure could do, so a reviewer couldn't tell which needed closer checks. [#612](https://github.com/paulf-999/ai-engineering-playbook/pull/612) settled it.
+
+## 🔀 Options considered
+
+| Option | Pros | Cons |
+|---|---|---|
+| ✅ Template checkboxes, checked by a separate script | A fixed pattern to match, one click for authors, and existing check names stay unchanged | One more required check to maintain |
+| ❌ Add the check to an existing script | No new check | That script would do two things, and its required check name would change |
+| ❌ Leave risk unstated | Nothing to build | Reviewers still can't tell which PRs need closer checks |
 
 ## ✅ Decision
 

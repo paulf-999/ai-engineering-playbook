@@ -1,12 +1,20 @@
-# 0001: PR size cap
+# ADR 0001: PR size cap
 
 - **Status:** accepted
 - **Date:** 2026-11-30
 - **Risk level:** medium-risk
 
-## 🧩 Context
+## 🧩 Problem
 
 A file cap alone let a PR touch few files but thousands of lines and still pass. The exemption was a `release/` branch prefix, which hid the decision to skip the limit in a branch name. [#611](https://github.com/paulf-999/ai-engineering-playbook/pull/611) and [#613](https://github.com/paulf-999/ai-engineering-playbook/pull/613) settled it.
+
+## 🔀 Options considered
+
+| Option | Pros | Cons |
+|---|---|---|
+| ✅ Line and file caps, with an `oversized-pr` label as the exemption | Catches large PRs with few files, and an exemption shows on the PR | A large change must be split, or wait for a maintainer's label |
+| ❌ Keep the file cap alone | Nothing to build | A PR with few files but thousands of lines still passes |
+| ❌ Keep `release/` branches as the exemption | Needs no maintainer step | Hides the exemption in a branch name, and clashes with what a release branch normally means |
 
 ## ✅ Decision
 

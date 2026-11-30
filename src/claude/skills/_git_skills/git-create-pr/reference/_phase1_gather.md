@@ -46,8 +46,8 @@ If `git status` shows unmerged paths (conflict markers from a merge or rebase), 
 - **Wait before the gate:** start the writer as the last Phase 1 step and wait for its result before showing the Phase 2 prompt, so the prompt shows the finished body and nothing waits between prompts.
 - **Summary:** say what changed and why as briefly as that allows, with no jargon or code refs.
 - **Why:** give the reasons in the template's "Why Is This Change Needed?" section, as its placeholder describes.
-- **Additional Details:** Omit if not needed, and otherwise give only what a reviewer must or should know, in the template's 5 bullets or fewer, never mixing prose and bullets.
-- **Links:** give every file, issue or PR the body names a full GitHub URL, with file links on the branch until the push pins them to the head commit, because CI rejects relative links in some repos and they never work in a PR.
+- **Additional Details:** Omit if not needed, and otherwise give only what a reviewer must or should know, in as few bullets as that needs, never mixing prose and bullets.
+- **Links:** give every issue or PR the body names, and any file it links, a full GitHub URL, with file links on the branch until the push pins them to the head commit, because CI rejects relative links in some repos and they never work in a PR.
 - **Brief the writer:** pass these limits to `technical-writer` with only the must-know facts, because it keeps whatever detail the brief gives it.
 - **Checkboxes:** Tick only applicable one
 - **Tickets:** link a known Jira ticket or team by its full URL, and leave it out when you don't know the URL.

@@ -19,7 +19,7 @@ trap handle_interruption SIGINT
 # use the branch name passed in, else the name of the local git branch
 LOCAL_GIT_BRANCH_NAME="${1:-$(git rev-parse --abbrev-ref HEAD)}"
 # the regex for valid git branch names
-VALID_GIT_BRANCH_NAME="^(feature|hotfix|release)/[a-z0-9_]+$"
+VALID_GIT_BRANCH_NAME="^(feature|hotfix)/[a-z0-9_]+$"
 
 #=======================================================================
 # Functions
@@ -34,10 +34,10 @@ print_branch_name_error() {
     echo
     echo -e "I.e., it needs to:"
     echo
-    echo -e "* Start with either 'feature/', 'hotfix/' or 'release/'"
+    echo -e "* Start with either 'feature/' or 'hotfix/'"
     echo -e "* Followed by a snake_case description of your change (note, hyphens aren't allowed)."
     echo
-    echo -e "E.g.: feature/add_login_page, hotfix/fix_null_check or release/reformat_all_models"
+    echo -e "E.g.: feature/add_login_page or hotfix/fix_null_check"
     echo
 }
 

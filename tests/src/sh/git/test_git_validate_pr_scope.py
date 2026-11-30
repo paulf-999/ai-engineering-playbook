@@ -33,6 +33,7 @@ def run_check(body, changed_files, labels="", author="a-contributor"):
         pytest.param(scope_body("src/git/", "tests/"), ["src/git/a.sh", "tests/b.py"], "", "dev", 0, id="all_in_scope"),
         pytest.param(scope_body("src/git/"), ["src/git/a.sh", "Makefile"], "", "dev", 1, id="root_file_needs_slash"),
         pytest.param(scope_body("/"), ["Makefile", "README.md"], "", "dev", 0, id="slash_covers_root_files"),
+        pytest.param(scope_body("/").replace("\n", "\r\n"), ["Makefile"], "", "dev", 0, id="windows_line_endings"),
         pytest.param(scope_body("/"), ["docs/a.md"], "", "dev", 1, id="slash_covers_only_root_files"),
         pytest.param(scope_body("src/sh/"), ["src/shared/a.sh"], "", "dev", 1, id="no_sibling_folder_match"),
         pytest.param(scope_body("docs/a.md"), ["docs/a.md"], "", "dev", 0, id="exact_file_match"),

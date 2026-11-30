@@ -2,8 +2,7 @@
 set -euo pipefail  # Fail fast, including on unset variables and errors anywhere in a pipeline.
 
 # Description: Fail a PR that changes a file outside its declared Scope, or declares none, unless exempt or Dependabot's
-# Usage: src/sh/git/git_validate_pr_scope.sh "<pr body>" "<changed files, one per line>" "<comma-separated labels>"
-#        "<pr author>" (run from the repo root with the PR event's body and API's files, so no PR checkout is needed)
+# Usage: src/sh/git/git_validate_pr_scope.sh "<pr body>" "<changed files, one per line>" "<labels>" "<pr author>"
 
 # Load reusable shell script vars & functions
 # shellcheck source=SCRIPTDIR/../shell_utils.sh
@@ -33,7 +32,8 @@ SCOPE_EXEMPT_LABEL="scope-exempt"
 
 # Print each path declared as a backticked bullet, such as "- `src/sh/git/`", from the Scope heading to the next one
 read_declared_paths() {
-    sed -n "/^${SCOPE_HEADING}\$/,/^## /s/^[[:space:]]*- \`\([^\`]*\)\`.*/\1/p" <<< "${PR_BODY}"
+    # drop the \r of a body saved with Windows line endings, so the heading still matches
+    sed -n "/^${SCOPE_HEADING}\$/,/^## /s/^[[:space:]]*- \`\([^\`]*\)\`.*/\1/p" <<< "${PR_BODY//$'\r'/}"
 }
 
 # Succeed when the file path in $1 sits inside a declared path in $2: "/" covers root-level files, "dir/" covers

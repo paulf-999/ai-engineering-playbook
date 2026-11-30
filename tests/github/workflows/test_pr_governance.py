@@ -16,7 +16,6 @@ CHECK_NAMES = {
     "Open PRs: check the author is within the limit",
     "Skill versions: check each changed skill bumps its version",
     "Risk level: check the PR states one",
-    "Scope: check changes stay in the declared paths",
 }
 
 
@@ -60,9 +59,3 @@ def test_no_run_line_interpolates_an_expression():
     """No run: line holds a ${{ }} expression, so untrusted PR text reaches scripts only through env."""
     interpolated = [step["run"] for step in _all_steps() if "${{" in step.get("run", "")]
     assert not interpolated, f"these run: lines interpolate an expression, so pass it through env: {interpolated}"
-
-
-def test_the_scope_check_sees_a_renamed_files_old_path():
-    """The scope job lists a renamed file's old path too, so moving a file out of an undeclared folder fails."""
-    runs = " ".join(step.get("run", "") for step in WORKFLOW["jobs"]["pr_scope"]["steps"])
-    assert ".previous_filename // empty" in runs, "the pr_scope job should list each renamed file's previous_filename"

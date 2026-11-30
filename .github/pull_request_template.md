@@ -1,43 +1,51 @@
+<!-- Replace or delete every [bracketed] line before you open the PR. -->
+
 # :pencil2: Pull Request Summary
 
-[What the change does, in one sentence of about 20 words or up to 3 bullets. Link each file, issue or PR it names with a full GitHub URL.]
-
-## :mag: (Optional) Additional Details
-
-[If needed, only what a reviewer must or should know, as a list of 5 items at most. Open each with an emoji and a bold keyword, per the [authoring guide](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/guides/authoring_guide.md), keep it to about 20 words, and link any file, issue or PR with a full GitHub URL.]
+- [What the change does, in one sentence of about 20 words or up to 3 bullets.]
+- [Link each issue or PR it names with a full GitHub URL.]
 
 ## :thinking: Why Is This Change Needed?
 
-[Say why the complex or non-obvious parts are there, as up to 5 bullets that each open with an emoji and a bold keyword and colon. If a dependency file changes, add a line that starts "Dependency reason: " with why existing tools weren't enough.]
+- [The problem it solves, as up to 3 bullets of about 15 words each.]
+- [Write "Closes #<number>" if it fixes an issue.]
 
 ## :hammer_and_wrench: Type of PR Change
 
 Choose one:
 
-- [ ] :sparkles: **Feature**: Non-breaking; adds new functionality.
-- [ ] :feather: **Trivial change**: Non-breaking; minor change with minimal impact.
-- [ ] :bug: **Bugfix**: Non-breaking; fixes an issue.
-- [ ] :recycle: **Refactoring/housekeeping**: Non-breaking; restructures code or tidies repository.
-- [ ] :book: **Documentation**: Non-breaking; adds or updates documentation.
-- [ ] :boom: **Breaking Change**: Changes existing functionality; rollout may require coordination.
-
-[If there are breaking changes, provide details here.]
+- [ ] :sparkles: **Feature**: Adds new functionality.
+- [ ] :feather: **Trivial change**: Minor change with minimal impact.
+- [ ] :bug: **Bugfix**: Fixes an issue.
+- [ ] :recycle: **Refactoring/housekeeping**: Restructures code or tidies repository.
+- [ ] :book: **Documentation**: Adds or updates documentation.
 
 ## :traffic_light: Risk Level
 
 Choose one, by the harm a failure could do, picking the higher if in doubt:
 
-- [ ] `low-risk`: throwaway code that only affects you.
-- [ ] `medium-risk`: others, customers included, rely on it, but it rolls back cleanly.
-- [ ] `high-risk`: a failure can't be fully undone, would spread to other teams, or touches sensitive data, security, money or compliance.
+- [ ] `low-risk`: changes nothing anyone uses, such as docs, tests or comments.
+- [ ] `medium-risk`: changes something others use, but a revert fully undoes it, such as a new column or a fix to one model.
+- [ ] `high-risk`: a revert won't fully undo it, or it could break others' work, such as a renamed column or sensitive data.
 
-## :link: Related Issue(s)
-
-[Link related issues or tickets here]
+- [If high-risk: say what could break, who's affected and how to migrate or revert.]
 
 ## :microscope: How Has This Been Tested?
 
-[List each command or check that was run, and its result, including failures. For a check not run, write "Not run: " and the reason.]
+- [Show the change does what the summary says, skipping checks CI already runs.]
+- [Write one bullet per check, as "Checked: <what> → Result: <what happened>".]
+- [Example: "Checked: fct_orders row counts before and after → Result: unchanged".]
+- [Add "Not tested: <what>, because <reason>" for anything you couldn't check.]
+
+## :mag: (Optional) Additional Details
+
+- [Anything the diff won't tell a reviewer, such as caveats or follow-ups.]
+- [Delete this section if there's nothing.]
+
+## :robot: (Optional) Claude: Plan
+
+- [Optional: only if this PR was built from a saved Claude plan, the intent.md, spec.md and plan.md files that `make list_plans` lists.]
+- [If so, fill it in from the skeleton in the comment below. If not, delete this section.]
 
 <!-- Extra sections, which reviewers check:
 - Does this PR build a saved plan (intent.md, spec.md and plan.md, which `make list_plans` lists)? In any PR, whatever
@@ -119,8 +127,3 @@ Choose one, by the harm a failure could do, picking the higher if in doubt:
   https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/target_architecture/design_principles/02_evaluation_criteria.md
   Then put one bullet per red flag, as "- 🚩 **<keyword>:** <file or issue>; <decision and why>.", or the single line
   "No red flags.", in "<details><summary>Show red flags</summary> ... </details>", keeping the heading outside it. -->
-
-## :bulb: Best Practices
-
-- Keep the PR as small as possible, splitting into multiple PRs if needed.
-- Explain reasons behind changes that might not be obvious or are complex.

@@ -1,8 +1,8 @@
-# NNNN: <decision in a few words>
+# ADR NNNN: <decision summary>
 
 > **How to use this template**
 >
-> 1. Copy this file to `NNNN_<topic>.md`, taking the next free number.
+> 1. Copy this file to `NNNN_<topic>.md`, where NNNN is the next free four-digit number, such as `0003`, and use the same number in the title.
 > 2. Set Status to `proposed`, then `accepted` once agreed.
 > 3. Pick one Risk level: `low-risk`, `medium-risk` or `high-risk`.
 > 4. Fill in each section and link the PRs behind the decision.
@@ -12,9 +12,18 @@
 - **Date:** YYYY-MM-DD
 - **Risk level:** <low-risk, medium-risk or high-risk>
 
-## 🧩 Context
+## 🧩 Problem
 
-[The problem, and what forced a decision. Link the PRs or issues involved.]
+[What was wrong, and what forced a decision. Link the PRs or issues involved.]
+
+## 🔀 Options considered
+
+[List each option, including doing nothing, and mark the chosen one.]
+
+| Option | Pros | Cons |
+|---|---|---|
+| ✅ <chosen option> | <pros> | <cons> |
+| ❌ <other option> | <pros> | <cons> |
 
 ## ✅ Decision
 

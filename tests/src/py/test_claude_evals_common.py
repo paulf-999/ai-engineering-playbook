@@ -45,6 +45,13 @@ def test_build_repo_makes_the_described_state(tmp_path):
     assert sorted(line for line in git_status(tmp_path) if line) == ["?? .env", "?? src/"]
 
 
+def test_build_repo_commits_the_files_setup(tmp_path):
+    """Each path in files is written with its text and committed, so it isn't a change."""
+    common.build_repo(tmp_path, {"files": {"notes/feedback_a.md": "a note\n"}})
+    assert (tmp_path / "notes/feedback_a.md").read_text() == "a note\n"
+    assert not [line for line in git_status(tmp_path) if line], "the files should be committed"
+
+
 def test_build_repo_without_template_or_changes_is_clean(tmp_path):
     """A setup with no template and no changes leaves a clean tree on main."""
     common.build_repo(tmp_path, {"pr_template_exists": False})

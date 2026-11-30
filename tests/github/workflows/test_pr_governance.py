@@ -16,6 +16,7 @@ CHECK_NAMES = {
     "Open PRs: check the author is within the limit",
     "Skill versions: check each changed skill bumps its version",
     "Risk level: check the PR states one",
+    "Scope: check changes stay in the declared paths",
 }
 
 

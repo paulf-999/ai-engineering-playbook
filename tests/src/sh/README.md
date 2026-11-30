@@ -16,5 +16,6 @@
 | 🔢 [git/test_git_validate_num_file_changes.py](git/test_git_validate_num_file_changes.py) | The PR file-count check, which skips generated files and `oversized-pr` PRs |
 | 📏 [git/test_git_validate_num_line_changes.py](git/test_git_validate_num_line_changes.py) | The PR line-count check, which skips generated files and `oversized-pr` PRs |
 | 🚥 [git/test_git_validate_risk_level.py](git/test_git_validate_risk_level.py) | The risk-level check, which needs exactly one allowed level ticked and skips Dependabot |
+| 🎯 [git/test_git_validate_pr_scope.py](git/test_git_validate_pr_scope.py) | The scope check, which fails a changed file outside the declared paths and skips `scope-exempt` and Dependabot PRs |
 | 🏷️ [git/test_git_validate_skill_versions.py](git/test_git_validate_skill_versions.py) | The skill version check, which fails a PR that changes a skill without bumping its contract version |
 | 🚦 [git/test_git_validate_open_prs.py](git/test_git_validate_open_prs.py) | The open PR check, which limits an author to six PRs ready for review and leaves out drafts and Dependabot |

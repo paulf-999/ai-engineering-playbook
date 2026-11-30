@@ -11,15 +11,16 @@ Every branch starts from `main` and merges back into it through a PR, and a [pre
 | 🏠 `main` | The long-lived branch that every other branch merges into |
 | ✨ `feature/` | New features |
 | 🚑 `hotfix/` | Urgent fixes |
-| 📦 `release/` | One bulk change over the PR file limit, as [below](#-exceptions-for-large-changes--use-the-release-prefix) |
+| 📦 `release/` | One bulk change over the PR file or line limit, as [below](#-exceptions-for-large-changes--use-the-release-prefix) |
 
 ## 📦 Exceptions for Large Changes — Use the `release/` Prefix
 
-CI fails a PR that changes more files than the limit below, because small PRs are quicker and safer to review. A `release/` branch is exempt, for changes that must land together:
+CI fails a PR that changes more files or lines than the limits below, because small PRs are quicker and safer to review. A `release/` branch is exempt, for changes that must land together:
 
 - 🔖 **Prefix:** start the branch name with `release/`.
 - 🔁 **Same change:** apply one kind of change in bulk, such as formatting or a consistent rename.
-- 🔧 **Limit:** the default is set in [`git_validate_num_file_changes.sh`](../../src/sh/git/git_validate_num_file_changes.sh), and the `MAX_FILES_ALLOWED` environment variable overrides it.
+- 🔧 **File limit:** the default is set in [`git_validate_num_file_changes.sh`](../../src/sh/git/git_validate_num_file_changes.sh), and the `MAX_FILES_ALLOWED` environment variable overrides it.
+- 📏 **Line limit:** 200 changed lines, not counting lock files, set in [`git_validate_num_line_changes.sh`](../../src/sh/git/git_validate_num_line_changes.sh), and the `MAX_LINES_ALLOWED` environment variable overrides it.
 
 ```bash
 git checkout -b release/reformat_all_sql_models

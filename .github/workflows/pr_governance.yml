@@ -42,6 +42,26 @@ jobs:
                   BRANCH_NAME: ${{ github.head_ref }}
               run: src/sh/git/git_validate_num_file_changes.sh "${BRANCH_NAME}" "$(cat "${RUNNER_TEMP}/changed_files")"
 
+    pr_lines:
+        name: "PR size: check it's within the line limit"
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+              with:
+                  persist-credentials: false
+            # A step of its own, so a failed fetch fails the check rather than passing an empty list
+            - name: List each changed file's line count
+              env:
+                  PR_NUMBER: ${{ github.event.pull_request.number }}
+                  GH_TOKEN: ${{ github.token }}
+              run: gh api --paginate "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}/files" --jq '.[] | "\(.additions + .deletions)\t\(.filename)"' > "${RUNNER_TEMP}/changed_lines"
+            # Passed through env, not ${{ }} in the script, so a crafted branch name can't inject shell
+            - name: Validate number of changed lines
+              env:
+                  BRANCH_NAME: ${{ github.head_ref }}
+              run: src/sh/git/git_validate_num_line_changes.sh "${BRANCH_NAME}" "$(cat "${RUNNER_TEMP}/changed_lines")"
+
     open_prs:
         name: 'Open PRs: check the author is within the limit'
         runs-on: ubuntu-latest

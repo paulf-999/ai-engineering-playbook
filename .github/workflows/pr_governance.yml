@@ -1,6 +1,6 @@
 ---
-# Check a PR's size, open PRs and skill versions, using main's copy of this workflow and its scripts, so a PR can't
-# make its own checks pass by editing them.
+# Check a PR's size, open PRs, skill versions and risk level, using main's copy of this workflow and its scripts, so a
+# PR can't make its own checks pass by editing them.
 # pull_request_target runs this file and the checked-out scripts from main. It never checks out or runs the PR's code,
 # which a pull_request_target workflow must not do: every check reads the PR through the event and GitHub's API.
 # Keep the job names as they are, since the ruleset requires some of these checks by name.
@@ -98,3 +98,18 @@ jobs:
                   HEAD_SHA: ${{ github.event.pull_request.head.sha }}
                   GH_TOKEN: ${{ github.token }}
               run: src/sh/git/git_validate_skill_versions.sh "${GITHUB_REPOSITORY}" "${BASE_SHA}" "${HEAD_SHA}" "$(cat "${RUNNER_TEMP}/changed_files")"
+
+    risk_level:
+        name: 'Risk level: check the PR states one'
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+              with:
+                  persist-credentials: false
+            # Passed through env, not ${{ }} in the script, so a crafted PR body can't inject shell
+            - name: Validate the ticked risk level
+              env:
+                  PR_BODY: ${{ github.event.pull_request.body }}
+                  PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+              run: src/sh/git/git_validate_risk_level.sh "${PR_BODY}" "${PR_AUTHOR}"

@@ -23,6 +23,14 @@ Choose one:
 
 [If there are breaking changes, provide details here.]
 
+## :traffic_light: Risk Level
+
+Choose one, by the harm a failure could do, picking the higher if in doubt:
+
+- [ ] `low-risk`: throwaway code that only affects you.
+- [ ] `medium-risk`: others, customers included, rely on it, but it rolls back cleanly.
+- [ ] `high-risk`: a failure can't be fully undone, would spread to other teams, or touches sensitive data, security, money or compliance.
+
 ## :link: Related Issue(s)
 
 [Link related issues or tickets here]

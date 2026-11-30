@@ -19,5 +19,6 @@ These checks protect the design itself, alongside the repo's other [CI checks](.
 | 📏 **Rule size** | A rule runs over 110 lines, not counting comments or frontmatter | [`test_rules_structure.py`](../../../tests/src/claude/test_rules_structure.py), in the pytest run that CI also runs |
 | 📦 **PR size** | A PR changes more files than its limit allows, not counting generated files, unless it's labelled `oversized-pr` | Runs [`git_validate_num_file_changes.sh`](../../../src/sh/git/git_validate_num_file_changes.sh) |
 | 📏 **PR lines** | A PR changes more than 200 lines, not counting generated files, unless it's labelled `oversized-pr` | Runs [`git_validate_num_line_changes.sh`](../../../src/sh/git/git_validate_num_line_changes.sh) |
+| 🚥 **Risk level** | A PR's description ticks no risk level, or several, unless Dependabot opened it. It records the author's level but doesn't judge it | Runs [`git_validate_risk_level.sh`](../../../src/sh/git/git_validate_risk_level.sh) |
 
 - 📄 **Context size:** the Rule size guard caps every rule, including on-demand and path-scoped rules, so a single read stays at about 2 pages, far below the 20-page standards document [DORA warns](../reference_material/core/dora_ai_capabilities.md#-findings-worth-carrying-forward) is too much for a model. On-demand files need no limit of their own.

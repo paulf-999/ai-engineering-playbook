@@ -15,6 +15,7 @@ CHECK_NAMES = {
     "PR size: check it's within the line limit",
     "Open PRs: check the author is within the limit",
     "Skill versions: check each changed skill bumps its version",
+    "Risk level: check the PR states one",
 }
 
 

@@ -1,10 +1,9 @@
 #!/bin/bash
 set -euo pipefail  # Fail fast, including on unset variables and errors anywhere in a pipeline.
 
-# Description: Fail a PR whose body doesn't tick exactly one allowed risk level, unless it's on a release/ branch or
-#              Dependabot opened it
-# Usage: src/sh/git/git_validate_risk_level.sh "<pr body>" "<git branch name>" "<pr author>" (run from the repo root,
-#        with the body from the PR event, so no checkout of the PR is needed)
+# Description: Fail a PR whose body doesn't tick exactly one allowed risk level, unless Dependabot opened it
+# Usage: src/sh/git/git_validate_risk_level.sh "<pr body>" "<pr author>" (run from the repo root, with the body from
+#        the PR event, so no checkout of the PR is needed)
 
 # Load reusable shell script vars & functions
 # shellcheck source=SCRIPTDIR/../shell_utils.sh
@@ -19,8 +18,7 @@ trap handle_interruption SIGINT
 
 # the PR body, which may be empty
 PR_BODY="${1-}"
-GIT_BRANCH_NAME="${2:?Required: git branch name (arg 2)}"
-PR_AUTHOR="${3:?Required: login of the PR author (arg 3)}"
+PR_AUTHOR="${2:?Required: login of the PR author (arg 2)}"
 # the risk levels a PR can tick, matching the PR template's Risk Level section
 ALLOWED_RISK_LEVELS=("low-risk" "medium-risk" "high-risk")
 
@@ -53,9 +51,9 @@ check_risk_level() {
 #=======================================================================
 print_section_header "${DEBUG}" "Script execution started."
 
-# release branches are for bulk changes and Dependabot can't tick a box, so both skip the check
-if [[ "${GIT_BRANCH_NAME}" == release/* || "${PR_AUTHOR}" == "dependabot[bot]" ]]; then
-    print_section_header "${INFO}" "Release branch or Dependabot PR - skip risk level check." && echo
+# Dependabot can't tick a box, so its PRs skip the check
+if [[ "${PR_AUTHOR}" == "dependabot[bot]" ]]; then
+    print_section_header "${INFO}" "Dependabot PR - skip risk level check." && echo
     exit 0
 fi
 

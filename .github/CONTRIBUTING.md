@@ -28,7 +28,9 @@ Before your first commit, activate a virtualenv (see the [virtualenv setup guide
 - 📄 **Template:** fill in the [PR template](pull_request_template.md), adding any extra section its hidden comment calls for.
 - 🔤 **Title:** use the commit format, because a squash merge makes the title the commit message on `main`.
 - 🤖 **AI PR standards:** follow the [AI PR standards](../ai_pr_standards.md) in any PR that uses AI.
-- 📏 **Size:** keep each PR within the file and line limits CI checks, or use a [`release/` branch](../docs/guides/git_branching_strategy.md#-exceptions-for-large-changes--use-the-release-prefix) for one bulk change.
+- 📏 **Size:** keep each PR within the file and line limits CI checks, which don't count generated files such as lock files.
+  - **Limits:** set in [`git_validate_num_file_changes.sh`](../src/sh/git/git_validate_num_file_changes.sh) and [`git_validate_num_line_changes.sh`](../src/sh/git/git_validate_num_line_changes.sh), with the generated-file patterns in [`_git_pr_size_utils.sh`](../src/sh/git/_git_pr_size_utils.sh).
+  - **Exception:** for one bulk change that must land together, such as a rename, a maintainer adds the `oversized-pr` label, and the description says why.
 - 💥 **Breaking change:** tick it if it applies, and describe the rollout impact.
 - 🚥 **Risk level:** tick exactly one, by the harm a failure could do, since CI fails a PR that ticks none or several.
 

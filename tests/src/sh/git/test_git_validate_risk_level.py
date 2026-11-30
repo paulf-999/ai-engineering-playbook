@@ -1,4 +1,4 @@
-"""Tests for the PR risk-level check, which needs exactly one allowed level ticked and skips release/ and Dependabot."""
+"""Tests for the PR risk-level check, which needs exactly one allowed level ticked and skips Dependabot."""
 
 import re
 import subprocess
@@ -20,10 +20,10 @@ def risk_section(low="[ ]", medium="[ ]", high="[ ]"):
     )
 
 
-def run_check(body, branch="feature/some_change", author="a-contributor"):
-    """Run the risk-level check on the given PR body, branch and author, and return the full result."""
+def run_check(body, author="a-contributor"):
+    """Run the risk-level check on the given PR body and author, and return the full result."""
     return subprocess.run(
-        ["bash", str(SCRIPT), body, branch, author],
+        ["bash", str(SCRIPT), body, author],
         cwd=REPO_ROOT,
         capture_output=True,
         text=True,
@@ -32,20 +32,19 @@ def run_check(body, branch="feature/some_change", author="a-contributor"):
 
 
 @pytest.mark.parametrize(
-    ("body", "branch", "author", "expected_code"),
+    ("body", "author", "expected_code"),
     [
-        pytest.param(TYPE_SECTION + risk_section(medium="[x]"), "feature/a", "dev", 0, id="one_ticked"),
-        pytest.param(risk_section(high="[X]"), "feature/a", "dev", 0, id="capital_x_counts"),
-        pytest.param(TYPE_SECTION + risk_section(), "feature/a", "dev", 1, id="none_ticked_and_other_box_ignored"),
-        pytest.param(risk_section(low="[x]", high="[x]"), "feature/a", "dev", 1, id="two_ticked"),
-        pytest.param(risk_section("[x]", "[x]", "[x]"), "feature/a", "dev", 1, id="three_ticked"),
-        pytest.param(risk_section(), "release/bulk_change", "dev", 0, id="release_branch_skips"),
-        pytest.param(risk_section(), "feature/a", "dependabot[bot]", 0, id="dependabot_skips"),
+        pytest.param(TYPE_SECTION + risk_section(medium="[x]"), "dev", 0, id="one_ticked"),
+        pytest.param(risk_section(high="[X]"), "dev", 0, id="capital_x_counts"),
+        pytest.param(TYPE_SECTION + risk_section(), "dev", 1, id="none_ticked_and_other_box_ignored"),
+        pytest.param(risk_section(low="[x]", high="[x]"), "dev", 1, id="two_ticked"),
+        pytest.param(risk_section("[x]", "[x]", "[x]"), "dev", 1, id="three_ticked"),
+        pytest.param(risk_section(), "dependabot[bot]", 0, id="dependabot_skips"),
     ],
 )
-def test_a_pr_ticks_exactly_one_risk_level(body, branch, author, expected_code):
-    """Exactly one ticked level passes and none or several fail, unless it's a release/ branch or Dependabot's PR."""
-    result = run_check(body, branch, author)
+def test_a_pr_ticks_exactly_one_risk_level(body, author, expected_code):
+    """Exactly one ticked level passes and none or several fail, unless it's Dependabot's PR."""
+    result = run_check(body, author)
     assert result.returncode == expected_code, f"expected exit {expected_code}: {result.stdout}"
 
 

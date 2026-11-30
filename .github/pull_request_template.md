@@ -39,7 +39,11 @@ Choose one, by the harm a failure could do, picking the higher if in doubt:
 
 ## :mag: (Optional) Additional Details
 
-- [Anything the diff won't tell a reviewer, such as caveats or follow-ups.]
+### For reviewers
+
+- [Where to start and what to focus on.]
+
+- [Anything else the diff won't tell a reviewer, such as caveats or follow-ups.]
 - [Delete this section if there's nothing.]
 
 ## :robot: (Optional) Claude: Plan

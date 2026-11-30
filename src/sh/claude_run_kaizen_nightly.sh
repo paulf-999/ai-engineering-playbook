@@ -45,7 +45,7 @@ log_run() {
 }
 
 # Remove the scratch worktree and the local branch, which the pushed branch no longer needs
-# shellcheck disable=SC2317  # reached through the EXIT trap, which shellcheck can't follow
+# shellcheck disable=SC2317,SC2329  # reached through the EXIT trap, which shellcheck can't follow
 clean_up() {
     [[ -n "${SCRATCH}" ]] || return 0
     git -C "${REPO}" worktree remove --force "${SCRATCH}/repo" 2> /dev/null || true

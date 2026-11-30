@@ -31,6 +31,10 @@ Choose one, by the harm a failure could do, picking the higher if in doubt:
 - [ ] `medium-risk`: others, customers included, rely on it, but it rolls back cleanly.
 - [ ] `high-risk`: a failure can't be fully undone, would spread to other teams, or touches sensitive data, security, money or compliance.
 
+## :dart: Scope
+
+[List each folder or file this PR changes as a bullet holding one backticked path, since CI fails a changed file outside them. End a folder with `/`, such as `` - `src/sh/git/` ``, and write `` - `/` `` for files at the repo root.]
+
 ## :link: Related Issue(s)
 
 [Link related issues or tickets here]

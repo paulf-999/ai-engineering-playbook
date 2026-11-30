@@ -1,5 +1,6 @@
 """Tests for the PR risk-level check, which needs exactly one allowed level ticked and skips release/ and Dependabot."""
 
+import re
 import subprocess
 
 import pytest
@@ -54,3 +55,12 @@ def test_a_failure_lists_the_allowed_levels():
     assert "ERROR" in result.stdout, f"expected an ERROR: {result.stdout}"
     for level in ("low-risk", "medium-risk", "high-risk"):
         assert level in result.stdout, f"expected {level} in the error: {result.stdout}"
+
+
+def test_the_template_offers_the_scripts_levels():
+    """The PR template's Risk Level boxes name exactly the script's levels, so editing one can't break every PR."""
+    template = (REPO_ROOT / ".github" / "pull_request_template.md").read_text()
+    risk_section_text = template.split("## :traffic_light: Risk Level", 1)[1].split("\n## ", 1)[0]
+    template_levels = re.findall(r"^- \[ \] `([a-z-]+)`", risk_section_text, flags=re.MULTILINE)
+    script_levels = re.search(r"^ALLOWED_RISK_LEVELS=\((.*)\)$", SCRIPT.read_text(), flags=re.MULTILINE).group(1)
+    assert template_levels == re.findall(r'"([^"]+)"', script_levels), f"template levels: {template_levels}"

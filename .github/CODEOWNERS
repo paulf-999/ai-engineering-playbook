@@ -1,0 +1,16 @@
+# Owners of the repo's high-risk paths, which GitHub shows on any PR that touches them.
+# This is an example: the ruleset doesn't require code-owner review, so it marks who to ask, not who must approve.
+# tests/github/test_codeowners.py checks every path still exists.
+
+# CI and merge checks: a change here can weaken what every PR must pass
+/.github/workflows/ @paulf-999
+# this file: a change here can drop an owner unnoticed
+/.github/CODEOWNERS @paulf-999
+# the git scripts behind the merge checks and branch rules
+/src/sh/git/ @paulf-999
+# always-on rules load into every session, so a change reaches every engineer
+/src/claude/rules/always_on/ @paulf-999
+# hooks run code and can block or allow Claude's actions
+/src/claude/hooks/ @paulf-999
+# the global CLAUDE.md loads into every session
+/src/claude/CLAUDE.md @paulf-999

@@ -28,7 +28,7 @@ Before your first commit, activate a virtualenv (see the [virtualenv setup guide
 - 📄 **Template:** fill in the [PR template](pull_request_template.md), adding any extra section its hidden comment calls for.
 - 🔤 **Title:** use the commit format, because a squash merge makes the title the commit message on `main`.
 - 🤖 **AI PR standards:** follow the [AI PR standards](../ai_pr_standards.md) in any PR that uses AI.
-- 📏 **Size:** keep each PR within the file limit CI checks, or use a [`release/` branch](../docs/guides/git_branching_strategy.md#-exceptions-for-large-changes--use-the-release-prefix) for one bulk change.
+- 📏 **Size:** keep each PR within the file and line limits CI checks, or use a [`release/` branch](../docs/guides/git_branching_strategy.md#-exceptions-for-large-changes--use-the-release-prefix) for one bulk change.
 - 💥 **Breaking change:** tick it if it applies, and describe the rollout impact.
 
 ### ✅ Before raising a PR

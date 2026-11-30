@@ -12,6 +12,7 @@ WORKFLOW = yaml.safe_load(WORKFLOW_TEXT)
 # the check names the ruleset and the PR process rely on, so renaming a job can't silently drop a required check
 CHECK_NAMES = {
     "PR size: check it's within the file limit",
+    "PR size: check it's within the line limit",
     "Open PRs: check the author is within the limit",
     "Skill versions: check each changed skill bumps its version",
 }

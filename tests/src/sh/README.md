@@ -14,5 +14,6 @@
 | 🤝 [test_shell_utils.py](test_shell_utils.py) | The shared shell helper functions |
 | 🌿 [git/test_git_validate_branch_name.py](git/test_git_validate_branch_name.py) | The git branch name validation pre-commit hook |
 | 🔢 [git/test_git_validate_num_file_changes.py](git/test_git_validate_num_file_changes.py) | The PR file-count check, which skips `release/` branches |
+| 📏 [git/test_git_validate_num_line_changes.py](git/test_git_validate_num_line_changes.py) | The PR line-count check, which skips lock files and `release/` branches |
 | 🏷️ [git/test_git_validate_skill_versions.py](git/test_git_validate_skill_versions.py) | The skill version check, which fails a PR that changes a skill without bumping its contract version |
 | 🚦 [git/test_git_validate_open_prs.py](git/test_git_validate_open_prs.py) | The open PR check, which limits an author to six PRs ready for review and leaves out drafts and Dependabot |

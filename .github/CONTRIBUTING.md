@@ -30,6 +30,7 @@ Before your first commit, activate a virtualenv (see the [virtualenv setup guide
 - 🤖 **AI PR standards:** follow the [AI PR standards](../ai_pr_standards.md) in any PR that uses AI.
 - 📏 **Size:** keep each PR within the file and line limits CI checks, or use a [`release/` branch](../docs/guides/git_branching_strategy.md#-exceptions-for-large-changes--use-the-release-prefix) for one bulk change.
 - 💥 **Breaking change:** tick it if it applies, and describe the rollout impact.
+- 🚥 **Risk level:** tick exactly one, by the harm a failure could do, since CI fails a PR that ticks none or several.
 
 ### ✅ Before raising a PR
 

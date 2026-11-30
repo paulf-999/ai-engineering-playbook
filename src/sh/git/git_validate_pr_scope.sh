@@ -75,15 +75,9 @@ check_scope() {
 #=======================================================================
 print_section_header "${DEBUG}" "Script execution started."
 
-# Dependabot can't fill in a Scope, so its PRs skip the check
-if [[ "${PR_AUTHOR}" == "dependabot[bot]" ]]; then
-    print_section_header "${INFO}" "Dependabot PR - skip scope check." && echo
-    exit 0
-fi
-
-# a maintainer labels a PR scope-exempt to let a repo-wide change through (see .github/CONTRIBUTING.md)
-if [[ ",${PR_LABELS}," == *",${SCOPE_EXEMPT_LABEL},"* ]]; then
-    print_section_header "${INFO}" "PR labelled ${SCOPE_EXEMPT_LABEL} - skip scope check." && echo
+# Dependabot can't fill in a Scope, and a maintainer labels a repo-wide change scope-exempt (see CONTRIBUTING.md)
+if [[ "${PR_AUTHOR}" == "dependabot[bot]" || ",${PR_LABELS}," == *",${SCOPE_EXEMPT_LABEL},"* ]]; then
+    print_section_header "${INFO}" "Dependabot or ${SCOPE_EXEMPT_LABEL} PR - skip scope check." && echo
     exit 0
 fi
 

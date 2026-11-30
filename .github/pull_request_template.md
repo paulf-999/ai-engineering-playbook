@@ -44,6 +44,7 @@ Choose one, by the harm a failure could do, picking the higher if in doubt:
 
 ## :robot: (Optional) Claude: Plan
 
+- [Shows the Claude plan this PR was built against, per Anthropic's [AI-native SDLC course](https://academy.claude.com/courses/ai-native-sdlc-playbook).]
 - [Optional: only if this PR was built from a saved Claude plan, the intent.md, spec.md and plan.md files that `make list_plans` lists.]
 - [If so, fill it in from the skeleton in the comment below. If not, delete this section.]
 

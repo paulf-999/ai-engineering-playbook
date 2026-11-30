@@ -49,7 +49,7 @@ Choose one, by the harm a failure could do, picking the higher if in doubt:
 - [Shows the Claude plan this PR was built against, per Anthropic's [AI-native SDLC course](https://academy.claude.com/courses/ai-native-sdlc-playbook).]
 - [Include this section only if you built the PR from a saved Claude plan.]
 - [A saved plan is the intent.md, spec.md and plan.md files that `make list_plans` shows.]
-- [If so, fill it in from the skeleton in the comment below. If not, delete this section.]
+- [If you include it, fill it in from the skeleton in the comment below. If not, delete this section.]
 
 <!-- Extra sections, which reviewers check:
 - Does this PR build a saved plan (intent.md, spec.md and plan.md, which `make list_plans` lists)? In any PR, whatever

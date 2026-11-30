@@ -19,4 +19,4 @@ A file cap alone let a PR touch few files but thousands of lines and still pass.
 
 - ➕ **Easier:** reviews stay small, and an exemption shows on the PR as a visible label.
 - ➖ **Harder:** a large change must be split by logical area, which takes planning.
-- 🔁 **To change it:** edit `MAX_LINES_ALLOWED` or `MAX_FILES_ALLOWED`, or the pattern list, which rolls back cleanly.
+- 🔁 **To change it:** edit the 200 and 20 defaults in the two scripts, or the pattern list in `_git_pr_size_utils.sh`.

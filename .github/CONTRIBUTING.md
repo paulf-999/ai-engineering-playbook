@@ -33,7 +33,6 @@ Before your first commit, activate a virtualenv (see the [virtualenv setup guide
   - **Exception:** for one bulk change that must land together, such as a rename, a maintainer adds the `oversized-pr` label, and the description says why.
 - 💥 **Breaking change:** tick it if it applies, and describe the rollout impact.
 - 🚥 **Risk level:** tick exactly one, by the harm a failure could do, since CI fails a PR that ticks none or several.
-- 🎯 **Scope:** list each folder or file the PR changes in its Scope section, since CI fails a changed file outside them, unless a maintainer adds the `scope-exempt` label for a repo-wide change.
 
 ### ✅ Before raising a PR
 

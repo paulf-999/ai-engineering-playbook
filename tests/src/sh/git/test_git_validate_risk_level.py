@@ -7,16 +7,16 @@ import pytest
 from _paths import REPO_ROOT, SCRIPTS_DIR
 
 SCRIPT = SCRIPTS_DIR / "git" / "git_validate_risk_level.sh"
-TYPE_SECTION = "## Type of PR Change\n\n- [x] :sparkles: **Feature**: Non-breaking; adds new functionality.\n"
+TYPE_SECTION = "## Type of PR Change\n\n- [x] :sparkles: **Feature**: Adds new functionality.\n"
 
 
 def risk_section(low="[ ]", medium="[ ]", high="[ ]"):
     """Return a PR body's risk-level section, with each box ticked or not as given."""
     return (
         "## :traffic_light: Risk Level\n\nChoose one:\n\n"
-        f"- {low} `low-risk`: throwaway code that only affects you.\n"
-        f"- {medium} `medium-risk`: others rely on it, but it rolls back cleanly.\n"
-        f"- {high} `high-risk`: a failure can't be fully undone, spreads to other teams, or touches sensitive data.\n"
+        f"- {low} `low-risk`: changes nothing anyone uses, such as docs, tests or comments.\n"
+        f"- {medium} `medium-risk`: changes something others use, but a revert fully undoes it.\n"
+        f"- {high} `high-risk`: a revert won't fully undo it, or it could break others' work.\n"
     )
 
 

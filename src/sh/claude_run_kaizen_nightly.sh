@@ -53,6 +53,15 @@ clean_up() {
     rm -rf "${SCRATCH}"
 }
 
+# Succeed when the draft's diff or summary holds an email address or a known secret shape, the review skill's patterns
+looks_leaky() {
+    # read the text first, since grep -q exits early, and under pipefail a diff it cut off would count as no match
+    local TEXT
+    TEXT="$(git -C "${SCRATCH}/repo" diff; echo "${SUMMARY}")"
+    grep -qiE \
+        '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{22,}|xox[abprs]-[A-Za-z0-9-]+|sk-(ant-|proj-)?[A-Za-z0-9_-]{20,}|AIza[0-9A-Za-z_-]{35}|[rs]k_live_[0-9A-Za-z]{16,}|(password|secret|token|api[_-]?key)[^[:alnum:][:space:]]?[[:space:]]*[:=][[:space:]]*[^[:space:]]{8,}' <<< "${TEXT}"
+}
+
 # Print the value of a "KEY: value" line from the draft's output, as one line of at most 200 characters
 draft_field() {
     sed -n "s/^${1}: //p" <<< "${DRAFT}" | head -1 | tr -d '\r' | cut -c1-200
@@ -114,6 +123,7 @@ mkdir -p "${KAIZEN_DIR}/locks"
 # mkdir is atomic, and the lock stays, so a second start the same day exits even after the first has finished
 mkdir "${KAIZEN_DIR}/locks/nightly_${TODAY}" 2> /dev/null || finish already_ran
 
+[[ -d "${MEMORY_DIR}" ]] || finish no_notes_folder
 # count notes the way the reminder hook does: those newer than the last completed run
 if [[ -f "${KAIZEN_DIR}/runs.log" ]]; then
     NEW_NOTES="$(find "${MEMORY_DIR}" -maxdepth 1 -name 'feedback_*.md' -newer "${KAIZEN_DIR}/runs.log" 2> /dev/null | wc -l | tr -d ' ')"
@@ -126,10 +136,12 @@ SCRATCH="$(mktemp -d)"
 trap clean_up EXIT
 git -C "${REPO}" fetch -q origin main
 git -C "${REPO}" worktree add -q --detach "${SCRATCH}/repo" origin/main
+# the draft gets a copy of the notes, since --add-dir also allows edits, so a note can't rewrite the others
+cp -R "${MEMORY_DIR}" "${SCRATCH}/notes"
 
 # headless, with no Bash or Write, so the draft can only read and edit files in the worktree and read the notes
-DRAFT="$(cd "${SCRATCH}/repo" && claude -p --allowedTools Read,Glob,Grep,Edit --add-dir "${MEMORY_DIR}" \
-    "Follow the Unattended section of src/claude/skills/_claude_skills/claude-kaizen/SKILL.md. The feedback notes are in ${MEMORY_DIR}.")" \
+DRAFT="$(cd "${SCRATCH}/repo" && claude -p --allowedTools Read,Glob,Grep,Edit --add-dir "${SCRATCH}/notes" \
+    "Follow the Unattended section of src/claude/skills/_claude_skills/claude-kaizen/SKILL.md. The feedback notes are in ${SCRATCH}/notes.")" \
     || finish draft_failed
 CASE="$(draft_field CASE)"
 SUMMARY="$(draft_field SUMMARY)"
@@ -147,12 +159,15 @@ CHANGED="$(git -C "${SCRATCH}/repo" status --porcelain | cut -c4-)"
 grep -qv '^src/claude/rules/' <<< "${CHANGED}" && finish unexpected_edits
 
 EVAL="$(cd "${SCRATCH}/repo" && make evals RULES=1 CASE="${CASE}")" || finish eval_failed
-RESULT="$(grep "^${CASE} " <<< "${EVAL}" | sed 's/^[^:]*: //' | tail -1)"
+# || true, since a grep with no match would end the script under pipefail before it logs
+RESULT="$(grep "^${CASE} " <<< "${EVAL}" | sed 's/^[^:]*: //' | tail -1 || true)"
 VERDICT="$(sed -nE 's/.*, (helps|no effect|hurts|inconclusive) \(p = .*/\1/p' <<< "${RESULT}")"
 [[ -n "${VERDICT}" ]] || finish eval_failed
 
 case "${VERDICT}" in
     helps)
+        # the prompt's privacy rule is the first guard, and this check stops a known shape before it's pushed
+        looks_leaky && { log_run 1 0; finish leak_suspected "case=${CASE}"; }
         log_run 1 1
         open_pr > /dev/null || finish pr_failed "case=${CASE}"
         ;;

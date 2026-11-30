@@ -12,12 +12,15 @@ VERDICT = "kaizen_case (always_on/example.md): without 0/5, with 5/5, {} (p = 0.
 # the stub claude edits the rule and prints the three lines the Unattended section asks for
 CLAUDE_STUB = """#!/bin/bash
 echo "$*" > "$STUB_LOG/claude_args"
+[[ "$STUB_DRAFT" == fail ]] && exit 1
 [[ "$STUB_DRAFT" == none ]] && { echo "CASE: none"; exit 0; }
-echo "- New rule." >> "${STUB_EDIT:-src/claude/rules/always_on/example.md}"
-printf 'CASE: kaizen_case\\nSUMMARY: write dates as YYYY-MM-DD\\nNOTES: feedback_a.md, feedback_b.md\\n'
+RULE="${STUB_EDIT:-src/claude/rules/always_on/example.md}"
+[[ "$STUB_DRAFT" == no_edit ]] || echo "${STUB_LINE:-- New rule.}" >> "$RULE"
+printf 'CASE: %s\\nSUMMARY: write dates as YYYY-MM-DD\\n' "${STUB_CASE:-kaizen_case}"
+echo "NOTES: feedback_a.md, feedback_b.md"
 """
 MAKE_STUB = '#!/bin/bash\n[[ -n "$STUB_VERDICT" ]] || exit 1\necho "$STUB_VERDICT"\n'
-GH_STUB = '#!/bin/bash\necho "$*" >> "$STUB_LOG/gh_args"\n'
+GH_STUB = '#!/bin/bash\n[[ -z "$STUB_GH_FAIL" ]] || exit 1\necho "$*" >> "$STUB_LOG/gh_args"\n'
 
 
 def _git(cwd, *args):
@@ -115,6 +118,31 @@ def test_a_failed_eval_logs_and_opens_no_pr(tmp_path):
     assert not _read(env, "rejections.md") and _worktrees(env) == 1
 
 
+@pytest.mark.parametrize(
+    ("overrides", "result"),
+    [
+        ({"STUB_DRAFT": "fail"}, "draft_failed"),
+        ({"STUB_CASE": "Bad-Name"}, "bad_case_name"),
+        ({"STUB_DRAFT": "no_edit"}, "no_edits"),
+        ({"STUB_VERDICT": "no verdict line here"}, "eval_failed"),
+        ({"STUB_GH_FAIL": "1"}, "pr_failed"),
+        ({"STUB_LINE": "- Ask jane@example.invalid first."}, "leak_suspected"),
+    ],
+)
+def test_each_failure_logs_its_own_result(tmp_path, overrides, result):
+    """Each failure path writes its own nightly.log result rather than dying silently under set -e."""
+    env = _make_env(tmp_path)
+    assert f"result={result}" in _run(env, **overrides)
+    assert _worktrees(env) == 1, "the scratch worktree should be removed"
+
+
+def test_a_leak_opens_no_pr(tmp_path):
+    """A draft holding an email address is stopped before anything is pushed or a PR opened."""
+    env = _make_env(tmp_path)
+    _run(env, STUB_LINE="- Ask jane@example.invalid first.")
+    assert not _stub_log(env, "gh_args").exists()
+
+
 # --- draft tests ---
 
 
@@ -134,6 +162,12 @@ def test_an_edit_outside_the_rules_folder_is_refused(tmp_path):
 # --- early exit tests ---
 
 
+def test_a_missing_notes_folder_is_logged(tmp_path):
+    """A missing notes folder logs its own result, rather than failing the note count."""
+    env = _make_env(tmp_path)
+    assert "result=no_notes_folder" in _run(env, KAIZEN_MEMORY_DIR=str(tmp_path / "absent"))
+
+
 def test_under_five_notes_exits_before_drafting(tmp_path):
     """Fewer than 5 new notes exits without calling claude."""
     env = _make_env(tmp_path)
@@ -150,9 +184,10 @@ def test_a_second_start_the_same_day_exits(tmp_path):
 
 
 def test_claude_gets_only_read_and_edit_tools(tmp_path):
-    """The draft runs with Read, Glob, Grep and Edit only, and the memory folder added."""
+    """The draft runs with Read, Glob, Grep and Edit only, on a copy of the notes rather than the real folder."""
     env = _make_env(tmp_path)
     _run(env)
     args = _stub_log(env, "claude_args").read_text()
-    assert "--allowedTools Read,Glob,Grep,Edit" in args and env["KAIZEN_MEMORY_DIR"] in args
+    assert "--allowedTools Read,Glob,Grep,Edit" in args and "/notes" in args
+    assert env["KAIZEN_MEMORY_DIR"] not in args, "the draft mustn't get edit access to the real notes"
     assert "Unattended" in args, "the prompt should point at the skill's Unattended section"

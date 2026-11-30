@@ -11,9 +11,7 @@ An ADR is a short page that records one lasting decision: what was decided, why,
 
 ## ✍️ How to add one
 
-1. Copy [`adr_template.md`](adr_template.md) to `NNNN_<topic>.md`, taking the next free number, such as `0003_branch_names.md`.
-2. Fill in every field, and link the PRs that made the decision.
-3. To replace an ADR, write a new one and set the old one's Status to `superseded by NNNN`.
+Follow the steps at the top of [`adr_template.md`](adr_template.md). To replace an ADR, write a new one and set the old one's Status to `superseded by NNNN`.
 
 ## 🏷️ Field values
 

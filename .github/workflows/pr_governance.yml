@@ -9,7 +9,8 @@ name: PR governance
 on:
     pull_request_target:
         branches: [main]
-        types: [opened, edited, reopened, synchronize, assigned, unassigned, ready_for_review, converted_to_draft]
+        # labeled and unlabeled rerun the size checks when the oversized-pr label is added or removed
+        types: [opened, edited, reopened, synchronize, assigned, unassigned, labeled, unlabeled, ready_for_review, converted_to_draft]
 
 permissions:
     contents: read
@@ -36,11 +37,11 @@ jobs:
                   PR_NUMBER: ${{ github.event.pull_request.number }}
                   GH_TOKEN: ${{ github.token }}
               run: gh api --paginate "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}/files" --jq '.[].filename' > "${RUNNER_TEMP}/changed_files"
-            # Passed through env, not ${{ }} in the script, so a crafted branch name can't inject shell
+            # Passed through env, not ${{ }} in the script, so a crafted label can't inject shell
             - name: Validate number of changed files
               env:
-                  BRANCH_NAME: ${{ github.head_ref }}
-              run: src/sh/git/git_validate_num_file_changes.sh "${BRANCH_NAME}" "$(cat "${RUNNER_TEMP}/changed_files")"
+                  PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+              run: src/sh/git/git_validate_num_file_changes.sh "${PR_LABELS}" "$(cat "${RUNNER_TEMP}/changed_files")"
 
     pr_lines:
         name: "PR size: check it's within the line limit"
@@ -56,11 +57,11 @@ jobs:
                   PR_NUMBER: ${{ github.event.pull_request.number }}
                   GH_TOKEN: ${{ github.token }}
               run: gh api --paginate "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}/files" --jq '.[] | "\(.additions + .deletions)\t\(.filename)"' > "${RUNNER_TEMP}/changed_lines"
-            # Passed through env, not ${{ }} in the script, so a crafted branch name can't inject shell
+            # Passed through env, not ${{ }} in the script, so a crafted label can't inject shell
             - name: Validate number of changed lines
               env:
-                  BRANCH_NAME: ${{ github.head_ref }}
-              run: src/sh/git/git_validate_num_line_changes.sh "${BRANCH_NAME}" "$(cat "${RUNNER_TEMP}/changed_lines")"
+                  PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+              run: src/sh/git/git_validate_num_line_changes.sh "${PR_LABELS}" "$(cat "${RUNNER_TEMP}/changed_lines")"
 
     open_prs:
         name: 'Open PRs: check the author is within the limit'

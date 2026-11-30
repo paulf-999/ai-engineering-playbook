@@ -1,0 +1,30 @@
+#!/bin/bash
+
+# Description: Shared helpers for the PR size checks: the oversized-pr label that exempts a PR, and the generated
+#              files that don't count towards a limit
+# Usage: source "$(dirname "${BASH_SOURCE[0]}")/_git_pr_size_utils.sh" (from a script in src/sh/git/)
+
+#=======================================================================
+# Variables
+#=======================================================================
+
+# the label a maintainer adds to let one PR exceed the size limits
+OVERSIZED_PR_LABEL="oversized-pr"
+
+#=======================================================================
+# Functions
+#=======================================================================
+
+# Check whether the comma-separated labels in $1 include the oversized-pr label
+has_oversized_label() {
+    [[ ",${1}," == *",${OVERSIZED_PR_LABEL},"* ]]
+}
+
+# Check whether the file path in $1 is generated, such as a lock file or minified or vendored code
+is_generated_file() {
+    local FILE_PATH="${1}"
+    case "${FILE_PATH##*/}" in
+        *.lock | package-lock.json | *.min.js | *.min.css) return 0 ;;
+    esac
+    [[ "${FILE_PATH}" == vendor/* || "${FILE_PATH}" == */vendor/* || "${FILE_PATH}" == dist/* || "${FILE_PATH}" == */dist/* ]]
+}

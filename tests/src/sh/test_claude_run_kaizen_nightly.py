@@ -1,0 +1,158 @@
+"""Tests for the kaizen nightly script, with claude, make and gh stubbed and a local bare repo as origin."""
+
+import os
+import subprocess
+from pathlib import Path
+
+import pytest
+from _paths import SCRIPTS_DIR
+
+SCRIPT = SCRIPTS_DIR / "claude_run_kaizen_nightly.sh"
+VERDICT = "kaizen_case (always_on/example.md): without 0/5, with 5/5, {} (p = 0.0040)"
+# the stub claude edits the rule and prints the three lines the Unattended section asks for
+CLAUDE_STUB = """#!/bin/bash
+echo "$*" > "$STUB_LOG/claude_args"
+[[ "$STUB_DRAFT" == none ]] && { echo "CASE: none"; exit 0; }
+echo "- New rule." >> "${STUB_EDIT:-src/claude/rules/always_on/example.md}"
+printf 'CASE: kaizen_case\\nSUMMARY: write dates as YYYY-MM-DD\\nNOTES: feedback_a.md, feedback_b.md\\n'
+"""
+MAKE_STUB = '#!/bin/bash\n[[ -n "$STUB_VERDICT" ]] || exit 1\necho "$STUB_VERDICT"\n'
+GH_STUB = '#!/bin/bash\necho "$*" >> "$STUB_LOG/gh_args"\n'
+
+
+def _git(cwd, *args):
+    """Run git quietly in cwd, failing the test on an error."""
+    subprocess.run(["git", "-C", str(cwd), *args], check=True, capture_output=True)
+
+
+def _make_env(tmp_path):
+    """Build origin, a clone, a memory folder with 5 notes, and stubs, returning the script's environment."""
+    origin, repo, stubs = tmp_path / "origin.git", tmp_path / "repo", tmp_path / "stubs"
+    _git(tmp_path, "init", "-q", "--bare", "-b", "main", str(origin))
+    _git(tmp_path, "clone", "-q", str(origin), str(repo))
+    (repo / "src/claude/rules/always_on").mkdir(parents=True)
+    (repo / "src/claude/rules/always_on/example.md").write_text("# Example\n")
+    _git(repo, "add", ".")
+    _git(repo, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "init")
+    _git(repo, "push", "-q", "origin", "main")
+    memory = tmp_path / "memory"
+    memory.mkdir()
+    for n in range(5):
+        (memory / f"feedback_{n}.md").write_text("note\n")
+    stubs.mkdir()
+    for name, text in {"claude": CLAUDE_STUB, "make": MAKE_STUB, "gh": GH_STUB}.items():
+        (stubs / name).write_text(text)
+        (stubs / name).chmod(0o755)
+    return {
+        **os.environ,
+        "PATH": f"{stubs}:{os.environ['PATH']}",
+        "CLAUDE_CONFIG_DIR": str(tmp_path / "config"),
+        "KAIZEN_REPO": str(repo),
+        "KAIZEN_MEMORY_DIR": str(memory),
+        "STUB_LOG": str(stubs),
+        "STUB_DRAFT": "edit",
+        "STUB_VERDICT": VERDICT.format("helps"),
+        "GIT_AUTHOR_NAME": "t",
+        "GIT_AUTHOR_EMAIL": "t@t",
+        "GIT_COMMITTER_NAME": "t",
+        "GIT_COMMITTER_EMAIL": "t@t",
+    }
+
+
+def _run(env, **overrides):
+    """Run the script, returning the last nightly.log line."""
+    subprocess.run([str(SCRIPT)], env={**env, **overrides}, capture_output=True, text=True, check=False)
+    return _read(env, "nightly.log").splitlines()[-1]
+
+
+def _read(env, name):
+    """Return a _claude_kaizen file's text, or "" when it's missing."""
+    path = Path(env["CLAUDE_CONFIG_DIR"]) / "_claude_kaizen" / name
+    return path.read_text() if path.exists() else ""
+
+
+def _stub_log(env, name):
+    """Return the path a stub logs its arguments to."""
+    return Path(env["STUB_LOG"]) / name
+
+
+def _worktrees(env):
+    """Return how many worktrees the clone has, counting its own."""
+    out = subprocess.run(["git", "-C", env["KAIZEN_REPO"], "worktree", "list"], capture_output=True, text=True)
+    return len(out.stdout.splitlines())
+
+
+# --- verdict tests ---
+
+
+def test_helps_opens_one_draft_pr(tmp_path):
+    """A helps verdict pushes a branch and opens one draft PR, then cleans up its worktree."""
+    env = _make_env(tmp_path)
+    assert "result=helps" in _run(env)
+    [pr] = _stub_log(env, "gh_args").read_text().splitlines()
+    assert "pr create --draft" in pr and "WIP" not in pr, "one draft PR, with no WIP prefix"
+    branches = subprocess.run(["git", "-C", env["KAIZEN_REPO"], "ls-remote", "--heads", "origin"], capture_output=True)
+    assert b"feature/kaizen_rule_" in branches.stdout, "the rule's branch should be pushed"
+    assert "kept=1" in _read(env, "runs.log")
+    assert _worktrees(env) == 1, "the scratch worktree should be removed"
+
+
+@pytest.mark.parametrize(("verdict", "rejected"), [("no effect", True), ("hurts", True), ("inconclusive", False)])
+def test_other_verdicts_open_no_pr(tmp_path, verdict, rejected):
+    """Any other verdict opens no PR, and only no effect or hurts logs a rejection."""
+    env = _make_env(tmp_path)
+    assert f"result={verdict.replace(' ', '_')}" in _run(env, STUB_VERDICT=VERDICT.format(verdict))
+    assert not _stub_log(env, "gh_args").exists(), "no PR on a verdict other than helps"
+    assert ("write dates as YYYY-MM-DD" in _read(env, "rejections.md")) == rejected
+    assert "kept=0" in _read(env, "runs.log")
+    assert _worktrees(env) == 1
+
+
+def test_a_failed_eval_logs_and_opens_no_pr(tmp_path):
+    """A crashed eval run logs eval_failed, opens no PR and writes no rejection."""
+    env = _make_env(tmp_path)
+    assert "result=eval_failed" in _run(env, STUB_VERDICT="")
+    assert not _read(env, "rejections.md") and _worktrees(env) == 1
+
+
+# --- draft tests ---
+
+
+def test_no_candidate_counts_as_a_run(tmp_path):
+    """When the draft finds no candidate, the run still resets the notes count, so it isn't retried nightly."""
+    env = _make_env(tmp_path)
+    assert "result=no_candidate" in _run(env, STUB_DRAFT="none")
+    assert "proposed=0" in _read(env, "runs.log")
+
+
+def test_an_edit_outside_the_rules_folder_is_refused(tmp_path):
+    """A draft that edits anything outside src/claude/rules/ is discarded before any eval runs."""
+    env = _make_env(tmp_path)
+    assert "result=unexpected_edits" in _run(env, STUB_EDIT="README.md")
+
+
+# --- early exit tests ---
+
+
+def test_under_five_notes_exits_before_drafting(tmp_path):
+    """Fewer than 5 new notes exits without calling claude."""
+    env = _make_env(tmp_path)
+    (Path(env["KAIZEN_MEMORY_DIR"]) / "feedback_0.md").unlink()
+    assert "result=too_few_notes notes=4" in _run(env)
+    assert not _stub_log(env, "claude_args").exists()
+
+
+def test_a_second_start_the_same_day_exits(tmp_path):
+    """The day's lock stops a second start, even after the first has finished."""
+    env = _make_env(tmp_path)
+    _run(env, STUB_VERDICT=VERDICT.format("inconclusive"))
+    assert "result=already_ran" in _run(env)
+
+
+def test_claude_gets_only_read_and_edit_tools(tmp_path):
+    """The draft runs with Read, Glob, Grep and Edit only, and the memory folder added."""
+    env = _make_env(tmp_path)
+    _run(env)
+    args = _stub_log(env, "claude_args").read_text()
+    assert "--allowedTools Read,Glob,Grep,Edit" in args and env["KAIZEN_MEMORY_DIR"] in args
+    assert "Unattended" in args, "the prompt should point at the skill's Unattended section"

@@ -10,6 +10,7 @@
 | ⚙️ [claude_install_config/test_settings.py](claude_install_config/test_settings.py) | The install merges hooks and deny rules into `settings.json`, strips dead hooks and keeps everything else |
 | 📊 [test_claude_report_context_cost.py](test_claude_report_context_cost.py) | The context cost report tables each `src/claude/` file's tokens and when it loads |
 | 📏 [test_claude_validate_always_on_budget.py](test_claude_validate_always_on_budget.py) | The always-on budget check caps the Claude context loaded into every session |
+| 🌙 [test_claude_run_kaizen_nightly.py](test_claude_run_kaizen_nightly.py) | The kaizen nightly script runs once a day, needs 5 new notes, refuses edits outside the rules, and opens a draft PR only on helps, logging every exit |
 | 🧱 [test_script_structure.py](test_script_structure.py) | Every script and library in `src/sh/` and the bash script template follow the template's structure |
 | 🤝 [test_shell_utils.py](test_shell_utils.py) | The shared shell helper functions |
 | 🌿 [git/test_git_validate_branch_name.py](git/test_git_validate_branch_name.py) | The git branch name validation pre-commit hook |

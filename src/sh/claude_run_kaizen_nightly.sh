@@ -1,0 +1,171 @@
+#!/bin/bash
+set -euo pipefail  # Fail fast, including on unset variables and errors anywhere in a pipeline.
+
+# Description: Run claude-kaizen unattended: draft one rule from the playbook's feedback notes in a scratch worktree,
+#              A/B test it, and open a draft PR only when it helps, logging every exit to _claude_kaizen/nightly.log
+# Usage: src/sh/claude_run_kaizen_nightly.sh (KAIZEN_REPO and KAIZEN_MEMORY_DIR override the repo and notes folder)
+
+# Load reusable shell script vars & functions
+# shellcheck source=SCRIPTDIR/shell_utils.sh
+source "$(dirname "${BASH_SOURCE[0]}")/shell_utils.sh"
+
+# Catch Ctrl+C, so an interrupted run says so and exits 1
+trap handle_interruption SIGINT
+
+#=======================================================================
+# Variables
+#=======================================================================
+
+# the main checkout, not a worktree, since auto-memory files its notes under the main checkout's path
+REPO="${KAIZEN_REPO:-$(dirname "$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --path-format=absolute --git-common-dir)")}"
+CONFIG_DIR="${CLAUDE_CONFIG_DIR:-${HOME}/.claude}"
+# auto-memory names a project's folder after its path, with every other character turned into a dash
+MEMORY_DIR="${KAIZEN_MEMORY_DIR:-${CONFIG_DIR}/projects/${REPO//[^A-Za-z0-9]/-}/memory}"
+KAIZEN_DIR="${CONFIG_DIR}/_claude_kaizen"
+TODAY="$(date +%Y-%m-%d)"
+BRANCH="feature/kaizen_rule_${TODAY//-/_}"
+# new feedback notes needed before a run, matching the reminder hook
+THRESHOLD=5
+SCRATCH=""
+
+#=======================================================================
+# Functions
+#=======================================================================
+
+# Append one line for this exit to nightly.log, then exit 0, since every outcome is an expected one
+finish() {
+    echo "$(date -u +%Y-%m-%dT%H:%MZ) result=${1}${2:+ ${2}}" >> "${KAIZEN_DIR}/nightly.log"
+    print_section_header "${DEBUG}" "Script execution completed." && echo
+    exit 0
+}
+
+# Append a completed run to runs.log, which also resets the reminder hook's count of new notes
+log_run() {
+    echo "${TODAY} notes=${NEW_NOTES} proposed=${1} kept=${2}" >> "${KAIZEN_DIR}/runs.log"
+}
+
+# Remove the scratch worktree and the local branch, which the pushed branch no longer needs
+# shellcheck disable=SC2317  # reached through the EXIT trap, which shellcheck can't follow
+clean_up() {
+    [[ -n "${SCRATCH}" ]] || return 0
+    git -C "${REPO}" worktree remove --force "${SCRATCH}/repo" 2> /dev/null || true
+    git -C "${REPO}" branch -q -D "${BRANCH}" 2> /dev/null || true
+    rm -rf "${SCRATCH}"
+}
+
+# Print the value of a "KEY: value" line from the draft's output, as one line of at most 200 characters
+draft_field() {
+    sed -n "s/^${1}: //p" <<< "${DRAFT}" | head -1 | tr -d '\r' | cut -c1-200
+}
+
+# Commit the rule, push its branch and open a draft PR, its body following the repo's PR template
+open_pr() {
+    local WT="${SCRATCH}/repo" BODY="${SCRATCH}/body.md"
+    # set -e is off in a function called with ||, so each step returns on failure itself
+    git -C "${WT}" switch -q -c "${BRANCH}" || return 1
+    git -C "${WT}" add -A src/claude/rules || return 1
+    git -C "${WT}" commit -q -m "feat(rules): add a rule from feedback notes that passed an a/b check" || return 1
+    git -C "${WT}" push -q origin "${BRANCH}" || return 1
+    cat > "${BODY}" << EOF
+# :pencil2: Pull Request Summary
+
+- Adds one rule, drafted unattended by the claude-kaizen nightly job: ${SUMMARY}.
+
+## :thinking: Why Is This Change Needed?
+
+- It corrects something recorded in ${NEW_NOTES} recent feedback notes, and passed an A/B check.
+
+## :hammer_and_wrench: Type of PR Change
+
+- [x] :sparkles: **Feature**: Adds new functionality.
+
+## :traffic_light: Risk Level
+
+- [x] \`medium-risk\`: changes something others use, but a revert fully undoes it, such as a new column or a fix to one model.
+
+## :microscope: How Has This Been Tested?
+
+- Checked: \`make evals RULES=1 CASE=${CASE}\` → Result: ${RESULT}.
+
+## :robot: Claude: Plan
+
+No saved plan: the claude-kaizen nightly job drafted this unattended, and this draft PR is the approval.
+
+## :balance_scale: Claude: Evaluation Criteria
+
+This PR was checked against the following [evaluation criteria](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/target_architecture/design_principles/02_evaluation_criteria.md):
+
+<details><summary>Show red flags</summary>
+
+- 🚩 **Unattended:** the rule; no one has checked it against the criteria yet, so check it before marking this PR ready.
+
+</details>
+EOF
+    (cd "${WT}" && gh pr create --draft --base main --head "${BRANCH}" \
+        --title "feat(rules): add a rule from feedback notes that passed an a/b check" --body-file "${BODY}")
+}
+
+#=======================================================================
+# Main script logic
+#=======================================================================
+print_section_header "${DEBUG}" "Script execution started."
+
+mkdir -p "${KAIZEN_DIR}/locks"
+# mkdir is atomic, and the lock stays, so a second start the same day exits even after the first has finished
+mkdir "${KAIZEN_DIR}/locks/nightly_${TODAY}" 2> /dev/null || finish already_ran
+
+# count notes the way the reminder hook does: those newer than the last completed run
+if [[ -f "${KAIZEN_DIR}/runs.log" ]]; then
+    NEW_NOTES="$(find "${MEMORY_DIR}" -maxdepth 1 -name 'feedback_*.md' -newer "${KAIZEN_DIR}/runs.log" 2> /dev/null | wc -l | tr -d ' ')"
+else
+    NEW_NOTES="$(find "${MEMORY_DIR}" -maxdepth 1 -name 'feedback_*.md' 2> /dev/null | wc -l | tr -d ' ')"
+fi
+(( NEW_NOTES >= THRESHOLD )) || finish too_few_notes "notes=${NEW_NOTES}"
+
+SCRATCH="$(mktemp -d)"
+trap clean_up EXIT
+git -C "${REPO}" fetch -q origin main
+git -C "${REPO}" worktree add -q --detach "${SCRATCH}/repo" origin/main
+
+# headless, with no Bash or Write, so the draft can only read and edit files in the worktree and read the notes
+DRAFT="$(cd "${SCRATCH}/repo" && claude -p --allowedTools Read,Glob,Grep,Edit --add-dir "${MEMORY_DIR}" \
+    "Follow the Unattended section of src/claude/skills/_claude_skills/claude-kaizen/SKILL.md. The feedback notes are in ${MEMORY_DIR}.")" \
+    || finish draft_failed
+CASE="$(draft_field CASE)"
+SUMMARY="$(draft_field SUMMARY)"
+NOTES="$(draft_field NOTES)"
+if [[ -z "${CASE}" || "${CASE}" == none ]]; then
+    log_run 0 0
+    finish no_candidate
+fi
+# the case name reaches grep and make, so accept only the repo's snake_case names
+[[ "${CASE}" =~ ^[a-z0-9_]+$ ]] || finish bad_case_name
+
+# the draft may only touch rules and their cases, so anything else is discarded unrun
+CHANGED="$(git -C "${SCRATCH}/repo" status --porcelain | cut -c4-)"
+[[ -n "${CHANGED}" ]] || finish no_edits
+grep -qv '^src/claude/rules/' <<< "${CHANGED}" && finish unexpected_edits
+
+EVAL="$(cd "${SCRATCH}/repo" && make evals RULES=1 CASE="${CASE}")" || finish eval_failed
+RESULT="$(grep "^${CASE} " <<< "${EVAL}" | sed 's/^[^:]*: //' | tail -1)"
+VERDICT="$(sed -nE 's/.*, (helps|no effect|hurts|inconclusive) \(p = .*/\1/p' <<< "${RESULT}")"
+[[ -n "${VERDICT}" ]] || finish eval_failed
+
+case "${VERDICT}" in
+    helps)
+        log_run 1 1
+        open_pr > /dev/null || finish pr_failed "case=${CASE}"
+        ;;
+    "no effect" | hurts)
+        log_run 1 0
+        echo "- ${TODAY} · ${SUMMARY} · ${RESULT} · notes: ${NOTES}" >> "${KAIZEN_DIR}/rejections.md"
+        ;;
+    *)
+        log_run 1 0
+        ;;
+esac
+finish "${VERDICT// /_}" "case=${CASE}"
+
+# finish exits on every path above, so this line only keeps the template's shape
+# shellcheck disable=SC2317  # unreachable by design, as the comment above says
+print_section_header "${DEBUG}" "Script execution completed." && echo

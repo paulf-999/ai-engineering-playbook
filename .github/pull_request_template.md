@@ -28,8 +28,6 @@ Choose one, by the harm a failure could do, picking the higher if in doubt:
 - [ ] `medium-risk`: changes something others use, but a revert fully undoes it, such as a new column or a fix to one model.
 - [ ] `high-risk`: a revert won't fully undo it, or it could break others' work, such as a renamed column or sensitive data.
 
-- [If high-risk: say what could break, who's affected and how to migrate or revert.]
-
 ## :microscope: How Has This Been Tested?
 
 - [Show the change does what the summary says, skipping checks CI already runs.]
@@ -49,7 +47,8 @@ Choose one, by the harm a failure could do, picking the higher if in doubt:
 ## :robot: (Optional) Claude: Plan
 
 - [Shows the Claude plan this PR was built against, per Anthropic's [AI-native SDLC course](https://academy.claude.com/courses/ai-native-sdlc-playbook).]
-- [Optional: only if this PR was built from a saved Claude plan, the intent.md, spec.md and plan.md files that `make list_plans` lists.]
+- [Include this section only if you built the PR from a saved Claude plan.]
+- [A saved plan is the intent.md, spec.md and plan.md files that `make list_plans` shows.]
 - [If so, fill it in from the skeleton in the comment below. If not, delete this section.]
 
 <!-- Extra sections, which reviewers check:

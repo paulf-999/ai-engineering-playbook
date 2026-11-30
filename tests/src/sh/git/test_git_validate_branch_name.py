@@ -21,13 +21,13 @@ def repo_on_branch(repo, branch):
     return env
 
 
-@pytest.mark.parametrize("branch_name", ["feature/x_1", "hotfix/a", "release/b_2"])
+@pytest.mark.parametrize("branch_name", ["feature/x_1", "hotfix/a"])
 def test_valid_branch_names_pass(branch_name):
     """Valid branch names exit 0."""
     assert run_hook(branch_name) == 0, f"{branch_name} should pass"
 
 
-@pytest.mark.parametrize("branch_name", ["main", "feature/My-Change", "feat/x", "feature/"])
+@pytest.mark.parametrize("branch_name", ["main", "feature/My-Change", "feat/x", "feature/", "release/b_2"])
 def test_invalid_branch_names_fail(branch_name):
     """Invalid branch names exit 1."""
     assert run_hook(branch_name) == 1, f"{branch_name} should be blocked"

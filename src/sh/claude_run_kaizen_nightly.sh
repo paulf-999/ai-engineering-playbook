@@ -26,6 +26,9 @@ TODAY="$(date +%Y-%m-%d)"
 BRANCH="feature/kaizen_rule_${TODAY//-/_}"
 # new feedback notes needed before a run, matching the reminder hook
 THRESHOLD=5
+# caps on the unattended draft, since make evals already caps each of its runs at 15 turns and 15 minutes
+DRAFT_TURNS=30
+DRAFT_SECONDS="${KAIZEN_DRAFT_SECONDS:-1800}"
 SCRATCH=""
 
 #=======================================================================
@@ -53,11 +56,14 @@ clean_up() {
     rm -rf "${SCRATCH}"
 }
 
-# Succeed when the draft's diff or summary holds an email address or a known secret shape, the review skill's patterns
+# Succeed when the draft's staged changes or summary hold an email address or a known secret shape, the review skill's
+# patterns
 looks_leaky() {
-    # read the text first, since grep -q exits early, and under pipefail a diff it cut off would count as no match
     local TEXT
-    TEXT="$(git -C "${SCRATCH}/repo" diff; echo "${SUMMARY}")"
+    # stage first, so a new file the draft created is checked too, since a plain git diff skips untracked files
+    git -C "${SCRATCH}/repo" add -A src/claude/rules
+    # read the text first, since grep -q exits early, and under pipefail a diff it cut off would count as no match
+    TEXT="$(git -C "${SCRATCH}/repo" diff --cached; echo "${SUMMARY}")"
     grep -qiE \
         '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{22,}|xox[abprs]-[A-Za-z0-9-]+|sk-(ant-|proj-)?[A-Za-z0-9_-]{20,}|AIza[0-9A-Za-z_-]{35}|[rs]k_live_[0-9A-Za-z]{16,}|(password|secret|token|api[_-]?key)[^[:alnum:][:space:]]?[[:space:]]*[:=][[:space:]]*[^[:space:]]{8,}' <<< "${TEXT}"
 }
@@ -140,9 +146,11 @@ git -C "${REPO}" worktree add -q --detach "${SCRATCH}/repo" origin/main
 cp -R "${MEMORY_DIR}" "${SCRATCH}/notes"
 
 # headless, with no Bash or Write, so the draft can only read and edit files in the worktree and read the notes
-DRAFT="$(cd "${SCRATCH}/repo" && claude -p --allowedTools Read,Glob,Grep,Edit --add-dir "${SCRATCH}/notes" \
+# perl's alarm sets a wall-clock limit, since macOS has no timeout command, and a run it stops exits 142
+DRAFT="$(cd "${SCRATCH}/repo" && perl -e 'alarm shift; exec @ARGV' "${DRAFT_SECONDS}" \
+    claude -p --max-turns "${DRAFT_TURNS}" --allowedTools Read,Glob,Grep,Edit --add-dir "${SCRATCH}/notes" \
     "Follow the Unattended section of src/claude/skills/_claude_skills/claude-kaizen/SKILL.md. The feedback notes are in ${SCRATCH}/notes.")" \
-    || finish draft_failed
+    || { [[ "$?" -eq 142 ]] && finish timed_out; finish draft_failed; }
 CASE="$(draft_field CASE)"
 SUMMARY="$(draft_field SUMMARY)"
 NOTES="$(draft_field NOTES)"

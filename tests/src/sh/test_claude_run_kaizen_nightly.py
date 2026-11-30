@@ -13,6 +13,7 @@ VERDICT = "kaizen_case (always_on/example.md): without 0/5, with 5/5, {} (p = 0.
 CLAUDE_STUB = """#!/bin/bash
 echo "$*" > "$STUB_LOG/claude_args"
 [[ "$STUB_DRAFT" == fail ]] && exit 1
+[[ "$STUB_DRAFT" == hang ]] && sleep 5
 [[ "$STUB_DRAFT" == none ]] && { echo "CASE: none"; exit 0; }
 RULE="${STUB_EDIT:-src/claude/rules/always_on/example.md}"
 [[ "$STUB_DRAFT" == no_edit ]] || echo "${STUB_LINE:-- New rule.}" >> "$RULE"
@@ -127,6 +128,12 @@ def test_a_failed_eval_logs_and_opens_no_pr(tmp_path):
         ({"STUB_VERDICT": "no verdict line here"}, "eval_failed"),
         ({"STUB_GH_FAIL": "1"}, "pr_failed"),
         ({"STUB_LINE": "- Ask jane@example.invalid first."}, "leak_suspected"),
+        # a leak in a file the draft creates, which a plain git diff wouldn't show
+        (
+            {"STUB_LINE": "- Ask jane@example.invalid first.", "STUB_EDIT": "src/claude/rules/always_on/new.md"},
+            "leak_suspected",
+        ),
+        ({"STUB_DRAFT": "hang", "KAIZEN_DRAFT_SECONDS": "1"}, "timed_out"),
     ],
 )
 def test_each_failure_logs_its_own_result(tmp_path, overrides, result):
@@ -189,5 +196,6 @@ def test_claude_gets_only_read_and_edit_tools(tmp_path):
     _run(env)
     args = _stub_log(env, "claude_args").read_text()
     assert "--allowedTools Read,Glob,Grep,Edit" in args and "/notes" in args
+    assert "--max-turns 30" in args, "the unattended draft should have a turn cap"
     assert env["KAIZEN_MEMORY_DIR"] not in args, "the draft mustn't get edit access to the real notes"
     assert "Unattended" in args, "the prompt should point at the skill's Unattended section"

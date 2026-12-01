@@ -26,8 +26,9 @@ PREFIXES = {"anti", "co", "de", "inter", "intra", "multi", "non", "post", "pre",
 FIXED_TEXT = re.compile(r"`[^`]*`|\]\([^)]*\)|<[^>]*>|:[a-z0-9_+-]+:|https?://\S+")
 HEADING = re.compile(r"^#{1,6}\s+(.*?)\s*#*\s*$")
 EMOJI = r"(?:[^\x00-\x7F\w\s*\[\]`<>(]+|:[a-z0-9_+-]+:)"
+# bold text opening a bullet, step or line; a blockquote is skipped, since quoted text keeps its source's case
 BOLD_LABEL = re.compile(
-    r"^\s*(?:>\s*)*(?:(?:[-*+]|\d+[.)])\s+)?(?:\[[ xX]\]\s+)?(?:" + EMOJI + r"\s*)*\*\*(?!\s)((?:[^*]|\*(?!\*))+?)\*\*"
+    r"^\s*(?:(?:[-*+]|\d+[.)])\s+)?(?:\[[ xX]\]\s+)?(?:" + EMOJI + r"\s*)*\*\*(?!\s)((?:[^*]|\*(?!\*))+?)\*\*"
 )
 FENCE = re.compile(r"^\s*(```+|~~~+)\s*([\w-]*)")
 
@@ -137,6 +138,7 @@ def test_titles_skips_code_front_matter_and_comments():
             "# hidden",
             "-->",
             "Text with **bold** mid-line",
+            "> **quoted text**",
         ]
     )
     assert list(titles(text)) == [(4, "Heading"), (5, "Label:"), (10, "Template Heading")]

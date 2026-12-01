@@ -6,7 +6,7 @@ This page is part of the [reference material](../README.md). It quotes both sect
 
 ## ⚠️ Section 4: The Biggest Risk
 
-> **4. The Biggest Risk: Overengineering the AI Experience**
+> **4. The biggest risk: overengineering the AI experience**
 >
 > This is where I'd challenge your approach.
 >
@@ -29,7 +29,7 @@ This page is part of the [reference material](../README.md). It quotes both sect
 
 ## 🎯 Section 6: What to Prioritise Next
 
-> **6. What I Would Prioritise Next**
+> **6. What I would prioritise next**
 >
 > Rather than expanding the number of skills or agents, I'd prioritise three improvements.
 >

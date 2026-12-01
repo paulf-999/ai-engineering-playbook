@@ -15,7 +15,7 @@
 Choose one:
 
 - [ ] :sparkles: **Feature**: Adds new functionality.
-- [ ] :feather: **Trivial change**: Minor change with minimal impact.
+- [ ] :feather: **Trivial Change**: Minor change with minimal impact.
 - [ ] :bug: **Bugfix**: Fixes an issue.
 - [ ] :recycle: **Refactoring/housekeeping**: Restructures code or tidies repository.
 - [ ] :book: **Documentation**: Adds or updates documentation.
@@ -72,7 +72,7 @@ Choose one, by the harm a failure could do, picking the higher if in doubt:
 
   <details><summary>Show Claude plan</summary>
 
-  **What is `intent.md`?**
+  **What Is `intent.md`?**
   It describes the problem being solved, and how we'll know the change worked.
 
   <details><summary>Show intent.md</summary>
@@ -81,7 +81,7 @@ Choose one, by the harm a failure could do, picking the higher if in doubt:
 
   </details>
 
-  **What is `spec.md`?**
+  **What Is `spec.md`?**
   It describes what changes and what's left out.
 
   <details><summary>Show spec.md</summary>
@@ -90,7 +90,7 @@ Choose one, by the harm a failure could do, picking the higher if in doubt:
 
   </details>
 
-  **What is `plan.md`?**
+  **What Is `plan.md`?**
   It lists the decisions agreed, the steps to build the change, and the check that proves each step.
 
   <details><summary>Show plan.md</summary>
@@ -99,7 +99,7 @@ Choose one, by the harm a failure could do, picking the higher if in doubt:
 
   </details>
 
-  **What are the measures?**
+  **What Are the Measures?**
   They show how the work went, such as planning time, test results and rework.
 
   <details><summary>Show measures</summary>
@@ -107,8 +107,8 @@ Choose one, by the harm a failure could do, picking the higher if in doubt:
   | Measure | Value |
   |---|---|
   | Time to a saved intent | <intent.md: Saved minus Started, the time of the first conversation> |
-  | Intent edits after the spec | <intent.md: Edits after spec> |
-  | Spec edits after the plan | <spec.md: Edits after plan> |
+  | Intent edits after the spec | <intent.md: Edits after Spec> |
+  | Spec edits after the plan | <spec.md: Edits after Plan> |
   | Diff matches the plan | <yes, or each departure> |
   | Checks run | <each command and its result> |
   | First-pass CI | <pending, then the first commit's result> |
@@ -116,15 +116,15 @@ Choose one, by the harm a failure could do, picking the higher if in doubt:
 
   </details>
 
-  **What is governance?**
+  **What Is Governance?**
   It records who approved the plan, plus any policy conflicts, risks and open questions.
 
   <details><summary>Show governance</summary>
 
-  - **Approved by:** <role, never a name>
-  - **Policy conflicts:** <each conflict>
+  - **Approved By:** <role, never a name>
+  - **Policy Conflicts:** <each conflict>
   - **Risks:** <each risk>
-  - **Open questions carried forward:** <each question>
+  - **Open Questions Carried Forward:** <each question>
 
   </details>
 

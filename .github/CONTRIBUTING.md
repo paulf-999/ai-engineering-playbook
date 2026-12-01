@@ -27,16 +27,16 @@ Before your first commit, activate a virtualenv (see the [virtualenv setup guide
 
 - 📄 **Template:** fill in the [PR template](pull_request_template.md), adding any extra section its hidden comment calls for.
 - 🔤 **Title:** use the commit format, because a squash merge makes the title the commit message on `main`.
-- 🤖 **AI PR standards:** follow the [AI PR standards](../ai_pr_standards.md) in any PR that uses AI.
+- 🤖 **AI PR Standards:** follow the [AI PR standards](../ai_pr_standards.md) in any PR that uses AI.
 - 📏 **Size:** keep each PR within the file and line limits CI checks, which don't count generated files such as lock files.
   - **Limits:** set in [`git_validate_num_file_changes.sh`](../src/sh/git/git_validate_num_file_changes.sh) and [`git_validate_num_line_changes.sh`](../src/sh/git/git_validate_num_line_changes.sh), with the generated-file patterns in [`_git_pr_size_utils.sh`](../src/sh/git/_git_pr_size_utils.sh).
   - **Exception:** for one bulk change that must land together, such as a rename, a maintainer adds the `oversized-pr` label, and the description says why.
-- 💥 **Breaking change:** tick `high-risk`, and say what breaks, who's affected and how to migrate or revert.
-- 🚥 **Risk level:** tick exactly one, by the harm a failure could do, since CI fails a PR that ticks none or several. A `high-risk` PR also links its [ADR](../docs/adr/README.md) or says why not.
+- 💥 **Breaking Change:** tick `high-risk`, and say what breaks, who's affected and how to migrate or revert.
+- 🚥 **Risk Level:** tick exactly one, by the harm a failure could do, since CI fails a PR that ticks none or several. A `high-risk` PR also links its [ADR](../docs/adr/README.md) or says why not.
 
-### ✅ Before raising a PR
+### ✅ Before Raising a PR
 
-- 🪝 **Pre-commit hooks:** fix what they flag, rather than skipping them with `--no-verify`.
+- 🪝 **Pre-commit Hooks:** fix what they flag, rather than skipping them with `--no-verify`.
 - 🧪 **Done:** meet [Done means](../CLAUDE.md) in `CLAUDE.md` before raising the PR.
 - 📊 **Scores:** leave the [quality audit](../maintenance/quality/quality_audit.md) as it is, since each regular review re-scores the repo, and checks tests and rules against their checklists, in one PR.
 
@@ -48,11 +48,11 @@ A release tags `main` once merged PRs are worth installing together.
 - 📝 **Notes:** open with one line on what the release delivers, then up to 5 emoji bullets, with file links pinned to the tag.
 - 🛠️ **Publish:** run `gh release create vX.Y.Z --target main --title vX.Y.Z --notes-file <notes.md>`.
 
-## 🏷️ File naming
+## 🏷️ File Naming
 
 - 🔡 **Rule:** follow the [naming standards](../src/claude/rules/always_on/01_standards/naming_standards.md), including snake_case, which the Claude config also loads in every session.
 - 📌 **Exceptions:** conventional names such as `README.md`, `CLAUDE.md` and `Makefile`.
 
-## 🛠️ Authoring rules, skills and agents
+## 🛠️ Authoring Rules, Skills and Agents
 
 - 📖 **Guide:** follow the [authoring guide](../docs/guides/authoring_guide.md) to build a new rule, skill or agent for `src/claude/`.

@@ -1,7 +1,7 @@
-# 📐 Quality rubrics
+# 📐 Quality Rubrics
 
 > [!NOTE]
-> **For repo maintainers only:** you don't need this page to install or use the Claude Code instructions.
+> **For Repo Maintainers Only:** you don't need this page to install or use the Claude Code instructions.
 
 **Purpose:** how a reviewer scores the repo as a whole, checks its rules and tests, and gets blind reviews from its likely users.
 

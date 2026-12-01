@@ -1,7 +1,7 @@
 # 🏗️ Repo
 
 > [!NOTE]
-> **For repo maintainers only:** you don't need this page to install or use the Claude Code instructions.
+> **For Repo Maintainers Only:** you don't need this page to install or use the Claude Code instructions.
 
 **Purpose:** how the repo as a whole is scored for bloat and over-engineering, with the measures to run, as part of the [quality rubric](../quality_rubrics.md).
 
@@ -23,7 +23,7 @@ Files and text the repo doesn't need:
 | 📦 **Always-on headroom** | Always-on context is 2,900 tokens or fewer | Up to the 3,000-token budget | Over the budget |
 | 🚧 **Placeholders** | No "not built yet" or "Nothing scored yet" text | 1 to 5 | More than 5 |
 
-### 🏗️ Over-engineering
+### 🏗️ Over-Engineering
 
 Process and machinery heavier than the repo needs:
 
@@ -35,17 +35,17 @@ Process and machinery heavier than the repo needs:
 | 🪜 **Simplest mechanism** | At most 2 checks or processes are heavier than the simplest that works, such as a scored rubric where a test would do | 3 to 5 | 6 or more |
 | 🔮 **Built for today** | At most 2 levels, stages or extension points for a need that hasn't arisen | 3 to 5 | 6 or more |
 
-## 📏 How to score
+## 📏 How to Score
 
-- 📐 **Measured themes:** Proportionality, Always-on headroom, Placeholders, Upkeep cost and Process weight come from the measures below, not judgement, so they can't drift upwards.
-- 📍 **Judged themes:** each 🟡 or ❌ for the other five must cite a path.
-- 🧊 **Frozen between reviews:** change this rubric only at a regular review, so runs stay comparable and its edits don't drive up Upkeep cost.
-- 🔢 **Count issues:** score a judged theme by how many distinct issues it has, where ✅ allows 2, since a fresh reviewer always finds one or two.
-  - **One issue each:** count one per fact, rule or mechanism, however many files repeat or contradict it, so a rule restated in 7 files is 1 duplicate.
-- 🧮 **No double count:** Evidence of need counts whole files nothing uses, and Built for today counts unused capacity inside files that are used.
-- 🤝 **Kept by choice:** don't mark down anything on the [protected files](../../protected_files.md) page, nor these:
+- 📐 **Measured Themes:** Proportionality, Always-on headroom, Placeholders, Upkeep cost and Process weight come from the measures below, not judgement, so they can't drift upwards.
+- 📍 **Judged Themes:** each 🟡 or ❌ for the other five must cite a path.
+- 🧊 **Frozen between Reviews:** change this rubric only at a regular review, so runs stay comparable and its edits don't drive up Upkeep cost.
+- 🔢 **Count Issues:** score a judged theme by how many distinct issues it has, where ✅ allows 2, since a fresh reviewer always finds one or two.
+  - **One Issue Each:** count one per fact, rule or mechanism, however many files repeat or contradict it, so a rule restated in 7 files is 1 duplicate.
+- 🧮 **No Double Count:** Evidence of need counts whole files nothing uses, and Built for today counts unused capacity inside files that are used.
+- 🤝 **Kept by Choice:** don't mark down anything on the [protected files](../../protected_files.md) page, nor these:
   - **Planned:** a folder or file that its README or parent rule marks "planned", and the budget script's scanning of skills, agents, `@` imports and a project `.claude/`.
-- 🔢 **Product and support:** product is `src/claude/` and `docs/target_architecture/`, and support is `tests/`, `src/sh/`, `maintenance/` and `.github/`.
+- 🔢 **Product and Support:** product is `src/claude/` and `docs/target_architecture/`, and support is `tests/`, `src/sh/`, `maintenance/` and `.github/`.
 
 ## 🔢 Measures
 
@@ -74,7 +74,7 @@ git grep -ciE 'not built yet|nothing scored yet' -- '*.md' ':!maintenance/qualit
 src/sh/claude_validate_always_on_budget.sh
 ```
 
-## 🕵️ Reviewer brief
+## 🕵️ Reviewer Brief
 
 At each [regular review](../../../docs/target_architecture/design_principles/01_principles.md#-numbers-and-tests), three cold readers each get only this brief, since a primed brief inflates scores, and each theme records their median, since one reader's judged scores swing between runs. Each runs as `claude -p --safe-mode` in its own fresh clone of `main`, with `quality_audit.md` and `quality_audit/` deleted so no search can show it the last run's scores, and `--add-dir` on the session transcripts so it can judge components:
 
@@ -87,7 +87,7 @@ the Bloat and Over-engineering totals, and up to 5 findings ranked by how much
 they would cut, each naming the files involved.
 ```
 
-## ✅ Rules and tests checklists
+## ✅ Rules and Tests Checklists
 
 At each regular review, one fresh-context reviewer on Sonnet also checks every rule, with its children, and every script's tests changed since the last review:
 
@@ -107,10 +107,10 @@ Read each rule with its children, and each script with its tests, and run the te
 Return one finding per failed check: the file, the check, the line, and the fix.
 ```
 
-### 🎫 Where findings go
+### 🎫 Where Findings Go
 
 Open a GitHub issue for each finding the review doesn't fix in its own PR. Fix a test finding by changing or deleting a test, never by adding one.
 
-## 📊 Where scores live
+## 📊 Where Scores Live
 
 The audit's [repo review](../quality_audit/_repo_review.md) holds the latest run's scores and the current findings. Its [component feedback](../quality_audit/_repo_review.md#-component-feedback) section keeps one row per component that helped, listing each run it helped in, and the latest run's Unused and Hindered rows.

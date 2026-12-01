@@ -1,4 +1,4 @@
-# 🧱 Design principles: Principles
+# 🧱 Design Principles: Principles
 
 **Purpose:** the principles every new or changed component (a rule, skill, hook or agent) must follow, and how each one is checked.
 
@@ -15,16 +15,16 @@ They're part of this repo's [design principles](../design_principles.md), which 
 | 🗑️ **Retire what doesn't pay** | Remove a component after two sessions show it got in the way. | The regular review | [Handover review](../reference_material/core/handover_review.md) |
 | 🧑 **Humans own judgement calls** | A person merges every PR and decides scope and design. | Changes reach `main` only by PR, though approval isn't enforced | [Anthropic's SDLC course](../reference_material/core/anthropic_ai_native_sdlc.md#-overview) |
 
-## 🔢 Numbers and tests
+## 🔢 Numbers and Tests
 
 These limits back the principles:
 
-- 📏 **3,300-token budget:** the most text that may load into every session, about a ninth of what the [old configuration](../README.md#️-the-old-setup) loads.
-  - **Why this size:** [Anthropic's advice](https://code.claude.com/docs/en/memory) is to keep each `CLAUDE.md` under 200 lines, which we apply to every always-on file together. At about 15 tokens a line that's about 3,030, plus about 250 for skill and agent descriptions, rounded up. It's our judgement, not a limit Anthropic sets.
-- 🗓️ **Review every 20 tasks or 4 weeks:** often enough to drop parts that don't pay, with enough evidence to judge each one.
-- 🚩 **Two sessions, not one:** a single session where a part got in the way may be chance.
+- 📏 **3,300-token Budget:** the most text that may load into every session, about a ninth of what the [old configuration](../README.md#️-the-old-setup) loads.
+  - **Why This Size:** [Anthropic's advice](https://code.claude.com/docs/en/memory) is to keep each `CLAUDE.md` under 200 lines, which we apply to every always-on file together. At about 15 tokens a line that's about 3,030, plus about 250 for skill and agent descriptions, rounded up. It's our judgement, not a limit Anthropic sets.
+- 🗓️ **Review Every 20 Tasks or 4 Weeks:** often enough to drop parts that don't pay, with enough evidence to judge each one.
+- 🚩 **Two Sessions, Not One:** a single session where a part got in the way may be chance.
 
-## ♻️ Carried over
+## ♻️ Carried Over
 
 These principles from the [old configuration's guiding principles](https://github.com/paulf-999/claude_ai_playbook/blob/915685f/src/claude/rules/01_essentials/guiding_principles.md) still apply:
 

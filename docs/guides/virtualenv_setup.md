@@ -4,7 +4,7 @@
 
 The commands are for Linux, macOS or [WSL](https://learn.microsoft.com/windows/wsl/) on Windows, since the repo's `make` targets and hook scripts need a bash shell.
 
-## 1️⃣ Create it
+## 1️⃣ Create It
 
 Check the `python-version` in [`ci.yml`](../../.github/workflows/ci.yml), so local results match CI. Then create the environment from the project root, naming that version, such as `python3.13`:
 
@@ -12,7 +12,7 @@ Check the `python-version` in [`ci.yml`](../../.github/workflows/ci.yml), so loc
 python3.13 -m venv .venv
 ```
 
-## 2️⃣ Activate it
+## 2️⃣ Activate It
 
 ```bash
 source .venv/bin/activate
@@ -28,6 +28,6 @@ Install the requirements and the pre-commit git hooks:
 make deps
 ```
 
-## 4️⃣ Deactivate or remove it
+## 4️⃣ Deactivate or Remove It
 
 Run `deactivate` when you're finished, or `rm -rf .venv` to remove the environment completely.

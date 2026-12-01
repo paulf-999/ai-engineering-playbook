@@ -1,18 +1,18 @@
-# 🔁 TOGAF: The ADM cycle
+# 🔁 TOGAF: The ADM Cycle
 
 **Purpose:** what each phase of the Architecture Development Method (ADM) is for, what it needs and what it produces.
 
 This page is part of the [summary of the TOGAF Standard](../togaf_standards.md), and its terms are defined on the [core concepts page](01_core_concepts.md).
 
-## 🔑 Key points
+## 🔑 Key Points
 
 The ADM works in these ways:
 
-- 🔁 **A cycle:** each pass through the phases refines the last.
-- 🎯 **Baseline to target:** each architecture phase describes the current state, the target and the gaps between them.
-- 📋 **Requirements at the centre:** Requirements Management feeds every phase and takes changes from each.
+- 🔁 **A Cycle:** each pass through the phases refines the last.
+- 🎯 **Baseline to Target:** each architecture phase describes the current state, the target and the gaps between them.
+- 📋 **Requirements at the Centre:** Requirements Management feeds every phase and takes changes from each.
 
-## 🧭 The phases
+## 🧭 The Phases
 
 | Phase | Purpose | Key inputs | Key outputs |
 |---|---|---|---|
@@ -27,7 +27,7 @@ The ADM works in these ways:
 | 🔄 **H. Architecture Change Management** | Keep the architecture fit for purpose as things change. | Change requests, new technology, business changes | Architecture updates, or a new Request for Architecture Work |
 | 📋 **Requirements Management** | Track requirements and their changes across every phase. | Requirements from any phase | Requirements Impact Assessment, updated Architecture Requirements Specification |
 
-## 📄 Key deliverables
+## 📄 Key Deliverables
 
 The phase table names these deliverables:
 

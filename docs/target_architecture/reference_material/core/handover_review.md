@@ -1,10 +1,10 @@
-# 📝 Handover review
+# 📝 Handover Review
 
 **Purpose:** two sections of an outside review of the maintainer's old Claude setup, written as a handover, which shaped this repo's design.
 
 This page is part of the [reference material](../README.md). It quotes both sections word for word and adds nothing to them.
 
-## ⚠️ Section 4: The biggest risk
+## ⚠️ Section 4: The Biggest Risk
 
 > **4. The biggest risk: overengineering the AI experience**
 >
@@ -27,7 +27,7 @@ This page is part of the [reference material](../README.md). It quotes both sect
 >
 > The best configuration may be a small mandatory foundation, with specialised skills and agents activated only when relevant.
 
-## 🎯 Section 6: What to prioritise next
+## 🎯 Section 6: What to Prioritise Next
 
 > **6. What I would prioritise next**
 >
@@ -37,7 +37,7 @@ This page is part of the [reference material](../README.md). It quotes both sect
 > 2. Introduce evaluation and observability. Establish whether the framework improves accepted delivery time, quality and human effort. Measure the overhead introduced by the framework itself.
 > 3. Establish a feedback loop. When engineers find a skill ineffective, a rule overly restrictive or a workflow redundant, make it easy to improve or retire it.
 
-## 🔗 Where it's used
+## 🔗 Where It's Used
 
 The two sections shaped these pages:
 

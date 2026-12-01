@@ -1,4 +1,4 @@
-# 🏛️ TOGAF project template
+# 🏛️ TOGAF Project Template
 
 **Purpose:** a master architecture doc for one project, cloned per project with only the sections it needs. It draws on TOGAF, The Open Group's enterprise architecture framework.
 
@@ -6,7 +6,7 @@
 
 TOGAF terms follow [The Open Group's definitions](https://pubs.opengroup.org/togaf-standard/introduction/chap03.html), which need a free Open Group sign-in.
 
-## 🧭 How to use it
+## 🧭 How to Use It
 
 1. Clone the template into the project's folder. Never edit the master copy.
 2. Pick the sections by ID, for example: "clone the TOGAF template, keep SCOPE, STAKEHOLDERS, REQ_CONSTRAINTS and BASELINE_TARGET".
@@ -16,9 +16,9 @@ TOGAF terms follow [The Open Group's definitions](https://pubs.opengroup.org/tog
 
 With Claude, steps 1 to 3 can be a single request that names the template and the section IDs.
 
-## ✂️ TAILOR: Tailoring note
+## ✂️ TAILOR: Tailoring Note
 
-**TOGAF source:** Preliminary phase (tailoring). Always kept.
+**TOGAF Source:** Preliminary phase (tailoring). Always kept.
 
 Record which sections this project uses, and why.
 
@@ -28,9 +28,9 @@ Record which sections this project uses, and why.
 | 🚫 Sections omitted | {{sections_omitted}} |
 | 💬 Reason | {{reason}} |
 
-## 🔭 SCOPE: Context and scope
+## 🔭 SCOPE: Context and Scope
 
-**TOGAF source:** the four scoping dimensions.
+**TOGAF Source:** the four scoping dimensions.
 
 Set the boundaries of the work.
 
@@ -43,7 +43,7 @@ Set the boundaries of the work.
 
 ## 👥 STAKEHOLDERS: Stakeholders
 
-**TOGAF source:** Stakeholder Management, using the power/interest grid.
+**TOGAF Source:** Stakeholder Management, using the power/interest grid.
 
 List who has a stake in the work, and which power/interest group each falls in.
 
@@ -60,20 +60,20 @@ The power/interest grid sets each stakeholder's group:
 | 📣 Keep Informed | Low | High |
 | 👁️ Minimal Effort | Low | Low |
 
-## 📋 REQ_CONSTRAINTS: Requirements and constraints
+## 📋 REQ_CONSTRAINTS: Requirements and Constraints
 
-**TOGAF source:** Requirements Management, and constraints.
+**TOGAF Source:** Requirements Management, and constraints.
 
 Separate what the work must do from the limits on how it's done.
 
-- 🎯 **Requirements (the what):**
+- 🎯 **Requirements (the What):**
   - {{requirement}}
-- 🚧 **Constraints (limits on the how):**
+- 🚧 **Constraints (Limits on the How):**
   - {{constraint}}
 
-## 🔀 BASELINE_TARGET: Baseline, target and gap analysis
+## 🔀 BASELINE_TARGET: Baseline, Target and Gap Analysis
 
-**TOGAF source:** Phases B to D, and the Architecture Definition Document.
+**TOGAF Source:** Phases B to D, and the Architecture Definition Document.
 
 Compare the current state with the target in each domain, and name the gap.
 
@@ -86,7 +86,7 @@ Compare the current state with the target in each domain, and name the gap.
 
 ## 📐 PRINCIPLES: Principles
 
-**TOGAF source:** Architecture Principles.
+**TOGAF Source:** Architecture Principles.
 
 State the principles that guide decisions on this work.
 
@@ -94,9 +94,9 @@ State the principles that guide decisions on this work.
 |---|---|---|---|
 | 📌 {{name}} | {{statement}} | {{rationale}} | {{implications}} |
 
-## ⚠️ RISKS_MIGRATION: Risks and migration plan
+## ⚠️ RISKS_MIGRATION: Risks and Migration Plan
 
-**TOGAF source:** Risk Management, and Phases E and F.
+**TOGAF Source:** Risk Management, and Phases E and F.
 
 List the risks with their mitigations, then the steps from the current state to the target, in order.
 

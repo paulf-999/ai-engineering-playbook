@@ -7,7 +7,7 @@ import pytest
 from _paths import REPO_ROOT
 
 # folders and files whose markdown the test checks
-CHECKED_PATHS = ["src/claude", "CLAUDE.md"]
+CHECKED_PATHS = ["src/claude", "CLAUDE.md", "docs"]
 # fixed-case names that stay lowercase in a title
 ALLOWLIST = {"dbt", "pytest", "gh", "jq", "npm", "pip", "ruff", "uv", "e.g.", "i.e.", "etc.", "vs."}
 # Chicago small words: articles, coordinating conjunctions, "to", "as" and prepositions
@@ -26,8 +26,9 @@ PREFIXES = {"anti", "co", "de", "inter", "intra", "multi", "non", "post", "pre",
 FIXED_TEXT = re.compile(r"`[^`]*`|\]\([^)]*\)|<[^>]*>|:[a-z0-9_+-]+:|https?://\S+")
 HEADING = re.compile(r"^#{1,6}\s+(.*?)\s*#*\s*$")
 EMOJI = r"(?:[^\x00-\x7F\w\s*\[\]`<>(]+|:[a-z0-9_+-]+:)"
+# bold text opening a bullet, step or line; a blockquote is skipped, since quoted text keeps its source's case
 BOLD_LABEL = re.compile(
-    r"^\s*(?:>\s*)*(?:(?:[-*+]|\d+[.)])\s+)?(?:\[[ xX]\]\s+)?(?:" + EMOJI + r"\s*)*\*\*(?!\s)((?:[^*]|\*(?!\*))+?)\*\*"
+    r"^\s*(?:(?:[-*+]|\d+[.)])\s+)?(?:\[[ xX]\]\s+)?(?:" + EMOJI + r"\s*)*\*\*(?!\s)((?:[^*]|\*(?!\*))+?)\*\*"
 )
 FENCE = re.compile(r"^\s*(```+|~~~+)\s*([\w-]*)")
 
@@ -140,6 +141,11 @@ def test_titles_skips_code_front_matter_and_comments():
         ]
     )
     assert list(titles(text)) == [(4, "Heading"), (5, "Label:"), (10, "Template Heading")]
+
+
+def test_titles_skips_blockquotes():
+    """Bold text in a blockquote isn't checked, since quoted text keeps its source's case."""
+    assert list(titles("> **4. The biggest risk: overengineering**")) == []
 
 
 def test_headings_and_bold_labels_use_title_case():

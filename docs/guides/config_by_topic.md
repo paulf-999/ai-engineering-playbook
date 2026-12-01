@@ -1,10 +1,10 @@
-# 🗺️ Rules by topic
+# 🗺️ Rules by Topic
 
 **Purpose:** every rule for one topic, such as security, and when each loads, so you needn't search `always_on/`, `path_scoped/` and `on_demand/` separately.
 
 This page sits in `docs/`, so it's never installed. It lists parent files only, since each parent links its own `_` child files. A test fails when a parent rule is missing from the map, except the style guides.
 
-## 🔄 Workflow and planning
+## 🔄 Workflow and Planning
 
 <details>
 <summary>Show the files</summary>
@@ -36,7 +36,7 @@ This page sits in `docs/`, so it's never installed. It lists parent files only, 
 
 </details>
 
-## 🧠 Claude config authoring
+## 🧠 Claude Config Authoring
 
 <details>
 <summary>Show the files</summary>
@@ -74,7 +74,7 @@ This page sits in `docs/`, so it's never installed. It lists parent files only, 
 
 </details>
 
-## ✏️ Writing and docs
+## ✏️ Writing and Docs
 
 <details>
 <summary>Show the files</summary>

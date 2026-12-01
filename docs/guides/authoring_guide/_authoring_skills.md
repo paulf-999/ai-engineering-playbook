@@ -1,22 +1,22 @@
-# 🛠️ Authoring skills
+# 🛠️ Authoring Skills
 
 **Purpose:** how to lay out, describe and test a new skill, as part of the [authoring guide](../authoring_guide.md).
 
 - 📄 **SKILL.md:** about 60 lines from `_templates/skills/SKILL.md.template`, leaving longer detail to `reference/`.
 - 📜 **Contract:** a `skill.contract.yaml` from its template, written before `SKILL.md`, since it sets the scope.
 - 🏷️ **Version:** bump the contract's `version` in any PR that changes the skill, the minor number for a behaviour change and the patch for a fix, which CI checks.
-- 🧪 **Coverage level:** set the contract's `test_coverage_level` to `none` with no evals, `basic` with trigger evals only, or `comprehensive` once `behaviour: true` evals also check its main steps and stop conditions.
+- 🧪 **Coverage Level:** set the contract's `test_coverage_level` to `none` with no evals, `basic` with trigger evals only, or `comprehensive` once `behaviour: true` evals also check its main steps and stop conditions.
 - 📚 **Folders:** `reference/` for the files Claude reads while running the skill, starting with `_implementation.md`, and `evals.yaml` at the root, with nothing else apart from one script there if it runs code.
 - 🏷️ **Name:** follow [`claude_naming_patterns.md`](../../../src/claude/rules/on_demand/01_standards/claude_config/claude_naming_patterns.md), matching the folder name.
-- 📁 **Files it writes:** keep any that a skill or hook saves in `_<name>/` in the Claude config directory, never in `memory/`.
-- 🚧 **Not for:** list in the contract's `not_for` what the skill doesn't do, since that boundary matters most.
+- 📁 **Files It Writes:** keep any that a skill or hook saves in `_<name>/` in the Claude config directory, never in `memory/`.
+- 🚧 **Not For:** list in the contract's `not_for` what the skill doesn't do, since that boundary matters most.
 - 🗣️ **Description:** use the phrases people type to ask for it, and keep it short, since every description loads in every session.
-- 🔇 **Slash-only:** set `disable-model-invocation: true` for a skill people run on purpose, such as a periodic review, since its description then costs no always-on context.
-- ✋ **Confirm first:** set `confirmation_required: true` for anything irreversible or visible to others, such as a push.
+- 🔇 **Slash-Only:** set `disable-model-invocation: true` for a skill people run on purpose, such as a periodic review, since its description then costs no always-on context.
+- ✋ **Confirm First:** set `confirmation_required: true` for anything irreversible or visible to others, such as a push.
 - 🔐 **Safety:** read secrets from the environment, validate input before it reaches a shell or API, and hard-code no paths.
 
-## 🏁 Before merging
+## 🏁 Before Merging
 
 - 🧪 **Evals:** add evals that cover its main triggers and one case where it shouldn't fire, tagging each with `trigger: <skill-or-agent>` or `trigger: none` so `make evals` checks it. Tag a scenario `behaviour: true` too when its setup is local git state, so `make evals BEHAVIOUR=1` grades its assertions. Tag every scenario, since nothing runs an untagged one, and name any script tests and uncovered cases in a comment at the top of `evals.yaml`.
-- 📋 **PR sections:** add the ones the [PR template](../../../.github/pull_request_template.md)'s hidden comment names for a Claude config PR.
+- 📋 **PR Sections:** add the ones the [PR template](../../../.github/pull_request_template.md)'s hidden comment names for a Claude config PR.
 - 🏅 **Review:** have a fresh-context reviewer check it against a checklist for its type, modelled on the [rules checklist](../../../maintenance/quality/quality_rubrics/_repo.md#-rules-and-tests-checklists).

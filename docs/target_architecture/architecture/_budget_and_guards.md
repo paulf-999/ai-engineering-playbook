@@ -1,15 +1,15 @@
-# 💰 Budget and guards
+# 💰 Budget and Guards
 
 **Purpose:** the cap on what loads into every session, and the checks that protect the design. It's part of the [target architecture](../README.md).
 
-## 💰 Always-on budget
+## 💰 Always-On Budget
 
 - 📏 **Measure:** the tokens, the units Claude reads text in, that load into every session, estimated as total characters ÷ 4, leaving out HTML comments, which Claude Code strips.
 - 📂 **Counted:** the repo root's and `src/claude/`'s `CLAUDE.md` files and their `@` imports, plus rules with no `paths:` setting and skill and agent descriptions in the project's `.claude/` and the global config in `src/claude/`.
-- 🚫 **Not counted:** auto memory's `MEMORY.md`, which Claude Code also loads every session but keeps on each machine, outside the repo, and caps at 200 lines or 25KB.
+- 🚫 **Not Counted:** auto memory's `MEMORY.md`, which Claude Code also loads every session but keeps on each machine, outside the repo, and caps at 200 lines or 25KB.
 - 🚧 **Ceiling:** set in the [principles' numbers](../design_principles/01_principles.md#-numbers-and-tests), which say where the number comes from: Anthropic's advice to keep `CLAUDE.md` under 200 lines. It's raised only by a PR that records the maintainer's reason.
 
-## 🛡️ Design guards
+## 🛡️ Design Guards
 
 These checks protect the design itself, alongside the repo's other [CI checks](../../../.github/workflows/ci.yml):
 
@@ -22,4 +22,4 @@ These checks protect the design itself, alongside the repo's other [CI checks](.
 | 🚥 **Risk level** | A PR's description ticks no risk level, or several, unless Dependabot opened it. It records the author's level but doesn't judge it | Runs [`git_validate_risk_level.sh`](../../../src/sh/git/git_validate_risk_level.sh) |
 | 👤 **Code owners** | A path in [`CODEOWNERS`](../../../.github/CODEOWNERS) no longer exists or names no owner. GitHub shows the owner on PRs touching high-risk paths, but doesn't require their review | [`test_codeowners.py`](../../../tests/github/test_codeowners.py), in the pytest run that CI also runs |
 
-- 📄 **Context size:** the Rule size guard caps every rule, including on-demand and path-scoped rules, so a single read stays at about 2 pages, far below the 20-page standards document [DORA warns](../reference_material/core/dora_ai_capabilities.md#-findings-worth-carrying-forward) is too much for a model. On-demand files need no limit of their own.
+- 📄 **Context Size:** the Rule size guard caps every rule, including on-demand and path-scoped rules, so a single read stays at about 2 pages, far below the 20-page standards document [DORA warns](../reference_material/core/dora_ai_capabilities.md#-findings-worth-carrying-forward) is too much for a model. On-demand files need no limit of their own.

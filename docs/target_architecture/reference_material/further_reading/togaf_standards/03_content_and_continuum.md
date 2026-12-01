@@ -1,4 +1,4 @@
-# 📦 TOGAF: Architecture content and the Enterprise Continuum
+# 📦 TOGAF: Architecture Content and the Enterprise Continuum
 
 **Purpose:** what an architecture effort produces, how the TOGAF Standard classifies architectures for reuse, and where the results are kept.
 
@@ -14,7 +14,7 @@ The framework sorts what the ADM produces into three kinds of output:
 | 📊 **Artefact** | A single description of one aspect of the architecture, as a catalogue, matrix or diagram. | An application-to-process matrix |
 | 🧱 **Building block** | A reusable component of capability, described by artefacts. | A customer data service |
 
-- 🪆 **How they nest:** deliverables contain artefacts, and artefacts describe building blocks.
+- 🪆 **How They Nest:** deliverables contain artefacts, and artefacts describe building blocks.
 - 🧬 **Content Metamodel:** a model of the entities, such as actors, services and applications, and how they relate, so content stays consistent.
 
 ## 🌐 The Enterprise Continuum
@@ -28,7 +28,7 @@ The Enterprise Continuum classifies architectures and solutions from generic to 
 | 🏭 **Industry** | Patterns specific to one industry, such as banking or retail. |
 | 🏢 **Organisation-Specific** | The organisation's own architectures, built from the levels above. |
 
-- ↔️ **Two parallel continua:** the Architecture Continuum holds these levels for architectures, and the Solutions Continuum holds them for the solutions that deliver them.
+- ↔️ **Two Parallel Continua:** the Architecture Continuum holds these levels for architectures, and the Solutions Continuum holds them for the solutions that deliver them.
 
 ## 🗄️ The Architecture Repository
 
@@ -37,5 +37,5 @@ The repository is where architecture work is stored, in these main parts:
 - 🧬 **Architecture Metamodel:** the tailored framework and content metamodel the organisation uses.
 - 🛠️ **Architecture Capability:** how the architecture function itself is organised and run.
 - 🗺️ **Architecture Landscape:** the architectures themselves, at strategic, segment and capability levels.
-- 📚 **Standards and reference:** the Standards Library, of standards to follow, and the Reference Library, of reusable patterns.
+- 📚 **Standards and Reference:** the Standards Library, of standards to follow, and the Reference Library, of reusable patterns.
 - 🧾 **Governance Log:** the record of decisions, compliance assessments and dispensations.

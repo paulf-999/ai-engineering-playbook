@@ -25,7 +25,7 @@ Before your first commit, activate a virtualenv (see the [virtualenv setup guide
 
 ## 🔀 Pull Requests
 
-- 📄 **Template:** fill in the [PR template](pull_request_template.md), adding any extra section its hidden comment calls for.
+- 📄 **Template:** fill in the [PR template](pull_request_template.md), adding any extra section it or its hidden comment calls for.
 - 🔤 **Title:** use the commit format, because a squash merge makes the title the commit message on `main`.
 - 🤖 **AI PR Standards:** follow the [AI PR standards](../ai_pr_standards.md) in any PR that uses AI.
 - 📏 **Size:** keep each PR within the file and line limits CI checks, which don't count generated files such as lock files.

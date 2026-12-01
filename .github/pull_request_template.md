@@ -32,7 +32,7 @@ Choose one, by the harm a failure could do, picking the higher if in doubt:
 - [ ] `medium-risk`: changes something others use, but a revert fully undoes it, such as a new column or a fix to one model.
 - [ ] `high-risk`: a revert won't fully undo it, or it could break others' work, such as a renamed column or sensitive data.
 
-### :microscope: How Has This Been Tested?
+### :microscope: Testing: How Has This Been Tested?
 
 - [Say what you proved works, in plain words a reviewer who hasn't read the code would follow, not test names or internals.]
 - [Write up to 4 bullets, as "Checked: <what> → Result: <what happened>", with any command in backticks at the end.]

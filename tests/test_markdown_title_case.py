@@ -118,6 +118,30 @@ def test_lowercase_words_finds_sentence_case(title, wrong):
     assert lowercase_words(title) == wrong
 
 
+def test_titles_skips_code_front_matter_and_comments():
+    """Headings and opening bold labels are found, and only markdown fences among code blocks are checked."""
+    text = "\n".join(
+        [
+            "---",
+            "name: x",
+            "---",
+            "# Heading",
+            "- 🎯 **Label:** text",
+            "```bash",
+            "# comment",
+            "```",
+            "```markdown",
+            "## Template Heading",
+            "```",
+            "<!--",
+            "# hidden",
+            "-->",
+            "Text with **bold** mid-line",
+        ]
+    )
+    assert list(titles(text)) == [(4, "Heading"), (5, "Label:"), (10, "Template Heading")]
+
+
 def test_headings_and_bold_labels_use_title_case():
     """Every heading and opening bold label in CHECKED_PATHS is in Title Case."""
     failures = []

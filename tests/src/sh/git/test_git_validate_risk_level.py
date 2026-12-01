@@ -72,6 +72,8 @@ def test_the_template_offers_the_scripts_levels():
         pytest.param("See [ADR 0003](docs/adr/log/0003_x.md).\n", "[ ]", "[x]", 0, id="high_risk_with_adr_link_passes"),
         pytest.param("No ADR: a one-off column rename.\n", "[ ]", "[x]", 0, id="high_risk_with_no_adr_reason_passes"),
         pytest.param("- No ADR: a one-off column rename.\n", "[ ]", "[x]", 0, id="no_adr_reason_as_bullet_passes"),
+        pytest.param("No ADR:\n", "[ ]", "[x]", 1, id="no_adr_without_reason_fails"),
+        pytest.param("Plan: require docs/adr/log/ in the body.\n", "[ ]", "[x]", 1, id="unlinked_adr_path_fails"),
         pytest.param("", "[x]", "[ ]", 0, id="medium_risk_without_adr_passes"),
     ],
 )
@@ -86,3 +88,14 @@ def test_the_template_asks_for_an_adr():
     template = (REPO_ROOT / ".github" / "pull_request_template.md").read_text()
     adr_section = template.split("## :scroll: Architecture Decision Record", 1)[1].split("\n## ", 1)[0]
     assert "No ADR: " in adr_section, f"ADR section: {adr_section}"
+
+
+def test_a_high_risk_pr_with_the_unedited_adr_placeholder_fails():
+    """A high-risk PR that leaves the template's ADR section untouched fails, so the placeholder isn't an answer."""
+    template = (REPO_ROOT / ".github" / "pull_request_template.md").read_text()
+    adr_section = (
+        "## :scroll: Architecture Decision Record"
+        + template.split("## :scroll: Architecture Decision Record", 1)[1].split("\n## ", 1)[0]
+    )
+    result = run_check(risk_section(high="[x]") + "\n" + adr_section)
+    assert result.returncode == 1, f"expected exit 1: {result.stdout}"

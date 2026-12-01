@@ -47,15 +47,16 @@ check_risk_level() {
     print_section_header "${INFO}" "SUCCESS: the PR ticks one risk level."
 }
 
-# Exit 1 if high-risk is ticked but the body neither links an ADR in docs/adr/log/ nor gives a "No ADR:" reason
+# Exit 1 if high-risk is ticked but the body neither has a markdown link to an ADR in docs/adr/log/ nor a line
+# starting "No ADR:" with a reason after it
 check_adr_for_high_risk() {
     grep -qiE "^[[:space:]]*- \[x\] \`high-risk\`" <<< "${PR_BODY}" || return 0
-    if grep -qE 'docs/adr/log/|^[[:space:]]*(- )?No ADR:' <<< "${PR_BODY}"; then
+    if grep -qE '\]\([^)]*docs/adr/log/[^)]+\)|^[[:space:]]*(- )?No ADR:[[:space:]]*[^[:space:]]' <<< "${PR_BODY}"; then
         print_section_header "${INFO}" "SUCCESS: the high-risk PR links an ADR or says why not."
         return 0
     fi
     print_section_header "${ERROR}" "ERROR: the PR ticks high-risk but neither links an ADR nor says why not."
-    echo "Link its ADR in docs/adr/log/, or add a line starting 'No ADR:' and the reason."
+    echo "Link its ADR in docs/adr/log/ as a markdown link, or add a line starting 'No ADR:' and the reason."
     exit 1
 }
 

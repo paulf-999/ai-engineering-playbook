@@ -10,7 +10,7 @@
 
 ---
 
-## 🔒 Version pinning
+## 🔒 Version Pinning
 
 Pin provider versions as the team's policy in [`terraform_team_conventions.md`](../../../../path_scoped/style_guides/infra/terraform_team_conventions.md) sets.
 
@@ -19,7 +19,7 @@ Pin provider versions as the team's policy in [`terraform_team_conventions.md`](
 
 ---
 
-## 🔑 Provider authentication
+## 🔑 Provider Authentication
 
 Authentication uses JWT via a private key file — not username/password.
 
@@ -40,7 +40,7 @@ provider "snowflake" {
 
 ---
 
-## 🔬 Preview features
+## 🔬 Preview Features
 
 When a resource type requires preview feature enablement, declare it explicitly in the provider block and document it in `README.md` — preview features may affect provider upgrade compatibility.
 
@@ -54,6 +54,6 @@ provider "snowflake" {
 
 Only enable the specific preview features required — do not enable all.
 
-## 📞 Called by
+## 📞 Called By
 
 This rule is invoked by [`rules/path_scoped/style_guides/infra/terraform.md`](../../../../path_scoped/style_guides/infra/terraform.md), when pinning, authenticating or configuring the Snowflake provider.

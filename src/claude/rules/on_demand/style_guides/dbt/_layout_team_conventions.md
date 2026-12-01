@@ -1,8 +1,8 @@
-# 🌳 dbt team conventions: layout
+# 🌳 dbt Team Conventions: Layout
 
 **Purpose:** where this team's dbt project keeps its models, YAML and macros.
 
-## 📁 Additional directories
+## 📁 Additional Directories
 
 | Directory | Purpose |
 |-----------|---------|
@@ -13,7 +13,7 @@
 
 ---
 
-## 🌳 Folder structure
+## 🌳 Folder Structure
 
 ```text
 <dbt_project>/
@@ -40,7 +40,7 @@
 
 Source systems each have a corresponding folder under both `staging/` and `base/`. Marts and publications are organised by **business domain**, not by source system.
 
-## 🧩 Macro folders
+## 🧩 Macro Folders
 
 Macros are grouped by category under `macros/`:
 
@@ -55,6 +55,6 @@ macros/
     └── validation_macros/
 ```
 
-## 📞 Called by
+## 📞 Called By
 
 This rule is invoked by [`rules/path_scoped/style_guides/dbt_team_conventions.md`](../../../path_scoped/style_guides/dbt_team_conventions.md), when adding a folder or placing a model or YAML file.

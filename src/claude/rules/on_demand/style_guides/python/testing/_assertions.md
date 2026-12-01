@@ -6,7 +6,7 @@
 
 ## ✅ Assertions
 
-**Use plain assertions — pytest rewrites them for clear failure messages:**
+**Use Plain Assertions — pytest Rewrites Them for Clear Failure Messages:**
 
 ```python
 # ✅ GOOD — pytest shows clear diff on failure
@@ -23,7 +23,7 @@ assert "created_at" in logged
 assert log_path in tmp_path.iterdir()
 ```
 
-### Assertion messages — explain what went wrong
+### Assertion Messages — Explain What Went Wrong
 
 ```python
 # ❌ WEAK — no context
@@ -35,9 +35,9 @@ assert cost < 500, f"Token cost too high: {cost} (expected <500)"
 
 ---
 
-## 🚨 Exception testing
+## 🚨 Exception Testing
 
-**Use `pytest.raises` to assert exceptions:**
+**Use `pytest.raises` to Assert Exceptions:**
 
 ```python
 import pytest
@@ -67,13 +67,13 @@ def test_validate_config_raises_with_pattern_match():
 
 ---
 
-## ⚡ Quick reference
+## ⚡ Quick Reference
 
 | Goal | Pattern | Example |
 |---|---|---|
 | **Test exception raised** | `pytest.raises()` | `with pytest.raises(ValueError, match="pattern"):` |
 | **Verify assertion message** | Use `assert` with message | `assert x < 10, f"Expected x < 10, got {x}"` |
 
-## 📞 Called by
+## 📞 Called By
 
 This rule is invoked by [`rules/on_demand/style_guides/python/testing.md`](../testing.md), for assertions & exception testing.

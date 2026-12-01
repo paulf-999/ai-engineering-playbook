@@ -9,7 +9,7 @@
 
 ---
 
-## 📄 Standard files per module or environment
+## 📄 Standard Files per Module or Environment
 
 Every module and every environment root contains at least these, plus the team's required files in [`terraform_team_conventions.md`](../../../../path_scoped/style_guides/infra/terraform_team_conventions.md):
 
@@ -22,13 +22,13 @@ Every module and every environment root contains at least these, plus the team's
 
 ---
 
-## 🔒 What must not be committed
+## 🔒 What Must Not Be Committed
 
 - `.env` files — document required variables in a committed template instead
 - `terraform.tfstate` and `terraform.tfstate.backup` — state must be stored remotely
 - Private keys or credentials of any kind
 - The `detect-private-key` pre-commit hook blocks private keys, so list the other files in `.gitignore`
 
-## 📞 Called by
+## 📞 Called By
 
 This rule is invoked by [`rules/path_scoped/style_guides/infra/terraform.md`](../../../../path_scoped/style_guides/infra/terraform.md), when adding a module or environment, or deciding what to commit.

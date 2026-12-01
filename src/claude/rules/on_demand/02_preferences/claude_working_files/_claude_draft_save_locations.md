@@ -1,4 +1,4 @@
-# 📝 Draft save locations
+# 📝 Draft Save Locations
 
 **Purpose:** where to save drafts and error write-ups, and how to name them.
 
@@ -18,6 +18,6 @@
 | 🧭 `plans` | Plans and proposals to share, rather than ones Claude carries out |
 | 💬 `teams` | Microsoft Teams message drafts |
 
-## 📞 Called by
+## 📞 Called By
 
 This rule is invoked by [`rules/always_on/02_preferences/claude_working_files.md`](../../../always_on/02_preferences/claude_working_files.md), before saving a draft or an error write-up.

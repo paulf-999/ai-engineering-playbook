@@ -2,11 +2,11 @@
 paths:
   - "**/*.tf"
 ---
-# 🏗️ Terraform team conventions
+# 🏗️ Terraform Team Conventions
 
 **Purpose:** this team's Terraform environments, layout, names, provider settings and pipelines. Another team can replace them with its own, while the standards stay in `terraform.md`.
 
-## 🌍 Environments and tools
+## 🌍 Environments and Tools
 
 - 🧊 **Target:** Terraform manages Snowflake only, and deploys through Azure Pipelines, with secrets from Azure Key Vault.
 - 🗂️ **Roots:** `dev`, `uat`, `cicd`, `prod` and `global`, each under `terraform/environments/`, with shared modules in `terraform/modules/`.
@@ -32,7 +32,7 @@ terraform {
 - 🔑 **Variables:** provider and authentication variables are `SCREAMING_SNAKE_CASE`, such as `SNOWFLAKE_ORGANIZATION_NAME`, with the key path in `SNOWFLAKE_PRIVATE_KEY_PATH` and the names listed in each environment's `.env_template`.
 - ➡️ **Passing:** always pass providers to modules explicitly with the `providers` argument, rather than relying on inheritance.
 
-## 🧊 Snowflake object names
+## 🧊 Snowflake Object Names
 
 Snowflake objects are UPPER_CASE. Naming patterns are enforced via `validation` blocks on the corresponding input variable.
 
@@ -54,7 +54,7 @@ Examples: `FUNC_CREATE_MODIFY_DATABASE_ROLE`, `ACCESS_READ_ONLY_ROLE`
 
 Pattern: `<NAME>_WH` — e.g. `DEV_WH`, `APP_DB_FILE_SUBMITTER_WH`
 
-## 🔁 Layered resource pattern
+## 🔁 Layered Resource Pattern
 
 Within a module, follow the create → ownership → usage pattern for Snowflake resources:
 
@@ -71,7 +71,7 @@ resource "snowflake_grant_privileges_to_account_role" "grant_usage_snowflake_war
 
 This pattern keeps permission management co-located with the resource it governs.
 
-## 📚 Read on demand
+## 📚 Read on Demand
 
 - [`_on_demand/style_guides/infra/terraform/_layout_team_conventions.md`](../../../on_demand/style_guides/infra/terraform/_layout_team_conventions.md), in your Claude config directory, when adding a module or environment.
 - [`_on_demand/style_guides/infra/terraform/_ci_and_tooling_team_conventions.md`](../../../on_demand/style_guides/infra/terraform/_ci_and_tooling_team_conventions.md), when a pre-commit hook or pipeline stage fails.

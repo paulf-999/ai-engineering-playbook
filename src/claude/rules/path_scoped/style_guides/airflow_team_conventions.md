@@ -2,19 +2,19 @@
 paths:
   - "**/dags/**/*.py"
 ---
-# 🌬️ Airflow team conventions
+# 🌬️ Airflow Team Conventions
 
 **Purpose:** this team's Airflow layout, helpers, names and values. Another team can replace them with its own, while the standards stay in `airflow.md`.
 
 ## 🧱 Basics
 
-- 📁 **DAG as a folder:** each DAG is a folder under `dags/topics/<topic>/` with `dag.py`, `config.yaml` and `README.md`, and shared code lives in `includes/`, not `plugins/`.
+- 📁 **DAG as a Folder:** each DAG is a folder under `dags/topics/<topic>/` with `dag.py`, `config.yaml` and `README.md`, and shared code lives in `includes/`, not `plugins/`.
 - ⚙️ **Config:** every DAG reads its settings from its own `config.yaml`, through `your_dags_package.includes.common`.
 - 🔁 **Retries:** `retries=3` and `retry_delay=timedelta(minutes=5)`, set once in `common.get_dag_default_args()`.
 - 🏷️ **Task IDs:** prefix tasks with `task_` and TaskGroups with `tg_`, and reuse the generators in `includes/airflow_tasks/` for Airbyte and dbt.
-- 🔐 **Shared code:** callbacks, such as `email_notifications`, Connection IDs and Variables, such as `AIRFLOW_ENVIRONMENT_LEVEL`, live in `includes/` utilities.
+- 🔐 **Shared Code:** callbacks, such as `email_notifications`, Connection IDs and Variables, such as `AIRFLOW_ENVIRONMENT_LEVEL`, live in `includes/` utilities.
 
-## 📋 Standard dag.py boilerplate
+## 📋 Standard dag.py Boilerplate
 
 Every `dag.py` starts the same way. All DAG configuration comes from `config.yaml` — nothing is hardcoded:
 
@@ -35,9 +35,9 @@ with DAG(**default_dag_params) as dag:
 
 - **`default_dag_params`:** contains `dag_id`, `schedule`, `start_date`, `catchup`, `tags`, `description`, `doc_md`, `default_args`
 - **`optional_dag_params`:** contains `dag_inputs` (raw config.yaml), `py_helpers` (from `__py_helpers.py`), and `sql_queries` (from `__sql_queries.py`)
-- **DAG graph:** always end the DAG block with a `# DAG graph` comment followed by all task dependency declarations
+- **DAG Graph:** always end the DAG block with a `# DAG graph` comment followed by all task dependency declarations
 
-## 📂 DAG-specific helpers
+## 📂 DAG-Specific Helpers
 
 Store Python callables and SQL queries in dedicated files within the DAG folder, not inline in `dag.py`:
 
@@ -50,12 +50,12 @@ Both files are auto-imported by `common.get_default_dag_params()` if they exist 
 
 ## 🔧 Operators
 
-- 🐳 **dbt runs:** `DockerOperator` with `common.get_common_dbt_docker_params()`.
-- 🔄 **Airbyte syncs:** `common.generate_common_airbyte_tasks()`.
+- 🐳 **dbt Runs:** `DockerOperator` with `common.get_common_dbt_docker_params()`.
+- 🔄 **Airbyte Syncs:** `common.generate_common_airbyte_tasks()`.
 - ↪️ **Child DAGs:** `TriggerDagRunOperator` with `common.get_common_trigger_dagrun_params()`.
 - 📊 **Dependencies:** declared together under a `# DAG graph` comment at the bottom of the DAG block.
 
-## 📚 Read on demand
+## 📚 Read on Demand
 
 - [`_on_demand/style_guides/airflow/_dag_design_team_conventions.md`](../../on_demand/style_guides/airflow/_dag_design_team_conventions.md), in your Claude config directory, when creating a DAG folder or naming a DAG.
 - [`_on_demand/style_guides/airflow/_dag_configuration_team_conventions.md`](../../on_demand/style_guides/airflow/_dag_configuration_team_conventions.md), when editing a DAG's `config.yaml`, schedule, tags or default args.

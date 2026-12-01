@@ -1,4 +1,4 @@
-# 🧱 Standard page header
+# 🧱 Standard Page Header
 
 **Purpose:** the header every `confluence-create-page` pattern puts first on its page, as the opening nodes of the ADF (Atlassian Document Format) `content` array, in order.
 
@@ -6,7 +6,7 @@ Apply `_common_formatting.md` throughout the rest of the page body.
 
 ---
 
-## 1. Note panel — Claude Code
+## 1. Note Panel — Claude Code
 
 ```json
 {
@@ -22,7 +22,7 @@ Apply `_common_formatting.md` throughout the rest of the page body.
 
 ---
 
-## 2. Page Status — status badge
+## 2. Page Status — Status Badge
 
 Colour mapping — always one badge, matching the selected status:
 
@@ -54,7 +54,7 @@ Colour mapping — always one badge, matching the selected status:
 
 ---
 
-## 3. Header metadata (one paragraph each)
+## 3. Header Metadata (One Paragraph Each)
 
 ```json
 {"type": "paragraph", "content": [{"type": "text", "text": "Creator", "marks": [{"type": "strong"}]}, {"type": "text", "text": ": <name>"}]}
@@ -64,7 +64,7 @@ Colour mapping — always one badge, matching the selected status:
 
 ---
 
-## 4. Purpose — info panel
+## 4. Purpose — Info Panel
 
 Draft the purpose statement as a single, brief, high-level sentence if the user has not provided one.
 
@@ -82,7 +82,7 @@ Draft the purpose statement as a single, brief, high-level sentence if the user 
 
 ---
 
-## 5. Contents heading + TOC macro + rule
+## 5. Contents Heading + TOC Macro + Rule
 
 ```json
 {"type": "heading", "attrs": {"level": 1}, "content": [{"type": "text", "text": "📋 Contents"}]}
@@ -108,19 +108,19 @@ Draft the purpose statement as a single, brief, high-level sentence if the user 
 
 ---
 
-## ADF body conventions
+## ADF Body Conventions
 
 Use these patterns consistently throughout the body sections:
 
 - **Headings:** `{"type": "heading", "attrs": {"level": 1}, "content": [{"type": "text", "text": "🔍 1. Section Name"}]}`
-- **Bullet points:** `bulletList` > `listItem` > `paragraph`
-- **Ordered list:** `orderedList` > `listItem` > `paragraph`
+- **Bullet Points:** `bulletList` > `listItem` > `paragraph`
+- **Ordered List:** `orderedList` > `listItem` > `paragraph`
 - **Tables:** `table` > `tableRow` > `tableHeader` / `tableCell` > `paragraph`
-- **Rule dividers:** `{"type": "rule"}` — place after each section
-- **Bold text:** `"marks": [{"type": "strong"}]` on text nodes
-- **Inline code:** `"marks": [{"type": "code"}]` on text nodes
+- **Rule Dividers:** `{"type": "rule"}` — place after each section
+- **Bold Text:** `"marks": [{"type": "strong"}]` on text nodes
+- **Inline Code:** `"marks": [{"type": "code"}]` on text nodes
 
-### Default emoji mapping for section headings
+### Default Emoji Mapping for Section Headings
 
 | Section type | Emoji |
 |---|---|

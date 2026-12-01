@@ -1,4 +1,4 @@
-# 🎭 Ansible plays and variables
+# 🎭 Ansible Plays and Variables
 
 **Purpose:** the play settings and variable rules any Ansible repo follows. This team's playbook layout, tags and `group_vars` hierarchy are in [`ansible_team_conventions.md`](../../../../path_scoped/style_guides/infra/ansible_team_conventions.md).
 
@@ -14,10 +14,10 @@
 
 ## 📝 Variables
 
-- **Role defaults:** prefix every variable in `roles/<role>/defaults/main.yml` with the role name, such as `nginx_port`.
+- **Role Defaults:** prefix every variable in `roles/<role>/defaults/main.yml` with the role name, such as `nginx_port`.
 - **host_vars:** put host-specific variables in `host_vars/<inventory_hostname>.yml`, with the filename exactly matching the hostname in the inventory output. Use them only when a value genuinely differs per host, and prefer `group_vars` otherwise.
 - **Precedence:** `host_vars` always overrides `group_vars`, at any level.
 
-## 📞 Called by
+## 📞 Called By
 
 This rule is invoked by [`rules/path_scoped/style_guides/infra/ansible.md`](../../../../path_scoped/style_guides/infra/ansible.md), when writing a play, or adding role defaults or `host_vars`.

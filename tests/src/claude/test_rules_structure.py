@@ -15,7 +15,7 @@ RULE_FILES = sorted(path for path in RULES_DIR.rglob("*.md") if path.name != "RE
 MAX_LINES = 110
 # a child shorter than this saves too little context to be worth its own file and pointer
 MIN_CHILD_LINES = 40
-# a pointer is a Read on demand line, bulleted when there are several, that opens with its target in backticks,
+# a pointer is a Read on Demand line, bulleted when there are several, that opens with its target in backticks,
 # such as `_templates/README.md`, which a rule wraps in a link to the target's place in the repo;
 # on-demand targets install to _on_demand/, so a pointer names that folder
 POINTER = re.compile(r"^(?:- )?\[?`((?:_on_demand|_templates)/[^`]+|README\.md)`", re.MULTILINE)
@@ -23,11 +23,11 @@ LINKED_POINTER = re.compile(r"^(?:- )?\[`([^`]+)`\]\(([^)]+)\)")
 
 
 # an on-demand rule's last section lists the files that load it, for readers tracing it back
-CALLED_BY = "## 📞 Called by"
+CALLED_BY = "## 📞 Called By"
 
 
 def without_called_by(lines):
-    """Return the lines before a Called by section, which the line limits leave out since it's never followed."""
+    """Return the lines before a Called By section, which the line limits leave out since it's never followed."""
     return lines[: lines.index(CALLED_BY)] if CALLED_BY in lines else lines
 
 
@@ -175,7 +175,7 @@ def child_problems(path, rules_dir=RULES_DIR):
 
 
 def pointer_targets():
-    """Return every path named in a 'Read on demand' line anywhere in the config, with the file that names it."""
+    """Return every path named in a 'Read on Demand' line anywhere in the config, with the file that names it."""
     return [(match, source) for source in CONFIG_DIR.rglob("*.md") for match in POINTER.findall(source.read_text())]
 
 
@@ -219,7 +219,7 @@ def test_on_demand_rule_has_an_inbound_pointer(path):
     """Each on-demand entry-point rule is named in a pointer elsewhere in the config, or in a hook's block message."""
     names_it = [source for target, source in pointer_targets() if resolve(target) == path and source != path]
     names_it += [hook for hook in (CONFIG_DIR / "hooks").rglob("*.sh") if relative(path) in hook.read_text()]
-    assert names_it, f"{relative(path)}: point to it from another config file's '## 📚 Read on demand' section"
+    assert names_it, f"{relative(path)}: point to it from another config file's '## 📚 Read on Demand' section"
 
 
 # a mention names the installed path, _on_demand/<file>, and captures the file's path under rules/
@@ -239,7 +239,7 @@ def caller_files(config_dir=CONFIG_DIR):
 
 
 def expected_callers(path, config_dir=CONFIG_DIR):
-    """Return each file naming an on-demand rule outside a Called by section, with its pointer's trigger or None."""
+    """Return each file naming an on-demand rule outside a Called By section, with its pointer's trigger or None."""
     target = path.relative_to(config_dir / "rules").as_posix()
     callers = {}
     for source in caller_files(config_dir):
@@ -252,7 +252,7 @@ def expected_callers(path, config_dir=CONFIG_DIR):
 
 
 def called_by_problems(path, config_dir=CONFIG_DIR):
-    """Return problems with an on-demand rule's Called by section: missing, or out of step with its callers."""
+    """Return problems with an on-demand rule's Called By section: missing, or out of step with its callers."""
     lines = path.read_text().splitlines()
     if CALLED_BY not in lines:
         return [f"end it with a '{CALLED_BY}' section listing each file that names it"]
@@ -285,13 +285,13 @@ def called_by_problems(path, config_dir=CONFIG_DIR):
 
 @pytest.mark.parametrize("path", [path for path in RULE_FILES if relative(path).startswith("on_demand/")], ids=relative)
 def test_on_demand_rule_lists_its_callers(path):
-    """Each on-demand rule ends with a Called by section listing every file that names it, with each trigger."""
+    """Each on-demand rule ends with a Called By section listing every file that names it, with each trigger."""
     problems = called_by_problems(path)
     assert not problems, f"{relative(path)}: " + "; ".join(problems)
 
 
 def test_a_missing_caller_or_stale_trigger_is_reported(tmp_path):
-    """A Called by section that leaves out a caller, rewords a trigger, or lists a rule caller last, is reported."""
+    """A Called By section that leaves out a caller, rewords a trigger, or lists a rule caller last, is reported."""
     (tmp_path / "rules" / "on_demand").mkdir(parents=True)
     (tmp_path / "hooks").mkdir()
     rule = tmp_path / "rules" / "on_demand" / "guide.md"
@@ -314,7 +314,7 @@ def test_a_missing_caller_or_stale_trigger_is_reported(tmp_path):
 
 
 def loose_pointers(text):
-    """Return each 'Read on demand' line that sits outside a ## Read on demand section."""
+    """Return each 'Read on Demand' line that sits outside a ## Read on Demand section."""
     heading, loose = "", []
     for line in text.splitlines():
         if line.startswith("## "):
@@ -328,13 +328,13 @@ def loose_pointers(text):
     "path", [*RULE_FILES, CONFIG_DIR / "CLAUDE.md"], ids=lambda path: path.relative_to(CONFIG_DIR).as_posix()
 )
 def test_pointers_sit_in_read_on_demand_section(path):
-    """Each 'Read on demand' pointer sits under a ## Read on demand section, so pointers aren't scattered."""
+    """Each 'Read on Demand' pointer sits under a ## Read on Demand section, so pointers aren't scattered."""
     loose = loose_pointers(path.read_text())
-    assert not loose, f"{path.name}: move these pointers under a '## 📚 Read on demand' section: {loose}"
+    assert not loose, f"{path.name}: move these pointers under a '## 📚 Read on Demand' section: {loose}"
 
 
 def test_every_pointer_target_exists():
-    """Every path named in a 'Read on demand' line in the config exists."""
+    """Every path named in a 'Read on Demand' line in the config exists."""
     missing = [
         f"{source.relative_to(CONFIG_DIR)} -> {target}"
         for target, source in pointer_targets()

@@ -10,6 +10,6 @@ A playbook for a lean, evidence-led Claude Code setup: design docs in `docs/targ
 | 🧪 Run the tests | `make test` |
 | ✅ Run every check | `pre-commit run --all-files` |
 
-- 🏁 **Done means:** `make test` and `pre-commit run --all-files` both pass.
+- 🏁 **Done Means:** `make test` and `pre-commit run --all-files` both pass.
 - 📜 **Conventions:** follow `.github/CONTRIBUTING.md` for branching, commits and PRs.
 - 🧪 **Tests:** maintain tests per `tests/README.md`.

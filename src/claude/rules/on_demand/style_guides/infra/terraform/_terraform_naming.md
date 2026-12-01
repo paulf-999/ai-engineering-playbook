@@ -1,4 +1,4 @@
-# 🏷️ Terraform naming
+# 🏷️ Terraform Naming
 
 **Purpose:** the naming standards any Terraform repo follows, for resources, modules, variables and outputs. This team's Snowflake object patterns are in [`terraform_team_conventions.md`](../../../../path_scoped/style_guides/infra/terraform_team_conventions.md), and declaration rules in [`_declarations.md`](_declarations.md).
 
@@ -12,11 +12,11 @@
 
 ---
 
-## 🧊 Snowflake object names
+## 🧊 Snowflake Object Names
 
 Snowflake object names follow the team's patterns in [`terraform_team_conventions.md`](../../../../path_scoped/style_guides/infra/terraform_team_conventions.md), enforced via `validation` blocks on the corresponding input variable.
 
-## 🔧 Terraform resource names
+## 🔧 Terraform Resource Names
 
 | Construct | Convention | Example |
 |-----------|------------|---------|
@@ -27,7 +27,7 @@ Use `this` when a module manages a single primary resource. Name each resource d
 
 ---
 
-## 📦 Module names
+## 📦 Module Names
 
 | Convention | Example |
 |------------|---------|
@@ -36,7 +36,7 @@ Use `this` when a module manages a single primary resource. Name each resource d
 
 ---
 
-## 📥 Variable names
+## 📥 Variable Names
 
 | Category | Convention | Example |
 |----------|------------|---------|
@@ -44,12 +44,12 @@ Use `this` when a module manages a single primary resource. Name each resource d
 
 ---
 
-## 📤 Output names
+## 📤 Output Names
 
 Use `snake_case`, named to describe the value they expose — not the resource they come from.
 
 Examples: `name`, `id`, `dq_framework_db`
 
-## 📞 Called by
+## 📞 Called By
 
 This rule is invoked by [`rules/path_scoped/style_guides/infra/terraform.md`](../../../../path_scoped/style_guides/infra/terraform.md), when naming a Snowflake object, resource, module, variable or output.

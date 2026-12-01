@@ -1,4 +1,4 @@
-# 🐳 Dockerfile build practices
+# 🐳 Dockerfile Build Practices
 
 **Purpose:** Keep images small, cached and secure with layer, security, `.dockerignore` and multi-stage practices.
 
@@ -11,7 +11,7 @@
 
 ---
 
-## ⚡ Layer optimisation
+## ⚡ Layer Optimisation
 
 - Chain related `RUN` commands with `&&` and `\` to reduce the number of layers.
 - Always clean up package manager caches in the same `RUN` step as the install — cleaning in a later step does not reduce image size.
@@ -84,7 +84,7 @@ Excluding irrelevant files reduces build context size, speeds up builds, and pre
 
 ---
 
-## 🧱 Multi-stage builds
+## 🧱 Multi-stage Builds
 
 Use multi-stage builds to produce lean production images — compile or install in a builder stage, then copy only the artefacts needed into a minimal final stage.
 
@@ -105,6 +105,6 @@ USER appuser
 ENTRYPOINT ["python", "-m", "myapp"]
 ```
 
-## 📞 Called by
+## 📞 Called By
 
 This rule is invoked by [`rules/path_scoped/style_guides/infra/docker.md`](../../../../path_scoped/style_guides/infra/docker.md), when optimising layers, hardening an image, writing `.dockerignore` or using a multi-stage build.

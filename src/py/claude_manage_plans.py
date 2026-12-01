@@ -16,7 +16,7 @@ from pathlib import Path
 
 STATUSES = ["Active", "Parked", "Done", "Dropped"]
 MAX_AGE_DAYS = 14
-STATUS_LINE = re.compile(r"^\*\*Plan status:\*\*(.*)$", re.MULTILINE)
+STATUS_LINE = re.compile(r"^\*\*Plan status:\*\*(.*)$", re.MULTILINE | re.IGNORECASE)
 # The emoji before the status word is optional
 STATUS_WORD = re.compile(rf"\s*(?:[^\w\s]+\s*)?({'|'.join(STATUSES)})\b")
 UPDATED = re.compile(r"\bupdated (\d{4}-\d{2}-\d{2})\b")

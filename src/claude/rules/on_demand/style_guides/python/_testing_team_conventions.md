@@ -1,8 +1,8 @@
-# 🧪 Python team conventions: testing
+# 🧪 Python Team Conventions: Testing
 
 **Purpose:** this team's test helpers and how it groups tests, which the testing guides refer to by role.
 
-## 🔧 Setup helpers
+## 🔧 Setup Helpers
 
 Create underscore-prefixed helper functions to set up test data:
 
@@ -41,9 +41,9 @@ def test_migrate_creates_source(tmp_path):
 
 Use these `_make_*()` helpers in place of custom pytest fixtures.
 
-## 📁 Grouping tests
+## 📁 Grouping Tests
 
-**Group related tests with comments:**
+**Group Related Tests with Comments:**
 
 ```python
 # --- load_config tests ---
@@ -79,6 +79,6 @@ def test_validate_config_raises_on_invalid_table_descriptor():
 
 **Why:** Comments make test intent scannable and group related tests visually.
 
-## 📞 Called by
+## 📞 Called By
 
 This rule is invoked by [`rules/path_scoped/style_guides/python_team_conventions.md`](../../../path_scoped/style_guides/python_team_conventions.md), before writing test setup helpers or grouping tests.

@@ -4,11 +4,11 @@ paths:
   - "**/models/**/*.yml"
   - "**/dbt_project.yml"
 ---
-# 🔵 dbt team conventions
+# 🔵 dbt Team Conventions
 
 **Purpose:** this team's own dbt choices: its layers, names, snapshot settings and YAML patterns. Another team can replace them with its own, while the standards stay in `dbt.md`.
 
-## 🏛️ Model layers
+## 🏛️ Model Layers
 
 The project uses a four-layer architecture. Each layer has a distinct responsibility and source of truth:
 
@@ -37,16 +37,16 @@ The project uses a four-layer architecture. Each layer has a distinct responsibi
 - 🔍 **Strategy:** `check`, with an explicit `check_cols` list.
 - 🗄️ **Schema:** `WAREHOUSE`.
 - 📥 **Source:** select from `ref()` on the matching `dim_` warehouse model, not from `source()`.
-- 📅 **Date spines:** use the `dbt_date` package.
+- 📅 **Date Spines:** use the `dbt_date` package.
 
 ## 📄 YAML
 
-- 📏 **Line length:** 120 characters, matching the project's SQLFluff config.
-- 🗃️ **Database routing:** a Jinja block picks the database from `target.name`, and a `&db_name` anchor reuses it across the source's tables.
-- 🔠 **Source names:** source and table names are `UPPER_CASE`, matching Snowflake object names.
-- 🔒 **Sensitive data:** flag PII with `meta: {sensitive: true}` on the column.
+- 📏 **Line Length:** 120 characters, matching the project's SQLFluff config.
+- 🗃️ **Database Routing:** a Jinja block picks the database from `target.name`, and a `&db_name` anchor reuses it across the source's tables.
+- 🔠 **Source Names:** source and table names are `UPPER_CASE`, matching Snowflake object names.
+- 🔒 **Sensitive Data:** flag PII with `meta: {sensitive: true}` on the column.
 
-## 📚 Read on demand
+## 📚 Read on Demand
 
 - [`_on_demand/style_guides/dbt/_macros_and_keys_team_conventions.md`](../../on_demand/style_guides/dbt/_macros_and_keys_team_conventions.md), in your Claude config directory, before writing logic a team macro or package may already cover, or using the team's key column or audit fields.
 - [`_on_demand/style_guides/dbt/_layout_team_conventions.md`](../../on_demand/style_guides/dbt/_layout_team_conventions.md), when adding a folder or placing a model or YAML file.

@@ -1,4 +1,4 @@
-# 🔗 Atlassian skills
+# 🔗 Atlassian Skills
 
 **Purpose:** indexes the skills for this team's Jira and Confluence work, which install flat under `skills/` in your Claude config directory, and which need the Atlassian MCP server.
 

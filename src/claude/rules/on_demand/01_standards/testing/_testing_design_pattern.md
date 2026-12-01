@@ -12,13 +12,13 @@ When writing a test for a new feature, follow this pattern:
 
 **What:** One sentence describing what this test validates.
 
-✅ **Good example:**
+✅ **Good Example:**
 
 ```text
 "Validates that new hooks inject context without blocking execution."
 ```
 
-❌ **Bad example:**
+❌ **Bad Example:**
 
 ```text
 "Tests the hook."
@@ -32,13 +32,13 @@ When writing a test for a new feature, follow this pattern:
 
 **What:** Validate that the feature does what you intended, not just that "the code runs."
 
-✅ **Good example:**
+✅ **Good Example:**
 
 ```text
 "Verify the `git show` permission reduces prompts on common git operations."
 ```
 
-❌ **Bad example:**
+❌ **Bad Example:**
 
 ```text
 "Ensure `git show` is in the allowlist."
@@ -52,13 +52,13 @@ When writing a test for a new feature, follow this pattern:
 
 **What:** When a test fails, the message should explain what went wrong and how to fix it.
 
-✅ **Good example:**
+✅ **Good Example:**
 
 ```python
 assert cost < 500, f"Settings context cost too high: {cost} tokens (target: <500)"
 ```
 
-❌ **Bad example:**
+❌ **Bad Example:**
 
 ```python
 assert cost < 500
@@ -72,13 +72,13 @@ assert cost < 500
 
 **What:** Don't test everything. Test the invariants that matter.
 
-✅ **Good example:**
+✅ **Good Example:**
 
 ```text
 Spot-check 3 to 5 representative inputs for the expected behaviour.
 ```
 
-❌ **Bad example:**
+❌ **Bad Example:**
 
 ```text
 Test every conceivable code path (over-engineered).
@@ -86,6 +86,6 @@ Test every conceivable code path (over-engineered).
 
 **Why:** Over-testing creates brittle tests that break on unrelated changes. Spot-checking catches real issues with less maintenance.
 
-## 📞 Called by
+## 📞 Called By
 
 This rule is invoked by [`rules/on_demand/01_standards/testing.md`](../testing.md), before writing a new test.

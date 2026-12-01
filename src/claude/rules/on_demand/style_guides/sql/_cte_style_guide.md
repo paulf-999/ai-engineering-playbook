@@ -2,13 +2,13 @@
 
 **Purpose:** Establish CTE patterns and grouping conventions for dbt models and SQL queries to improve readability and maintainability.
 
-## 🚫 Use CTEs rather than subqueries
+## 🚫 Use CTEs Rather than Subqueries
 
 - **Preferred:** CTE statements (Common Table Expressions)
 - **Avoid:** subqueries in SELECT or FROM clauses
 - **Why:** CTEs are more readable and maintainable — see [dbt docs: CTE vs Subquery](https://docs.getdbt.com/terms/cte#cte-vs-subquery) for details
 
-## 🗂️ CTE grouping structure
+## 🗂️ CTE Grouping Structure
 
 Use four logical grouping layers for all CTEs:
 
@@ -17,7 +17,7 @@ Use four logical grouping layers for all CTEs:
 3. **Final CTE:** join together all logical CTEs
 4. **Simple SELECT:** final SELECT statement from the final CTE
 
-## 🔖 CTE naming
+## 🔖 CTE Naming
 
 Name each CTE for its step in lowercase `snake_case`, such as `remove_duplicates`, in dbt models too, and always name the last one `final`.
 
@@ -109,6 +109,6 @@ SELECT
 FROM final
 ```
 
-## 📞 Called by
+## 📞 Called By
 
 This rule is invoked by [`rules/path_scoped/style_guides/sql.md`](../../../path_scoped/style_guides/sql.md), when structuring a query or model into CTEs.

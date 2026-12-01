@@ -1,8 +1,8 @@
-# 📊 Ansible team conventions: variables
+# 📊 Ansible Team Conventions: Variables
 
 **Purpose:** this team's `group_vars` hierarchy, its precedence, its symlinks and how `group_vars` variables are named.
 
-## 🗂️ group_vars hierarchy
+## 🗂️ group_vars Hierarchy
 
 Variables are organised into a 6-level hierarchy under `group_vars/` at the repo root. More specific levels override less specific ones, provided the inventory nests each level's group inside the one above, since Ansible ranks child groups over their parents.
 
@@ -26,7 +26,7 @@ Use the lowest level that satisfies the requirement — do not define variables 
 
 ---
 
-## 🔗 Symlinks in playbook directories
+## 🔗 Symlinks in Playbook Directories
 
 Each playbook directory symlinks to the root `group_vars/` so Ansible resolves the hierarchy correctly:
 
@@ -43,9 +43,9 @@ Without these symlinks, group_vars and roles will not be resolved when the playb
 
 ---
 
-## 📝 Variable naming
+## 📝 Variable Naming
 
-### In group_vars files
+### In group_vars Files
 
 Use the double-underscore pattern to namespace by application and role:
 
@@ -59,10 +59,10 @@ The double underscore (`__`) separates the application/department namespace from
 
 ---
 
-## 📌 Precedence reminder
+## 📌 Precedence Reminder
 
 When the same variable is defined at multiple levels, the most specific level wins, given that nesting. L6 > L5 > L4 > L3 > L2 > L1 > `all.yml`.
 
-## 📞 Called by
+## 📞 Called By
 
 This rule is invoked by [`rules/path_scoped/style_guides/infra/ansible_team_conventions.md`](../../../../path_scoped/style_guides/infra/ansible_team_conventions.md), when adding variables to `group_vars`.

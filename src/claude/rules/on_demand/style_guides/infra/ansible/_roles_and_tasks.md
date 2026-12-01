@@ -2,7 +2,7 @@
 
 **Purpose:** Set how roles are laid out and how their tasks, variables and versions are written.
 
-## 🗂️ Role layout
+## 🗂️ Role Layout
 
 Roles live under a capability folder, `roles/<capability>/<role_name>/`, using the team's capability list in [`ansible_team_conventions.md`](../../../../path_scoped/style_guides/infra/ansible_team_conventions.md).
 
@@ -37,9 +37,9 @@ ansible-galaxy role init --offline <role_name>
 
 ---
 
-## ✅ Task standards
+## ✅ Task Standards
 
-### 🧩 Task basics
+### 🧩 Task Basics
 
 - Every task must have a descriptive `name`, cased as the team's conventions set.
 - Use FQCN for all modules (`ansible.builtin.*`, `community.*`, etc.).
@@ -47,7 +47,7 @@ ansible-galaxy role init --offline <role_name>
 - Prefer `ansible.builtin.command` over `ansible.builtin.shell` unless the task genuinely requires shell features (pipes, redirects, glob expansion).
   - Set `changed_when` explicitly on every `ansible.builtin.command` or `ansible.builtin.shell` task — derive the condition from stdout/stderr content where possible.
 
-### 🧱 Roles and failures
+### 🧱 Roles and Failures
 
 - Assert required variables are defined and non-empty at the start of a role — fail fast with a clear message.
 - Roles must be self-contained and reusable — no hardcoded environment-specific values inside a role.
@@ -55,14 +55,14 @@ ansible-galaxy role init --offline <role_name>
 
 ---
 
-## 🔤 Variable naming
+## 🔤 Variable Naming
 
 - Within a role: prefix every variable with the role name — `[role_name]_[variable]` (e.g. `webserver_port`, `nginx_ssl_cert_path`).
 - `defaults/main.yml` must define and comment every variable the role accepts. No undocumented variables.
 
 ---
 
-## 🐳 Docker compose tasks
+## 🐳 Docker Compose Tasks
 
 When using `community.docker.docker_compose_v2`:
 
@@ -71,11 +71,11 @@ When using `community.docker.docker_compose_v2`:
 
 ---
 
-## 📌 Role versioning
+## 📌 Role Versioning
 
 - `main` is the current stable version of every role.
 - Callers must migrate before a breaking role change is merged, using the team's branch naming for the transition.
 
-## 📞 Called by
+## 📞 Called By
 
 This rule is invoked by [`rules/path_scoped/style_guides/infra/ansible.md`](../../../../path_scoped/style_guides/infra/ansible.md), when creating a role or writing its tasks.

@@ -4,8 +4,8 @@
 
 ## 🔧 Setup
 
-- 🧭 **One logger per module:** create it at module level with `logger = logging.getLogger(__name__)`, never inside a function.
-- 💬 **Lazy formatting:** pass values as arguments, such as `logger.info("Loaded %s rows", count)`, so a disabled level costs nothing.
+- 🧭 **One Logger per Module:** create it at module level with `logger = logging.getLogger(__name__)`, never inside a function.
+- 💬 **Lazy Formatting:** pass values as arguments, such as `logger.info("Loaded %s rows", count)`, so a disabled level costs nothing.
 
 ## 📊 Levels
 
@@ -16,7 +16,7 @@
 | **WARNING** | Something unexpected that the code recovers from | `logger.warning("Config %s not found, using defaults", path)` |
 | **ERROR** | A failure the program can't recover from, in the top-level handler | `logger.exception("Migration failed")` |
 
-## 🔁 Log each error once
+## 🔁 Log Each Error Once
 
 Log an error where the most context is known, and let it travel up from there:
 
@@ -34,15 +34,15 @@ except yaml.YAMLError as e:
     raise ConfigError(f"Invalid YAML in {path}") from e
 ```
 
-- 🎯 **Specific exceptions:** catch the narrowest type, never a bare `except:` or a broad `except Exception` outside the top-level handler.
-- 🔇 **No silent failures:** never catch an error and carry on without logging it or re-raising it.
+- 🎯 **Specific Exceptions:** catch the narrowest type, never a bare `except:` or a broad `except Exception` outside the top-level handler.
+- 🔇 **No Silent Failures:** never catch an error and carry on without logging it or re-raising it.
 
-## 🚫 What never to log
+## 🚫 What Never to Log
 
 - 🔑 **Secrets:** API keys, passwords, tokens or connection strings, so log the host or "using configured credentials" instead.
-- 🪪 **Personal data:** names, emails or phone numbers, so log the record's ID instead.
-- 🔊 **Per-item noise:** a line for every item in a large loop, so log every N items or a summary at the end.
+- 🪪 **Personal Data:** names, emails or phone numbers, so log the record's ID instead.
+- 🔊 **Per-Item Noise:** a line for every item in a large loop, so log every N items or a summary at the end.
 
-## 📞 Called by
+## 📞 Called By
 
 This rule is invoked by [`rules/path_scoped/style_guides/python.md`](../../../path_scoped/style_guides/python.md), before adding logging or error handling.

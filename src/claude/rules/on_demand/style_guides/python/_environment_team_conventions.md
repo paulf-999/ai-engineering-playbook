@@ -1,4 +1,4 @@
-# 🐍 Python team conventions: environment and tooling
+# 🐍 Python Team Conventions: Environment and Tooling
 
 **Purpose:** this team's Python version, linters, test layout, virtual environment and dependency pinning.
 
@@ -12,26 +12,26 @@
 
 ---
 
-## 🐍 Python version
+## 🐍 Python Version
 
 The team targets **Python 3.10**. When writing code intended to run on others' machines, always assume Python 3.10.
 
-## 🔧 Linting & formatting
+## 🔧 Linting & Formatting
 
 `ruff` is the primary linter and formatter. `flake8` is also used; both enforce 120-char line length.
 
 ## 🧪 Testing
 
-**Test file location:** `tests/` directory, co-located with the code being tested. Example: `tests/airbyte_manager/test_config_loader.py` for `src/py/airbyte_manager/helpers/config/config_loader.py`.
+**Test File Location:** `tests/` directory, co-located with the code being tested. Example: `tests/airbyte_manager/test_config_loader.py` for `src/py/airbyte_manager/helpers/config/config_loader.py`.
 
-**Running tests:**
+**Running Tests:**
 
 ```bash
 pytest                                              # run all tests
 pytest --cov=src --cov-report=term-missing         # run with coverage report
 ```
 
-## 📦 Virtual environment
+## 📦 Virtual Environment
 
 Use `virtualenv` to isolate project dependencies:
 
@@ -55,6 +55,6 @@ boto3==1.34.0
 requests==2.31.0
 ```
 
-## 📞 Called by
+## 📞 Called By
 
 This rule is invoked by [`rules/path_scoped/style_guides/python_team_conventions.md`](../../../path_scoped/style_guides/python_team_conventions.md), when setting up a virtual environment or dependencies.

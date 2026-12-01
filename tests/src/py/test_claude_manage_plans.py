@@ -35,7 +35,7 @@ def make_plan(home, folder, name, status_line):
 
 def status_line(status, updated=TODAY):
     """Return a plan's status line."""
-    return f"**Plan status:** {status} · updated {updated}"
+    return f"**Plan Status:** {status} · updated {updated}"
 
 
 def make_scratch(config, name, age_days, folder="plans"):

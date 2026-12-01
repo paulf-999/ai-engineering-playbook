@@ -1,6 +1,6 @@
 # 🧰 01_standards
 
-**Purpose:** good practice for anyone using the tool, read only when a rule's "Read on demand" pointer or a hook sends Claude there. Style guide detail sits in [`style_guides/`](../style_guides/).
+**Purpose:** good practice for anyone using the tool, read only when a rule's "Read on Demand" pointer or a hook sends Claude there. Style guide detail sits in [`style_guides/`](../style_guides/).
 
 | Folder or file | What it covers |
 |---|---|

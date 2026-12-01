@@ -1,14 +1,14 @@
-# 🛡️ Protected files
+# 🛡️ Protected Files
 
 > [!NOTE]
-> **For repo maintainers only:** you don't need this page to install or use the Claude Code instructions.
+> **For Repo Maintainers Only:** you don't need this page to install or use the Claude Code instructions.
 
 **Purpose:** the files, checks and processes this repo keeps on purpose, so reviews and trims leave them alone even when a reviewer proposes cutting them.
 
-- 🚫 **Declined, not acted on:** when a review proposes cutting an item here, record the finding as declined and link this page.
-- 🔀 **Changing the list:** add or remove an item by PR, like any other change.
+- 🚫 **Declined, Not Acted On:** when a review proposes cutting an item here, record the finding as declined and link this page.
+- 🔀 **Changing the List:** add or remove an item by PR, like any other change.
 
-## 🔒 Never trimmed
+## 🔒 Never Trimmed
 
 Their content stays as it is, so bloat and always-on trims come from other files.
 
@@ -21,7 +21,7 @@ Their content stays as it is, so bloat and always-on trims come from other files
 | [`_budget_and_guards.md`](../docs/target_architecture/architecture/_budget_and_guards.md) | It describes the always-on budget and the guards that enforce it |
 | Each skill's `skill.contract.yaml` and [its template](../src/claude/_templates/skills/skill.contract.yaml.template), with every field | It sets the skill's scope, written before its `SKILL.md`, and its fields are kept for future use |
 
-## 🧰 Never removed
+## 🧰 Never Removed
 
 These can be slimmed, but not removed or made opt-in.
 
@@ -46,6 +46,6 @@ These can be slimmed, but not removed or made opt-in.
 | The model grader in [`claude_run_behaviour_evals.py`](../src/py/claude_run_behaviour_evals.py) | Most behaviour assertions judge meaning, and `must_match` already covers literal patterns |
 | `_claude_kaizen/nudges.log`, written by [`hook_reminder_kaizen_due.sh`](../src/claude/hooks/claude_kaizen/hook_reminder_kaizen_due.sh) | It's the kaizen trial's evidence until the trial ends on 2026-12-03 |
 
-## ℹ️ Unused isn't a reason to cut
+## ℹ️ Unused Isn't a Reason to Cut
 
 A `src/claude/` component that transcripts show going unused stays, since the repo holds the intended setup, not one project's usage.

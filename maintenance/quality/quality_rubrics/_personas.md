@@ -1,7 +1,7 @@
 # 👥 Personas
 
 > [!NOTE]
-> **For repo maintainers only:** you don't need this page to install or use the Claude Code instructions.
+> **For Repo Maintainers Only:** you don't need this page to install or use the Claude Code instructions.
 
 **Purpose:** how to get blind reviews of the repo from three likely users, and rank the feedback they share, as part of the [quality rubrics](../quality_rubrics.md).
 
@@ -17,7 +17,7 @@ Each reader gets their role and goal, then the same task, and the manager gets o
 | 📊 **Data analyst** | You are a data analyst who writes SQL, builds Looker and Omni dashboards and works with the business. You can write basic dbt models and follow your team's steps to put one into production, but you aren't technical beyond that and are new to Claude Code. You want help turning business requests into SQL and dbt models. |
 | 🧭 **Engineering manager** | You are a manager of a data engineering and analytics team, who knows Claude Code, data engineering and business needs at a high level but doesn't work in the detail. You're deciding whether to roll it out to your team. |
 
-## 🕵️ Reader brief
+## 🕵️ Reader Brief
 
 Each reader is a separate `claude -p --safe-mode` process run from a fresh clone, so no CLAUDE.md, rules, hooks or memory load. An in-session subagent would inherit them. The brief describes nothing about the repo, since a primed brief goes easier on the work:
 
@@ -34,7 +34,7 @@ The task asks where each reader would stop rather than for a full review, since 
 
 The manager's brief ends with "Also answer: would you adopt it for your team, and what would convince you?"
 
-## ▶️ How to run
+## ▶️ How to Run
 
 Run this from the repo root at a terminal, and it saves each review verbatim to `OUT`:
 
@@ -61,13 +61,13 @@ review engineering_manager "${EM} ${TASK} Also answer: would you adopt it for yo
 wait; rm -rf "${WORK}"; echo "Reviews are in ${OUT}"
 ```
 
-- 🤖 **A script, not agents:** an in-session agent loads CLAUDE.md, rules and the session's context, which breaks blindness, and one in `src/claude/agents/` would install for every user.
-- 🔒 **Read-only tools:** `-p` can't answer permission prompts, and a reader never needs to write.
-- 🚦 **Default mode:** `--permission-mode default` stops a configured plan mode from writing plan files.
-- ⚡ **Quick rounds:** readers run in parallel on Sonnet, so a round takes minutes, not a quarter of an hour. Fix what a round finds in one pass, and stop after 2 rounds to ship the fixes rather than polish towards a perfect verdict.
-- 🧪 **Blindness probe:** to check nothing leaks, ask one session to quote any CLAUDE.md, rules or memory it was given, and expect none.
+- 🤖 **A Script, Not Agents:** an in-session agent loads CLAUDE.md, rules and the session's context, which breaks blindness, and one in `src/claude/agents/` would install for every user.
+- 🔒 **Read-Only Tools:** `-p` can't answer permission prompts, and a reader never needs to write.
+- 🚦 **Default Mode:** `--permission-mode default` stops a configured plan mode from writing plan files.
+- ⚡ **Quick Rounds:** readers run in parallel on Sonnet, so a round takes minutes, not a quarter of an hour. Fix what a round finds in one pass, and stop after 2 rounds to ship the fixes rather than polish towards a perfect verdict.
+- 🧪 **Blindness Probe:** to check nothing leaks, ask one session to quote any CLAUDE.md, rules or memory it was given, and expect none.
 
-## 🎯 Shared feedback
+## 🎯 Shared Feedback
 
 Record the shared feedback in the [persona review](../quality_audit/_persona_review.md), replacing the last run, with a table of each point two or more readers raised:
 

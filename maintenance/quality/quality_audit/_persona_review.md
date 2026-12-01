@@ -1,22 +1,22 @@
-# 👥 Persona review
+# 👥 Persona Review
 
 > [!NOTE]
-> **For repo maintainers only:** you don't need this page to install or use the Claude Code instructions.
+> **For Repo Maintainers Only:** you don't need this page to install or use the Claude Code instructions.
 
 **Purpose:** the latest blind review by three likely users, scored against the [persona rubric](../quality_rubrics/_personas.md).
 
 The latest blind persona review, run on 2026-11-18 on Sonnet against commit `3d3c973` by a data engineer (DE), data analyst (DA) and engineering manager (EM). It's the sixth round, after the rule folder folds in [#367](https://github.com/paulf-999/ai-engineering-playbook/pull/367) and [#368](https://github.com/paulf-999/ai-engineering-playbook/pull/368). Each run replaces this page, with earlier runs in git history.
 
-## 🏗️ Over-engineering verdict
+## 🏗️ Over-Engineering Verdict
 
 No reader calls the installed config over-engineered, but all three find the repo heavy around it:
 
-- 📦 **What you get:** DE says the machinery is "invisible to me", and EM says the complexity is "mostly hidden" from someone who only installs it (all three).
-- ⚖️ **What surrounds it:** more than 100 files, three loading tiers, a budget check, audits and design docs (all three). DA says about 15 files are useful to an analyst. Kept by choice: the audits and rubrics.
-- 🧑‍🔧 **Who carries it:** EM sees a system someone has to maintain, and wants a named owner for rule changes.
+- 📦 **What You Get:** DE says the machinery is "invisible to me", and EM says the complexity is "mostly hidden" from someone who only installs it (all three).
+- ⚖️ **What Surrounds It:** more than 100 files, three loading tiers, a budget check, audits and design docs (all three). DA says about 15 files are useful to an analyst. Kept by choice: the audits and rubrics.
+- 🧑‍🔧 **Who Carries It:** EM sees a system someone has to maintain, and wants a named owner for rule changes.
 - 🧪 **Evidence:** all three trust the [measured dbt runs](../../../docs/examples/dbt/dbt_rules_measured.md), at 97% of checks with the rules against 71% without. DE and EM note that Airflow and the infra guides are unmeasured.
 
-## 🎯 Shared points
+## 🎯 Shared Points
 
 | # | Theme | Raised by | Impact | Status |
 |---|---|---|---|---|

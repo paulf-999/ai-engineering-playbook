@@ -1,4 +1,4 @@
-# 📚 guides
+# 📚 Guides
 
 **Purpose:** what each guide covers, so you can open the right one first.
 

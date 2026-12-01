@@ -1,8 +1,8 @@
-# 🧠 Claude config
+# 🧠 Claude Config
 
 **Purpose:** the source of a global Claude Code config, which `make install` copies into your Claude config directory, so edit it here rather than in the installed copy.
 
-## 📦 What's here
+## 📦 What's Here
 
 | Path | What it holds |
 |---|---|
@@ -13,15 +13,15 @@
 | 🤖 [`agents/`](agents/) | Subagents Claude delegates to for a separate context, such as a blind code review |
 | 📋 [`_templates/`](_templates/README.md) | Starting points for new rules, skills, agents and scripts |
 
-## ⏱️ When rules load
+## ⏱️ When Rules Load
 
 Every rule costs context, so its top folder, `always_on/`, `path_scoped/` or `on_demand/`, decides how often it loads, per the [rules README](rules/README.md). A kind folder inside it, `01_standards/` or `02_preferences/`, says what [kind of rule](#-three-kinds-of-rule) it is. A team convention sits beside the standard it extends as `<name>_team_conventions.md`, and style guides sit in `style_guides/`.
 
 <details>
 <summary>Where on-demand and child files go</summary>
 
-- 📍 **Install location:** `on_demand/` installs as `_on_demand/`, outside `rules/`, since Claude Code loads files in `rules/` by itself.
-- 🧩 **Child files:** a name starting with `_` marks detail split from a parent rule, read only when the parent points to it.
+- 📍 **Install Location:** `on_demand/` installs as `_on_demand/`, outside `rules/`, since Claude Code loads files in `rules/` by itself.
+- 🧩 **Child Files:** a name starting with `_` marks detail split from a parent rule, read only when the parent points to it.
 
 </details>
 
@@ -29,7 +29,7 @@ Every rule costs context, so its top folder, `always_on/`, `path_scoped/` or `on
 
 The few words this config uses that you might not know are in the getting-started guide's [words you'll meet](../../docs/guides/getting_started.md#-words-youll-meet).
 
-## 🧭 Three kinds of rule
+## 🧭 Three Kinds of Rule
 
 Each rule is a standard, a team convention or a preference, which decides whether it installs.
 
@@ -56,20 +56,20 @@ Each rule is a standard, a team convention or a preference, which decides whethe
 
 </details>
 
-## 🏗️ Installing into one repo
+## 🏗️ Installing into One Repo
 
 To share the config with a team, run `make install PROJECT=../my_dbt_repo` to install it into that repo's `.claude/` folder, then commit the folder.
 
 - 📥 **Options:** the [getting-started guide](../../docs/guides/getting_started.md#️-3-run-it) covers the hooks a one-repo install leaves out, and where replaced files are backed up.
 
-## 🛠️ Changing it
+## 🛠️ Changing It
 
 Change the config by PR here, then reinstall.
 
 <details>
 <summary>Conventions, shape, need and checks</summary>
 
-- 🤝 **Team conventions:** change a `_team_conventions` file by PR here, then reinstall, since `make install` overwrites the installed copy.
+- 🤝 **Team Conventions:** change a `_team_conventions` file by PR here, then reinstall, since `make install` overwrites the installed copy.
 - 📐 **Shape:** the [authoring guide](../../docs/guides/authoring_guide.md) covers writing a rule, skill or agent.
 - ⚖️ **Need:** the [evaluation criteria](../../docs/target_architecture/design_principles/02_evaluation_criteria.md) decide if a component earns its context cost.
 - ✅ **Checks:** `make test` checks rule structure, and pre-commit keeps always-on context within budget.

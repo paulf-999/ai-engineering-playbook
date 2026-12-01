@@ -2,13 +2,13 @@
 paths:
   - "**/*.sql"
 ---
-# 🗄️ SQL team conventions
+# 🗄️ SQL Team Conventions
 
 **Purpose:** this team's own SQL style choices. Another team can replace them with its own, while the standards stay in `sql.md`.
 
 - 🔠 **Case:** UPPERCASE keywords, functions and literals, such as `SELECT`, `COALESCE` and `NULL`.
-- 🏷️ **Singular names:** `employee` over `employees`.
-- 📋 **Leading commas:** with one column per line, each comma starts its line:
+- 🏷️ **Singular Names:** `employee` over `employees`.
+- 📋 **Leading Commas:** with one column per line, each comma starts its line:
 
 ```sql
 SELECT
@@ -17,6 +17,6 @@ SELECT
 FROM orders
 ```
 
-## 📚 Read on demand
+## 📚 Read on Demand
 
 [`_on_demand/style_guides/sql/snowflake.md`](../../on_demand/style_guides/sql/snowflake.md), in your Claude config directory, when sizing a warehouse, setting `AUTO_SUSPEND`, or when a SQLFluff rule fails.

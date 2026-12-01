@@ -818,7 +818,7 @@ def seed_plans(tmp_path):
     home, config = tmp_path / "home", tmp_path / "config"
     plan = config / "_plans" / "active" / "x"
     plan.mkdir(parents=True)
-    (plan / "plan.md").write_text("# Plan\n\n**Plan status:** ✅ Done · updated 2026-01-01\n", encoding="utf-8")
+    (plan / "plan.md").write_text("# Plan\n\n**Plan Status:** ✅ Done · updated 2026-01-01\n", encoding="utf-8")
     scratch = config / "plans" / "x.md"
     scratch.parent.mkdir(parents=True)
     scratch.write_text("scratch\n")

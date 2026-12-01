@@ -1,19 +1,19 @@
-# 🧩 TOGAF: Core concepts
+# 🧩 TOGAF: Core Concepts
 
 **Purpose:** the terms the TOGAF Standard builds on, from what an enterprise is to how an architecture is described to the people who care about it.
 
 This page is part of the [summary of the TOGAF Standard](../togaf_standards.md).
 
-## 🏢 Enterprise and architecture
+## 🏢 Enterprise and Architecture
 
 The standard starts from these definitions:
 
 - 🏢 **Enterprise:** any group of organisations that share a set of goals, from a single department to a whole company and its partners.
 - 🏗️ **Architecture:** how a system's parts are structured and relate, plus the principles that guide its design and change over time.
-- 🎯 **Enterprise architecture:** that view applied across the whole enterprise, so change in one area supports the shared goals.
-- 💡 **Why it matters:** it lets an organisation make change faster and cheaper, with less duplication and lower risk.
+- 🎯 **Enterprise Architecture:** that view applied across the whole enterprise, so change in one area supports the shared goals.
+- 💡 **Why It Matters:** it lets an organisation make change faster and cheaper, with less duplication and lower risk.
 
-## 🗂️ The four architecture domains
+## 🗂️ The Four Architecture Domains
 
 | Domain | What it describes |
 |---|---|
@@ -24,14 +24,14 @@ The standard starts from these definitions:
 
 - 🔗 **Grouping:** the Data and Application domains together form the Information Systems Architectures.
 
-## 🧱 Building blocks
+## 🧱 Building Blocks
 
 A building block is a reusable package of capability that meets a business need, and it comes in two kinds:
 
 - 📐 **Architecture Building Block (ABB):** says what capability is needed, without naming a product.
 - 🔧 **Solution Building Block (SBB):** the real product or component that delivers an ABB.
 
-## 👥 Stakeholders, concerns, viewpoints and views
+## 👥 Stakeholders, Concerns, Viewpoints and Views
 
 These four terms describe how an architecture is shown to the people it affects:
 
@@ -41,7 +41,7 @@ These four terms describe how an architecture is shown to the people it affects:
 - 🖼️ **View:** what a stakeholder actually sees, built from a viewpoint to answer their concerns.
   - **Example:** a security viewpoint defines what a security view of the payments system must show.
 
-## 📏 Architecture principles
+## 📏 Architecture Principles
 
-- 📜 **What they are:** lasting rules that guide architecture decisions, agreed early and reused across efforts.
+- 📜 **What They Are:** lasting rules that guide architecture decisions, agreed early and reused across efforts.
 - 🧾 **Format:** each has a name, a statement, a rationale and its implications.

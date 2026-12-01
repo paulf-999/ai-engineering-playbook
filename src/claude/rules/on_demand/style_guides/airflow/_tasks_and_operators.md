@@ -17,16 +17,16 @@ Keep `dag.py` to the DAG definition and task wiring, with configuration read fro
 
 ---
 
-## 🧩 Task design principles
+## 🧩 Task Design Principles
 
-- **One operation per task:** do not bundle unrelated steps into a single task
-- **Independently re-runnable:** tasks must be safe to rerun without side effects from previous runs
+- **One Operation per Task:** do not bundle unrelated steps into a single task
+- **Independently Re-runnable:** tasks must be safe to rerun without side effects from previous runs
 - **Simplicity:** keep task functions small and single-purpose — extract complex logic into the team's shared modules
 - **Descriptive IDs:** task IDs must be unique and describe the action performed, with the team's prefixes
 
 ---
 
-## 🔧 Operator selection
+## 🔧 Operator Selection
 
 Prefer purpose-built operators over generic ones. Common patterns:
 
@@ -41,17 +41,17 @@ Prefer purpose-built operators over generic ones. Common patterns:
 
 ---
 
-## 📂 DAG-specific helpers
+## 📂 DAG-Specific Helpers
 
 Keep Python callables and SQL queries out of `dag.py`, in the DAG's own helper files, as the team's conventions name them.
 
 ---
 
-## 🔗 Task dependencies
+## 🔗 Task Dependencies
 
 - **Use `>>`:** always use the `>>` operator to define dependencies
-- **Never use:** `set_upstream()` or `set_downstream()`
-- **Group at bottom:** define all dependencies together at the bottom of the DAG block, kept separate from task definitions
+- **Never Use:** `set_upstream()` or `set_downstream()`
+- **Group at Bottom:** define all dependencies together at the bottom of the DAG block, kept separate from task definitions
 
 ---
 
@@ -63,10 +63,10 @@ Use `TaskGroup` to visually group related tasks in the Airflow UI, and reuse the
 
 ## 📤 XComs
 
-- **Use sparingly:** XComs are not designed for large data transfers — pass only small values (IDs, counts, status flags)
-- **Avoid large data:** do not pass DataFrames or large result sets between tasks
-- **Use storage:** write intermediate data to storage (S3, Snowflake stage) and pass only the reference
+- **Use Sparingly:** XComs are not designed for large data transfers — pass only small values (IDs, counts, status flags)
+- **Avoid Large Data:** do not pass DataFrames or large result sets between tasks
+- **Use Storage:** write intermediate data to storage (S3, Snowflake stage) and pass only the reference
 
-## 📞 Called by
+## 📞 Called By
 
 This rule is invoked by [`rules/path_scoped/style_guides/airflow.md`](../../../path_scoped/style_guides/airflow.md), when writing `dag.py`, choosing an operator or wiring tasks.

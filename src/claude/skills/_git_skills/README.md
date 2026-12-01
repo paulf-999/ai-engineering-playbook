@@ -1,4 +1,4 @@
-# 🌿 Git skills
+# 🌿 Git Skills
 
 **Purpose:** indexes the skills for this team's git workflow, which install flat under `skills/` in your Claude config directory.
 

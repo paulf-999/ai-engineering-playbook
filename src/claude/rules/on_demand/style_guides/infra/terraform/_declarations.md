@@ -10,7 +10,7 @@
 
 ---
 
-## 📋 Variable declaration requirements
+## 📋 Variable Declaration Requirements
 
 Every variable must declare `description` and `type`, and declares `default` only when a safe one exists:
 
@@ -24,7 +24,7 @@ Mark variables that contain credentials or sensitive values with `sensitive = tr
 
 ---
 
-## ✅ Validation blocks
+## ✅ Validation Blocks
 
 Use `validation` blocks to enforce naming conventions and format constraints at the variable level, so a bad value fails at plan time with a clear message rather than as a Snowflake error at apply time.
 
@@ -57,7 +57,7 @@ variable "name" {
 
 ---
 
-## 📤 Output declarations
+## 📤 Output Declarations
 
 Every output must include a `description`. Reference the resource attribute directly — do not compute values in output blocks.
 
@@ -70,6 +70,6 @@ output "name" {
 
 Expose only the attributes that callers are expected to consume.
 
-## 📞 Called by
+## 📞 Called By
 
 This rule is invoked by [`rules/path_scoped/style_guides/infra/terraform.md`](../../../../path_scoped/style_guides/infra/terraform.md), when declaring a variable or output, or adding a validation block.

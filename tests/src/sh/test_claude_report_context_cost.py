@@ -56,7 +56,7 @@ def write_report(tmp_path, env):
 def test_report_lists_every_session_files_and_totals_the_rest(tmp_path):
     """The report lists each every-session file, and gives one rounded row each for path-scoped and on-demand files."""
     report = write_report(tmp_path, config_repo(tmp_path))
-    every, _, rest = report.partition("## 💤 Only when needed")
+    every, _, rest = report.partition("## 💤 Only When Needed")
     assert "| 1 | `CLAUDE.md` | ~100 |" in every and "| | **Subtotal** | **~100** |" in every, (
         "CLAUDE.md loads every session"
     )
@@ -70,7 +70,7 @@ def test_report_lists_every_session_files_and_totals_the_rest(tmp_path):
 def test_report_lists_preferences_apart_from_every_session_files(tmp_path):
     """A preference gets its own table, so the every-session subtotal stays what every install loads."""
     report = write_report(tmp_path, config_repo(tmp_path))
-    every, _, rest = report.partition("## 👤 Every session, unless opted out")
+    every, _, rest = report.partition("## 👤 Every Session, Unless Opted Out")
     assert "taste.md" not in every, "a preference shouldn't count as every session for everyone"
     opted = rest.partition("## 💤")[0]
     assert "| 1 | `rules/always_on/02_preferences/taste.md` | ~100 |" in opted, "the preference gets its own table"
@@ -80,7 +80,7 @@ def test_report_lists_preferences_apart_from_every_session_files(tmp_path):
 def test_terminal_lists_every_file_by_load_type(tmp_path):
     """Writing the report prints every file's tokens, with path-scoped globs, grouped by load type."""
     result = run_report(tmp_path, config_repo(tmp_path))
-    scoped, _, lazy = result.stdout.partition("## 💤 On demand")
+    scoped, _, lazy = result.stdout.partition("## 💤 On Demand")
     assert "| 1 | `rules/scoped.md` | `**/*.py`, `**/*.sh` | ~" in scoped, "a path-scoped file should list every glob"
     assert all(row in lazy for row in ON_DEMAND_ROWS), "each on-demand file should be listed in the terminal"
     assert "README.md" not in result.stdout, "a README never installs, so it shouldn't be listed"
@@ -117,7 +117,7 @@ def test_agents_and_skills_count_only_their_description_every_session(tmp_path, 
         (tmp_path / "src/claude" / path).parent.mkdir(parents=True, exist_ok=True)
         (tmp_path / "src/claude" / path).write_text(text)
     subprocess.run(["git", "add", "."], cwd=tmp_path, env=env, check=True)
-    every, _, rest = write_report(tmp_path, env).partition("## 💤 Only when needed")
+    every, _, rest = write_report(tmp_path, env).partition("## 💤 Only When Needed")
     assert f"| 2 | `{described}` (description) | ~10 |" in every, "the description loads every session"
     assert "| | **Subtotal** | **~110** |" in every, "only the description adds to the every-session subtotal"
     assert "| 💤 On demand, via a pointer | 3 |" in rest, "the whole file and the reference file are on demand"

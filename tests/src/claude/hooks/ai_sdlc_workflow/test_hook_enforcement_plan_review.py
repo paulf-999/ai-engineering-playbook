@@ -15,11 +15,11 @@ WORKFLOW_RULE = RULES / "always_on" / "01_standards" / "ai_sdlc_workflow.md"
 SAVING_RULE = RULES / "on_demand" / "02_preferences" / "claude_saved_plans.md"
 INTENT_SECTIONS = (
     "Problem",
-    "Proposed outcome",
+    "Proposed Outcome",
     "Success",
-    "Affected users and systems",
+    "Affected Users and Systems",
     "Constraints",
-    "Open questions",
+    "Open Questions",
 )
 # a plan long enough to review, with the Intent and Spec headings the sections hook requires
 LONG_PLAN = "## 1. Intent\n\nWhy.\n\n## 2. Spec\n\nWhat.\n\n## 3. Plan\n\n" + steps(MIN_PLAN_LINES)
@@ -128,16 +128,16 @@ def test_a_plan_scored_10_on_every_theme_is_allowed(tmp_path):
     assert "passed" in dialog_message(result) and "intent 10/10" in dialog_message(result)
     prompt = stub.prompt.read_text()
     assert LONG_PLAN.strip() in prompt, "the reviewer should see the plan"
-    assert "British spelling" in prompt, "the reviewer should see the writing style rule"
+    assert "British Spelling" in prompt, "the reviewer should see the writing style rule"
 
 
 def test_a_plan_scored_under_10_is_blocked_with_the_findings(tmp_path):
     """Any theme under 10 denies the plan with the scores and findings, and tells the user the scores and round."""
     stub = _make_stub(tmp_path)
-    verdict = {"scores": ALL_TENS | {"spec": 8}, "findings": ["Spec has no Out of scope bullet."]}
+    verdict = {"scores": ALL_TENS | {"spec": 8}, "findings": ["Spec has no Out of Scope bullet."]}
     result = stub(LONG_PLAN, verdict)
     assert "spec 8/10" in deny_reason(result), "the reason should give the scores"
-    assert "Spec has no Out of scope bullet." in deny_reason(result), "the reason should list the findings"
+    assert "Spec has no Out of Scope bullet." in deny_reason(result), "the reason should list the findings"
     assert "spec 8/10" in user_message(result) and "round 1 of 2" in user_message(result)
 
 
@@ -155,8 +155,8 @@ def test_findings_nested_in_the_scores_are_read_as_findings(tmp_path):
     stub = _make_stub(tmp_path)
     result = stub(LONG_PLAN, {"scores": ALL_TENS | {"findings": []}})
     assert not denied(result), f"an all-10 plan should be allowed:\n{result.stdout}"
-    result = stub(LONG_PLAN, {"scores": ALL_TENS | {"spec": 8, "findings": ["spec: no Out of scope bullet."]}})
-    assert "\n- spec: no Out of scope bullet." in deny_reason(result), "the findings should be listed"
+    result = stub(LONG_PLAN, {"scores": ALL_TENS | {"spec": 8, "findings": ["spec: no Out of Scope bullet."]}})
+    assert "\n- spec: no Out of Scope bullet." in deny_reason(result), "the findings should be listed"
 
 
 def test_the_third_submission_passes_with_the_findings_for_the_user(tmp_path):
@@ -244,6 +244,6 @@ def test_the_hook_prompt_and_both_rules_name_the_six_intent_sections(tmp_path):
 def test_the_saving_rule_records_what_the_measures_need():
     """The saving rule names the four recorded fields, both decisions and the folder for a closed intent."""
     rule = SAVING_RULE.read_text()
-    fields = ("**Started:**", "**Saved:**", "**Decision:** accepted", "**Edits after spec:**")
+    fields = ("**Started:**", "**Saved:**", "**Decision:** accepted", "**Edits after Spec:**")
     for text in (*fields, "**Decision:** closed", "_plans/dropped/"):
         assert text in rule, f"the saving rule should give {text}"

@@ -1,8 +1,8 @@
-# 🧭 Sorting a rule by kind
+# 🧭 Sorting a Rule by Kind
 
 **Purpose:** how to decide whether a rule is a standard, a team convention or a preference, and where each kind lives, as part of the [authoring guide](../authoring_guide.md).
 
-## 🗂️ The three kinds
+## 🗂️ The Three Kinds
 
 Every rule sits in a load-time folder, then a kind folder: `rules/<always_on|path_scoped|on_demand>/<01_standards|02_preferences>/`, numbered so they sort in the order they apply. A team convention sits beside the standard it extends, with the kind shown by a `_team_conventions` file name, as "Splitting a guide by kind" below sets out. Style guides live in `path_scoped/style_guides/` and `on_demand/style_guides/`.
 
@@ -16,10 +16,10 @@ Every rule sits in a load-time folder, then a kind folder: `rules/<always_on|pat
 
 Ask these in order, and stop at the first yes:
 
-1. 👤 **Is it on the preference list?** The reply format, bold-keyword bullets, the writing style rule, the markdown style rule, and where Claude saves plans, TODOs, drafts, error write-ups and session notes are preferences. A new preference needs the maintainer's ruling.
-2. 🏢 **Does it name this company's files, tools, teams or roles?** Examples are `includes/common.py`, Azure Pipelines, the `data_management` owner or CODEOWNERS steps. If so, it's a team convention.
-3. 🎨 **Is it a pick between equally valid styles?** It's a standard only when it matches the guide's reference below, and a team convention otherwise, including where the reference is silent.
-4. 🔢 **Is it a number?** It's a team convention when the reference or the tool's own default sets a different one, such as 120-character lines where ruff defaults to 88. It's a standard when neither sets one, such as a 3-day lookback.
+1. 👤 **Is It on the Preference List?** The reply format, bold-keyword bullets, the writing style rule, the markdown style rule, and where Claude saves plans, TODOs, drafts, error write-ups and session notes are preferences. A new preference needs the maintainer's ruling.
+2. 🏢 **Does It Name This Company's Files, Tools, Teams or Roles?** Examples are `includes/common.py`, Azure Pipelines, the `data_management` owner or CODEOWNERS steps. If so, it's a team convention.
+3. 🎨 **Is It a Pick between Equally Valid Styles?** It's a standard only when it matches the guide's reference below, and a team convention otherwise, including where the reference is silent.
+4. 🔢 **Is It a Number?** It's a team convention when the reference or the tool's own default sets a different one, such as 120-character lines where ruff defaults to 88. It's a standard when neither sets one, such as a 3-day lookback.
 5. 🧰 **Otherwise,** it's a standard.
 
 | Guide | Reference |
@@ -37,14 +37,14 @@ Ask these in order, and stop at the first yes:
 | Datetime | ISO 8601 |
 | Mermaid, Jira, naming and audiences | none, so every style pick is a team convention |
 
-**Maintainer's rulings:** `snake_case` names, and Claude's skill and agent naming patterns, which the Agent Skills spec sets, are standards, in `always_on/01_standards/naming_standards.md`. Writing style, such as brevity, leading with what something does and British spelling, is a preference, in `always_on/02_preferences/claude_writing_style.md`.
+**Maintainer's Rulings:** `snake_case` names, and Claude's skill and agent naming patterns, which the Agent Skills spec sets, are standards, in `always_on/01_standards/naming_standards.md`. Writing style, such as brevity, leading with what something does and British spelling, is a preference, in `always_on/02_preferences/claude_writing_style.md`.
 
-## ✂️ Splitting a guide by kind
+## ✂️ Splitting a Guide by Kind
 
 When one guide holds both kinds, split it rather than mixing them:
 
-- 📂 **Sibling file:** a guide at `path_scoped/style_guides/<path>.md` gets its team conventions beside it, at `path_scoped/style_guides/<path>_team_conventions.md`, with the same `paths:` list, so both load on a matching file. `test_rules_structure.py` checks the globs match.
-- 🔗 **Refer by role:** where a standard depends on a convention, the guide keeps the generic rule and names the convention by role, such as "the team's row-limiting macro", linking to the team file.
+- 📂 **Sibling File:** a guide at `path_scoped/style_guides/<path>.md` gets its team conventions beside it, at `path_scoped/style_guides/<path>_team_conventions.md`, with the same `paths:` list, so both load on a matching file. `test_rules_structure.py` checks the globs match.
+- 🔗 **Refer by Role:** where a standard depends on a convention, the guide keeps the generic rule and names the convention by role, such as "the team's row-limiting macro", linking to the team file.
 - 🧩 **Children:** bulky detail goes in `on_demand/style_guides/<path>/_<aspect>_team_conventions.md` children, in the same folder as the guide's own `<path>/` children. Children on either side of a split may be under the [authoring guide](../authoring_guide.md#-every-file)'s usual floor.
-- 🚫 **No restating:** a convention lives in one team file only.
+- 🚫 **No Restating:** a convention lives in one team file only.
 - 🍴 **Forks:** another team swaps in its own conventions by replacing the `*_team_conventions*` files under `style_guides/` and `on_demand/style_guides/sql/snowflake.md`, plus the other `_team_conventions` files, and keeps the standards.

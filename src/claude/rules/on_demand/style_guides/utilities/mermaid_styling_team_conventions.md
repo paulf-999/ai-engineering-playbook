@@ -1,4 +1,4 @@
-# 🎨 Mermaid team conventions: styling
+# 🎨 Mermaid Team Conventions: Styling
 
 **Purpose:** this team's node shapes, node content format and styling classes.
 
@@ -10,7 +10,7 @@
 
 ---
 
-## 🟦 Node shapes
+## 🟦 Node Shapes
 
 | Shape | Syntax | Use for |
 |---|---|---|
@@ -21,7 +21,7 @@
 
 ---
 
-## 📝 Node content format
+## 📝 Node Content Format
 
 Action steps use a two-line structure:
 
@@ -31,11 +31,11 @@ Action steps use a two-line structure:
 <i>detail line</i>"]
 ```
 
-- **Bold title** — step number + name: `<b>1: Identify PR</b>`
+- **Bold Title** — step number + name: `<b>1: Identify PR</b>`
   - Step numbers apply to **main-flow action steps only** — branch/conditional nodes, terminals, and decision nodes are not numbered
   - Branch/conditional rectangle nodes (off the main numbered sequence) use the same two-line format but omit the step number: `<b>Truncation warning</b>`
-- **Blank line** — required between title and detail; affects rendering in some Mermaid versions
-- **Italic detail** — optional, one line: `<i>description or cmd: command</i>`
+- **Blank Line** — required between title and detail; affects rendering in some Mermaid versions
+- **Italic Detail** — optional, one line: `<i>description or cmd: command</i>`
   - Use **`cmd:` prefix** only when naming an actual CLI command (e.g. `cmd: gh api POST`)
   - Omit `cmd:` for prose descriptions
 
@@ -56,6 +56,6 @@ class M milestone
 class FAIL failure
 ```
 
-## 📞 Called by
+## 📞 Called By
 
 This rule is invoked by [`rules/path_scoped/style_guides/utilities/mermaid_team_conventions.md`](../../../path_scoped/style_guides/utilities/mermaid_team_conventions.md), when choosing node shapes, node text or styling.

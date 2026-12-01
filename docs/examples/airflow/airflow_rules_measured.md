@@ -1,4 +1,4 @@
-# 📏 Measured: do the Airflow rules change Claude's output?
+# 📏 Measured: Do the Airflow Rules Change Claude's Output?
 
 **Purpose:** what 48 scripted runs showed about whether the Airflow rules make Claude follow them, on 4 common DAG tasks in two sample projects.
 
@@ -27,17 +27,17 @@ Split by [kind of rule](../../guides/authoring_guide/_rule_classification.md):
 | 🧰 **Standards:** `schedule`, not `schedule_interval`, no zero retries, a failure callback, no hardcoded schedule, `>>` dependencies, idempotent SQL writes | 100% | 100% | 84% | 100% |
 | 🏢 **Team conventions:** the DAG folder with `config.yaml` and `README.md`, the mandatory config keys, `common` helpers, `task_` prefixes, the `# DAG graph` comment, SQL out of `dag.py`, frequency in the name | 96% | 100% | 25% | 97% |
 
-## 🔍 What changed
+## 🔍 What Changed
 
-- 🪞 **The rich sample needed little help:** Claude copied the existing DAG either way. Without the rules, all 3 dbt runs left `data_src` out of `config.yaml`, and DAG names drifted from the guide's patterns, such as `sync_hubspot_hourly` for `parent_dag_hubspot_hourly`.
-- 📁 **The sparse sample got the team's layout only with the rules:** without them, no run used the `dags/topics/<topic>/<dag>/` folder or wrote a `config.yaml`, and with them every new DAG did.
-- 📄 **Single-file DAGs without the rules:** all 3 daily runs wrote one flat file, with the schedule and SQL hardcoded and no failure callback.
-- ❌ **Still missed:** in the sparse edit, all 3 runs with the rules kept the new SQL inline, matching the existing file, though they added the `task_` prefix, the `# DAG graph` comment and a `CREATE OR REPLACE` rebuild.
+- 🪞 **The Rich Sample Needed Little Help:** Claude copied the existing DAG either way. Without the rules, all 3 dbt runs left `data_src` out of `config.yaml`, and DAG names drifted from the guide's patterns, such as `sync_hubspot_hourly` for `parent_dag_hubspot_hourly`.
+- 📁 **The Sparse Sample Got the Team's Layout Only with the Rules:** without them, no run used the `dags/topics/<topic>/<dag>/` folder or wrote a `config.yaml`, and with them every new DAG did.
+- 📄 **Single-File DAGs without the Rules:** all 3 daily runs wrote one flat file, with the schedule and SQL hardcoded and no failure callback.
+- ❌ **Still Missed:** in the sparse edit, all 3 runs with the rules kept the new SQL inline, matching the existing file, though they added the `task_` prefix, the `# DAG graph` comment and a `CREATE OR REPLACE` rebuild.
 
-## 🧪 How it was run
+## 🧪 How It Was Run
 
-- 🗂️ **Sample projects:** a `your_dags_package/` with `includes/common.py` and one existing `load_orders_daily` DAG, laid out as above for each sample.
-- 🤖 **Each run:** a separate `claude -p --safe-mode` session, so nothing else loaded, with read and write tools only and the same prompt in both conditions, ending "Go ahead without asking me questions."
-- 📦 **With the rules:** the session's system prompt held what a default install loads when Claude works on a file under `dags/`: `CLAUDE.md`, the always-on rules, and the Airflow, Python, code security and testing rules with their team conventions. The on-demand files sat in a config folder for Claude to read when a rule pointed there. That matches an install closely, but isn't one, since the installer won't run inside Claude Code.
+- 🗂️ **Sample Projects:** a `your_dags_package/` with `includes/common.py` and one existing `load_orders_daily` DAG, laid out as above for each sample.
+- 🤖 **Each Run:** a separate `claude -p --safe-mode` session, so nothing else loaded, with read and write tools only and the same prompt in both conditions, ending "Go ahead without asking me questions."
+- 📦 **With the Rules:** the session's system prompt held what a default install loads when Claude works on a file under `dags/`: `CLAUDE.md`, the always-on rules, and the Airflow, Python, code security and testing rules with their team conventions. The on-demand files sat in a config folder for Claude to read when a rule pointed there. That matches an install closely, but isn't one, since the installer won't run inside Claude Code.
 - ✅ **Scoring:** a script read each run's new or changed files and checked them. It can tell whether a rule was followed, but not whether the DAG runs.
 - 💰 **Cost:** $9.71 for the 48 runs, with runs that had the rules costing more, since they wrote more files, including tests.

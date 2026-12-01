@@ -1,21 +1,21 @@
-# 🎫 Jira team conventions
+# 🎫 Jira Team Conventions
 
 **Purpose:** this team's Jira ticket structure, required fields, sprint assignment and business-value scoring. Another team can replace them with its own, while the standards stay in `../jira.md`.
 
 Your project's field IDs, components, sprint IDs and scoring weights live in `_local/jira_values.md` in your Claude config directory.
 
-- 📋 **No values file:** save the [template below](#-values-file-template) there, and ask the user to fill it in. `make install` never touches `_local/`, and the filled-in copy never belongs in a repo.
-- 🚫 **Unknown value:** leave the field as `< TODO >` and ask, rather than guessing, or look a field ID up with `getJiraIssueTypeMetaWithFields`.
+- 📋 **No Values File:** save the [template below](#-values-file-template) there, and ask the user to fill it in. `make install` never touches `_local/`, and the filled-in copy never belongs in a repo.
+- 🚫 **Unknown Value:** leave the field as `< TODO >` and ask, rather than guessing, or look a field ID up with `getJiraIssueTypeMetaWithFields`.
 
-## 🎫 Ticket structure
+## 🎫 Ticket Structure
 
 - 📐 **Summary:** `<Area> — <action or topic>`, with an em-dash, such as `Data Platform — Sprint 63 planning prep`.
 - 💬 **Description:** one context sentence, then bullets for scope or tasks, with no prose paragraphs.
-- 🎯 **Acceptance criteria:** under a `### Acceptance criteria` heading, as specific, testable outcomes.
-- 🧩 **Issue type:** a Story for any unit of work, with a parent Epic, and an Epic only to group work across sprints.
+- 🎯 **Acceptance Criteria:** under a `### Acceptance criteria` heading, as specific, testable outcomes.
+- 🧩 **Issue Type:** a Story for any unit of work, with a parent Epic, and an Epic only to group work across sprints.
 - 🏷️ **Label:** add the Claude-created label from your values file to every ticket Claude writes.
 
-## ✅ Ready for a sprint
+## ✅ Ready for a Sprint
 
 Every ticket needs all of these before it enters a sprint:
 
@@ -29,13 +29,13 @@ Every ticket needs all of these before it enters a sprint:
 | Status | **Backlog**, never left in Triage |
 | Business value | Filled in as below |
 
-## 📅 Sprint and epic
+## 📅 Sprint and Epic
 
 - 🔢 **Sprint ID:** the Sprint field takes Jira's internal ID from your values file, not the board's sprint number. Extrapolate past the table by 1 a sprint, and confirm with `searchJiraIssuesUsingJql`.
-- 🗓️ **Which sprint:** the one the work happens in, except planning prep, which goes in the current sprint.
-- 🏆 **Parent epic:** the initiative's epic for delivery work, and the assignee's planning epic for admin, asking the user rather than assuming.
+- 🗓️ **Which Sprint:** the one the work happens in, except planning prep, which goes in the current sprint.
+- 🏆 **Parent Epic:** the initiative's epic for delivery work, and the assignee's planning epic for admin, asking the user rather than assuming.
 
-## 💼 Business value
+## 💼 Business Value
 
 Written for non-technical readers, so name company-wide systems such as Salesforce, but describe internal tools such as dbt or Airflow by what they do:
 
@@ -53,12 +53,12 @@ Impact Rating (per <your prioritisation framework>):
 - 🔴 **5:** imminent regulatory, financial or customer impact, or an outage.
 - 🟠 **3:** removes significant recurring manual work, or unlocks a new capability.
 - 🟢 **1:** minor tweaks, or work with no clear return, with 4 and 2 for drivers in between.
-- ❓ **No framework:** leave the scores as `< TODO >` rather than inventing categories or weights.
+- ❓ **No Framework:** leave the scores as `< TODO >` rather than inventing categories or weights.
 
-## 🧩 Values file template
+## 🧩 Values File Template
 
 ```markdown
-# Jira values
+# Jira Values
 
 | Setting | Value |
 |---|---|
@@ -84,7 +84,7 @@ Impact Rating (per <your prioritisation framework>):
 | `<category>` | `<weight %>` |
 ```
 
-## 📞 Called by
+## 📞 Called By
 
 This rule is invoked by:
 

@@ -97,35 +97,35 @@ table_body() {
         esac
     # sort by byte value, so the order is the same on every machine whatever its locale
     done < <(git -C "${REPO_DIR}" ls-files -- "${CONFIG_DIR}/*.md" | LC_ALL=C sort)
-    printf '## 🔒 Every session\n\n| # | File | Tokens |\n|---|---|---|\n%s| | **Subtotal** | **~%s** |\n' "${every}" "$((every_chars / 4))"
-    printf '\n## 👤 Every session, unless opted out\n\n| # | File | Tokens |\n|---|---|---|\n%s| | **Subtotal** | **~%s** |\n' \
+    printf '## 🔒 Every Session\n\n| # | File | Tokens |\n|---|---|---|\n%s| | **Subtotal** | **~%s** |\n' "${every}" "$((every_chars / 4))"
+    printf '\n## 👤 Every Session, Unless Opted Out\n\n| # | File | Tokens |\n|---|---|---|\n%s| | **Subtotal** | **~%s** |\n' \
         "${opted}" "$((opted_chars / 4))"
     if [[ "${mode}" == summary ]]; then
-        printf '\n## 💤 Only when needed\n\n| Load type | Files | Tokens |\n|---|---|---|\n'
+        printf '\n## 💤 Only When Needed\n\n| Load type | Files | Tokens |\n|---|---|---|\n'
         printf '| 📂 Path-scoped rules, with matching files | %s | ~%s |\n' "${scoped_n}" "$(rounded $((scoped_chars / 4)))"
         printf '| 💤 On demand, via a pointer | %s | ~%s |\n' "${lazy_n}" "$(rounded $((lazy_chars / 4)))"
         return
     fi
-    printf '\n## 📂 Path-scoped rules\n\n| # | File | Globs | Tokens |\n|---|---|---|---|\n%s| | **Subtotal** | | **~%s** |\n' "${scoped}" "$((scoped_chars / 4))"
-    printf '\n## 💤 On demand\n\n| # | File | Tokens |\n|---|---|---|\n%s| | **Subtotal** | **~%s** |\n' "${lazy}" "$((lazy_chars / 4))"
+    printf '\n## 📂 Path-Scoped Rules\n\n| # | File | Globs | Tokens |\n|---|---|---|---|\n%s| | **Subtotal** | | **~%s** |\n' "${scoped}" "$((scoped_chars / 4))"
+    printf '\n## 💤 On Demand\n\n| # | File | Tokens |\n|---|---|---|\n%s| | **Subtotal** | **~%s** |\n' "${lazy}" "$((lazy_chars / 4))"
 }
 
 # Print the whole report after its header: the purpose, how it's kept current, and the table
 report_body() {
     cat <<'EOF'
-# 💰 Context cost
+# 💰 Context Cost
 
 > [!NOTE]
-> **For repo maintainers only:** you don't need this page to install or use the Claude Code instructions.
+> **For Repo Maintainers Only:** you don't need this page to install or use the Claude Code instructions.
 
 **Purpose:** how many tokens the global Claude config adds to every session, and to the tasks that need more, estimated as characters ÷ 4, leaving out HTML comments, which Claude Code strips.
 
 This page belongs to the repo's maintenance records. `make context_cost` writes it from `src/claude/` and prints every file's tokens in the terminal, and a pre-commit hook rewrites and stages it when a commit changes `src/claude/`, so don't edit the tables by hand.
 
-- 🔒 **Every session:** counts towards the [always-on budget](../docs/target_architecture/architecture/_budget_and_guards.md#-always-on-budget), which also counts this repo's own `CLAUDE.md`.
-- 👤 **Every session, unless opted out:** preferences, which load in every session unless `make install PREFERENCES=0` leaves them out, and never in a one-repo install. The budget check always counts them, the worst case.
-- 📂 **Path-scoped rules:** loads only once Claude opens a file that matches one of its globs.
-- 💤 **On demand:** loads only when Claude follows a pointer to it.
+- 🔒 **Every Session:** counts towards the [always-on budget](../docs/target_architecture/architecture/_budget_and_guards.md#-always-on-budget), which also counts this repo's own `CLAUDE.md`.
+- 👤 **Every Session, Unless Opted Out:** preferences, which load in every session unless `make install PREFERENCES=0` leaves them out, and never in a one-repo install. The budget check always counts them, the worst case.
+- 📂 **Path-Scoped Rules:** loads only once Claude opens a file that matches one of its globs.
+- 💤 **On Demand:** loads only when Claude follows a pointer to it.
 
 EOF
     table_body summary

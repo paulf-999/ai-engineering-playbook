@@ -1,6 +1,6 @@
 # 💤 on_demand
 
-**Purpose:** rules Claude reads only when a "Read on demand" pointer or a hook sends it here, sorted by [kind of rule](../../README.md#-three-kinds-of-rule).
+**Purpose:** rules Claude reads only when a "Read on Demand" pointer or a hook sends it here, sorted by [kind of rule](../../README.md#-three-kinds-of-rule).
 
 | Folder | What it holds |
 |---|---|

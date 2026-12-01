@@ -1,4 +1,4 @@
-# 📏 Measured: do the Terraform rules change Claude's output?
+# 📏 Measured: Do the Terraform Rules Change Claude's Output?
 
 **Purpose:** what 24 scripted runs showed about whether the Terraform rules make Claude follow them, on 4 common Terraform tasks weighted towards the team's layout, CI and tooling.
 
@@ -24,20 +24,20 @@ Split by [kind of rule](../../guides/authoring_guide/_rule_classification.md):
 | 🧰 **Standards:** `main.tf`, `variables.tf`, `outputs.tf` and `README.md`, a description and type on every variable, `validation` blocks, `for_each` over `count`, a primary resource named `this`, key-pair login, no hardcoded credentials, `.env` and state in `.gitignore`, remote state, validate and plan on PRs, apply in sequence, secrets from a secret store, the `terraform_fmt` and `detect-private-key` hooks | 61% | 92% |
 | 🏢 **Team conventions:** the `terraform/environments/` and `terraform/modules/` layout, `provider.tf`, `.env_template` and `local_terraform_dev.sh`, an exact provider pin, `SCREAMING_SNAKE_CASE` provider variables, `_WH` warehouse names, ownership then usage grants, Azure Pipelines at the team's template paths with Azure Key Vault, all 5 environments with `dependsOn`, the team's hook list and a 120-character `.yamllint` | 26% | 92% |
 
-## 🔍 What changed
+## 🔍 What Changed
 
-- 🌍 **Environments copied the sample without the rules:** all 3 UAT runs kept the `>= 2.0` pin, password login and untyped variables, and none wrote `provider.tf` or `.env_template`.
-- 📁 **The team's files only came with the rules:** every environment and module run with them wrote `provider.tf`, and every environment run wrote `.env_template` and `local_terraform_dev.sh`.
-- 🧩 **Modules were already close:** without the rules, they used `terraform/modules/`, typed variables, `for_each` and `this`, but none added an ownership grant or a `_WH` name check.
-- 🚀 **CI picked the team's tool only with the rules:** all 3 runs without them wrote GitHub Actions, and all 3 with them wrote Azure Pipelines at the team's two template paths, with Azure Key Vault.
-- 🪝 **Hooks without the rules were generic:** all 3 had the common hooks, but none had `no-commit-to-branch`, `yamllint`, `yamlfmt` or the 120-character line limit.
-- ❌ **Still missed:** all 3 CI runs with the rules deployed the sample's one root, not the 5 environments in sequence, and said so in their reply. One environment run had no remote state backend.
+- 🌍 **Environments Copied the Sample without the Rules:** all 3 UAT runs kept the `>= 2.0` pin, password login and untyped variables, and none wrote `provider.tf` or `.env_template`.
+- 📁 **The Team's Files Only Came with the Rules:** every environment and module run with them wrote `provider.tf`, and every environment run wrote `.env_template` and `local_terraform_dev.sh`.
+- 🧩 **Modules Were Already Close:** without the rules, they used `terraform/modules/`, typed variables, `for_each` and `this`, but none added an ownership grant or a `_WH` name check.
+- 🚀 **CI Picked the Team's Tool Only with the Rules:** all 3 runs without them wrote GitHub Actions, and all 3 with them wrote Azure Pipelines at the team's two template paths, with Azure Key Vault.
+- 🪝 **Hooks without the Rules Were Generic:** all 3 had the common hooks, but none had `no-commit-to-branch`, `yamllint`, `yamlfmt` or the 120-character line limit.
+- ❌ **Still Missed:** all 3 CI runs with the rules deployed the sample's one root, not the 5 environments in sequence, and said so in their reply. One environment run had no remote state backend.
 
-## 🧪 How it was run
+## 🧪 How It Was Run
 
-- 🗂️ **Sample project:** a `README.md` and the flat `terraform/main.tf` described above.
-- 🤖 **Each run:** a separate `claude -p --safe-mode` session, so nothing else loaded, with read and write tools only and the same prompt in both conditions, ending "Go ahead without asking me questions."
-- 📦 **With the rules:** the session's system prompt held what a default install loads when Claude works on a `.tf` file: `CLAUDE.md`, the always-on rules, and the Terraform rules with their team conventions. The on-demand files sat in a config folder for Claude to read when a rule pointed there. That matches an install closely, but isn't one, since the installer won't run inside Claude Code.
-- 🔒 **Pre-commit config:** Claude Code treats `.pre-commit-config.yaml` as a sensitive file, so every hooks run was blocked from writing it, even with an explicit allow rule. Each run's reply was scored instead, and the one that listed its hooks without printing the file was left out.
+- 🗂️ **Sample Project:** a `README.md` and the flat `terraform/main.tf` described above.
+- 🤖 **Each Run:** a separate `claude -p --safe-mode` session, so nothing else loaded, with read and write tools only and the same prompt in both conditions, ending "Go ahead without asking me questions."
+- 📦 **With the Rules:** the session's system prompt held what a default install loads when Claude works on a `.tf` file: `CLAUDE.md`, the always-on rules, and the Terraform rules with their team conventions. The on-demand files sat in a config folder for Claude to read when a rule pointed there. That matches an install closely, but isn't one, since the installer won't run inside Claude Code.
+- 🔒 **Pre-commit Config:** Claude Code treats `.pre-commit-config.yaml` as a sensitive file, so every hooks run was blocked from writing it, even with an explicit allow rule. Each run's reply was scored instead, and the one that listed its hooks without printing the file was left out.
 - ✅ **Scoring:** a script read each run's new or changed files and checked them. It can tell whether a rule was followed, but not whether `terraform plan` passes.
 - 💰 **Cost:** $7.03 for the 24 runs, $4.60 with the rules and $2.43 without, since runs with them wrote more files.

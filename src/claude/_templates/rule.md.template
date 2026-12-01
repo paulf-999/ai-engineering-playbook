@@ -1,27 +1,27 @@
-# 🔤 [Rule name]
+# 🔤 [Rule Name]
 
 **Purpose:** [one sentence on what the rule covers, and why a reader needs it].
 
-## 🎯 [First action heading, such as "Before you start"]
+## 🎯 [First Action Heading, Such as "Before You Start"]
 
 - 🔑 **[Keyword]:** [one sentence stating the rule].
 - 🔧 **[Keyword]:** [one sentence on how to apply it].
 
-## 🛠️ [Second action heading, such as "Before merging"]
+## 🛠️ [Second Action Heading, Such as "Before Merging"]
 
 - 🔑 **[Keyword]:** [one sentence stating the rule].
 - 📅 **Why:** [optional: one sentence on the problem or incident it prevents, when the reason isn't obvious].
 
-## 📚 Read on demand
+## 📚 Read on Demand
 
 [`_on_demand/<domain>/<file>.md`](<relative path to the file>), in your Claude config directory, [when to read it].
 
 <!-- One pointer is a sentence; two or more are bullets. -->
 
-<!-- An on-demand rule ends with a ## 📞 Called by section: "This rule is invoked by [`rules/<caller>.md`](<relative path>), <caller's trigger>" for one caller, or "This rule is invoked by:" then one such bullet per caller, rules first. -->
-<!-- Within 5 top-level bullets, not counting Read on demand pointers: delete the other ## headings and keep one list. -->
+<!-- An on-demand rule ends with a ## 📞 Called By section: "This rule is invoked by [`rules/<caller>.md`](<relative path>), <caller's trigger>" for one caller, or "This rule is invoked by:" then one such bullet per caller, rules first. -->
+<!-- Within 5 top-level bullets, not counting Read on Demand pointers: delete the other ## headings and keep one list. -->
 <!-- Over the cap: keep 2 to 4 emoji ## sections, each within it. Split into a parent and 2 or more <parent>/_<aspect>.md children only past the rule size cap, per the playbook repo's authoring guide, which sets each child's minimum size and its exemptions. -->
-<!-- Optional: one table between bullets, when two or more items share the same fields, and the Read on demand section. -->
+<!-- Optional: one table between bullets, when two or more items share the same fields, and the Read on Demand section. -->
 <!-- Tests check the H1, Purpose, size and pointers. Before merging, also check that: -->
 <!-- each bullet opens with an emoji and a **term:**, and is one sentence; the rule covers one concept; prose uses British spelling; -->
 <!-- and a rule backed by a hook, test or CI check has a test in tests/. Then read the playbook repo's docs/guides/authoring_guide.md for the tier, pointers and trial. -->

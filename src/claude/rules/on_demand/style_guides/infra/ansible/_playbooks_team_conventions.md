@@ -1,8 +1,8 @@
-# 📋 Ansible team conventions: playbooks
+# 📋 Ansible Team Conventions: Playbooks
 
 **Purpose:** how this team names, folders, links and tags its playbooks.
 
-## 🏷️ Naming convention
+## 🏷️ Naming Convention
 
 Playbook files follow the pattern: `[app]_[asset_role]_[descriptor].yml`
 
@@ -23,7 +23,7 @@ Examples: `acme_ilb_setup.yml`, `acme_web_configure.yml`
 
 ---
 
-## 🌳 Folder structure
+## 🌳 Folder Structure
 
 Playbooks live under `playbooks/` organised by owner or application, with optional team nesting:
 
@@ -68,10 +68,10 @@ ansible-playbook playbooks/acme/acme_ilb_setup.yml --skip-tags install
 
 ---
 
-## 🔧 Play standards
+## 🔧 Play Standards
 
 - Reference roles by their full path: `role: systems/azure_devops_agent`, not `role: azure_devops_agent`.
 
-## 📞 Called by
+## 📞 Called By
 
 This rule is invoked by [`rules/path_scoped/style_guides/infra/ansible_team_conventions.md`](../../../../path_scoped/style_guides/infra/ansible_team_conventions.md), when adding a playbook or its folder or tags.

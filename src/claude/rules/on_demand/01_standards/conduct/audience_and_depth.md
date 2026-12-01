@@ -1,23 +1,23 @@
-# 👥 Audience and depth
+# 👥 Audience and Depth
 
 **Purpose:** how to match technical depth to the reader, and open a page so a newcomer can follow it.
 
-## ✍️ Before writing
+## ✍️ Before Writing
 
-- 🎯 **Confirm the audience:** before writing for people outside the repo, confirm who it's for and set the depth from the team's audience table.
-- ❓ **Ask when unsure:** if the audience is unknown or spans several groups, ask first.
+- 🎯 **Confirm the Audience:** before writing for people outside the repo, confirm who it's for and set the depth from the team's audience table.
+- ❓ **Ask When Unsure:** if the audience is unknown or spans several groups, ask first.
 
 ## 🚪 Openings
 
-- 🎯 **Purpose first:** put `**Purpose:**` and one sentence on what the page covers on the line after the H1.
+- 🎯 **Purpose First:** put `**Purpose:**` and one sentence on what the page covers on the line after the H1.
 - 📋 **Executive Summary:** open long-form content, such as a report or Confluence page, with 3 to 5 bullets that give the whole idea.
-- 🗣️ **Newcomer test:** reread each sentence as someone who has never seen the repo, and rewrite any they couldn't follow.
+- 🗣️ **Newcomer Test:** reread each sentence as someone who has never seen the repo, and rewrite any they couldn't follow.
 
-## 📚 Read on demand
+## 📚 Read on Demand
 
 [`_on_demand/01_standards/conduct/audience_and_depth_team_conventions.md`](audience_and_depth_team_conventions.md), in your Claude config directory, before setting a page's depth, for this team's audiences.
 
-## 📞 Called by
+## 📞 Called By
 
 This rule is invoked by:
 

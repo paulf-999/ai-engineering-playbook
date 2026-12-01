@@ -1,4 +1,4 @@
-# 👀 Before and after: a dbt model
+# 👀 Before and After: A dbt Model
 
 **Purpose:** what Claude actually wrote for the same dbt request, with and without the playbook's instructions.
 
@@ -7,7 +7,7 @@ Both runs got the same prompt, *"Add a dbt model that counts each customer's ord
 > [!NOTE]
 > This is one run of each, on 2026-11-16 with Claude Opus 5.5, so it illustrates the difference rather than measuring it. The [measured runs](dbt_rules_measured.md) repeat this across 4 tasks, 3 times each.
 
-## ➖ Without the playbook
+## ➖ Without the Playbook
 
 Claude already uses `ref()`, and adds a YAML file with `unique` and `not_null` tests on the grain:
 
@@ -34,7 +34,7 @@ models:
         tests: [not_null]
 ```
 
-## ➕ With the playbook
+## ➕ With the Playbook
 
 Claude follows the [dbt guide](../../../src/claude/rules/path_scoped/style_guides/dbt.md) and its child files on naming, layers and CTEs:
 
@@ -84,7 +84,7 @@ models:
           - not_null
 ```
 
-## 🔍 What changed
+## 🔍 What Changed
 
 | | Without | With |
 |---|---|---|
@@ -95,9 +95,9 @@ models:
 | 🧪 **Tests** | `unique` and `not_null` on the grain | The same |
 | ⚠️ **Gaps flagged** | The undeclared source | The undeclared source, the missing base layer and the missing `limit_rows()` macro |
 
-- ❌ **Still breaks a rule:** the name is plural, `counts`, though the [SQL guide](../../../src/claude/rules/path_scoped/style_guides/sql.md) asks for singular names.
-- 🔑 **No key column:** correctly, since the [team conventions](../../../src/claude/rules/on_demand/style_guides/dbt/_macros_and_keys_team_conventions.md) give an aggregate model none.
+- ❌ **Still Breaks a Rule:** the name is plural, `counts`, though the [SQL guide](../../../src/claude/rules/path_scoped/style_guides/sql.md) asks for singular names.
+- 🔑 **No Key Column:** correctly, since the [team conventions](../../../src/claude/rules/on_demand/style_guides/dbt/_macros_and_keys_team_conventions.md) give an aggregate model none.
 
-## 🧪 How it was run
+## 🧪 How It Was Run
 
 Each run was a separate `claude -p --safe-mode` session in the same sample project, so no other instructions loaded. The "with" run added the files an install loads for a dbt model to its system prompt: [`CLAUDE.md`](../../../src/claude/CLAUDE.md), the always-on rules, and the dbt, SQL and testing guides. Their `on_demand/` child files sat in a config folder for Claude to read when a rule pointed there. This matches an install closely but isn't the real loading, and one run of each can vary.

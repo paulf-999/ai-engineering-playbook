@@ -1,4 +1,4 @@
-# 🧪 Test stage
+# 🧪 Test Stage
 
 **Purpose:** how Claude checks its own work before a person sees it, and proves that a bug is fixed.
 
@@ -11,16 +11,16 @@ Test design lives in the [testing rules](../testing.md), so this page covers how
 3. Make the change, run the check, and fix the code until it passes.
 4. Paste the output, rather than a claim that it passed, when reporting the task done.
 
-## ⏱️ Keeping checks quick
+## ⏱️ Keeping Checks Quick
 
 These keep slow checks from delaying the user or tying up their machine:
 
-- 🎯 **Affected evals only:** run the evals a change affects, by name where the runner allows it, and a full run only when the user asks or a shared part changes, such as the runner.
-- 🎲 **Flaky tests:** save a failing run's full output, rerun that test alone, and never repeat the whole suite to chase it.
-- 🖥️ **Busy machine:** before a long run, check whether other sessions are running tests or evals, such as with `pgrep -f '/[p]ytest( |$)|^claude -p'`, which lists the process ID of each `pytest` or `claude -p` run it spots, and if so tell the user and offer to wait.
-- ⏳ **Long runs:** before a check likely to take over 2 minutes, say roughly how long and why it's needed.
+- 🎯 **Affected Evals Only:** run the evals a change affects, by name where the runner allows it, and a full run only when the user asks or a shared part changes, such as the runner.
+- 🎲 **Flaky Tests:** save a failing run's full output, rerun that test alone, and never repeat the whole suite to chase it.
+- 🖥️ **Busy Machine:** before a long run, check whether other sessions are running tests or evals, such as with `pgrep -f '/[p]ytest( |$)|^claude -p'`, which lists the process ID of each `pytest` or `claude -p` run it spots, and if so tell the user and offer to wait.
+- ⏳ **Long Runs:** before a check likely to take over 2 minutes, say roughly how long and why it's needed.
 
-## 🐞 Bug fixes
+## 🐞 Bug Fixes
 
 Open a bug-fix plan with a failing test, then the fix:
 
@@ -30,15 +30,15 @@ Open a bug-fix plan with a failing test, then the fix:
 4. Fix the code without changing that test.
 5. Run the test, then the whole suite, and paste both outputs.
 
-## 🔒 Protecting the checks
+## 🔒 Protecting the Checks
 
 Claude can't weaken a test during a fix:
 
-- 🚫 **No shortcuts:** never edit, skip, delete or loosen a test to make a fix pass.
-- 🤔 **Wrong test:** if the test itself looks wrong, stop and ask.
-- 🛡️ **If it must always hold:** a hook can block test edits during a fix, or review can reject a fix that changes an existing test.
+- 🚫 **No Shortcuts:** never edit, skip, delete or loosen a test to make a fix pass.
+- 🤔 **Wrong Test:** if the test itself looks wrong, stop and ask.
+- 🛡️ **If It Must Always Hold:** a hook can block test edits during a fix, or review can reject a fix that changes an existing test.
 
-## 📸 Screenshot loop
+## 📸 Screenshot Loop
 
 For UI work, where a browser or screenshot tool is available:
 
@@ -46,11 +46,11 @@ For UI work, where a browser or screenshot tool is available:
 2. Compare it with the agreed mock-up, and list the differences.
 3. Adjust and repeat, with two or three rounds being normal.
 
-## 🧑‍⚖️ Fresh verifier
+## 🧑‍⚖️ Fresh Verifier
 
-- 👁️ **Final check:** for risky work, ask a subagent with a fresh context to run the change, so the author's assumptions don't colour the verdict.
-- 📋 **Report only:** have it exercise the change and its nearest neighbours, then list what differs from the plan, without fixing anything.
-- 🔁 **Not a substitute:** it follows the checks above, which run throughout the task.
+- 👁️ **Final Check:** for risky work, ask a subagent with a fresh context to run the change, so the author's assumptions don't colour the verdict.
+- 📋 **Report Only:** have it exercise the change and its nearest neighbours, then list what differs from the plan, without fixing anything.
+- 🔁 **Not a Substitute:** it follows the checks above, which run throughout the task.
 
 ## 🧮 Evals
 
@@ -59,7 +59,7 @@ An eval is a real task with checks that define an acceptable result.
 - 📚 **Suite:** collect 20 to 50 recent tasks, and replace cases that no longer tell good from bad.
 - ⏰ **When:** rerun the affected ones when `CLAUDE.md`, skills, hooks or the model change, or on a set cadence.
 - 🚨 **Incidents:** add one for each production incident, written by the team that owned it.
-- 🏢 **If CI can run Claude:** run the suite there and review any change that lowers the pass rate before merge.
+- 🏢 **If CI Can Run Claude:** run the suite there and review any change that lowers the pass rate before merge.
 
 ## ⚖️ Governance
 
@@ -68,9 +68,9 @@ An eval is a real task with checks that define an acceptable result.
 
 ## 📏 Measures
 
-- ⏱️ **Early signs:** first-pass CI success, eval pass rate, and time for an incident to become an eval.
-- 📉 **Later results:** review time, change failure rate, and regressions caught in CI against those found in production.
+- ⏱️ **Early Signs:** first-pass CI success, eval pass rate, and time for an incident to become an eval.
+- 📉 **Later Results:** review time, change failure rate, and regressions caught in CI against those found in production.
 
-## 📞 Called by
+## 📞 Called By
 
 This rule is invoked by [`rules/on_demand/01_standards/ai_sdlc_stages.md`](../ai_sdlc_stages.md), before planning or making a bug fix, or when setting up checks or evals.

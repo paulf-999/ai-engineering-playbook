@@ -1,4 +1,4 @@
-# ❄️ SQL team conventions: Snowflake and SQLFluff
+# ❄️ SQL Team Conventions: Snowflake and SQLFluff
 
 **Purpose:** this team's Snowflake warehouse settings and SQLFluff config. Another team can replace them with its own, while the standards stay beside it in `_snowflake_standards.md`. It has no `_team_conventions` suffix, so a fork replaces it by name.
 
@@ -26,6 +26,6 @@ The team config excludes these rules. Codes use SQLFluff 2.0+ names, with the le
 | `LT15` | No run of too many blank lines | Extra blank lines between CTEs are allowed |
 | `ST09` | Join conditions list the earlier table first | Join condition order is not enforced |
 
-## 📞 Called by
+## 📞 Called By
 
 This rule is invoked by [`rules/path_scoped/style_guides/sql_team_conventions.md`](../../../path_scoped/style_guides/sql_team_conventions.md), when sizing a warehouse, setting `AUTO_SUSPEND`, or when a SQLFluff rule fails.

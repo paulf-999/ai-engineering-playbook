@@ -1,4 +1,4 @@
-# 📏 Measured: do the dbt rules change Claude's output?
+# 📏 Measured: Do the dbt Rules Change Claude's Output?
 
 **Purpose:** what 24 scripted runs showed about whether the dbt and SQL rules make Claude follow them, on 4 common dbt tasks.
 
@@ -24,17 +24,17 @@ Split by [kind of rule](../../guides/authoring_guide/_rule_classification.md):
 | 🧰 **Standards:** `ref()` or `source()`, CTEs ending in `final`, a YAML file, every column described, `unique` and `not_null` on the grain | 77% | 98% |
 | 🏢 **Team conventions:** layer folder and prefix, singular names, uppercase keywords, leading commas, the snapshot strategy and schema | 56% | 94% |
 
-## 🔍 What changed
+## 🔍 What Changed
 
-- 📥 **Staging models came with YAML:** without the rules, none of the 3 staging runs wrote a properties file, and with them all 3 did.
-- 🏷️ **Names and folders followed the team's layers:** with the rules, every mart, staging and snapshot file landed in its layer folder with its prefix.
-- 📸 **Snapshots used the team's settings:** the `check` strategy and `WAREHOUSE` schema appeared in every run with the rules, and in none without.
-- ❌ **Still missed:** the staging model was named in the plural, `staging_shop_payments`, in all 3 runs with the rules, though the SQL guide asks for singular names, possibly copying the sample's existing `staging_shop_orders`. One of those runs also skipped the `final` CTE.
+- 📥 **Staging Models Came with YAML:** without the rules, none of the 3 staging runs wrote a properties file, and with them all 3 did.
+- 🏷️ **Names and Folders Followed the Team's Layers:** with the rules, every mart, staging and snapshot file landed in its layer folder with its prefix.
+- 📸 **Snapshots Used the Team's Settings:** the `check` strategy and `WAREHOUSE` schema appeared in every run with the rules, and in none without.
+- ❌ **Still Missed:** the staging model was named in the plural, `staging_shop_payments`, in all 3 runs with the rules, though the SQL guide asks for singular names, possibly copying the sample's existing `staging_shop_orders`. One of those runs also skipped the `final` CTE.
 
-## 🧪 How it was run
+## 🧪 How It Was Run
 
-- 🗂️ **Sample project:** a `dbt_project.yml`, a sources file for `shop.orders`, `customers` and `payments`, and staging models for orders and customers.
-- 🤖 **Each run:** a separate `claude -p --safe-mode` session, so nothing else loaded, with read and write tools only and the same prompt in both conditions. The prompt ends "go ahead without asking me questions", since with the rules Claude otherwise stops to ask about the project's missing base layer, and a scripted run can't answer.
-- 📦 **With the rules:** the session's system prompt held what a default install loads when Claude works on a dbt model: `CLAUDE.md`, the always-on rules, and the dbt, SQL and testing guides with their team conventions. The on-demand files sat in a config folder for Claude to read when a rule pointed there. That matches an install closely, but isn't one, since the installer won't run inside Claude Code.
+- 🗂️ **Sample Project:** a `dbt_project.yml`, a sources file for `shop.orders`, `customers` and `payments`, and staging models for orders and customers.
+- 🤖 **Each Run:** a separate `claude -p --safe-mode` session, so nothing else loaded, with read and write tools only and the same prompt in both conditions. The prompt ends "go ahead without asking me questions", since with the rules Claude otherwise stops to ask about the project's missing base layer, and a scripted run can't answer.
+- 📦 **With the Rules:** the session's system prompt held what a default install loads when Claude works on a dbt model: `CLAUDE.md`, the always-on rules, and the dbt, SQL and testing guides with their team conventions. The on-demand files sat in a config folder for Claude to read when a rule pointed there. That matches an install closely, but isn't one, since the installer won't run inside Claude Code.
 - ✅ **Scoring:** a script read each run's new files and checked them. It can tell whether a rule was followed, but not whether the model is correct.
 - 💰 **Cost:** $4.64 for the 24 runs.

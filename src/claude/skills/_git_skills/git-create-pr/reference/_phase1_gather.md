@@ -1,4 +1,4 @@
-# 🔍 Phase 1: gather
+# 🔍 Phase 1: Gather
 
 **Purpose:** the read-only checks, and how the branch, files, commit message, PR title, body and labels are derived.
 
@@ -10,8 +10,8 @@ Run these silently to understand the current state:
 
 If the working tree is clean, check `git log main..HEAD`:
 
-- **No commits ahead:** stop, since there is nothing to ship.
-- **Commits ahead on a `feature/` or `hotfix/` branch:** ship them, so the plan drops the checkout, add and commit steps and the commit message comes from those commits.
+- **No Commits Ahead:** stop, since there is nothing to ship.
+- **Commits Ahead on a `feature/` or `hotfix/` Branch:** ship them, so the plan drops the checkout, add and commit steps and the commit message comes from those commits.
 
 If `git status` shows unmerged paths (conflict markers from a merge or rebase), stop and tell the user to resolve them by hand, since merge conflicts are out of scope.
 
@@ -19,18 +19,18 @@ If `git status` shows unmerged paths (conflict markers from a merge or rebase), 
 
 **Branch:** If already on `feature/` or `hotfix/` branch, use it. Otherwise, derive from `$ARGUMENTS` (text after `/git-create-pr`). It must pass `git_validate_branch_name.sh`, using `feature/` or `hotfix/`.
 
-**Files to stage:** All changed/untracked files unless context suggests otherwise.
+**Files to Stage:** All changed/untracked files unless context suggests otherwise.
 
-- **Likely secrets:** leave out any file that looks like a secret (`.env`, `.env.*`, `*.pem`, `*.key`, `id_rsa*`, `credentials*`, `*.p12`), and list it under "Not staged" in the Phase 2 prompt.
+- **Likely Secrets:** leave out any file that looks like a secret (`.env`, `.env.*`, `*.pem`, `*.key`, `id_rsa*`, `credentials*`, `*.p12`), and list it under "Not staged" in the Phase 2 prompt.
 - **Override:** stage such a file only if the user names it explicitly after seeing the warning.
 
-**Commit message:** Conventional Commits format `type(scope): description`
+**Commit Message:** Conventional Commits format `type(scope): description`
 
 - `type`: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `ci`
 - `scope`: the area of the repo affected, such as `makefile` or `ci`, or omit it for cross-area changes
 - Description: lowercase, imperative, no period
 
-**PR title:** Derived separately from commit message
+**PR Title:** Derived separately from commit message
 
 - Format: `type(scope): plain English description`
 - Plain English for mixed audience (what changed, why it matters)
@@ -41,14 +41,20 @@ If `git status` shows unmerged paths (conflict markers from a merge or rebase), 
   - ✅ `chore(settings): remove personal configuration from version control`
   - ❌ `chore(settings.local.json): untrack .claude/settings.local.json` (contains filename)
 
-**PR body:** Use Agent tool (`subagent_type: technical-writer`) to draft following template structure exactly:
+**Saved Plan:** if your config saves plans, find each active plan whose `plan.md` has a `**Branch:**` line naming this PR's branch.
 
-- **Wait before the gate:** start the writer as the last Phase 1 step and wait for its result before showing the Phase 2 prompt, so the prompt shows the finished body and nothing waits between prompts.
+- **One Match:** brief the writer to fill the template's plan section from that plan's `intent.md`, `spec.md` and `plan.md`.
+- **Several:** list them on the Phase 2 `Saved plan:` line and ask which one, before briefing the writer.
+- **None:** leave the plan section out, unless the template asks for a reason when there's no plan.
+
+**PR Body:** Use Agent tool (`subagent_type: technical-writer`) to draft following template structure exactly:
+
+- **Wait before the Gate:** start the writer as the last Phase 1 step and wait for its result before showing the Phase 2 prompt, so the prompt shows the finished body and nothing waits between prompts.
 - **Summary:** say what changed and why as briefly as that allows, with no jargon or code refs.
 - **Why:** give the reasons in the template's "Why Is This Change Needed?" section, as its placeholder describes.
 - **Additional Details:** Omit if not needed, and otherwise give only what a reviewer must or should know, in as few bullets as that needs, never mixing prose and bullets.
 - **Links:** give every issue or PR the body names, and any file it links, a full GitHub URL, with file links on the branch until the push pins them to the head commit, because CI rejects relative links in some repos and they never work in a PR.
-- **Brief the writer:** pass these limits to `technical-writer` with only the must-know facts, because it keeps whatever detail the brief gives it.
+- **Brief the Writer:** pass these limits to `technical-writer` with only the must-know facts, because it keeps whatever detail the brief gives it.
 - **Checkboxes:** Tick only applicable one
 - **Tickets:** link a known Jira ticket or team by its full URL, and leave it out when you don't know the URL.
 
@@ -69,7 +75,7 @@ If `git status` shows unmerged paths (conflict markers from a merge or rebase), 
 - Breaking change (`!` or `BREAKING CHANGE:`) → `breaking-change`
 - All `docs/` only → `documentation`
 
-**Check labels exist:** run `gh label list --limit 200 --json name -q '.[].name'` and split the mapped labels in two:
+**Check Labels Exist:** run `gh label list --limit 200 --json name -q '.[].name'` and split the mapped labels in two:
 
 - **Apply:** labels the repo already has go on the `gh pr create` command.
 - **Missing:** labels the repo lacks are left off the command and listed in the plan instead.

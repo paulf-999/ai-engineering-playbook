@@ -14,10 +14,10 @@ The team's values for each limit are in [`python_team_conventions.md`](../../../
 | **Parameters** | The team's | ruff `PLR0913`, with `max-args` |
 | **Line length** | The team's | ruff `E501` |
 
-- 🗣️ **One-sentence test:** if you can't say what a function does in one sentence, split it.
-- 🔧 **Check, don't eyeball:** where a repo's ruff config lacks these rules, add them rather than checking by hand.
+- 🗣️ **One-Sentence Test:** if you can't say what a function does in one sentence, split it.
+- 🔧 **Check, Don't Eyeball:** where a repo's ruff config lacks these rules, add them rather than checking by hand.
 
-## 🚪 Going over a limit
+## 🚪 Going over a Limit
 
 Refactor first. A function may stay over a limit only when its shape comes from the problem, such as a state machine, a long linear pipeline or setup code with many options. Then say why in its docstring:
 
@@ -34,6 +34,6 @@ def complex_operation():
     """
 ```
 
-## 📞 Called by
+## 📞 Called By
 
 This rule is invoked by [`rules/path_scoped/style_guides/python.md`](../../../path_scoped/style_guides/python.md), when a function grows long or deeply nested.

@@ -4,7 +4,7 @@
 
 ---
 
-## 🏷️ Test naming
+## 🏷️ Test Naming
 
 **Pattern:** `test_<function>_<scenario>` — descriptive names explain what is being tested.
 
@@ -36,7 +36,7 @@ def test_something():
 
 ---
 
-## 🔨 Test structure
+## 🔨 Test Structure
 
 Follow the **Setup → Execute → Assert** pattern:
 
@@ -60,10 +60,10 @@ def test_parse_args_config_and_apply(monkeypatch):
 
 ---
 
-## 📁 Test organisation
+## 📁 Test Organisation
 
 Group related tests together in the file, marked as the team's conventions in [`_testing_team_conventions.md`](../_testing_team_conventions.md) set.
 
-## 📞 Called by
+## 📞 Called By
 
 This rule is invoked by [`rules/on_demand/style_guides/python/testing.md`](../testing.md), for test naming & structure.

@@ -86,7 +86,7 @@ def test_a_high_risk_pr_links_an_adr_or_says_why_not(extra, medium, high, expect
 def test_the_template_asks_for_an_adr():
     """The PR template has an ADR section that offers the script's "No ADR:" escape, so authors know what CI accepts."""
     template = (REPO_ROOT / ".github" / "pull_request_template.md").read_text()
-    adr_section = template.split("## :scroll: Architecture Decision Record", 1)[1].split("\n## ", 1)[0]
+    adr_section = template.split("### :scroll: Architecture Decision Record", 1)[1].split("\n#", 1)[0]
     assert "No ADR: " in adr_section, f"ADR section: {adr_section}"
 
 
@@ -94,8 +94,8 @@ def test_a_high_risk_pr_with_the_unedited_adr_placeholder_fails():
     """A high-risk PR that leaves the template's ADR section untouched fails, so the placeholder isn't an answer."""
     template = (REPO_ROOT / ".github" / "pull_request_template.md").read_text()
     adr_section = (
-        "## :scroll: Architecture Decision Record"
-        + template.split("## :scroll: Architecture Decision Record", 1)[1].split("\n## ", 1)[0]
+        "### :scroll: Architecture Decision Record"
+        + template.split("### :scroll: Architecture Decision Record", 1)[1].split("\n#", 1)[0]
     )
     result = run_check(risk_section(high="[x]") + "\n" + adr_section)
     assert result.returncode == 1, f"expected exit 1: {result.stdout}"

@@ -1,22 +1,22 @@
-# 🧩 Implementation overview
+# 🧩 Implementation Overview
 
 **Purpose:** how each claim in the [README](../../README.md) intro is built, with links to the files that deliver it.
 
-## 🛠️ One-command setup
+## 🛠️ One-Command Setup
 
 What `make install` does:
 
 - 📦 **Copy:** it copies [`src/claude/`](../../src/claude/README.md) into `~/.claude`, or into one repo's `.claude/` folder with `PROJECT=<path>`.
 - 🪄 **Guide:** the [getting-started guide](../guides/getting_started.md) covers which install to choose.
 
-## ⚡ Selective loading
+## ⚡ Selective Loading
 
 Each rule's top folder decides when it loads, per the [rules README](../../src/claude/rules/README.md) and the [tiers](architecture/_tiers.md):
 
 - 📏 **Rules:** [`always_on/`](../../src/claude/rules/always_on/), [`path_scoped/`](../../src/claude/rules/path_scoped/) and [`on_demand/`](../../src/claude/rules/on_demand/) load as the rules README describes.
-- 🛠️ **Skills and agents:** [skills](../../src/claude/skills/) and [agents](../../src/claude/agents/) load only when called by name or matched by their description.
+- 🛠️ **Skills and Agents:** [skills](../../src/claude/skills/) and [agents](../../src/claude/agents/) load only when called by name or matched by their description.
 
-## 🔄 Spec-led workflow
+## 🔄 Spec-Led Workflow
 
 Claude agrees a plan before coding, and hooks enforce the key steps, as the [workflow](architecture/_workflow.md) explains:
 
@@ -28,6 +28,6 @@ Claude agrees a plan before coding, and hooks enforce the key steps, as the [wor
 The rules are backed by checks and measured runs:
 
 - 💰 **Budget:** a pre-commit check, [`claude_validate_always_on_budget.sh`](../../src/sh/claude_validate_always_on_budget.sh), caps the always-on text, and `make context_cost` writes the token report to [`maintenance/context_cost.md`](../../maintenance/context_cost.md), per [budget and guards](architecture/_budget_and_guards.md).
-- 🔍 **Measured runs:** the [dbt](../examples/dbt/dbt_rules_measured.md), [Airflow](../examples/airflow/airflow_rules_measured.md), [SQL and Snowflake](../examples/sql/snowflake_rules_measured.md), [Terraform](../examples/infra/terraform_rules_measured.md), [Ansible](../examples/infra/ansible_rules_measured.md), [GitHub Actions](../examples/cicd/cicd_rules_measured.md) and [Azure DevOps](../examples/cicd/azure_devops_rules_measured.md) runs compare Claude with and without the rules.
+- 🔍 **Measured Runs:** the [dbt](../examples/dbt/dbt_rules_measured.md), [Airflow](../examples/airflow/airflow_rules_measured.md), [SQL and Snowflake](../examples/sql/snowflake_rules_measured.md), [Terraform](../examples/infra/terraform_rules_measured.md), [Ansible](../examples/infra/ansible_rules_measured.md), [GitHub Actions](../examples/cicd/cicd_rules_measured.md) and [Azure DevOps](../examples/cicd/azure_devops_rules_measured.md) runs compare Claude with and without the rules.
 - 🧪 **Evals:** [`evals.yaml`](../../src/claude/rules/evals.yaml) holds rule cases, and `make evals RULES=1` runs each with and without its rule.
 - 📏 **Reviews:** each regular review records which parts helped, per the [measures](architecture/_measures.md).

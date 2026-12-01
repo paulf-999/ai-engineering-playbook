@@ -1,17 +1,17 @@
-# 🎨 Shared page formatting
+# 🎨 Shared Page Formatting
 
 **Purpose:** the formatting rules every `confluence-create-page` pattern applies to its page body.
 
 ---
 
-## Section headings
+## Section Headings
 
 - All level-1 section headings must include an emoji prefix.
 - Use the standard emoji mapping in `_common_header.md`. Choose a contextually appropriate emoji for any section not in the standard mapping.
 
 ---
 
-## Status fields
+## Status Fields
 
 - Page status and any item-level statuses (e.g. sprint item status, task status) must always use the ADF `status` node — never plain text.
 - Use the page status colour mapping in `_common_header.md`.
@@ -53,19 +53,19 @@
 
 ---
 
-## Inline code
+## Inline Code
 
 - Wrap component names, file paths, commands, and technical identifiers in inline code: `"marks": [{"type": "code"}]`.
 
 ---
 
-## Bold labels
+## Bold Labels
 
 - Field labels in metadata and summary sections (e.g. **Creator**, **Version**, **Date Created**) must be bold: `"marks": [{"type": "strong"}]`.
 
 ---
 
-## Rule dividers
+## Rule Dividers
 
 - Place a `rule` node after every body section, including the last section on the page.
 

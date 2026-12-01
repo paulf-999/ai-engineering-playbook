@@ -9,12 +9,12 @@ paths:
 ## 🏷️ Naming
 
 - **Constants:** `SCREAMING_SNAKE_CASE`
-- **Meaningful names:** avoid abbreviations
-- **No history in names:** change history belongs in git, not code
+- **Meaningful Names:** avoid abbreviations
+- **No History in Names:** change history belongs in git, not code
 
-## ⚠️ Error handling
+## ⚠️ Error Handling
 
-- **Control flow:** use `try-except-else` where appropriate; `finally` only for cleanup
+- **Control Flow:** use `try-except-else` where appropriate; `finally` only for cleanup
 
 ## 📝 Docstrings
 
@@ -26,18 +26,18 @@ paths:
 - **When:** comment anything a reader would pause on: non-obvious logic, the purpose of a non-trivial conditional, fallback behaviour, the phases of a function over about 10 lines, and every `TODO` or `FIXME`, with what and why.
 - **How:** keep each comment accurate and never restate the code, such as `i += 1  # increment i`.
 
-## 🧪 Tests and environments
+## 🧪 Tests and Environments
 
 - **Tests:** every script gets a `pytest` test file, and coverage is run and reviewed before committing.
-- **Virtual environments:** never commit one.
+- **Virtual Environments:** never commit one.
 
-## 🔖 Type hints
+## 🔖 Type Hints
 
 - **When:** add them when the type is non-obvious or specific.
 - **`-> None`:** add it to typed functions that return nothing, since type checkers treat a missing annotation as unannotated.
-- **No bare types:** use `dict[str, Any]` or `list[str]`, not bare `dict` or `list`.
+- **No Bare Types:** use `dict[str, Any]` or `list[str]`, not bare `dict` or `list`.
 
-## 📚 Read on demand
+## 📚 Read on Demand
 
 - [`_on_demand/style_guides/python/testing.md`](../../on_demand/style_guides/python/testing.md), in your Claude config directory, before writing or changing pytest tests.
 - [`_on_demand/style_guides/python/logging.md`](../../on_demand/style_guides/python/logging.md), before adding logging or error handling.

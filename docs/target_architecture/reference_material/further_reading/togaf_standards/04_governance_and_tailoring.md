@@ -1,19 +1,19 @@
-# 🏛️ TOGAF: Governance and tailoring
+# 🏛️ TOGAF: Governance and Tailoring
 
 **Purpose:** how the TOGAF Standard keeps delivery in line with the architecture, and how an organisation adapts the method to fit itself.
 
 This page is part of the [summary of the TOGAF Standard](../togaf_standards.md), and governance happens mainly in phases G and H of the [ADM cycle](02_adm_cycle.md).
 
-## 🏛️ Architecture governance
+## 🏛️ Architecture Governance
 
 Governance makes sure architecture decisions are made, followed and recorded, through these parts:
 
 - 👥 **Architecture Board:** a group of senior stakeholders that oversees the architecture, settles disputes and approves exceptions.
 - 📝 **Architecture Contract:** an agreement between the architecture function and a delivery team on what will be built and to what standard.
-- 🔍 **Compliance review:** a check, at set points in a project, that the solution matches the architecture.
+- 🔍 **Compliance Review:** a check, at set points in a project, that the solution matches the architecture.
 - 🎫 **Dispensation:** a time-limited, approved exception for a solution that can't comply yet.
 
-## 📏 Levels of compliance
+## 📏 Levels of Compliance
 
 A compliance review rates how far a solution matches the architecture:
 
@@ -33,10 +33,10 @@ The standard expects the ADM to be adapted rather than followed as written:
 - 🔤 **Terms:** swap TOGAF's terms for those the organisation already uses.
 - 🔀 **Process:** reorder, merge or skip phases, or run them in parallel, to suit the organisation's maturity and pace.
 - 📦 **Content:** produce only the deliverables and artefacts stakeholders actually need.
-- 🔗 **Other frameworks:** fit the ADM alongside methods already in use, such as agile delivery or a project management method.
-- 🎯 **Where it's set:** tailoring is decided in the Preliminary phase and revisited as the organisation changes.
+- 🔗 **Other Frameworks:** fit the ADM alongside methods already in use, such as agile delivery or a project management method.
+- 🎯 **Where It's Set:** tailoring is decided in the Preliminary phase and revisited as the organisation changes.
 
-## 🎚️ Scope and partitioning
+## 🎚️ Scope and Partitioning
 
 Large enterprises can't be described in one architecture, so the standard splits the work by subject, time and maturity, and by these levels of detail:
 

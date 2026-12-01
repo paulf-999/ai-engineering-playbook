@@ -1,4 +1,4 @@
-# 👥 Audience team conventions
+# 👥 Audience Team Conventions
 
 **Purpose:** this team's audiences, and the focus, technical level and emoji use each one gets. Another team can replace them with its own, while the standards stay in `conduct/audience_and_depth.md`.
 
@@ -10,6 +10,6 @@
 | 🗄️ **Data engineering team** | Implementation, such as Airflow, dbt and Snowflake | Full | Headings only |
 | ⚙️ **Infrastructure and DevOps** | Infrastructure and operations | Full | Headings only |
 
-## 📞 Called by
+## 📞 Called By
 
 This rule is invoked by [`rules/on_demand/01_standards/conduct/audience_and_depth.md`](audience_and_depth.md), before setting a page's depth, for this team's audiences.

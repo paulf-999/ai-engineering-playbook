@@ -1,4 +1,4 @@
-# 🗂️ Ansible team conventions: repo structure
+# 🗂️ Ansible Team Conventions: Repo Structure
 
 **Purpose:** where each kind of file goes in the team's Ansible repo.
 
@@ -40,6 +40,6 @@ pipelines/                          # CI/CD pipeline definitions
 - No single root-level `ansible.cfg` — each inventory scope has its own.
 - No static `.ini` inventory files — all inventories use dynamic plugins.
 
-## 📞 Called by
+## 📞 Called By
 
 This rule is invoked by [`rules/path_scoped/style_guides/infra/ansible_team_conventions.md`](../../../../path_scoped/style_guides/infra/ansible_team_conventions.md), before adding a file or folder to the repo.

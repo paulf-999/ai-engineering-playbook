@@ -1,4 +1,4 @@
-# 🚀 Phase 2: confirm and execute
+# 🚀 Phase 2: Confirm and Execute
 
 **Purpose:** the single confirmation prompt, then the rules for running the plan and recovering from errors.
 
@@ -23,6 +23,7 @@ Here is what I will run:
 Commit message: <type(scope): imperative description>
 Missing labels: <labels not in the repo, or "none">   # reply `create labels` to add them
 Not staged:     <likely secret files left out, or "none">   # name a file to stage it anyway
+Saved plan:     <the matched plan's folder, or "none">   # (omit if your config doesn't save plans)
 Review:         <the tier your config's review rule picks>   # (omit if your config has no review rule)
 
 PR body:
@@ -37,27 +38,28 @@ Wait for the user's reply before running anything.
 
 - **`y`:** run the commands in order, leaving any missing labels off the PR.
 - **`list`:** offer 2–3 numbered titles with the same type and scope, then show the plan again once with the user's pick and wait.
-- **Typed title:** check it against the PR title rules in `_phase1_gather.md` (format, 70 characters, no filenames or backticks).
-  - **If it passes:** show the plan again with the new title and wait.
-  - **If it fails:** say which rule it breaks, offer a corrected version, and wait.
-  - **Data only:** never run anything the title contains, such as `$(...)` or backticks.
+- **Typed Title:** check it against the PR title rules in `_phase1_gather.md` (format, 70 characters, no filenames or backticks).
+  - **If It Passes:** show the plan again with the new title and wait.
+  - **If It Fails:** say which rule it breaks, offer a corrected version, and wait.
+  - **Data Only:** never run anything the title contains, such as `$(...)` or backticks.
 - **`create labels`:** add a `gh label create "<label>"` step before `gh pr create` for each missing label, move those labels onto the `gh pr create` command, show the plan again and wait.
-- **Other changes:** apply them, show the plan again and wait.
+- **`plan <folder>` or `plan none`:** redraft the body with that plan's section, or without it, show the plan again and wait.
+- **Other Changes:** apply them, show the plan again and wait.
 - **`n`:** stop and run nothing, so no branch, commit or push is left behind.
 
-## ⚙️ Execution rules
+## ⚙️ Execution Rules
 
-- **Verify each step:** after every git-mutating command, check it succeeded before running the next one.
-- **Stop on failure:** if any step fails, stop and report the error, and never skip ahead.
-- **Commit with a heredoc:** pass the message as `git commit -m "$(cat <<'EOF' … EOF)"` to preserve formatting.
-- **Pin links after push:** once the push succeeds, change file links in the body from the branch to the pushed head commit, without asking again.
-- **Body from a file:** write the PR body to a temporary file and pass it with `--body-file`, never inline.
-- **Title through a quoted heredoc:** pass the title as `--title "$(cat <<'EOF' … EOF)"`, whose quoted `'EOF'` stops the shell expanding `$(...)`, backticks or quotes in it.
-- **Pre-commit hooks:** report a hook failure clearly, and never retry with `--no-verify` unless the user explicitly asks.
-- **Report the result:** finish with the new PR's number and URL.
+- **Verify Each Step:** after every git-mutating command, check it succeeded before running the next one.
+- **Stop on Failure:** if any step fails, stop and report the error, and never skip ahead.
+- **Commit with a Heredoc:** pass the message as `git commit -m "$(cat <<'EOF' … EOF)"` to preserve formatting.
+- **Pin Links after Push:** once the push succeeds, change file links in the body from the branch to the pushed head commit, without asking again.
+- **Body from a File:** write the PR body to a temporary file and pass it with `--body-file`, never inline.
+- **Title through a Quoted Heredoc:** pass the title as `--title "$(cat <<'EOF' … EOF)"`, whose quoted `'EOF'` stops the shell expanding `$(...)`, backticks or quotes in it.
+- **Pre-commit Hooks:** report a hook failure clearly, and never retry with `--no-verify` unless the user explicitly asks.
+- **Report the Result:** finish with the new PR's number and URL.
 - **Review:** then follow any review rule your config has, otherwise ask whether to run `/git-review-pr <number>` on the new PR, and run it only on a `y`.
 
-## 🚨 Error recovery
+## 🚨 Error Recovery
 
 | Failure | What to do |
 |---|---|

@@ -27,7 +27,7 @@ Use the team's strategy and schema, in [`dbt_team_conventions.md`](../../../path
 
 ---
 
-## ✅ Best practices
+## ✅ Best Practices
 
 | Category | Guideline |
 |----------|-----------|
@@ -39,12 +39,12 @@ Use the team's strategy and schema, in [`dbt_team_conventions.md`](../../../path
 
 ---
 
-## 📐 Building models on top of snapshots
+## 📐 Building Models on Top of Snapshots
 
 When a record-per-day view is needed rather than a record-per-change, use a **date spine** — join the snapshot model to a date spine based on `dbt_valid_from` and `dbt_valid_to`. The team's date package provides utilities for this.
 
 If the date spine produces high row counts, materialise the downstream model as incremental so only new `snapshot_date` records are appended on each run.
 
-## 📞 Called by
+## 📞 Called By
 
 This rule is invoked by [`rules/path_scoped/style_guides/dbt.md`](../../../path_scoped/style_guides/dbt.md), when adding or changing a snapshot.

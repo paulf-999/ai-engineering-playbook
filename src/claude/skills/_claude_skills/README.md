@@ -1,4 +1,4 @@
-# 🤖 Claude skills
+# 🤖 Claude Skills
 
 **Purpose:** indexes the skills about using Claude Code itself, which install flat under `skills/` in your Claude config directory.
 

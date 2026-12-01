@@ -1,4 +1,4 @@
-# 🔁 Terraform team conventions: CI and tooling
+# 🔁 Terraform Team Conventions: CI and Tooling
 
 **Purpose:** this team's pre-commit hook list and its Azure Pipelines workflow.
 
@@ -10,7 +10,7 @@
 
 ---
 
-## 🪝 Pre-commit hooks
+## 🪝 Pre-commit Hooks
 
 The following hooks are enforced on every commit via `.pre-commit-config.yaml`:
 
@@ -25,7 +25,7 @@ The following hooks are enforced on every commit via `.pre-commit-config.yaml`:
 | `yamllint` | Lints YAML files against `.yamllint` config (120-char line limit) |
 | `yamlfmt` | Formats YAML files consistently |
 
-## 🚀 Azure Pipelines: PR validation
+## 🚀 Azure Pipelines: PR Validation
 
 On every pull request, the pipeline runs `terraform validate` and `terraform plan` across all environments:
 
@@ -39,7 +39,7 @@ No PR may be merged if any environment's `validate` or `plan` step fails.
 
 ---
 
-## 🚀 Azure Pipelines: deployment
+## 🚀 Azure Pipelines: Deployment
 
 On merge to `main`, Terraform is applied to each environment in sequence:
 
@@ -53,6 +53,6 @@ The deployment pipeline uses a shared template: `src/cicd/pipelines/code_deploym
 
 Secrets are retrieved from Azure Key Vault at runtime — they are not stored in pipeline variables or code.
 
-## 📞 Called by
+## 📞 Called By
 
 This rule is invoked by [`rules/path_scoped/style_guides/infra/terraform_team_conventions.md`](../../../../path_scoped/style_guides/infra/terraform_team_conventions.md), when a pre-commit hook or pipeline stage fails.

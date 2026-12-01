@@ -6,7 +6,7 @@ description: Create a Confluence page from the team's templates — use when ask
 ## 🤖 Instructions for Claude
 
 - **Pre-check:** call `getAccessibleAtlassianResources` to get the cloud ID, and if it fails tell the user to enable the Atlassian MCP server and restart Claude Code, then stop.
-- **Read first:** read `reference/_implementation.md` for the phases, then the chosen pattern in `reference/` and both files in `reference/` before drafting.
+- **Read First:** read `reference/_implementation.md` for the phases, then the chosen pattern in `reference/` and both files in `reference/` before drafting.
 - **Always:** save the draft with the topic `confluence_<slug>`, following any drafts rule your config has, and otherwise write it to a temporary file, then tell the user where it is.
 - **Always:** show the draft and wait for an explicit approval before calling `createConfluencePage`, even when asked to "just publish".
 - **Always:** create the page with `status: draft`, so nothing goes live until the user publishes it in Confluence.
@@ -40,8 +40,8 @@ One new page at a time that follows the team's header, formatting and page patte
 
 **Caveats:** it creates new pages as Confluence drafts only.
 
-- **Going live:** publish the page yourself in Confluence, and set its wide view there, since the API can't.
-- **Existing pages:** it doesn't edit them, so change those in Confluence.
+- **Going Live:** publish the page yourself in Confluence, and set its wide view there, since the API can't.
+- **Existing Pages:** it doesn't edit them, so change those in Confluence.
 - **Evals:** `make evals` checks the scenarios in `evals.yaml` tagged `trigger:`.
 
 ## 📚 References

@@ -1,4 +1,4 @@
-<!-- Replace or delete every [bracketed] line before you open the PR. -->
+<!-- Replace or delete every [bracketed] placeholder line before you open the PR, but tick the - [ ] checkboxes rather than delete them. -->
 
 # :pencil2: Pull Request Summary
 
@@ -56,10 +56,7 @@ Choose one, by the harm a failure could do, picking the higher if in doubt:
 - [A saved plan is the intent.md, spec.md and plan.md files that `make list_plans` shows.]
 - [If you include it, fill it in from the skeleton in `.github/pull_request_template_claude_plan.md`. If not, delete this section, unless the PR changes src/claude/: then write "No saved plan: " and the reason.]
 
-<!-- Extra sections, which reviewers check:
-- Builds a saved plan? Add "## :robot: Claude: Plan" from .github/pull_request_template_claude_plan.md, which holds
-  its skeleton and fill-in rules. With no saved plan, leave it out, unless the PR changes src/claude/: then write only
-  "No saved plan: " and the reason.
+<!-- Extra section, which reviewers check:
 - Changes src/claude/CLAUDE.md, or a file in src/claude/rules/always_on/ or src/claude/hooks/? Also add
   "## :balance_scale: Claude: Evaluation Criteria". Open it with the line
   "This PR was checked against the following [evaluation criteria](<link>):", linking to

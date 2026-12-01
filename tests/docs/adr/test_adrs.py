@@ -1,11 +1,11 @@
-"""Tests that every ADR in docs/adr/ states a Status and an allowed Risk level, so a record can't skip either."""
+"""Tests that every ADR in docs/adr/log/ states a Status and an allowed Risk level, so a record can't skip either."""
 
 import re
 
 import pytest
 from _paths import REPO_ROOT
 
-ADR_DIR = REPO_ROOT / "docs" / "adr"
+ADR_DIR = REPO_ROOT / "docs" / "adr" / "log"
 STATUS = re.compile(r"^- \*\*Status:\*\* (proposed|accepted|superseded by \d{4})$", re.MULTILINE)
 RISK_LEVEL = re.compile(r"^- \*\*Risk level:\*\* (low-risk|medium-risk|high-risk)$", re.MULTILINE)
 

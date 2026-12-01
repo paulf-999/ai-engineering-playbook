@@ -9,7 +9,7 @@ A ready-made set of Claude instructions your team installs with one command, so 
 
 It's built around two ideas:
 
-- ⚡ **Selective context loading:** Claude reads [only the instructions a task needs](src/claude/rules/README.md), so it stays fast and focused.
+- ⚡ **Selective Context Loading:** Claude reads [only the instructions a task needs](src/claude/rules/README.md), so it stays fast and focused.
 - 🔄 **AI-SDLC:** following Anthropic's [course on the SDLC for AI](https://academy.claude.com/courses/ai-native-sdlc-playbook), Claude writes an [intent, spec and plan](src/claude/rules/always_on/01_standards/ai_sdlc_workflow.md) for you to approve, then builds to it.
 
 For details, see the [implementation overview](docs/target_architecture/implementation_overview.md).
@@ -31,7 +31,7 @@ The [getting-started guide](docs/guides/getting_started.md) covers which install
 
 ---
 
-## 🗺️ What's in this repo
+## 🗺️ What's in This Repo
 
 Everything you install is in [`src/claude/`](src/claude/). The rest of the repo explains and maintains it, and you don't need it to use the instructions.
 

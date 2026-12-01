@@ -1,4 +1,4 @@
-# 🧪 tests
+# 🧪 Tests
 
 **Purpose:** how the `tests/` folder is laid out, where a new test goes, and which tests earn their place.
 
@@ -6,20 +6,20 @@
 
 Tests follow these layout rules:
 
-- 🪞 **Mirrored paths:** a test sits at the same path as the file it checks, so tests for `src/sh/git/git_validate_num_file_changes.sh` live in `tests/src/sh/git/test_git_validate_num_file_changes.py`.
-  - **Folder indexes:** [`src/claude/`](src/claude/README.md), [`src/py/`](src/py/README.md) and [`src/sh/`](src/sh/README.md) each list their tests and what they check.
+- 🪞 **Mirrored Paths:** a test sits at the same path as the file it checks, so tests for `src/sh/git/git_validate_num_file_changes.sh` live in `tests/src/sh/git/test_git_validate_num_file_changes.py`.
+  - **Folder Indexes:** [`src/claude/`](src/claude/README.md), [`src/py/`](src/py/README.md) and [`src/sh/`](src/sh/README.md) each list their tests and what they check.
   - **Plugins:** [`plugins/claude-kaizen/test_claude_kaizen_plugin.py`](plugins/claude-kaizen/test_claude_kaizen_plugin.py) checks the claude-kaizen plugin's copies match the repo's, its manifests agree, and its setup hook builds the venv quietly.
-- 🔠 **Repo-wide:** [`test_markdown_title_case.py`](test_markdown_title_case.py) checks headings and opening bold labels use Title Case, in the paths its `CHECKED_PATHS` lists.
-- 🤝 **Shared helpers:** modules that start with `_`, such as `_paths.py`, hold code several tests share, and aren't tests themselves.
+- 🔠 **Repo-Wide:** [`test_markdown_title_case.py`](test_markdown_title_case.py) checks headings and opening bold labels use Title Case, in the paths its `CHECKED_PATHS` lists.
+- 🤝 **Shared Helpers:** modules that start with `_`, such as `_paths.py`, hold code several tests share, and aren't tests themselves.
   - **Importable:** `pythonpath = ["tests"]` in `pyproject.toml` lets any test import them by name.
 - 🏷️ **Naming:** each test file is `test_<what it checks>.py`, and a pre-commit hook enforces the prefix.
 
 ## ▶️ Running
 
 - ▶️ **Running:** `make test` runs every test, in parallel across CPU cores.
-- ⚠️ **Not in pre-commit:** the hooks don't run tests, so `make test` is a separate part of [Done means](../CLAUDE.md).
+- ⚠️ **Not in Pre-commit:** the hooks don't run tests, so `make test` is a separate part of [Done means](../CLAUDE.md).
 
-## 🏷️ Which tests to keep
+## 🏷️ Which Tests to Keep
 
 | Keep or delete | When | Examples |
 |---|---|---|
@@ -27,9 +27,9 @@ Tests follow these layout rules:
 | 🗑️ Delete | It's neither | A rare edge case, a cosmetic check |
 
 - 🔴 **Core:** cover the happy path, each failure that blocks, and both sides of any limit, such as exactly at a cap and one over it.
-- 🧱 **Shared helpers:** test them once in `tests/src/sh/test_shell_utils.py`, and give each script that uses them one test that it calls them correctly.
+- 🧱 **Shared Helpers:** test them once in `tests/src/sh/test_shell_utils.py`, and give each script that uses them one test that it calls them correctly.
 - 🔀 **Variants:** use parametrised cases rather than near-duplicate functions, and size the suite by test functions, not pytest cases.
-- 🐛 **Bug fixes:** add one regression test.
+- 🐛 **Bug Fixes:** add one regression test.
 - 🍂 **Same PR:** a PR that changes a script updates its tests, deletes those for removed behaviour, keeps names describing what the code does now, and updates the folder's README row.
 
 The [tests checklist](../maintenance/quality/quality_rubrics/_repo.md#-rules-and-tests-checklists) catches duplicates and layout-only tests at each regular review.

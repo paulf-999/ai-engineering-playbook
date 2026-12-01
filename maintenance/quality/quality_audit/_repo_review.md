@@ -1,7 +1,7 @@
-# 🏗️ Repo review
+# 🏗️ Repo Review
 
 > [!NOTE]
-> **For repo maintainers only:** you don't need this page to install or use the Claude Code instructions.
+> **For Repo Maintainers Only:** you don't need this page to install or use the Claude Code instructions.
 
 **Purpose:** the latest repo review's bloat and over-engineering scores, findings and component feedback, scored against the [repo rubric](../quality_rubrics/_repo.md).
 
@@ -13,13 +13,13 @@ Each run follows that rubric: three cold readers run its measures and score its 
 |---|---|---|---|---|---|---|
 | 2026-11-22 | ✅ 2 | ✅ 2 | 🟡 1 | ✅ 2 | ✅ 2 | **9/10** |
 
-## 🏗️ Over-engineering
+## 🏗️ Over-Engineering
 
 | Date | Cross-file consistency | Upkeep cost | Process weight | Simplest mechanism | Built for today | **Over-engineering** |
 |---|---|---|---|---|---|---|
 | 2026-11-22 | 🟡 1 | ✅ 2 | ✅ 2 | ✅ 2 | ✅ 2 | **9/10** |
 
-## 🔍 Why the latest scores
+## 🔍 Why the Latest Scores
 
 Three cold readers scored `main` at `acebd07`, after the fixes in [#481](https://github.com/paulf-999/ai-engineering-playbook/pull/481) to [#486](https://github.com/paulf-999/ai-engineering-playbook/pull/486), each as `claude -p --safe-mode` in its own fresh clone. Each theme above is their median, since single readers swung from 5 to 10 contradictions between runs. They scored Bloat 9, 8 and 9, and Over-engineering 10, 9 and 9. Measures: 55 support files against 178 product files, 8 of the last 50 commits (16%) on upkeep, 7 `maintenance/` files besides the audit, no placeholders, and always-on context at about 2,890 tokens, under the 2,900 ceiling.
 
@@ -28,17 +28,17 @@ Three cold readers scored `main` at `acebd07`, after the fixes in [#481](https:/
 | 🎯 **Single source** | 4 to 7 repeated facts, led by the config-change checks in `guiding_principles.md`, `01_principles.md` and `02_evaluation_criteria.md`, and `PREFERENCES=0` across the rules READMEs |
 | 🔗 **Cross-file consistency** | 2 to 4 contradictions, such as the further-reading row in `protected_files.md`, test counts in `governance_audit.md`, and the trial rule in `02_evaluation_criteria.md` against "unused isn't a reason to cut" |
 
-## 🎯 Current findings
+## 🎯 Current Findings
 
 The latest run's findings, ranked by how often the three readers raised them. Each run replaces this list, and items on the [protected files](../../protected_files.md) page are left out.
 
-1. 🎯 **One home for the config-change checks:** all three readers found them restated across `guiding_principles.md`, `01_principles.md` and `02_evaluation_criteria.md`.
+1. 🎯 **One Home for the Config-Change Checks:** all three readers found them restated across `guiding_principles.md`, `01_principles.md` and `02_evaluation_criteria.md`.
 2. 🔮 **Drop `YES=1`:** two readers found it serves provisioning scripts the repo doesn't have, in `claude_install_config.sh`, the `Makefile` and 2 tests.
-3. 🎯 **State `PREFERENCES=0` once:** two readers found it restated in `_rule_classification.md` and the rules READMEs.
+3. 🎯 **State `PREFERENCES=0` Once:** two readers found it restated in `_rule_classification.md` and the rules READMEs.
 
 All three readers also proposed cutting or folding `governance_audit.md`. It's left out, since retiring it was declined, though slimming its hand-kept Tests table stays open.
 
-## 💬 Component feedback
+## 💬 Component Feedback
 
 Rows are sorted by path. Each component that helped has one row, and each review adds its PR to that row, or adds a row, but replaces the Unused and Hindered rows, since those are what it acts on, and a Hindered row goes once its fix merges.
 
@@ -74,7 +74,7 @@ Rows are sorted by path. Each component that helped has one row, and each review
 | [`src/sh/git/git_validate_num_file_changes.sh`](../../../src/sh/git/git_validate_num_file_changes.sh) | [#480](https://github.com/paulf-999/ai-engineering-playbook/pull/480), [#308](https://github.com/paulf-999/ai-engineering-playbook/pull/308) | Flagged oversized PRs in 3 sessions |
 | [`tests/`](../../../tests/) | [#474](https://github.com/paulf-999/ai-engineering-playbook/pull/474), [#308](https://github.com/paulf-999/ai-engineering-playbook/pull/308), [#246](https://github.com/paulf-999/ai-engineering-playbook/pull/246) | `make test` run often |
 
-### ⚠️ Unused or hindered, latest run
+### ⚠️ Unused or Hindered, Latest Run
 
 | Component | Run | Effect | Evidence | Response |
 |---|---|---|---|---|

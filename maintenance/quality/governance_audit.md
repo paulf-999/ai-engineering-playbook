@@ -1,13 +1,13 @@
-# 🏛️ Governance audit
+# 🏛️ Governance Audit
 
 > [!NOTE]
-> **For repo maintainers only:** you don't need this page to install or use the Claude Code instructions.
+> **For Repo Maintainers Only:** you don't need this page to install or use the Claude Code instructions.
 
 **Purpose:** the latest verdict on each guard, recurring review and test file: the problem it prevents, the evidence that it fired or helped, and whether to keep, slim or drop it.
 
 An external review asked whether each guard prevents a real problem, or only adds process. This run, on 2026-11-18 against `main` at `3f966a8`, gathered each item's evidence from the CI run history and a search of 132 session transcripts. A transcript count is the number of sessions holding the guard's failure message, so the figures are approximate. The tests were added on 2026-11-19 from a search of 152 transcripts, and the last 3 on 2026-11-21 without one, and the kaizen reminder hook and its tests on the same day, after #419. Earlier runs are in git history.
 
-## ⚖️ Verdict totals
+## ⚖️ Verdict Totals
 
 How many of the 35 guards, hooks, recurring reviews and test files in this audit got each verdict.
 
@@ -40,7 +40,7 @@ How many of the 35 guards, hooks, recurring reviews and test files in this audit
 | 11 | 🌳 [Worktree edits](../../src/claude/hooks/git/hook_enforcement_worktree_edits.sh) | Two sessions editing the same working tree | Fired in 7 sessions on its first day, and a session that day found another session's changes on `main` | ✅ Keep, too new to judge |
 | 12 | 💡 [Kaizen reminder](../../src/claude/hooks/claude_kaizen/hook_reminder_kaizen_due.sh) | Recurring corrections that never become rules | Switched on as a trial in #419, and it hasn't nudged yet | ✅ Keep, too new to judge: review by 2026-12-03 |
 
-## 🔁 Recurring reviews and measures
+## 🔁 Recurring Reviews and Measures
 
 | # | Item | Problem it prevents | Evidence it fired or helped | Verdict |
 |---|---|---|---|---|
@@ -76,8 +76,8 @@ Each test file is judged against the [keep or delete criteria](../../tests/READM
 | 36 | 🧩 [Evals common](../../tests/src/py/test_claude_evals_common.py) | The shared eval helpers: config copy, scratch repos and transcripts | 6 | Not searched | ✅ Keep |
 | 37 | 📖 [README evals runner](../../tests/src/py/test_claude_run_readme_evals.py) | The reader brief, tally and pass bar | 3 | Not searched | 🔒 Keep (decided) |
 
-## 🎯 Findings for the team
+## 🎯 Findings for the Team
 
 Points this run raised outside the guards, for the team to decide rather than to cut:
 
-1. 📸 **The snapshot convention scored lowest:** in the blind review of the [outcome runs](../../docs/examples/dbt/dbt_outcomes_measured.md), all 3 reviewers gave the snapshot built to the [team's convention](../../src/claude/rules/path_scoped/style_guides/dbt_team_conventions.md#-snapshots) 2 out of 5. They called the extra `dim_` model, the `check` strategy and the `WAREHOUSE` schema over-built. The reviewers didn't know the team's reasons, so the convention is left unchanged.
+1. 📸 **The Snapshot Convention Scored Lowest:** in the blind review of the [outcome runs](../../docs/examples/dbt/dbt_outcomes_measured.md), all 3 reviewers gave the snapshot built to the [team's convention](../../src/claude/rules/path_scoped/style_guides/dbt_team_conventions.md#-snapshots) 2 out of 5. They called the extra `dim_` model, the `check` strategy and the `WAREHOUSE` schema over-built. The reviewers didn't know the team's reasons, so the convention is left unchanged.

@@ -28,6 +28,11 @@ Choose one, by the harm a failure could do, picking the higher if in doubt:
 - [ ] `medium-risk`: changes something others use, but a revert fully undoes it, such as a new column or a fix to one model.
 - [ ] `high-risk`: a revert won't fully undo it, or it could break others' work, such as a renamed column or sensitive data.
 
+## :scroll: Architecture Decision Record
+
+- [Sets a rule or design others must follow, or ticked `high-risk`? Link its [ADR](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/adr/README.md), or write "No ADR: " and the reason.]
+- [Otherwise write "Not needed".]
+
 ## :microscope: How Has This Been Tested?
 
 - [Show the change does what the summary says, skipping checks CI already runs.]

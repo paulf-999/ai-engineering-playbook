@@ -1,4 +1,4 @@
-"""Tests for the PR risk-level check, which needs exactly one allowed level ticked and skips Dependabot."""
+"""Tests for the PR risk-level check: one level ticked, an ADR or reason if high-risk, and a Dependabot skip."""
 
 import re
 import subprocess
@@ -35,7 +35,7 @@ def run_check(body, author="a-contributor"):
     ("body", "author", "expected_code"),
     [
         pytest.param(TYPE_SECTION + risk_section(medium="[x]"), "dev", 0, id="one_ticked"),
-        pytest.param(risk_section(high="[X]"), "dev", 0, id="capital_x_counts"),
+        pytest.param(risk_section(medium="[X]"), "dev", 0, id="capital_x_counts"),
         pytest.param(TYPE_SECTION + risk_section(), "dev", 1, id="none_ticked_and_other_box_ignored"),
         pytest.param(risk_section(low="[x]", high="[x]"), "dev", 1, id="two_ticked"),
         pytest.param(risk_section("[x]", "[x]", "[x]"), "dev", 1, id="three_ticked"),
@@ -63,3 +63,26 @@ def test_the_template_offers_the_scripts_levels():
     template_levels = re.findall(r"^- \[ \] `([a-z-]+)`", risk_section_text, flags=re.MULTILINE)
     script_levels = re.search(r"^ALLOWED_RISK_LEVELS=\((.*)\)$", SCRIPT.read_text(), flags=re.MULTILINE).group(1)
     assert template_levels == re.findall(r'"([^"]+)"', script_levels), f"template levels: {template_levels}"
+
+
+@pytest.mark.parametrize(
+    ("extra", "medium", "high", "expected_code"),
+    [
+        pytest.param("", "[ ]", "[x]", 1, id="high_risk_without_adr_fails"),
+        pytest.param("See [ADR 0003](docs/adr/log/0003_x.md).\n", "[ ]", "[x]", 0, id="high_risk_with_adr_link_passes"),
+        pytest.param("No ADR: a one-off column rename.\n", "[ ]", "[x]", 0, id="high_risk_with_no_adr_reason_passes"),
+        pytest.param("- No ADR: a one-off column rename.\n", "[ ]", "[x]", 0, id="no_adr_reason_as_bullet_passes"),
+        pytest.param("", "[x]", "[ ]", 0, id="medium_risk_without_adr_passes"),
+    ],
+)
+def test_a_high_risk_pr_links_an_adr_or_says_why_not(extra, medium, high, expected_code):
+    """A high-risk PR needs an ADR link or a "No ADR:" reason, while lower levels need neither."""
+    result = run_check(risk_section(medium=medium, high=high) + "\n" + extra)
+    assert result.returncode == expected_code, f"expected exit {expected_code}: {result.stdout}"
+
+
+def test_the_template_asks_for_an_adr():
+    """The PR template has an ADR section that offers the script's "No ADR:" escape, so authors know what CI accepts."""
+    template = (REPO_ROOT / ".github" / "pull_request_template.md").read_text()
+    adr_section = template.split("## :scroll: Architecture Decision Record", 1)[1].split("\n## ", 1)[0]
+    assert "No ADR: " in adr_section, f"ADR section: {adr_section}"

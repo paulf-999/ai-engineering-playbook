@@ -32,7 +32,7 @@ Before your first commit, activate a virtualenv (see the [virtualenv setup guide
   - **Limits:** set in [`git_validate_num_file_changes.sh`](../src/sh/git/git_validate_num_file_changes.sh) and [`git_validate_num_line_changes.sh`](../src/sh/git/git_validate_num_line_changes.sh), with the generated-file patterns in [`_git_pr_size_utils.sh`](../src/sh/git/_git_pr_size_utils.sh).
   - **Exception:** for one bulk change that must land together, such as a rename, a maintainer adds the `oversized-pr` label, and the description says why.
 - 💥 **Breaking change:** tick `high-risk`, and say what breaks, who's affected and how to migrate or revert.
-- 🚥 **Risk level:** tick exactly one, by the harm a failure could do, since CI fails a PR that ticks none or several.
+- 🚥 **Risk level:** tick exactly one, by the harm a failure could do, since CI fails a PR that ticks none or several. A `high-risk` PR also links its [ADR](../docs/adr/README.md) or says why not.
 
 ### ✅ Before raising a PR
 

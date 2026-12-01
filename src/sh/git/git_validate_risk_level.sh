@@ -1,7 +1,8 @@
 #!/bin/bash
 set -euo pipefail  # Fail fast, including on unset variables and errors anywhere in a pipeline.
 
-# Description: Fail a PR whose body doesn't tick exactly one allowed risk level, unless Dependabot opened it
+# Description: Fail a PR whose body doesn't tick exactly one allowed risk level, or ticks high-risk with no ADR link
+#              or "No ADR:" reason, unless Dependabot opened it
 # Usage: src/sh/git/git_validate_risk_level.sh "<pr body>" "<pr author>" (run from the repo root, with the body from
 #        the PR event, so no checkout of the PR is needed)
 
@@ -46,6 +47,19 @@ check_risk_level() {
     print_section_header "${INFO}" "SUCCESS: the PR ticks one risk level."
 }
 
+# Exit 1 if high-risk is ticked but the body neither has a markdown link to an ADR in docs/adr/log/ nor a line
+# starting "No ADR:" with a reason after it
+check_adr_for_high_risk() {
+    grep -qiE "^[[:space:]]*- \[x\] \`high-risk\`" <<< "${PR_BODY}" || return 0
+    if grep -qE '\]\([^)]*docs/adr/log/[^)]+\)|^[[:space:]]*(- )?No ADR:[[:space:]]*[^[:space:]]' <<< "${PR_BODY}"; then
+        print_section_header "${INFO}" "SUCCESS: the high-risk PR links an ADR or says why not."
+        return 0
+    fi
+    print_section_header "${ERROR}" "ERROR: the PR ticks high-risk but neither links an ADR nor says why not."
+    echo "Link its ADR in docs/adr/log/ as a markdown link, or add a line starting 'No ADR:' and the reason."
+    exit 1
+}
+
 #=======================================================================
 # Main script logic
 #=======================================================================
@@ -58,5 +72,6 @@ if [[ "${PR_AUTHOR}" == "dependabot[bot]" ]]; then
 fi
 
 check_risk_level
+check_adr_for_high_risk
 
 print_section_header "${DEBUG}" "Script execution completed." && echo

@@ -20,7 +20,11 @@ Choose one:
 - [ ] :recycle: **Refactoring/housekeeping**: Restructures code or tidies repository.
 - [ ] :book: **Documentation**: Adds or updates documentation.
 
-## :traffic_light: Risk Level
+## :eyes: For Reviewers
+
+- [Where to start and what to focus on, in one or two bullets.]
+
+### :traffic_light: Risk Level
 
 Choose one, by the harm a failure could do, picking the higher if in doubt:
 
@@ -28,21 +32,17 @@ Choose one, by the harm a failure could do, picking the higher if in doubt:
 - [ ] `medium-risk`: changes something others use, but a revert fully undoes it, such as a new column or a fix to one model.
 - [ ] `high-risk`: a revert won't fully undo it, or it could break others' work, such as a renamed column or sensitive data.
 
-## :microscope: How Has This Been Tested?
+### :microscope: Testing: How Has This PR Been Tested?
 
-- [Show the change does what the summary says, skipping checks CI already runs.]
-- [Write one bullet per check, as "Checked: <what> → Result: <what happened>".]
-- [Example: "Checked: fct_orders row counts before and after → Result: unchanged".]
-- [Add "Not tested: <what>, because <reason>" for anything you couldn't check.]
+- [Say what you proved works, in plain words a reviewer who hasn't read the code would follow, not test names or internals.]
+- [Write up to 4 bullets, as "Checked: <what> → Result: <what happened>", with any command in backticks at the end.]
+- [Example: "Checked: order totals before and after the change → Result: unchanged (`make test`)".]
+- [Skip checks CI already runs, and add "Not tested: <what>, because <reason>" for anything you couldn't check.]
 
-## :mag: (Optional) Additional Details
+### :mag: (Optional) Additional Details
 
-### For reviewers
-
-- [Where to start and what to focus on.]
-
-- [Anything else the diff won't tell a reviewer, such as caveats or follow-ups.]
-- [Delete this section if there's nothing.]
+- [Up to 3 bullets of about 20 words each, giving only what the diff won't show, such as caveats or follow-ups.]
+- [Link an issue or doc for anything longer, and delete this section if there's nothing.]
 
 ## :robot: (Optional) Claude: Plan
 

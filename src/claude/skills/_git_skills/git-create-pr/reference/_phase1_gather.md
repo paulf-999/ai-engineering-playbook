@@ -43,7 +43,7 @@ If `git status` shows unmerged paths (conflict markers from a merge or rebase), 
 
 **Saved Plan:** if your config saves plans, find each active plan whose `plan.md` has a `**Branch:**` line naming this PR's branch.
 
-- **One Match:** brief the writer to fill the template's plan section from that plan's `intent.md`, `spec.md` and `plan.md`.
+- **One Match:** brief the writer to fill the template's plan section from that plan's `intent.md`, `spec.md` and `plan.md`, using the skeleton and rules in `.github/pull_request_template_claude_plan.md`.
 - **Several:** list them on the Phase 2 `Saved plan:` line and ask which one, before briefing the writer.
 - **None:** leave the plan section out, unless the template asks for a reason when there's no plan.
 

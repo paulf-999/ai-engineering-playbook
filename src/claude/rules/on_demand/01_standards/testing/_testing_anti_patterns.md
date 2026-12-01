@@ -18,7 +18,7 @@ def test_hook_loads():
     # No assertions; test always passes
 ```
 
-**Why it fails:** Creates false confidence. The test tells you nothing about whether the hook actually *works*.
+**Why It Fails:** Creates false confidence. The test tells you nothing about whether the hook actually *works*.
 
 **Fix:** Add assertions that validate intended behaviour.
 
@@ -37,7 +37,7 @@ def test_git_operations():
     # Real git behaviour never tested
 ```
 
-**Why it fails:** Mocks create idealised scenarios. Tests pass in isolation but fail in production when real git behaves differently.
+**Why It Fails:** Mocks create idealised scenarios. Tests pass in isolation but fail in production when real git behaves differently.
 
 **Fix:** Use real dependencies for integration tests; mock only external services.
 
@@ -55,7 +55,7 @@ def test_user_created():
     assert user.id == 1  # Fails if another test creates user first
 ```
 
-**Why it fails:** Test is coupled to internal state (id=1), not behaviour (user exists). Any change to test order breaks it.
+**Why It Fails:** Test is coupled to internal state (id=1), not behaviour (user exists). Any change to test order breaks it.
 
 **Fix:** Test behaviour, not implementation. Assert `user.id is not None`, not `== 1`.
 
@@ -72,7 +72,7 @@ def test_deploy():
     deploy_to_production()  # 30 second wait
 ```
 
-**Why it fails:** Slow tests create friction. Developers skip them during active development and find issues later.
+**Why It Fails:** Slow tests create friction. Developers skip them during active development and find issues later.
 
 **Fix:** keep the default test run fast, and mark slow tests so they run only in CI, rather than mocking away the real behaviour they check.
 
@@ -91,7 +91,7 @@ def test_config():
     # What aspect of config? What should pass/fail?
 ```
 
-**Why it fails:** In a year, you'll have forgotten what this test meant. Failing test is a mystery.
+**Why It Fails:** In a year, you'll have forgotten what this test meant. Failing test is a mystery.
 
 **Fix:** Use descriptive goal statement (see `_testing_design_pattern.md`).
 
@@ -101,10 +101,10 @@ def test_config():
 
 **What:** A test that asserts an instructional rule still contains a phrase, e.g. `assert "Detect early" in RULE.read_text()`.
 
-**Why it fails:** It breaks on every legitimate rewording and never catches a real bug.
+**Why It Fails:** It breaks on every legitimate rewording and never catches a real bug.
 
 **Fix:** Check structure instead, such as pointers resolving, tables matching the files on disk, or two copies agreeing.
 
-## 📞 Called by
+## 📞 Called By
 
 This rule is invoked by [`rules/on_demand/01_standards/testing.md`](../testing.md), before writing or reviewing a test, for the mistakes that make tests mislead.

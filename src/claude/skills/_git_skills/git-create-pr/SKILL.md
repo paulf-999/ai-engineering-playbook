@@ -6,7 +6,7 @@ description: Create a GitHub PR with its branch, commit and body — use when as
 ## 🤖 Instructions for Claude
 
 - **Pre-check:** run `gh auth status` and confirm `.github/pull_request_template.md` exists, and stop and tell the user if either fails.
-- **Read first:** read `reference/_implementation.md` for the phase map, then `reference/_phase1_gather.md` and `reference/_phase2_execute.md` before running any git command.
+- **Read First:** read `reference/_implementation.md` for the phase map, then `reference/_phase1_gather.md` and `reference/_phase2_execute.md` before running any git command.
 - **Always:** confirm the title and full plan at one prompt before creating a branch, committing or pushing.
 - **Always:** stage files by name, and draft the PR body from the repo template using `subagent_type: technical-writer`.
 - **Always:** if the template has a Risk Level section, tick the one level the change warrants, picking the higher if in doubt, since CI fails a PR that ticks none or several.
@@ -48,9 +48,9 @@ Routine feature and hotfix PRs, raised faster than by hand, with Conventional Co
 
 **Caveats:** to review a PR, use `/git-review-pr`.
 
-- **Merge conflicts:** it stops when a branch conflicts with `main`, so resolve the conflict by hand and run it again.
-- **Base branch:** every PR targets `main`, so change another base afterwards with `gh pr edit <number> --base <branch>`.
-- **Secrets by name:** it spots likely secret files by name, not content, so read the "Not staged" list and the diff before confirming.
+- **Merge Conflicts:** it stops when a branch conflicts with `main`, so resolve the conflict by hand and run it again.
+- **Base Branch:** every PR targets `main`, so change another base afterwards with `gh pr edit <number> --base <branch>`.
+- **Secrets by Name:** it spots likely secret files by name, not content, so read the "Not staged" list and the diff before confirming.
 - **Evals:** `make evals` checks the scenarios in `evals.yaml` tagged `trigger:`, and `make evals BEHAVIOUR=1` grades those tagged `behaviour: true`.
 
 ## 📚 References

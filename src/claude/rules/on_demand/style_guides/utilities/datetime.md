@@ -15,7 +15,7 @@ opportunistically when a file is being actively modified for another reason.
 
 ---
 
-## 📅 Standard formats
+## 📅 Standard Formats
 
 | Type | Format | Example |
 |---|---|---|
@@ -31,7 +31,7 @@ it makes the timezone explicit and avoids ambiguity.
 
 ---
 
-## 📋 Applies to — technical contexts
+## 📋 Applies To — Technical Contexts
 
 Use ISO format where dates are machine-readable, sortable, or stored:
 
@@ -42,14 +42,14 @@ Use ISO format where dates are machine-readable, sortable, or stored:
 
 ---
 
-## 📝 Human-facing content
+## 📝 Human-Facing Content
 
 Use English sentence-style dates in content written for a human audience, in the team's style.
 
-## 📚 Read on demand
+## 📚 Read on Demand
 
 [`_on_demand/style_guides/utilities/datetime_team_conventions.md`](datetime_team_conventions.md), in your Claude config directory, before writing a date into a filename or a human-facing document.
 
-## 📞 Called by
+## 📞 Called By
 
 This rule is invoked by [`rules/always_on/01_standards/naming_standards.md`](../../../always_on/01_standards/naming_standards.md), when writing a date or time into a name, code or log.

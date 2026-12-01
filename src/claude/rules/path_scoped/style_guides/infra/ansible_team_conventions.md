@@ -3,7 +3,7 @@ paths:
   - "**/playbooks/**/*.yml"
   - "**/roles/**/*.yml"
 ---
-# 📦 Ansible team conventions
+# 📦 Ansible Team Conventions
 
 **Purpose:** this team's Ansible names, folders, lint settings and processes. Another team can replace them with its own, while the standards stay in `ansible.md`.
 
@@ -23,7 +23,7 @@ paths:
 - `ansible-lint` runs at the production profile, through a pre-commit hook.
 - The only skip is `role-name[path]`, which nested capability directories need.
 
-## 🗂️ Role capabilities
+## 🗂️ Role Capabilities
 
 | Capability | Covers |
 |------------|--------|
@@ -39,10 +39,10 @@ paths:
 
 ## 🔀 Process
 
-- 📌 **Breaking role changes:** stage them on a short-lived branch with a `_BREAKINGCHANGE` suffix, such as `feature/my_role_BREAKINGCHANGE`, and don't leave it open.
+- 📌 **Breaking Role Changes:** stage them on a short-lived branch with a `_BREAKINGCHANGE` suffix, such as `feature/my_role_BREAKINGCHANGE`, and don't leave it open.
 - 🔖 **CODEOWNERS:** when adding a playbook or role directory, add its path to `.github/CODEOWNERS` with the owning team or person, such as `/roles/database` — `@acme/database-administration`.
 
-## 📚 Read on demand
+## 📚 Read on Demand
 
 - [`_on_demand/style_guides/infra/ansible/_repo_structure_team_conventions.md`](../../../on_demand/style_guides/infra/ansible/_repo_structure_team_conventions.md), in your Claude config directory, before adding a file or folder to the repo.
 - [`_on_demand/style_guides/infra/ansible/_playbooks_team_conventions.md`](../../../on_demand/style_guides/infra/ansible/_playbooks_team_conventions.md), when adding a playbook or its folder or tags.

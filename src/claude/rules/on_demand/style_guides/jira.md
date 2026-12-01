@@ -1,15 +1,15 @@
-# 🎫 Jira style guide
+# 🎫 Jira Style Guide
 
 **Purpose:** what any Jira ticket Claude writes needs, whatever the team.
 
-- 🎯 **Acceptance criteria:** specific, testable outcomes.
-- 🚫 **Unknown value:** leave the field as `< TODO >` and ask, rather than guessing.
+- 🎯 **Acceptance Criteria:** specific, testable outcomes.
+- 🚫 **Unknown Value:** leave the field as `< TODO >` and ask, rather than guessing.
 
-## 📚 Read on demand
+## 📚 Read on Demand
 
 [`_on_demand/style_guides/jira/jira_team_conventions.md`](jira/jira_team_conventions.md), in your Claude config directory, before writing or changing a ticket, for this team's ticket format, fields, sprints and scoring.
 
-## 📞 Called by
+## 📞 Called By
 
 This rule is invoked by:
 

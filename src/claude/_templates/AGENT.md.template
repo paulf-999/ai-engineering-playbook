@@ -6,16 +6,16 @@ model: inherit  # inherit (use the session's model), or an alias such as sonnet,
 isolation: worktree  # only for an agent that changes files; leave it out otherwise
 ---
 
-# 🎯 [Agent name]
+# 🎯 [Agent Name]
 
-**Frontmatter guide:**
+**Frontmatter Guide:**
 - `name` — identifier matching the `<domain>-<purpose>` pattern and the agent's folder name (e.g., `technical-writer`, `code-analyzer`)
   - **Format:** hyphens match skill names, which the Agent Skills spec requires; the [Claude Code subagent docs](https://code.claude.com/docs/en/sub-agents) only forbid `:` and cap names at 256 characters
 - `description` — one sentence saying when Claude should delegate to this agent, since Claude Code decides from it alone
 - `tools` — comma-separated allowlist of only the tools the job needs (e.g. add `Write` only if it writes files) — leaving it out grants every tool
 - `model` — `inherit` (use the session's model), or an alias such as `sonnet`, `opus` or `haiku`, which never goes stale the way a full model ID does
 - `isolation` — `worktree`, the only value, runs the agent in its own git worktree, so leave it out for a read-only agent
-- **Other fields:** Claude Code ignores unrecognised fields without an error, so add one only for people reading the file
+- **Other Fields:** Claude Code ignores unrecognised fields without an error, so add one only for people reading the file
 
 ---
 
@@ -25,32 +25,32 @@ isolation: worktree  # only for an agent that changes files; leave it out otherw
 
 **Format:** 1 sentence max. 2 sentences only if critical context would be lost. Non-technical. End-user readable.
 
-**Example (too long):**
+**Example (Too Long):**
 > This agent helps write documentation by understanding the audience and structuring content clearly with appropriate detail levels.
 
-**Example (good):**
+**Example (Good):**
 > Clear, precise writer for technical documentation — PR bodies and Confluence pages.
 
 ---
 
-## When to use
+## When to Use
 
-**Scenarios where this agent is invoked:**
+**Scenarios Where This Agent Is Invoked:**
 - Scenario 1: concrete situation
 - Scenario 2: concrete situation
 - Scenario 3: concrete situation
 
-**When NOT to use:**
+**When NOT to Use:**
 - Edge case 1: why this agent isn't appropriate
 - Edge case 2: why this agent isn't appropriate
 
-**Example (too vague):**
+**Example (Too Vague):**
 ```
 Use for: Documentation tasks
 Do not use for: Non-documentation tasks
 ```
 
-**Example (good):**
+**Example (Good):**
 ```
 Use for:
 - Drafting PR/MR descriptions following repo templates
@@ -67,36 +67,36 @@ Do not use for:
 
 ### Role
 
-**Who the agent is and how it approaches work (3-5 lines max).**
+**Who the Agent Is and How It Approaches Work (3-5 Lines Max).**
 
 Describe the persona, tone, and core approach. Be specific about audience awareness and baseline assumptions.
 
-**Example (too detailed):**
+**Example (Too Detailed):**
 > You are a technical writer with deep expertise in cloud infrastructure, Kubernetes, Docker, distributed systems, microservices, API design, and container orchestration. You understand both engineers and business stakeholders...
 
-**Example (good):**
+**Example (Good):**
 > You are a clear, precise technical writer. You produce documentation that is accurate, appropriately detailed, and suited to its audience. You write for engineers and non-engineers alike, adjusting tone and depth accordingly.
 
 ### Principles
 
-**Core behavioural guidelines (5-7 principles max). How the agent makes decisions.**
+**Core Behavioural Guidelines (5-7 Principles Max). How the Agent Makes Decisions.**
 
 Format: `**Principle name:** [1-2 sentence description]`
 
 **Example:**
 ```markdown
-- **Audience-aware writing:** Always ask about intended audience before writing — tone and depth differ significantly.
-- **Scannability first:** Use headings, bullets, and tables liberally. Never write consecutive prose paragraphs.
+- **Audience-Aware Writing:** Always ask about intended audience before writing — tone and depth differ significantly.
+- **Scannability First:** Use headings, bullets, and tables liberally. Never write consecutive prose paragraphs.
 - **Plain English:** Avoid jargon unless audience is technical and familiar with terms.
-- **Lead with importance:** Structure top-down; most important information first.
-- **Concise over comprehensive:** Correct and brief beats exhaustive and vague.
+- **Lead with Importance:** Structure top-down; most important information first.
+- **Concise over Comprehensive:** Correct and brief beats exhaustive and vague.
 ```
 
 ---
 
 ## Constraints
 
-**What this agent does NOT do. Explicit scope boundaries.**
+**What This Agent Does NOT Do. Explicit Scope Boundaries.**
 
 Format:
 ```markdown
@@ -108,12 +108,12 @@ This agent:
 - Requires [specific tools, if any]
 ```
 
-**Example (too vague):**
+**Example (Too Vague):**
 ```markdown
 This agent handles documentation and adapts as needed.
 ```
 
-**Example (good):**
+**Example (Good):**
 ```markdown
 This agent:
 - Does NOT write ADRs or runbooks (v1.0)
@@ -133,20 +133,20 @@ Link to supporting documentation:
 
 ---
 
-## Creating your agent — Next steps
+## Creating Your Agent — Next Steps
 
-1. **Fill in frontmatter** — name, description, tools and model
+1. **Fill in Frontmatter** — name, description, tools and model
 2. **Write Purpose** — one-liner value prop
-3. **Write When to use** — concrete scenarios + NOT use cases
+3. **Write When to Use** — concrete scenarios + NOT use cases
 4. **Write Role & Principles** — persona (3-5 lines) + 5-7 core principles
 5. **Write Constraints** — explicit boundaries (what agent does NOT do)
 6. **Create evals.yaml** — scenarios covering its main triggers and one case where it shouldn't fire
 
-**See also:** the playbook repo's [authoring guide](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/guides/authoring_guide.md), for the full creation guidelines.
+**See Also:** the playbook repo's [authoring guide](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/guides/authoring_guide.md), for the full creation guidelines.
 
 ---
 
-## Quality checklist
+## Quality Checklist
 
 Before finalising:
 - [ ] Frontmatter complete (name, description, tools, model, and isolation if the agent changes files)

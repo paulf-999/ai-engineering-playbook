@@ -2,7 +2,7 @@
 
 **Purpose:** Set the standards for declaring dbt resource properties in YAML — covering file naming, formatting style, source definitions, tests, and sensitive data tagging.
 
-## 🏷️ YAML file naming
+## 🏷️ YAML File Naming
 
 - YAML files must be prefixed with an underscore (`_`) so that they sort to the top of the directory listing.
 - Each layer uses a consistent file name, per the team's patterns in [`dbt_team_conventions.md`](../../../path_scoped/style_guides/dbt_team_conventions.md).
@@ -16,7 +16,7 @@
 
 ---
 
-## 🎨 YAML style guide
+## 🎨 YAML Style Guide
 
 - Indent with **2 spaces**.
 - Keep lines within the team's maximum length, which matches the project's SQLFluff config.
@@ -41,16 +41,16 @@ models:
 
 ---
 
-## 📥 Source definitions
+## 📥 Source Definitions
 
 Source YAML files select the correct database per environment, and avoid repeating the database name across tables in the same source. The team's pattern for both, and its casing for source and table names, are in [`dbt_team_conventions.md`](../../../path_scoped/style_guides/dbt_team_conventions.md).
 
 ---
 
-## 🔒 Sensitive data
+## 🔒 Sensitive Data
 
 Columns containing PII or data that should not be exposed must be flagged in the YAML, using the team's `meta` key in [`dbt_team_conventions.md`](../../../path_scoped/style_guides/dbt_team_conventions.md).
 
-## 📞 Called by
+## 📞 Called By
 
 This rule is invoked by [`rules/path_scoped/style_guides/dbt.md`](../../../path_scoped/style_guides/dbt.md), when writing model or source YAML.

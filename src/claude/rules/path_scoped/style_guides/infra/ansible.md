@@ -7,7 +7,7 @@ paths:
 
 **Purpose:** how to write and structure Ansible projects. This team's names, folders, lint profile and hierarchy are in [`ansible_team_conventions.md`](ansible_team_conventions.md), which loads with this guide.
 
-## 🏷️ Naming conventions
+## 🏷️ Naming Conventions
 
 | Construct | Convention | Example |
 |-----------|------------|---------|
@@ -23,7 +23,7 @@ Use FQCN for all modules: `ansible.builtin.apt`, not `apt`.
 - All playbooks and roles must pass `ansible-lint` before committing, at the team's profile.
 - Fix the underlying issue rather than suppressing warnings.
 
-## 📚 Read on demand
+## 📚 Read on Demand
 
 - [`_on_demand/style_guides/infra/ansible/_roles_and_tasks.md`](../../../on_demand/style_guides/infra/ansible/_roles_and_tasks.md), in your Claude config directory, when creating a role or writing its tasks.
 - [`_on_demand/style_guides/infra/ansible/_plays_and_variables.md`](../../../on_demand/style_guides/infra/ansible/_plays_and_variables.md), when writing a play, or adding role defaults or `host_vars`.

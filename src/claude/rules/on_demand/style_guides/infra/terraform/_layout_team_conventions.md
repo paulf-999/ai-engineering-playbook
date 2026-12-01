@@ -1,8 +1,8 @@
-# 🌳 Terraform team conventions: layout
+# 🌳 Terraform Team Conventions: Layout
 
 **Purpose:** where this team's Terraform keeps its environments and modules, and how environment sub-modules are ordered.
 
-## 🌳 Top-level layout
+## 🌳 Top-Level Layout
 
 ```text
 terraform/
@@ -26,7 +26,7 @@ terraform/
 └── examples/             # Standalone usage examples for modules
 ```
 
-## 🔢 Numbered subdirectory convention
+## 🔢 Numbered Subdirectory Convention
 
 Within an environment, sub-modules are numbered to make dependency order explicit:
 
@@ -39,6 +39,6 @@ environments/prod/
 
 Lower numbers must be applied before higher numbers — do not rely on implicit ordering.
 
-## 📞 Called by
+## 📞 Called By
 
 This rule is invoked by [`rules/path_scoped/style_guides/infra/terraform_team_conventions.md`](../../../../path_scoped/style_guides/infra/terraform_team_conventions.md), when adding a module or environment.

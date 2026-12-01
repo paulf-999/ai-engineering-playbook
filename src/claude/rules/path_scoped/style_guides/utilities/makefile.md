@@ -9,8 +9,8 @@ paths:
 
 ## 🧮 Recipes
 
-- **`@` to silence:** prefix a command with `@` to stop Make printing the command itself before running it.
-- **`$@` for the target:** use `$@`, which expands to the current target's name, instead of repeating the name in the recipe.
+- **`@` To Silence:** prefix a command with `@` to stop Make printing the command itself before running it.
+- **`$@` For the Target:** use `$@`, which expands to the current target's name, instead of repeating the name in the recipe.
 
 ```makefile
 build:

@@ -2,7 +2,7 @@
 paths:
   - "**/*.mmd"
 ---
-# 🔀 Mermaid team conventions
+# 🔀 Mermaid Team Conventions
 
 **Purpose:** this team's own diagram choices. Another team can replace them with its own, while the standards stay in `mermaid.md`.
 
@@ -23,6 +23,6 @@ flowchart TD
 
 - Do not embed diagrams directly in `SKILL.md` — a child page keeps `SKILL.md` short.
 
-## 📚 Read on demand
+## 📚 Read on Demand
 
 [`_on_demand/style_guides/utilities/mermaid_styling_team_conventions.md`](../../../on_demand/style_guides/utilities/mermaid_styling_team_conventions.md), in your Claude config directory, when choosing node shapes, node text or styling.

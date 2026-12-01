@@ -2,7 +2,7 @@
 
 **Purpose:** Set naming standards for models, files, keys, data types, audit fields, CTEs, and null handling across all layers of the dbt project.
 
-## 🔑 Surrogate keys
+## 🔑 Surrogate Keys
 
 The surrogate key's name, macro and position, and the sentinel for unknown keys, are team conventions in [`_macros_and_keys_team_conventions.md`](_macros_and_keys_team_conventions.md). The key's input fields must uniquely identify the row.
 
@@ -17,7 +17,7 @@ The surrogate key's name, macro and position, and the sentinel for unknown keys,
 
 ---
 
-## 🔠 General conventions
+## 🔠 General Conventions
 
 - Use `snake_case` for file names and Python/Jinja identifiers.
 - Source column references must use the original casing from the source system (often quoted mixed case, e.g. `"MerchantNumber"`).
@@ -28,7 +28,7 @@ The surrogate key's name, macro and position, and the sentinel for unknown keys,
 
 ---
 
-## 📂 Model layer naming
+## 📂 Model Layer Naming
 
 Each layer's file-name prefix, and the snapshot name pattern, are the team's, in [`dbt_team_conventions.md`](../../../path_scoped/style_guides/dbt_team_conventions.md).
 
@@ -36,13 +36,13 @@ Each layer's file-name prefix, and the snapshot name pattern, are the team's, in
 
 ---
 
-## 🔍 Audit fields
+## 🔍 Audit Fields
 
 Staging models include the team's audit fields, listed in [`_macros_and_keys_team_conventions.md`](_macros_and_keys_team_conventions.md).
 
 ---
 
-## 📅 Data type naming
+## 📅 Data Type Naming
 
 | Type | Convention | Example |
 |------|------------|---------|
@@ -53,7 +53,7 @@ Staging models include the team's audit fields, listed in [`_macros_and_keys_tea
 
 ---
 
-## 🚫 Null handling
+## 🚫 Null Handling
 
 | Column type | NULL / NOT NULL |
 |-------------|-----------------|
@@ -65,7 +65,7 @@ Staging models include the team's audit fields, listed in [`_macros_and_keys_tea
 
 ---
 
-## 🔖 CTE naming
+## 🔖 CTE Naming
 
 Name CTEs as [`../sql/_cte_style_guide.md`](../sql/_cte_style_guide.md) sets out. A dbt model's final SELECT reads everything from `final`, then appends the team's row-limiting macro:
 
@@ -74,6 +74,6 @@ SELECT *
 FROM final
 ```
 
-## 📞 Called by
+## 📞 Called By
 
 This rule is invoked by [`rules/path_scoped/style_guides/dbt.md`](../../../path_scoped/style_guides/dbt.md), when naming a model, column, key or CTE.

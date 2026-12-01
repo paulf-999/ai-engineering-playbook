@@ -1,8 +1,8 @@
-# ⚙️ Airflow team conventions: DAG configuration
+# ⚙️ Airflow Team Conventions: DAG Configuration
 
 **Purpose:** this team's `config.yaml` fields, schedule settings, tag scheme, DAG docs and central default args.
 
-## ⚙️ config.yaml parameters
+## ⚙️ config.yaml Parameters
 
 All DAG parameters are read from `config.yaml` by `common.get_default_dag_params(__file__)`. Do not hardcode schedule, tags, or description in `dag.py`.
 
@@ -27,9 +27,9 @@ All DAG parameters are read from `config.yaml` by `common.get_default_dag_params
 
 ## 📅 Scheduling
 
-- **Use `schedule` field:** set in `config.yaml`, never rely on the Airflow default
+- **Use `schedule` Field:** set in `config.yaml`, never rely on the Airflow default
 - **Add `schedule_comment`:** always include a human-readable explanation of the cron expression
-- **Central `catchup` control:** `catchup=False` is enforced by `common.get_default_dag_params()` — do not override on individual DAGs
+- **Central `catchup` Control:** `catchup=False` is enforced by `common.get_default_dag_params()` — do not override on individual DAGs
 
 ---
 
@@ -48,13 +48,13 @@ tags:
 
 ---
 
-## 📝 DAG documentation
+## 📝 DAG Documentation
 
 Each DAG folder contains a `README.md` which is automatically read and rendered as `doc_md` in the Airflow UI by `common.get_default_dag_params()`. Do not write `doc_md` as a Python string in `dag.py`.
 
 ---
 
-## 🔧 Default args
+## 🔧 Default Args
 
 Default args are set centrally in `common.get_dag_default_args()`. Do not redefine them in individual DAG files.
 
@@ -73,6 +73,6 @@ The team standard `default_args`:
 }
 ```
 
-## 📞 Called by
+## 📞 Called By
 
 This rule is invoked by [`rules/path_scoped/style_guides/airflow_team_conventions.md`](../../../path_scoped/style_guides/airflow_team_conventions.md), when editing a DAG's `config.yaml`, schedule, tags or default args.

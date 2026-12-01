@@ -6,7 +6,7 @@ description: Create a Jira ticket in the team's conventions — use when asked t
 ## 🤖 Instructions for Claude
 
 - **Pre-check:** call `getAccessibleAtlassianResources` to get the cloud ID, and if it fails tell the user to enable the Atlassian MCP server and restart Claude Code, then stop.
-- **Read first:** read `reference/_implementation.md`, then `_on_demand/style_guides/jira.md`, `_on_demand/style_guides/jira/jira_team_conventions.md` and `_local/jira_values.md` in your Claude config directory before drafting.
+- **Read First:** read `reference/_implementation.md`, then `_on_demand/style_guides/jira.md`, `_on_demand/style_guides/jira/jira_team_conventions.md` and `_local/jira_values.md` in your Claude config directory before drafting.
 - **Always:** draft a Story with a parent epic unless the user names another type, ask for the values the user can give, and mark the rest `< TODO >`.
 - **Always:** show the full ticket and wait for an explicit yes before calling `createJiraIssue`.
 - **Never:** infer the Jira project, so take it from the user or the values file and confirm it.
@@ -39,8 +39,8 @@ Raising one well-formed ticket quickly, without looking up field IDs, sprint IDs
 
 **Caveats:** it creates one new ticket at a time.
 
-- **Existing tickets:** it doesn't update, move or link tickets, so do that in Jira.
-- **Values file:** without `_local/jira_values.md`, the field and sprint IDs stay `< TODO >` until you fill it in.
+- **Existing Tickets:** it doesn't update, move or link tickets, so do that in Jira.
+- **Values File:** without `_local/jira_values.md`, the field and sprint IDs stay `< TODO >` until you fill it in.
 - **Evals:** `make evals` checks the scenarios in `evals.yaml` tagged `trigger:`, and `make evals BEHAVIOUR=1` grades the one tagged `behaviour: true`.
 
 ## 📚 References

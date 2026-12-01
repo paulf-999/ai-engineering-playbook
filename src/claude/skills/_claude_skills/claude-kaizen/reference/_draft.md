@@ -1,4 +1,4 @@
-# 📝 claude-kaizen drafts
+# 📝 claude-kaizen Drafts
 
 **Purpose:** how Claude drafts rules from feedback notes without being asked, when the session-start reminder says so.
 
@@ -7,4 +7,4 @@
 3. **Stop:** edit no repo file and run no eval, and tell the user to type `/claude-kaizen` to prove the drafts they like.
 
 - 👎 **Declined:** when the user turns a draft down, add it to `_claude_kaizen/rejections.md` as that page's Rejections section shows, with "declined" in place of the counts.
-- 🫙 **No candidates:** say so in one line, and log the run to `_claude_kaizen/runs.log` with `proposed=0 kept=0`, so the same notes aren't read again tomorrow.
+- 🫙 **No Candidates:** say so in one line, and log the run to `_claude_kaizen/runs.log` with `proposed=0 kept=0`, so the same notes aren't read again tomorrow.

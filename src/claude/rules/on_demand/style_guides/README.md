@@ -1,9 +1,9 @@
 # 🎨 style_guides
 
-**Purpose:** style guide detail Claude reads only when a guide's "Read on demand" pointer sends it there, with each topic's standards and team conventions side by side.
+**Purpose:** style guide detail Claude reads only when a guide's "Read on Demand" pointer sends it there, with each topic's standards and team conventions side by side.
 
 - 🧰 **Standards:** a plain name, such as `jira.md` or the `dbt/` children of `path_scoped/style_guides/dbt.md`.
-- 🏢 **Team conventions:** a `_team_conventions` file in the same topic folder, such as `jira/jira_team_conventions.md` or `dbt/_layout_team_conventions.md`.
+- 🏢 **Team Conventions:** a `_team_conventions` file in the same topic folder, such as `jira/jira_team_conventions.md` or `dbt/_layout_team_conventions.md`.
 
 | File or folder | What it covers |
 |---|---|

@@ -9,6 +9,7 @@ Tests follow these layout rules:
 - 🪞 **Mirrored paths:** a test sits at the same path as the file it checks, so tests for `src/sh/git/git_validate_num_file_changes.sh` live in `tests/src/sh/git/test_git_validate_num_file_changes.py`.
   - **Folder indexes:** [`src/claude/`](src/claude/README.md), [`src/py/`](src/py/README.md) and [`src/sh/`](src/sh/README.md) each list their tests and what they check.
   - **Plugins:** [`plugins/claude-kaizen/test_claude_kaizen_plugin.py`](plugins/claude-kaizen/test_claude_kaizen_plugin.py) checks the claude-kaizen plugin's copies match the repo's, its manifests agree, and its setup hook builds the venv quietly.
+- 🔠 **Repo-wide:** [`test_markdown_title_case.py`](test_markdown_title_case.py) checks headings and opening bold labels use Title Case, in the paths its `CHECKED_PATHS` lists.
 - 🤝 **Shared helpers:** modules that start with `_`, such as `_paths.py`, hold code several tests share, and aren't tests themselves.
   - **Importable:** `pythonpath = ["tests"]` in `pyproject.toml` lets any test import them by name.
 - 🏷️ **Naming:** each test file is `test_<what it checks>.py`, and a pre-commit hook enforces the prefix.

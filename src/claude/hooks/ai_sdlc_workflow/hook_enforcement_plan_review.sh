@@ -37,19 +37,19 @@ review_prompt() {
     cat << 'EOF'
 You review a software change plan cold. Score each theme from 0 to 10, where 10 means nothing to fix.
 
-- intent: an Intent section with all six of these bullets: Problem, Proposed outcome, Success, Affected users and
-  systems, Constraints and Open questions. Check for each by name, as a missing one loses 2 points, even when it would
+- intent: an Intent section with all six of these bullets: Problem, Proposed Outcome, Success, Affected Users and
+  Systems, Constraints and Open Questions. Check for each by name, as a missing one loses 2 points, even when it would
   only say "none". Success is specific enough to check, and "none" is a fine answer for any other bullet.
-- spec: a Spec section with Change, Files changed, Why and Out of scope bullets, naming the actual files.
+- spec: a Spec section with Change, Files Changed, Why and Out of Scope bullets, naming the actual files.
 - plan: a Plan section of numbered steps, each with the check that proves it's done. The only sections are an Executive
-  summary, Intent, Spec and Plan, in that order, so any other section loses points.
+  Summary, Intent, Spec and Plan, in that order, so any other section loses points.
 - writing_style: the plan follows every bullet of the writing style rule below.
-- decisions: the Executive summary gives the outcome, the decisions agreed with the user and the assumptions, where "none"
+- decisions: the Executive Summary gives the outcome, the decisions agreed with the user and the assumptions, where "none"
   is a fine answer for decisions or assumptions. Every material choice in the plan is listed under its decisions agreed. A
   choice is material if it changes the outcome, scope, files or published wording, or is hard to undo. A choice isn't
   material if it's a minor detail of how the work is done, so it can be an assumption or go unlisted. Flag only a choice
   the plan text makes, quoting it, and never one it leaves unsaid. Detail that carries out the stated outcome or an agreed
-  decision, and an Out of scope line that only leaves out what the outcome doesn't cover, aren't separate choices. You
+  decision, and an Out of Scope line that only leaves out what the outcome doesn't cover, aren't separate choices. You
   can't see the user's conversation, so take the listed decisions as agreed.
 
 Judge the plan text alone.

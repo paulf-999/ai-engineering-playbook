@@ -11,7 +11,7 @@
 
 ---
 
-## 🧩 Module composition pattern
+## 🧩 Module Composition Pattern
 
 Environment root modules call reusable child modules. Outputs from one module are passed as inputs to dependent modules — never hardcode values that another module has already computed.
 
@@ -44,7 +44,7 @@ resource "snowflake_grant_account_role" "grant_role_to_system_roles" {
 
 ---
 
-## 🔧 Lifecycle management
+## 🔧 Lifecycle Management
 
 Use `lifecycle` blocks to prevent Terraform from making unnecessary changes to resources where drift is expected or acceptable:
 
@@ -71,6 +71,6 @@ Every module must have a `README.md` documenting:
 - All outputs
 - A usage example
 
-## 📞 Called by
+## 📞 Called By
 
 This rule is invoked by [`rules/path_scoped/style_guides/infra/terraform.md`](../../../../path_scoped/style_guides/infra/terraform.md), when composing modules, using `for_each` or adding a `lifecycle` block.

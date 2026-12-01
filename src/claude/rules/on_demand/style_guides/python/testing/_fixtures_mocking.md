@@ -4,9 +4,9 @@
 
 ---
 
-## 🔧 Pytest fixtures
+## 🔧 Pytest Fixtures
 
-### `monkeypatch` — Mock environment variables and module attributes
+### `monkeypatch` — Mock Environment Variables and Module Attributes
 
 ```python
 def test_parse_args_defaults(monkeypatch):
@@ -16,7 +16,7 @@ def test_parse_args_defaults(monkeypatch):
     assert args.config is None
 ```
 
-### `tmp_path` — Create temporary directory for test files
+### `tmp_path` — Create Temporary Directory for Test Files
 
 ```python
 def test_run_dry_run_plans_but_does_not_create(tmp_path):
@@ -33,7 +33,7 @@ def test_run_dry_run_plans_but_does_not_create(tmp_path):
 
 ---
 
-### Setup helpers
+### Setup Helpers
 
 Set up shared test data with the team's helper pattern, in [`_testing_team_conventions.md`](../_testing_team_conventions.md).
 
@@ -41,7 +41,7 @@ Set up shared test data with the team's helper pattern, in [`_testing_team_conve
 
 ## 🎭 Mocking
 
-**Use `MagicMock` for external dependencies:**
+**Use `MagicMock` for External Dependencies:**
 
 ```python
 from unittest.mock import MagicMock
@@ -58,7 +58,7 @@ def test_migrate_calls_client_create_source(tmp_path):
     client.create_source.assert_called_once()
 ```
 
-### Mock assertions — verify interactions
+### Mock Assertions — Verify Interactions
 
 ```python
 # Assert called exactly once
@@ -73,6 +73,6 @@ client.create_source.assert_not_called()
 
 **Why:** Mocking isolates the code being tested from its dependencies. Mock assertions verify the code interacts with dependencies correctly.
 
-## 📞 Called by
+## 📞 Called By
 
 This rule is invoked by [`rules/on_demand/style_guides/python/testing.md`](../testing.md), for pytest fixtures & mocking.

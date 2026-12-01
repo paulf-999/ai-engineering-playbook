@@ -1,8 +1,8 @@
-# 🧩 dbt team conventions: macros and keys
+# 🧩 dbt Team Conventions: Macros and Keys
 
 **Purpose:** the team's macros, packages, key column and audit fields, which the dbt guides refer to by role, such as "the team's surrogate key macro", so a change here applies everywhere.
 
-## 🔑 Surrogate key
+## 🔑 Surrogate Key
 
 Staging, base and dimension models have a surrogate key named `KEY`, built with the `create_surrogate_key` macro, a wrapper around `dbt_utils.generate_surrogate_key`:
 
@@ -10,11 +10,11 @@ Staging, base and dimension models have a surrogate key named `KEY`, built with 
 {{ create_surrogate_key(['FIELD1', 'FIELD2']) }} AS "KEY"
 ```
 
-- **First column:** `KEY` is always the first column in the SELECT list.
-- **Unknown references:** `unknown_key()` returns the sentinel for an unknown or missing key, in place of `-1` or `NULL`.
+- **First Column:** `KEY` is always the first column in the SELECT list.
+- **Unknown References:** `unknown_key()` returns the sentinel for an unknown or missing key, in place of `-1` or `NULL`.
 - **Aggregates:** an aggregate model needs no `KEY`.
 
-## 🛠️ Team macros
+## 🛠️ Team Macros
 
 Use these in preference to writing equivalent logic inline.
 
@@ -27,10 +27,10 @@ Use these in preference to writing equivalent logic inline.
 | `limit_rows()` | Returns `LIMIT {{ var('limit_rows') }}` on `dev` and `cicd` targets, and nothing in `prod`. |
 | `dbt_last_modified_field()` | Appends the `DA_FILE_LAST_MODIFIED` audit column. |
 
-- **Row limiting:** append `{{ limit_rows() }}` to the final SELECT, to major intermediate CTEs and to snapshots.
+- **Row Limiting:** append `{{ limit_rows() }}` to the final SELECT, to major intermediate CTEs and to snapshots.
 - **Documented:** every macro is documented in a `macros.yml` file.
 
-## 📦 dbt packages
+## 📦 dbt Packages
 
 | Package | Version | Purpose |
 |---------|---------|---------|
@@ -42,7 +42,7 @@ Use these in preference to writing equivalent logic inline.
 | `dbt-labs/dbt_external_tables` | 0.12.0 | Manages Snowflake external table definitions |
 | `dbt-labs/dbt_project_evaluator` | 1.0.2 | Enforces dbt project structure best practices |
 
-## 🔍 Audit fields
+## 🔍 Audit Fields
 
 Staging models include these `NOT NULL` fields, added by `dbt_last_modified_field()` and the related audit macros:
 
@@ -56,6 +56,6 @@ Staging models include these `NOT NULL` fields, added by `dbt_last_modified_fiel
 | `DA_FILE_LAST_MODIFIED` | Last modified timestamp of the source file |
 | `DA_START_SCAN_TIME` | Timestamp when the scan or load started |
 
-## 📞 Called by
+## 📞 Called By
 
 This rule is invoked by [`rules/path_scoped/style_guides/dbt_team_conventions.md`](../../../path_scoped/style_guides/dbt_team_conventions.md), before writing logic a team macro or package may already cover, or using the team's key column or audit fields.

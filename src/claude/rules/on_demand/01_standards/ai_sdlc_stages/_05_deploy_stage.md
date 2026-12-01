@@ -1,8 +1,8 @@
-# 🚀 Deploy stage
+# 🚀 Deploy Stage
 
 **Purpose:** how to review a change, hold it at approval gates and release it safely, with Claude acting up to the production gate and never past it.
 
-## 👀 Review passes
+## 👀 Review Passes
 
 Run the same passes on every PR, and tag each finding with its pass:
 
@@ -16,7 +16,7 @@ Run the same passes on every PR, and tag each finding with its pass:
 - ✏️ **Minor:** style and naming, capped at five per review, with the rest given as a count.
 - ⏭️ **Skip:** generated files, and anything CI already enforces.
 
-## 🔁 After review
+## 🔁 After Review
 
 1. Address each comment, push the fix if that's authorised, and record what changed in the PR thread.
 2. Repeat until checks are green and no findings are open.
@@ -24,22 +24,22 @@ Run the same passes on every PR, and tag each finding with its pass:
 4. Say when the change has made that guidance out of date.
 
 - 🎚️ **Tuning:** rate findings regularly, such as monthly, to cut noise.
-- 🏢 **If a review service or CI action is set up:** it can run the passes from a `REVIEW.md`, and severity counts can feed a merge check.
+- 🏢 **If a Review Service or CI Action Is Set Up:** it can run the passes from a `REVIEW.md`, and severity counts can feed a merge check.
 
-## ✍️ Separate approval
+## ✍️ Separate Approval
 
-- 🙅 **No self-approval:** the agent that wrote a change never approves it, and a finding neither approves nor blocks by itself.
+- 🙅 **No Self-Approval:** the agent that wrote a change never approves it, and a finding neither approves nor blocks by itself.
 - 🙋 **Person:** a human approves, through branch protection where the repo has it.
-- 👤 **Solo maintainer:** follow the repo's own merge rules, and use an independent review where separation isn't possible.
+- 👤 **Solo Maintainer:** follow the repo's own merge rules, and use an independent review where separation isn't possible.
 
-## 🚦 Approval gates
+## 🚦 Approval Gates
 
-- 📋 **List first:** write down the approvals that must stay human, such as release sign-off and protected-path edits.
+- 📋 **List First:** write down the approvals that must stay human, such as release sign-off and protected-path edits.
 - 🪝 **Enforce:** each becomes a hook or CI check that allows, asks or blocks.
 - 💬 **Explain:** a block states its reason and the route to approval.
-- 🏢 **If settings are managed:** keep mandatory gates there, where no one can switch them off.
+- 🏢 **If Settings Are Managed:** keep mandatory gates there, where no one can switch them off.
 
-## 🔑 Credentials and autonomy
+## 🔑 Credentials and Autonomy
 
 Use short-lived credentials scoped to the job, in a sandbox, with no production access by default.
 
@@ -49,13 +49,13 @@ Use short-lived credentials scoped to the job, in a sandbox, with no production 
 | 🧪 Staging | Deploy only as far as the team has agreed |
 | 🏭 Production | Prepare the release, which a named person authorises |
 
-- 🪜 **In pipelines:** start with read-only jobs, such as failure triage, then add writes that arrive as PRs.
-- 🧰 **If deployment tools are exposed to Claude:** allowlist deploy, status and rollback per environment.
+- 🪜 **In Pipelines:** start with read-only jobs, such as failure triage, then add writes that arrive as PRs.
+- 🧰 **If Deployment Tools Are Exposed to Claude:** allowlist deploy, status and rollback per environment.
 - 🪪 **Identity:** run unattended jobs under the agent's own identity, so logs separate its actions.
 
 ## ↩️ Rollback
 
-- 🔘 **One command:** name it before release, and confirm what it restores.
+- 🔘 **One Command:** name it before release, and confirm what it restores.
 - 🏋️ **Rehearse:** exercise it regularly in staging, before any automation depends on it.
 - 🛑 **Authority:** run it in production only through a pre-approved runbook or a person's approval.
 
@@ -66,9 +66,9 @@ Use short-lived credentials scoped to the job, in a sandbox, with no production 
 
 ## 📏 Measures
 
-- ⏱️ **Early signs:** time to first review, wait at each gate, and pipeline failures triaged without paging a person.
-- 📉 **Later results:** defects caught before merge against those escaping, gate breaches, and DORA's delivery measures.
+- ⏱️ **Early Signs:** time to first review, wait at each gate, and pipeline failures triaged without paging a person.
+- 📉 **Later Results:** defects caught before merge against those escaping, gate breaches, and DORA's delivery measures.
 
-## 📞 Called by
+## 📞 Called By
 
 This rule is invoked by [`rules/on_demand/01_standards/ai_sdlc_stages.md`](../ai_sdlc_stages.md), when reviewing a change, setting an approval gate, or releasing or rolling back.

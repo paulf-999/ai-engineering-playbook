@@ -1,8 +1,8 @@
-# 🗂️ Airflow team conventions: DAG design
+# 🗂️ Airflow Team Conventions: DAG Design
 
 **Purpose:** this team's DAG folder layout, naming patterns and mandatory `config.yaml` attributes.
 
-## 📁 File structure
+## 📁 File Structure
 
 Each DAG is a **folder**, not a single file. Every DAG folder must contain:
 
@@ -35,8 +35,8 @@ includes/
   classes/
 ```
 
-- **Shared files:** files in `includes/` are shared across all DAGs — do not modify without team review
-- **DAG-specific logic:** belongs in `__py_helpers.py` or `__sql_queries.py` in the DAG folder
+- **Shared Files:** files in `includes/` are shared across all DAGs — do not modify without team review
+- **DAG-Specific Logic:** belongs in `__py_helpers.py` or `__sql_queries.py` in the DAG folder
 
 ## 📋 Contents
 
@@ -45,7 +45,7 @@ includes/
 
 ---
 
-## 🔖 Naming conventions
+## 🔖 Naming Conventions
 
 DAG ID is derived automatically from the folder name by `common.get_default_dag_params(__file__)` — never set `dag_id` explicitly in `dag.py`.
 
@@ -57,7 +57,7 @@ DAG ID is derived automatically from the folder name by `common.get_default_dag_
 | Config file | Always `config.yaml` within the DAG folder | `config.yaml` |
 | Python variables | `snake_case` | `data_src`, `airbyte_job_name` |
 
-### Folder naming patterns
+### Folder Naming Patterns
 
 | Pattern | Use for | Example |
 |---------|---------|---------|
@@ -65,11 +65,11 @@ DAG ID is derived automatically from the folder name by `common.get_default_dag_
 | `dbt_tasks_<description>_<frequency>` | Schedule-based dbt DAG | `dbt_tasks_morning_refresh_daily` |
 | `template_dag_<technology>` | Reusable DAG template | `template_dag_airbyte`, `template_dag_dbt` |
 
-- **Include frequency:** frequency (e.g., `_daily`, `_hourly`) distinguishes DAGs that differ only by schedule
+- **Include Frequency:** frequency (e.g., `_daily`, `_hourly`) distinguishes DAGs that differ only by schedule
 
 ---
 
-## ✅ Mandatory DAG attributes
+## ✅ Mandatory DAG Attributes
 
 The following must be present in every `config.yaml` (CI checks enforce this):
 
@@ -82,6 +82,6 @@ The following must be present in every `config.yaml` (CI checks enforce this):
 | `tags` | Required for discoverability and filtering in the Airflow UI |
 | `data_src` | Required for task generation via `common` helpers |
 
-## 📞 Called by
+## 📞 Called By
 
 This rule is invoked by [`rules/path_scoped/style_guides/airflow_team_conventions.md`](../../../path_scoped/style_guides/airflow_team_conventions.md), when creating a DAG folder or naming a DAG.

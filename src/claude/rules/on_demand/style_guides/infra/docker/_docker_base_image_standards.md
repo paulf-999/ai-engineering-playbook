@@ -1,4 +1,4 @@
-# 🐳 Docker base image standards
+# 🐳 Docker Base Image Standards
 
 **Purpose:** Set the base-image, Dockerfile structure and naming standards every image starts from.
 
@@ -10,7 +10,7 @@
 
 ---
 
-## 📦 Base images
+## 📦 Base Images
 
 - Always use an official or verified-publisher base image, such as a Docker Hub official image or Google's distroless images (`gcr.io/distroless/...`).
 - Pin base image tags to a specific version — never use `:latest` in any non-local environment.
@@ -26,7 +26,7 @@ FROM python:latest
 
 ---
 
-## 🧱 Dockerfile structure
+## 🧱 Dockerfile Structure
 
 Follow this section order for consistency and cache efficiency:
 
@@ -58,12 +58,12 @@ CMD [...]
 
 ---
 
-## 🔖 Naming conventions
+## 🔖 Naming Conventions
 
 - Image names: descriptive of the image's purpose, cased as the team's conventions set.
 - Image tags: use semantic versioning (`1.0.0`, `1.1.0`) — never `:latest` in non-local environments.
 - Container names: matching the image name where possible.
 
-## 📞 Called by
+## 📞 Called By
 
 This rule is invoked by [`rules/path_scoped/style_guides/infra/docker.md`](../../../../path_scoped/style_guides/infra/docker.md), when choosing a base image or ordering a Dockerfile's sections.

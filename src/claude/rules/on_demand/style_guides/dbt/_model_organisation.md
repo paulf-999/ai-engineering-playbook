@@ -2,7 +2,7 @@
 
 **Purpose:** Define the four-layer model architecture, folder structure, and the minimum requirements that every dbt model in the project must satisfy.
 
-## 🏛️ Model layers
+## 🏛️ Model Layers
 
 The project's layers, with what each selects from and materialises as, are the team's, in [`dbt_team_conventions.md`](../../../path_scoped/style_guides/dbt_team_conventions.md).
 
@@ -14,7 +14,7 @@ The project's layers, with what each selects from and materialises as, are the t
 
 ---
 
-## ✅ Minimum requirements for dbt models
+## ✅ Minimum Requirements for dbt Models
 
 | Requirement | Detail |
 |-------------|--------|
@@ -33,13 +33,13 @@ The project's folders, and where each layer's models and YAML go, are the team's
 
 ---
 
-## ⚡ Incremental model configuration
+## ⚡ Incremental Model Configuration
 
 When a model uses `materialized='incremental'`, configure these properties explicitly — never leave them at implicit defaults:
 
 **`unique_key`** — the column(s) that uniquely identify a row. dbt uses this to match incoming records against existing ones. Use the model's surrogate key unless the source has a reliable natural key.
 
-**Partition filter (`is_incremental()` block)** — always include a filter that bounds the incremental run to a time window. Align the filter column with the table's clustering key:
+**Partition Filter (`is_incremental()` Block)** — always include a filter that bounds the incremental run to a time window. Align the filter column with the table's clustering key:
 
 ```sql
 {% if is_incremental() %}
@@ -49,6 +49,6 @@ When a model uses `materialized='incremental'`, configure these properties expli
 
 The lookback window (3 days above) must accommodate late-arriving data. Document the chosen window in a model comment if it deviates from the team default.
 
-## 📞 Called by
+## 📞 Called By
 
 This rule is invoked by [`rules/path_scoped/style_guides/dbt.md`](../../../path_scoped/style_guides/dbt.md), when adding a model or choosing its layer, prefix or materialisation.

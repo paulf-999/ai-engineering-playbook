@@ -10,14 +10,14 @@ paths:
 
 These standards apply to every Mermaid diagram: `.mmd` files load this guide automatically, and for a diagram embedded in a Markdown doc, read this guide and `rules/path_scoped/style_guides/utilities/mermaid_team_conventions.md`, in your Claude config directory, before adding one.
 
-## ⚡ Key rules
+## ⚡ Key Rules
 
 - ✅ **When:** add one only for a flow with at least two decision nodes or a conditional stop path, and never for a simple linear workflow.
 - 📐 **Level:** keep it at phase or step level, such as `2: Validate inputs`, leaving implementation detail to the prose.
 - 💬 **Comments:** put each `%%` comment on its own line, since Mermaid doesn't allow one after a statement.
 - 🧩 **Subgraphs:** group a phase's steps in a subgraph only when it has 3 or more.
 
-## 📐 Diagram level
+## 📐 Diagram Level
 
 Keep diagrams at **phase/step level**:
 

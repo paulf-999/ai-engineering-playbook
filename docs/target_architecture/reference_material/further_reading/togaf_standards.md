@@ -4,9 +4,9 @@
 
 ## 📋 Executive Summary
 
-- 🏛️ **What it is:** an open framework from The Open Group for designing, planning and governing an organisation's architecture.
-- 🔁 **Core idea:** a repeatable method, the Architecture Development Method (ADM), takes an organisation from its current architecture to a target one.
-- 🧩 **Shared language:** it defines terms such as building block, viewpoint and view, so architects and stakeholders mean the same thing.
+- 🏛️ **What It Is:** an open framework from The Open Group for designing, planning and governing an organisation's architecture.
+- 🔁 **Core Idea:** a repeatable method, the Architecture Development Method (ADM), takes an organisation from its current architecture to a target one.
+- 🧩 **Shared Language:** it defines terms such as building block, viewpoint and view, so architects and stakeholders mean the same thing.
 - 📦 **Content:** it says what an architecture effort produces and where the results are kept for reuse.
 - ✂️ **Tailoring:** it expects every organisation to adapt the method rather than follow it as written.
 
@@ -19,7 +19,7 @@ The standard and how to cite it:
 - ⚖️ **Licence:** copyright The Open Group, so these pages paraphrase it and quote none of it.
 - 🗓️ **Captured:** 2026-11-04, so recheck terms against the current edition before relying on them.
 
-## 📖 The pages
+## 📖 The Pages
 
 Read them in order, from the vocabulary to how the method is run:
 

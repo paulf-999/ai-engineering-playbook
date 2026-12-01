@@ -7,7 +7,7 @@ import pytest
 from _paths import REPO_ROOT
 
 # folders and files whose markdown the test checks
-CHECKED_PATHS = ["src/claude", "CLAUDE.md"]
+CHECKED_PATHS = ["src/claude", "CLAUDE.md", "docs"]
 # fixed-case names that stay lowercase in a title
 ALLOWLIST = {"dbt", "pytest", "gh", "jq", "npm", "pip", "ruff", "uv", "e.g.", "i.e.", "etc.", "vs."}
 # Chicago small words: articles, coordinating conjunctions, "to", "as" and prepositions

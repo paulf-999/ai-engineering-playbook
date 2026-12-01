@@ -18,7 +18,7 @@ The part after the prefix follows these rules:
 
 - 🔡 **Characters:** no hyphens, uppercase, spaces or special characters, as the examples below show.
 - ❓ **Why:** such names are safe in shell commands, URLs and CI without quoting.
-- 🧩 **Exact pattern:** the `VALID_GIT_BRANCH_NAME` variable in the [hook script](../../src/sh/git/git_validate_branch_name.sh).
+- 🧩 **Exact Pattern:** the `VALID_GIT_BRANCH_NAME` variable in the [hook script](../../src/sh/git/git_validate_branch_name.sh).
 - 🤖 **Dependabot:** CI skips the check for Dependabot's PRs, because their `dependabot/...` names can't be changed.
 
 ## ✅ Examples

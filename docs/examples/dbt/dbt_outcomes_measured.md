@@ -1,4 +1,4 @@
-# 📏 Measured: do the dbt rules make Claude's dbt work better?
+# 📏 Measured: Do the dbt Rules Make Claude's dbt Work Better?
 
 **Purpose:** what 24 scripted runs and a blind review showed about whether the dbt rules change the correctness, review score, rework and cost of Claude's work on 4 dbt tasks.
 
@@ -27,25 +27,25 @@ The blind review scores by task, each the mean of 3 reviewers on one output:
 | 📸 **Snapshot** tracking changes to customers | 4.0 | 2.0 |
 | 📝 **YAML** for an existing staging model | 3.3 | 4.7 |
 
-## 🔍 What it shows
+## 🔍 What It Shows
 
-- 🟰 **Correctness didn't change:** every output in both conditions gave the right answer in the end. These tasks were too simple for the rules to prevent errors.
-- 🔧 **The one failed build** used Snowflake's `NUMBER` type, which the SQL standards ask for and DuckDB lacks. It would have built on Snowflake, and one fix turn repaired it.
-- 👍 **Staging and YAML scored higher with the rules:** the staging model came with a tested properties file, and the YAML didn't invent a list of order statuses, as the output without the rules did.
-- 👎 **The snapshot scored lowest with the rules:** all 3 reviewers gave it 2, calling it over-built. It followed the team's snapshot convention, a `dim_` model read with `ref()`, the `check` strategy and the `WAREHOUSE` schema. The reviewers judged by general dbt practice and didn't know the team's reasons, but the convention may be worth a second look.
-- 💰 **The rules cost more:** about twice the cost and 50% more time per task, since Claude reads the extra guides first.
+- 🟰 **Correctness Didn't Change:** every output in both conditions gave the right answer in the end. These tasks were too simple for the rules to prevent errors.
+- 🔧 **The One Failed Build** used Snowflake's `NUMBER` type, which the SQL standards ask for and DuckDB lacks. It would have built on Snowflake, and one fix turn repaired it.
+- 👍 **Staging and YAML Scored Higher with the Rules:** the staging model came with a tested properties file, and the YAML didn't invent a list of order statuses, as the output without the rules did.
+- 👎 **The Snapshot Scored Lowest with the Rules:** all 3 reviewers gave it 2, calling it over-built. It followed the team's snapshot convention, a `dim_` model read with `ref()`, the `check` strategy and the `WAREHOUSE` schema. The reviewers judged by general dbt practice and didn't know the team's reasons, but the convention may be worth a second look.
+- 💰 **The Rules Cost More:** about twice the cost and 50% more time per task, since Claude reads the extra guides first.
 - ⚖️ **Overall:** the rules made the work match the team's conventions and didn't make it more correct. Reviewers who didn't know those conventions rated it about the same.
 
-## 🧪 How it was run
+## 🧪 How It Was Run
 
-- 🗂️ **Sample project:** the one from the compliance runs, with its raw tables loaded into DuckDB from CSV files with known answers. These are the order counts per customer, 12 payments totalling 380.00, and a second customer file in which 2 customers change and 1 is added.
-- 🤖 **Each run:** a separate `claude -p --safe-mode` session, with the same prompts and the same rules in the system prompt as the compliance runs.
+- 🗂️ **Sample Project:** the one from the compliance runs, with its raw tables loaded into DuckDB from CSV files with known answers. These are the order counts per customer, 12 payments totalling 380.00, and a second customer file in which 2 customers change and 1 is added.
+- 🤖 **Each Run:** a separate `claude -p --safe-mode` session, with the same prompts and the same rules in the system prompt as the compliance runs.
 - ✅ **Correctness:** a script ran `dbt build` on each output, then checked its task:
   - **Mart:** a model maps each customer to the right order count.
   - **Staging:** a model holds all 12 payments and the amount total.
   - **Snapshot:** after the customers change, it has 9 rows, with 2 versions closed.
   - **YAML:** the tests pass on clean data and fail once a duplicate order id and a null customer id arrive.
   - **Checked:** 4 hand-written correct outputs passed and 5 wrong ones failed.
-- 🔧 **Fix turns:** when the build failed, the same session got a fixed "fix the failing build" prompt with the build's output, up to 2 times.
-- 👀 **Blind review:** one output per task and condition, shuffled and labelled A to H. Each reviewer was a separate `claude -p --safe-mode` session in an empty folder, 2 on Sonnet 5.5 and 1 on Opus 5.5, scoring each output as a pull request: 5 would merge as is, 1 wrong or unusable. The scores were saved before they were matched to the conditions. The rules' style, such as uppercase keywords and leading commas, could still hint at which outputs used them.
+- 🔧 **Fix Turns:** when the build failed, the same session got a fixed "fix the failing build" prompt with the build's output, up to 2 times.
+- 👀 **Blind Review:** one output per task and condition, shuffled and labelled A to H. Each reviewer was a separate `claude -p --safe-mode` session in an empty folder, 2 on Sonnet 5.5 and 1 on Opus 5.5, scoring each output as a pull request: 5 would merge as is, 1 wrong or unusable. The scores were saved before they were matched to the conditions. The rules' style, such as uppercase keywords and leading commas, could still hint at which outputs used them.
 - 💰 **Cost:** $4.87 for the 24 runs and $0.23 for the reviews.

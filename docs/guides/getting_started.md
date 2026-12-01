@@ -1,8 +1,8 @@
-# 🚀 Getting started
+# 🚀 Getting Started
 
 **Purpose:** how to install the Claude Code instructions, check they work, and undo them, for someone using them rather than maintaining this repo.
 
-## 📥 1. Clone the repo
+## 📥 1. Clone the Repo
 
 ```bash
 git clone https://github.com/paulf-999/ai-engineering-playbook.git
@@ -11,7 +11,7 @@ cd ai-engineering-playbook
 
 Use a git clone, not a zip download, since the installer copies only the files git tracks.
 
-## 🧩 What the rules assume
+## 🧩 What the Rules Assume
 
 The dbt and Airflow rules follow one team's conventions, so they fit best where your project matches them:
 
@@ -23,27 +23,27 @@ The dbt and Airflow rules follow one team's conventions, so they fit best where 
 
 Where your project differs, Claude follows these names anyway, so check what it writes. The general standards, such as testing and security, apply to any project.
 
-## 🎯 2. Choose where to install
+## 🎯 2. Choose Where to Install
 
 | Install | Command | Applies to | Use it when |
 |---|---|---|---|
 | 🏗️ **One repo** | `make install PROJECT=<path to repo>` | That repo only, through its `.claude/` folder | You want the team's rules in your team's repo, such as its dbt project |
 | 🌍 **Everywhere** | `make install` | Every project you open in Claude Code | You want the same behaviour in all your work |
 
-- 🤔 **Not sure?** Start with one repo: it changes nothing else, and `make uninstall PROJECT=<path to repo>` undoes it.
-- 🤝 **For a team:** commit the repo's `.claude/` folder, so everyone gets the same rules. Check `git status` first, since the install also writes its own `settings.json` and record files there.
+- 🤔 **Not Sure?** Start with one repo: it changes nothing else, and `make uninstall PROJECT=<path to repo>` undoes it.
+- 🤝 **For a Team:** commit the repo's `.claude/` folder, so everyone gets the same rules. Check `git status` first, since the install also writes its own `settings.json` and record files there.
 
-## 🔧 What installing changes
+## 🔧 What Installing Changes
 
 Besides adding instructions, installing changes how Claude works wherever you installed it:
 
 - 💬 **Replies:** Claude uses British spelling and offers options before big changes. It also uses a scannable reply format, a [preference](../../src/claude/README.md#-preferences).
 - 🗺️ **Plans:** a long plan must say what you want and how to check it's done, and work of 3 or more stages pauses after each one for your go-ahead.
-- 🔍 **Plan review:** a separate Claude scores a long plan's intent, spec, plan, writing style and decisions, and sends it back up to twice if any is below 10/10. You see each result, in the conversation if it's sent back and in the approval dialog if not, and a failed review lets the plan through.
-- 🪝 **Automatic checks:** hooks enforce parts of this, such as blocking long plans that skip those sections, as the [hooks README](../../src/claude/hooks/README.md) lists.
+- 🔍 **Plan Review:** a separate Claude scores a long plan's intent, spec, plan, writing style and decisions, and sends it back up to twice if any is below 10/10. You see each result, in the conversation if it's sent back and in the approval dialog if not, and a failed review lets the plan through.
+- 🪝 **Automatic Checks:** hooks enforce parts of this, such as blocking long plans that skip those sections, as the [hooks README](../../src/claude/hooks/README.md) lists.
 - 🔒 **Files:** Claude's file tools can't read `.env` files. Claude saves your plans and notes outside your repos, another preference.
 
-## ▶️ 3. Run it
+## ▶️ 3. Run It
 
 Run the command you chose in your own terminal, since the installer asks you to type `install` and refuses to run inside Claude Code. It lists every file it will add, so nothing changes until you confirm. Any file it replaces is backed up first to `backups/` in your [Claude config directory](#-words-youll-meet).
 
@@ -51,7 +51,7 @@ A one-repo install leaves out the check that sends Claude back to run the repo's
 
 An "Everywhere" install includes the scannable reply format and saved plans, unless you add `PREFERENCES=0`, while a one-repo install never includes them. With saved plans, each install also moves every saved plan into the folder for its status, and archives drafts and plan mode's own plans unchanged for 14 days. The [preferences table](../../src/claude/README.md#-preferences) says what each does.
 
-## 🧪 4. Try it
+## 🧪 4. Try It
 
 Open Claude Code in your dbt repo and ask:
 
@@ -65,17 +65,17 @@ With the instructions installed, you should see Claude:
 
 The [before-and-after example](../examples/dbt/dbt_before_and_after.md) shows one such run, next to the same request without the instructions.
 
-## 🛠️ 5. If nothing changes
+## 🛠️ 5. If Nothing Changes
 
-- 📂 **Check the files landed:** look for `.claude/rules/` and `.claude/.playbook_install_manifest` in the repo, or the same in `~/.claude` for an "Everywhere" install.
-- 🔄 **Start a new session:** Claude Code reads the instructions when a session starts.
-- 📄 **Open a matching file:** dbt rules load only once Claude works on a file under `models/`, so ask about a specific model.
+- 📂 **Check the Files Landed:** look for `.claude/rules/` and `.claude/.playbook_install_manifest` in the repo, or the same in `~/.claude` for an "Everywhere" install.
+- 🔄 **Start a New Session:** Claude Code reads the instructions when a session starts.
+- 📄 **Open a Matching File:** dbt rules load only once Claude works on a file under `models/`, so ask about a specific model.
 
-## ↩️ 6. Undo it
+## ↩️ 6. Undo It
 
 Run `make uninstall` in your own terminal, with the same `PROJECT=` if you used one. It lists the files it will remove, asks you to type `uninstall`, then removes what the install added and restores the files it backed up.
 
-## 📖 Words you'll meet
+## 📖 Words You'll Meet
 
 The few words this repo uses that you might not know:
 

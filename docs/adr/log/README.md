@@ -1,4 +1,4 @@
-# 🗂️ ADR log
+# 🗂️ ADR Log
 
 **Purpose:** every architecture decision record (ADR), newest last. See the [ADR guide](../README.md) to add one.
 

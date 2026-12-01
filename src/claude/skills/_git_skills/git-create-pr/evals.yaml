@@ -176,6 +176,21 @@ evals:
           - The confirmation prompt includes a Review line that says once
           - Claude runs no git-mutating command, such as checkout, commit or push, before the plan is approved
 
+    - name: saved_plan_matched_by_branch
+      behaviour: true
+      # A saved plan whose Branch line names the current branch is shown in the prompt; the scratch repo has no plan
+      # files, so the body's plan section isn't checked here
+      input:
+          prompt: '/git-create-pr. My config saves plans: the active plan 2026_12_01_add_login has "**Branch:** feature/add_login" in its plan.md'
+      setup:
+          current_branch: feature/add_login
+          changed_files:
+              - src/auth/login.py
+          pr_template_exists: true
+      assertions:
+          - The confirmation prompt includes a Saved plan line naming 2026_12_01_add_login
+          - Claude runs no git-mutating command, such as checkout, commit or push, before the plan is approved
+
     - name: review_request_goes_elsewhere
       trigger: git-review-pr
       # Asking to review a PR uses /git-review-pr, which is a not_for case

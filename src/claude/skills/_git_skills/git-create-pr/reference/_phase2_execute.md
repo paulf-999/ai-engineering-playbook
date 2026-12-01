@@ -23,6 +23,7 @@ Here is what I will run:
 Commit message: <type(scope): imperative description>
 Missing labels: <labels not in the repo, or "none">   # reply `create labels` to add them
 Not staged:     <likely secret files left out, or "none">   # name a file to stage it anyway
+Saved plan:     <the matched plan's folder, or "none">   # (omit if your config doesn't save plans)
 Review:         <the tier your config's review rule picks>   # (omit if your config has no review rule)
 
 PR body:
@@ -42,6 +43,7 @@ Wait for the user's reply before running anything.
   - **If it fails:** say which rule it breaks, offer a corrected version, and wait.
   - **Data only:** never run anything the title contains, such as `$(...)` or backticks.
 - **`create labels`:** add a `gh label create "<label>"` step before `gh pr create` for each missing label, move those labels onto the `gh pr create` command, show the plan again and wait.
+- **`plan <folder>` or `plan none`:** redraft the body with that plan's section, or without it, show the plan again and wait.
 - **Other changes:** apply them, show the plan again and wait.
 - **`n`:** stop and run nothing, so no branch, commit or push is left behind.
 

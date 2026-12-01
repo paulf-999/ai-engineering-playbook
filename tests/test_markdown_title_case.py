@@ -138,10 +138,14 @@ def test_titles_skips_code_front_matter_and_comments():
             "# hidden",
             "-->",
             "Text with **bold** mid-line",
-            "> **quoted text**",
         ]
     )
     assert list(titles(text)) == [(4, "Heading"), (5, "Label:"), (10, "Template Heading")]
+
+
+def test_titles_skips_blockquotes():
+    """Bold text in a blockquote isn't checked, since quoted text keeps its source's case."""
+    assert list(titles("> **4. The biggest risk: overengineering**")) == []
 
 
 def test_headings_and_bold_labels_use_title_case():

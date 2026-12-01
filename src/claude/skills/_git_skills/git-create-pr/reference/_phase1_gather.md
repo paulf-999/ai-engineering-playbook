@@ -41,6 +41,12 @@ If `git status` shows unmerged paths (conflict markers from a merge or rebase), 
   - ✅ `chore(settings): remove personal configuration from version control`
   - ❌ `chore(settings.local.json): untrack .claude/settings.local.json` (contains filename)
 
+**Saved plan:** if your config saves plans, find each active plan whose `plan.md` has a `**Branch:**` line naming this PR's branch.
+
+- **One match:** brief the writer to fill the template's plan section from that plan's `intent.md`, `spec.md` and `plan.md`.
+- **Several:** list them on the Phase 2 `Saved plan:` line and ask which one, before briefing the writer.
+- **None:** leave the plan section out, unless the template asks for a reason when there's no plan.
+
 **PR body:** Use Agent tool (`subagent_type: technical-writer`) to draft following template structure exactly:
 
 - **Wait before the gate:** start the writer as the last Phase 1 step and wait for its result before showing the Phase 2 prompt, so the prompt shows the finished body and nothing waits between prompts.

@@ -52,12 +52,14 @@ jobs:
               with:
                   persist-credentials: false
             # A step of its own, so a failed fetch fails the check rather than passing an empty list
-            - name: List each changed file's line count
+            - name: List each changed file's added and removed lines
               env:
                   PR_NUMBER: ${{ github.event.pull_request.number }}
                   GH_TOKEN: ${{ github.token }}
-              run: gh api --paginate "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}/files" --jq '.[] | "\(.additions + .deletions)\t\(.filename)"' > "${RUNNER_TEMP}/changed_lines"
-            # Passed through env, not ${{ }} in the script, so a crafted label can't inject shell
+              run: gh api --paginate "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}/files" --jq '.[] | "\(.additions)\t\(.deletions)\t\(.filename)"' > "${RUNNER_TEMP}/changed_lines"
+            # Passed through env, not ${{ }} in the script, so a crafted label can't inject shell.
+            # The script also warns when a PR rewrites a file and grows it; another repo can tailor that by setting
+            # GROWTH_MIN_DELETIONS, GROWTH_RATIO or GROWTH_SKIP_PATHS here.
             - name: Validate number of changed lines
               env:
                   PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}

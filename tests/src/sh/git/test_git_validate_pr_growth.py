@@ -40,6 +40,7 @@ def run_check(file_changes, extra_env=None, labels=""):
         pytest.param([(100, 20, "docs/x.md")], {"GROWTH_SKIP_PATHS": "*.snap,docs/*"}, [], id="skip_path"),
         pytest.param([(50, 20, "a.py")], {"GROWTH_RATIO": "3"}, [], id="ratio_override"),
         pytest.param([(11, 5, "a.py")], {"GROWTH_MIN_DELETIONS": "5"}, ["a.py"], id="min_deletions_override"),
+        pytest.param([(30, 0, "new.py")], {"GROWTH_MIN_DELETIONS": "0"}, [], id="zero_minimum_skips_new_files"),
     ],
 )
 def test_growth_flags_each_file_that_more_than_doubles(file_changes, extra_env, flagged):

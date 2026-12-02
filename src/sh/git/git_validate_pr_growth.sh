@@ -78,7 +78,7 @@ score_changes() {
         fi
         LINE_COUNT=$((LINE_COUNT + ADDED + REMOVED))
         # only rewrites count: a file with few lines removed is being added to, not replaced
-        if [[ "${REMOVED}" -lt "${MIN_DELETIONS}" || "${ADDED}" -le $((REMOVED * RATIO)) ]] || is_skipped_path "${FILENAME}"; then
+        if [[ "${REMOVED}" -eq 0 || "${REMOVED}" -lt "${MIN_DELETIONS}" || "${ADDED}" -le $((REMOVED * RATIO)) ]] || is_skipped_path "${FILENAME}"; then
             continue
         fi
         # the growth as a ratio to 2 decimal places, using whole-number maths

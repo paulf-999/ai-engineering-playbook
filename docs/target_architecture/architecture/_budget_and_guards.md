@@ -19,6 +19,7 @@ These checks protect the design itself, alongside the repo's other [CI checks](.
 | 📏 **Rule size** | A rule runs over 110 lines, not counting comments or frontmatter | [`test_rules_structure.py`](../../../tests/src/claude/test_rules_structure.py), in the pytest run that CI also runs |
 | 📦 **PR size** | A PR changes more files than its limit allows, not counting generated files, unless it's labelled `oversized-pr` | Runs [`git_validate_num_file_changes.sh`](../../../src/sh/git/git_validate_num_file_changes.sh) |
 | 📏 **PR lines** | A PR changes more than 200 lines, not counting generated files, unless it's labelled `oversized-pr` | Runs [`git_validate_num_line_changes.sh`](../../../src/sh/git/git_validate_num_line_changes.sh) |
+| 🎈 **Over-engineering** | A PR removes 20 or more lines from a file and adds more than twice as many, giving the verdict "Over-engineered: yes" | Runs [`git_validate_pr_growth.sh`](../../../src/sh/git/git_validate_pr_growth.sh) |
 | 🚥 **Risk level** | A PR's description ticks no risk level, or several, unless Dependabot opened it. It records the author's level but doesn't judge it | Runs [`git_validate_risk_level.sh`](../../../src/sh/git/git_validate_risk_level.sh) |
 | 👤 **Code owners** | A path in [`CODEOWNERS`](../../../.github/CODEOWNERS) no longer exists or names no owner. GitHub shows the owner on PRs touching high-risk paths, but doesn't require their review | [`test_codeowners.py`](../../../tests/github/test_codeowners.py), in the pytest run that CI also runs |
 

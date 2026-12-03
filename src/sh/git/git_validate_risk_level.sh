@@ -27,8 +27,9 @@ ALLOWED_RISK_LEVELS=("low-risk" "medium-risk" "high-risk")
 # Functions
 #=======================================================================
 
-# a ticked risk level: a table row such as "| [x] | `low-risk` |", or a list line such as "- [x] `low-risk`"
-TICKED_PREFIX='^[[:space:]]*(- \[x\]|\|[[:space:]]*\[x\][[:space:]]*\|)[[:space:]]*'
+# a marked risk level: a table row such as "| ✅ | `low-risk` |" or "| [x] | `low-risk` |", or a list line such as
+# "- [x] `low-risk`"
+TICKED_PREFIX='^[[:space:]]*(- \[x\]|\|[[:space:]]*(\[x\]|✅)[[:space:]]*\|)[[:space:]]*'
 
 # Print how many lines of the PR body tick an allowed risk level
 count_ticked_levels() {

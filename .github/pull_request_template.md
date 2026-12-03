@@ -1,4 +1,4 @@
-<!-- Replace or delete every [bracketed] placeholder line before you open the PR, but tick the - [ ] checkboxes and the risk table's [ ] cells rather than delete them. -->
+<!-- Replace or delete every [bracketed] placeholder line before you open the PR, but tick the - [ ] checkboxes rather than delete them. -->
 
 # :pencil2: Pull Request Summary
 
@@ -31,13 +31,13 @@ Instructions for reviewers:
 ### :traffic_light: Risk Level
 
 - **Ask:** what harm could a failure do?
-- **Mark:** an x in one row, the higher if unsure.
+- **Mark:** ✅ in one row, the higher if unsure.
 
 | | Level | Meaning | E.g. |
 |---|---|---|---|
-| [ ] | `low-risk` | Changes only things nobody else relies on | A typo fix in a README |
-| [ ] | `medium-risk` | Others rely on it, but a revert fully undoes it | A new column, or a fix to one model |
-| [ ] | `high-risk` | A revert won't fully undo it, or it could break others' work | A renamed column, or sensitive data |
+| | `low-risk` | Changes only things nobody else relies on | A typo fix in a README |
+| | `medium-risk` | Others rely on it, but a revert fully undoes it | A new column, or a fix to one model |
+| | `high-risk` | A revert won't fully undo it, or it could break others' work | A renamed column, or sensitive data |
 
 ### :microscope: Testing: How Has This PR Been Tested?
 

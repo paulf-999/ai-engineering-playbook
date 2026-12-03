@@ -30,8 +30,10 @@ Instructions for reviewers:
 
 ### :traffic_light: Risk Level
 
-- **Ask:** what harm could a failure do?
-- **Mark:** ✅ in one row, the higher if unsure.
+> [!NOTE]
+>
+> - **Ask:** if this change broke after merge, what harm would it do?
+> - **Mark:** ✅ in one row, the higher if unsure.
 
 | | Level | Meaning |
 |:---|:---|:---|

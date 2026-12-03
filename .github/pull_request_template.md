@@ -43,7 +43,7 @@ Instructions for reviewers:
 
 [Skip checks CI already runs, such as the test suite. One row is fine, and keep each cell to about 10 words.]
 
-| What | Test | Expected result | Test result | Actual result |
+| What was tested | Test | Expected result | Test result | Actual result |
 |:---|:---|:---|:---|:---|
 | [Type and linked file path, such as "PR template: [.github/pull_request_template.md](<full GitHub URL>)"] | [What you tried] | [What should happen] | [✅, or ❌ if the results differ] | [What did happen] |
 | [Linked name of anything you couldn't check] | [What you'd have tried] | [What should happen] | ⏭️ | [Not tested, and why not] |

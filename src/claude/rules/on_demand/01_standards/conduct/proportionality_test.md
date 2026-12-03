@@ -14,7 +14,7 @@ State the problem in one sentence, then put a number on it before judging any fi
 
 ## 🎯 Score How Critical It Is
 
-Score it with MoSCoW, and list the existing controls that already cover it, such as a CI check, review or an escape hatch like `--no-verify`. Each control lowers the score.
+Score it with MoSCoW (Must, Should, Could, Won't), and list the existing controls that already cover it, such as a CI check, review or an escape hatch like `--no-verify`. Each control lowers the score.
 
 - 🔴 **Must:** nothing else covers it, and a failure reaches production, data or security.
 - 🟠 **Should:** it matters, but a workaround or later gate exists.

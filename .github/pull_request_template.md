@@ -47,8 +47,8 @@ Instructions for reviewers:
 
 | What was tested | Test | Expected result | Actual result | Test result |
 |:---|:---|:---|:---|:---|
-| [Type and linked file path, such as "PR template:<br>[.github/pull_request_template.md](<full GitHub URL>)"] | [What you tried] | [What should happen] | [What did happen] | [✅, or ❌ if the results differ] |
-| [Linked name of anything you couldn't check] | [What you'd have tried] | [What should happen] | [Not tested, and why not] | ⏭️ |
+| [Type and linked file path, such as "PR template:<br>[.github/pull_request_template.md](<full GitHub URL>)"] | [The test you ran, such as "Ran the check with two levels marked"] | [What should happen] | [What did happen] | [✅, or ❌ if the results differ] |
+| [Linked name of anything you couldn't check] | [The test you'd have run] | [What should happen] | [Not tested, and why not] | ⏭️ |
 
 ### :scroll: Architecture Decision Record (ADR)
 

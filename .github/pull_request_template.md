@@ -42,10 +42,10 @@ What's the risk of this change, and what harm would a failure do? Put an x in on
 
 [Skip checks CI already runs, such as the test suite. One row is fine, and keep each cell to about 10 words.]
 
-| | What | Scenario | Result | Comments |
-|---|---|---|---|---|
-| [✅, or ❌ if it failed] | [Type and linked file path, such as "PR template: [.github/pull_request_template.md](<full GitHub URL>)"] | [What you tried] | [What happened] | [Anything else, or leave blank] |
-| ⏭️ | [Linked name of anything you couldn't check] | [What you'd have tried] | | [Why not] |
+| | What | Scenario | Result |
+|---|---|---|---|
+| [✅, or ❌ if it failed] | [Type and linked file path, such as "PR template: [.github/pull_request_template.md](<full GitHub URL>)"] | [What you tried] | [What happened] |
+| ⏭️ | [Linked name of anything you couldn't check] | [What you'd have tried] | [Not tested, and why not] |
 
 ### :scroll: Architecture Decision Record (ADR)
 

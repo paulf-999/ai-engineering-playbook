@@ -64,7 +64,7 @@ jobs:
               run: src/sh/git/git_validate_num_line_changes.sh "${PR_LABELS}" "$(cat "${RUNNER_TEMP}/changed_lines")"
 
     over_engineering:
-        name: "Over-engineering: score the PR's size and file growth"
+        name: Over-engineering
         runs-on: ubuntu-latest
         timeout-minutes: 10
         steps:
@@ -77,12 +77,9 @@ jobs:
                   PR_NUMBER: ${{ github.event.pull_request.number }}
                   GH_TOKEN: ${{ github.token }}
               run: gh api --paginate "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}/files" --jq '.[] | "\(.additions)\t\(.deletions)\t\(.filename)"' > "${RUNNER_TEMP}/changed_lines"
-            # Passed through env, not ${{ }} in the script, so a crafted label can't inject shell. Another repo can
-            # tailor the check by setting MAX_LINES_ALLOWED, GROWTH_MIN_DELETIONS, GROWTH_RATIO or GROWTH_SKIP_PATHS here
+            # Another repo can tailor the check by setting GROWTH_MIN_DELETIONS, GROWTH_RATIO or GROWTH_SKIP_PATHS here
             - name: Give the over-engineering verdict
-              env:
-                  PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
-              run: src/sh/git/git_validate_pr_growth.sh "${PR_LABELS}" "$(cat "${RUNNER_TEMP}/changed_lines")"
+              run: src/sh/git/git_validate_pr_growth.sh "$(cat "${RUNNER_TEMP}/changed_lines")"
 
     open_prs:
         name: 'Open PRs: check the author is within the limit'

@@ -13,7 +13,7 @@ WORKFLOW = yaml.safe_load(WORKFLOW_TEXT)
 CHECK_NAMES = {
     "PR size: check it's within the file limit",
     "PR size: check it's within the line limit",
-    "Over-engineering: score the PR's size and file growth",
+    "Over-engineering",
     "Open PRs: check the author is within the limit",
     "Skill versions: check each changed skill bumps its version",
     "Risk level: check the PR states one",

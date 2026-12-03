@@ -22,7 +22,7 @@ Choose one:
 
 ## :eyes: For Reviewers
 
-- [Where to start and what to focus on, in one or two bullets.]
+[Where to start and what to focus on, in one sentence.]
 
 ### :traffic_light: Risk Level
 
@@ -34,10 +34,12 @@ Choose one, by the harm a failure could do, picking the higher if in doubt:
 
 ### :microscope: Testing: How Has This PR Been Tested?
 
-- [Say what you proved works, one line per bullet, so a reviewer can scan it without reading the code.]
-- [Write up to 3 bullets of about 15 words, each "**Checked:** <what>", with "**Result:** <what happened>" as a sub-bullet below it.]
-- [Example: "**Checked:** order totals before and after the change", with the sub-bullet "**Result:** unchanged".]
-- [Skip checks CI already runs, such as the test suite, and add "**Not tested:** <what>, because <reason>" if needed.]
+- [Skip checks CI already runs, such as the test suite. One row is fine, and keep each cell to about 10 words.]
+
+| | What | Scenario | Result | Comments |
+|---|---|---|---|---|
+| [✅, or ❌ if it failed] | [Type and linked name, such as "dbt model: [order totals](<full GitHub URL>)"] | [What you tried] | [What happened] | [Anything else, or leave blank] |
+| ⏭️ | [Linked name of anything you couldn't check] | [What you'd have tried] | | [Why not] |
 
 ### :scroll: Architecture Decision Record (ADR)
 

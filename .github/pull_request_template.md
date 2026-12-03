@@ -24,9 +24,9 @@ Choose one:
 
 Instructions for reviewers:
 
-- [**Changes:** what the PR changes, named for someone new to it.]
+- [**Changes:** the linked file it changes, and what that file is for, for someone new to it.]
 - [**Check:** what a reviewer should check, and why.]
-- [**Where:** a link to where to look.]
+- [**Where:** links to the exact lines to start at.]
 
 ### :traffic_light: Risk Level
 

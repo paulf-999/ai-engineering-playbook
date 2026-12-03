@@ -2,7 +2,7 @@
 
 # :pencil2: Pull Request Summary
 
-- [What the change does, in one sentence of about 20 words or up to 3 bullets.]
+- [**Keyword:** what the change does. Use up to 3 bullets, each one line with a bold keyword, and child bullets for detail.]
 - [Link each issue or PR it names with a full GitHub URL.]
 
 ## :thinking: Why Is This Change Needed?

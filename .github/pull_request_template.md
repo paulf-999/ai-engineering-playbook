@@ -33,7 +33,7 @@ Instructions for reviewers:
 > [!NOTE]
 >
 > - **Ask:** if this change broke after merge, what harm would it do?
-> - **Mark:** ✅ in one row, the higher if unsure.
+> - **Mark:** ✅ in one row. Torn between two levels? Pick the riskier one.
 
 | | Level | Meaning |
 |:---|:---|:---|

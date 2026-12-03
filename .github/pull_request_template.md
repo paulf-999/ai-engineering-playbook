@@ -37,9 +37,9 @@ Instructions for reviewers:
 
 | | Level | Meaning |
 |:---|:---|:---|
-| | `low-risk` | Changes only things nobody else relies on, such as a README typo fix |
-| | `medium-risk` | Others rely on it, but a revert fully undoes it, such as a new column or a fix to one model |
-| | `high-risk` | A revert won't fully undo it or could break others' work, such as a renamed column or sensitive data |
+| | `low-risk` | Changes only things nobody else relies on.<br>E.g., a README typo fix. |
+| | `medium-risk` | Others rely on it, but a revert fully undoes it.<br>E.g., a new column or a fix to one model. |
+| | `high-risk` | A revert won't fully undo it or could break others' work.<br>E.g., a renamed column or sensitive data. |
 
 ### :microscope: Testing: How Has This PR Been Tested?
 

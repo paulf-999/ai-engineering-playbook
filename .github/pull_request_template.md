@@ -31,9 +31,7 @@ Instructions for reviewers:
 ### :traffic_light: Risk Level
 
 > [!NOTE]
->
-> - **Ask:** if this change broke after merge, what harm would it do?
-> - **Mark:** ✅ in one row. Torn between two levels? Pick the riskier one.
+> **Ask:** if this change broke after merge, what harm would it do?
 
 | | Level | Meaning |
 |:---|:---|:---|

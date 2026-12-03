@@ -34,10 +34,10 @@ Choose one, by the harm a failure could do, picking the higher if in doubt:
 
 ### :microscope: Testing: How Has This PR Been Tested?
 
-- [Say what you proved works, in plain words a reviewer who hasn't read the code would follow, not test names or internals.]
-- [Write up to 4 bullets, as "Checked: <what> → Result: <what happened>", with any command in backticks at the end.]
-- [Example: "Checked: order totals before and after the change → Result: unchanged (compared in a dev schema)".]
-- [Skip checks CI already runs, and add "Not tested: <what>, because <reason>" for anything you couldn't check.]
+- [Say what you proved works, one line per bullet, so a reviewer can scan it without reading the code.]
+- [Write up to 3 bullets of about 15 words, each "**Checked:** <what>", with "**Result:** <what happened>" as a sub-bullet below it.]
+- [Example: "**Checked:** order totals before and after the change", with the sub-bullet "**Result:** unchanged".]
+- [Skip checks CI already runs, such as the test suite, and add "**Not tested:** <what>, because <reason>" if needed.]
 
 ### :scroll: Architecture Decision Record (ADR)
 

@@ -32,13 +32,19 @@ Instructions for reviewers:
 
 What's the risk of this change, and what harm would a failure do? Tick one, picking the higher if in doubt:
 
-- [ ] `low-risk`: changes nothing anyone uses, such as docs, tests or comments.
-- [ ] `medium-risk`: changes something others use, but a revert fully undoes it, such as a new column or a fix to one model.
-- [ ] `high-risk`: a revert won't fully undo it, or it could break others' work, such as a renamed column or sensitive data.
+- [ ] `low-risk`
+  - Changes only things nobody else relies on, such as docs, tests or comments.
+  - E.g., a typo fix in a README.
+- [ ] `medium-risk`
+  - Changes something others rely on, but a revert fully undoes it.
+  - E.g., a new column or a fix to one model.
+- [ ] `high-risk`
+  - A revert won't fully undo it, or it could break others' work.
+  - E.g., a renamed column or sensitive data.
 
 ### :microscope: Testing: How Has This PR Been Tested?
 
-- [Skip checks CI already runs, such as the test suite. One row is fine, and keep each cell to about 10 words.]
+[Skip checks CI already runs, such as the test suite. One row is fine, and keep each cell to about 10 words.]
 
 | | What | Scenario | Result | Comments |
 |---|---|---|---|---|

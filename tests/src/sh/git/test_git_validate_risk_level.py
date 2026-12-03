@@ -14,9 +14,9 @@ def risk_section(low="[ ]", medium="[ ]", high="[ ]"):
     """Return a PR body's risk-level section, with each box ticked or not as given."""
     return (
         "## :traffic_light: Risk Level\n\nChoose one:\n\n"
-        f"- {low} `low-risk`: changes nothing anyone uses, such as docs, tests or comments.\n"
-        f"- {medium} `medium-risk`: changes something others use, but a revert fully undoes it.\n"
-        f"- {high} `high-risk`: a revert won't fully undo it, or it could break others' work.\n"
+        f"- {low} `low-risk`\n  - Changes only things nobody else relies on, such as docs, tests or comments.\n"
+        f"- {medium} `medium-risk`\n  - Changes something others rely on, but a revert fully undoes it.\n"
+        f"- {high} `high-risk`\n  - A revert won't fully undo it, or it could break others' work.\n"
     )
 
 

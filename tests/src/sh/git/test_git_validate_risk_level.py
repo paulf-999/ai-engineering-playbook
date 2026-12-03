@@ -10,13 +10,13 @@ SCRIPT = SCRIPTS_DIR / "git" / "git_validate_risk_level.sh"
 TYPE_SECTION = "## Type of PR Change\n\n- [x] :sparkles: **Feature**: Adds new functionality.\n"
 
 
-def risk_section(low="[ ]", medium="[ ]", high="[ ]"):
+def risk_section(low="", medium="", high=""):
     """Return a PR body's risk-level section, with each box ticked or not as given."""
     return (
-        "## :traffic_light: Risk Level\n\nChoose one:\n\n"
-        f"- {low} `low-risk`: changes nothing anyone uses, such as docs, tests or comments.\n"
-        f"- {medium} `medium-risk`: changes something others use, but a revert fully undoes it.\n"
-        f"- {high} `high-risk`: a revert won't fully undo it, or it could break others' work.\n"
+        "## :traffic_light: Risk Level\n\n- **Mark:** ✅ in one row.\n\n| | Level | Meaning |\n|---|---|---|\n"
+        f"| {low} | `low-risk` | Changes only things nobody else relies on |\n"
+        f"| {medium} | `medium-risk` | Others rely on it, but a revert fully undoes it |\n"
+        f"| {high} | `high-risk` | A revert won't fully undo it |\n"
     )
 
 
@@ -34,12 +34,15 @@ def run_check(body, author="a-contributor"):
 @pytest.mark.parametrize(
     ("body", "author", "expected_code"),
     [
-        pytest.param(TYPE_SECTION + risk_section(medium="[x]"), "dev", 0, id="one_ticked"),
-        pytest.param(risk_section(medium="[X]"), "dev", 0, id="capital_x_counts"),
+        pytest.param(TYPE_SECTION + risk_section(medium="✅"), "dev", 0, id="one_ticked"),
+        pytest.param(risk_section(medium="[X]"), "dev", 0, id="older_x_mark_counts"),
         pytest.param(TYPE_SECTION + risk_section(), "dev", 1, id="none_ticked_and_other_box_ignored"),
-        pytest.param(risk_section(low="[x]", high="[x]"), "dev", 1, id="two_ticked"),
-        pytest.param(risk_section("[x]", "[x]", "[x]"), "dev", 1, id="three_ticked"),
+        pytest.param(risk_section(low="✅", high="✅"), "dev", 1, id="two_ticked"),
+        pytest.param(risk_section("✅", "✅", "✅"), "dev", 1, id="three_ticked"),
         pytest.param(risk_section(), "dependabot[bot]", 0, id="dependabot_skips"),
+        pytest.param(
+            "- [x] `medium-risk`: a fix.\n- [ ] `high-risk`: a rename.\n", "dev", 0, id="old_list_layout_counts"
+        ),
     ],
 )
 def test_a_pr_ticks_exactly_one_risk_level(body, author, expected_code):
@@ -68,13 +71,13 @@ def test_the_template_offers_the_scripts_levels():
 @pytest.mark.parametrize(
     ("extra", "medium", "high", "expected_code"),
     [
-        pytest.param("", "[ ]", "[x]", 1, id="high_risk_without_adr_fails"),
-        pytest.param("See [ADR 0003](docs/adr/log/0003_x.md).\n", "[ ]", "[x]", 0, id="high_risk_with_adr_link_passes"),
-        pytest.param("No ADR: a one-off column rename.\n", "[ ]", "[x]", 0, id="high_risk_with_no_adr_reason_passes"),
-        pytest.param("- No ADR: a one-off column rename.\n", "[ ]", "[x]", 0, id="no_adr_reason_as_bullet_passes"),
-        pytest.param("No ADR:\n", "[ ]", "[x]", 1, id="no_adr_without_reason_fails"),
-        pytest.param("Plan: require docs/adr/log/ in the body.\n", "[ ]", "[x]", 1, id="unlinked_adr_path_fails"),
-        pytest.param("", "[x]", "[ ]", 0, id="medium_risk_without_adr_passes"),
+        pytest.param("", "", "✅", 1, id="high_risk_without_adr_fails"),
+        pytest.param("See [ADR 0003](docs/adr/log/0003_x.md).\n", "", "✅", 0, id="high_risk_with_adr_link_passes"),
+        pytest.param("No ADR: a one-off column rename.\n", "", "✅", 0, id="high_risk_with_no_adr_reason_passes"),
+        pytest.param("- No ADR: a one-off column rename.\n", "", "✅", 0, id="no_adr_reason_as_bullet_passes"),
+        pytest.param("No ADR:\n", "", "✅", 1, id="no_adr_without_reason_fails"),
+        pytest.param("Plan: require docs/adr/log/ in the body.\n", "", "✅", 1, id="unlinked_adr_path_fails"),
+        pytest.param("", "✅", "", 0, id="medium_risk_without_adr_passes"),
     ],
 )
 def test_a_high_risk_pr_links_an_adr_or_says_why_not(extra, medium, high, expected_code):
@@ -97,5 +100,5 @@ def test_a_high_risk_pr_with_the_unedited_adr_placeholder_fails():
         "### :scroll: Architecture Decision Record (ADR)"
         + template.split("### :scroll: Architecture Decision Record (ADR)", 1)[1].split("\n#", 1)[0]
     )
-    result = run_check(risk_section(high="[x]") + "\n" + adr_section)
+    result = run_check(risk_section(high="✅") + "\n" + adr_section)
     assert result.returncode == 1, f"expected exit 1: {result.stdout}"

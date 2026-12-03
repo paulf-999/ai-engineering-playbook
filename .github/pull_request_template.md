@@ -34,7 +34,7 @@ Instructions for reviewers:
 - **Mark:** ✅ in one row, the higher if unsure.
 
 | | Level | Meaning |
-|---|---|---|
+|:---|:---|:---|
 | | `low-risk` | Changes only things nobody else relies on, such as a README typo fix |
 | | `medium-risk` | Others rely on it, but a revert fully undoes it, such as a new column or a fix to one model |
 | | `high-risk` | A revert won't fully undo it or could break others' work, such as a renamed column or sensitive data |
@@ -44,7 +44,7 @@ Instructions for reviewers:
 [Skip checks CI already runs, such as the test suite. One row is fine, and keep each cell to about 10 words.]
 
 | | What | Scenario | Expected result | Actual result |
-|---|---|---|---|---|
+|:---|:---|:---|:---|:---|
 | [✅, or ❌ if the results differ] | [Type and linked file path, such as "PR template: [.github/pull_request_template.md](<full GitHub URL>)"] | [What you tried] | [What should happen] | [What did happen] |
 | ⏭️ | [Linked name of anything you couldn't check] | [What you'd have tried] | [What should happen] | [Not tested, and why not] |
 

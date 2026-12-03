@@ -30,7 +30,8 @@ Instructions for reviewers:
 
 ### :traffic_light: Risk Level
 
-What's the risk of this change, and what harm would a failure do? Put an x in one row, picking the higher if in doubt:
+- **Ask:** what harm could a failure do?
+- **Mark:** an x in one row, the higher if unsure.
 
 | | Level | Meaning | E.g. |
 |---|---|---|---|
@@ -42,10 +43,10 @@ What's the risk of this change, and what harm would a failure do? Put an x in on
 
 [Skip checks CI already runs, such as the test suite. One row is fine, and keep each cell to about 10 words.]
 
-| | What | Scenario | Result |
-|---|---|---|---|
-| [✅, or ❌ if it failed] | [Type and linked file path, such as "PR template: [.github/pull_request_template.md](<full GitHub URL>)"] | [What you tried] | [What happened] |
-| ⏭️ | [Linked name of anything you couldn't check] | [What you'd have tried] | [Not tested, and why not] |
+| | What | Scenario | Expected result | Actual result |
+|---|---|---|---|---|
+| [✅, or ❌ if the results differ] | [Type and linked file path, such as "PR template: [.github/pull_request_template.md](<full GitHub URL>)"] | [What you tried] | [What should happen] | [What did happen] |
+| ⏭️ | [Linked name of anything you couldn't check] | [What you'd have tried] | [What should happen] | [Not tested, and why not] |
 
 ### :scroll: Architecture Decision Record (ADR)
 

@@ -13,10 +13,10 @@ TYPE_SECTION = "## Type of PR Change\n\n- [x] :sparkles: **Feature**: Adds new f
 def risk_section(low="[ ]", medium="[ ]", high="[ ]"):
     """Return a PR body's risk-level section, with each box ticked or not as given."""
     return (
-        "## :traffic_light: Risk Level\n\nChoose one:\n\n"
-        f"- {low} `low-risk`\n  - Changes only things nobody else relies on, such as docs, tests or comments.\n"
-        f"- {medium} `medium-risk`\n  - Changes something others rely on, but a revert fully undoes it.\n"
-        f"- {high} `high-risk`\n  - A revert won't fully undo it, or it could break others' work.\n"
+        "## :traffic_light: Risk Level\n\nPut an x in one row:\n\n| | Level | Meaning |\n|---|---|---|\n"
+        f"| {low} | `low-risk` | Changes only things nobody else relies on |\n"
+        f"| {medium} | `medium-risk` | Others rely on it, but a revert fully undoes it |\n"
+        f"| {high} | `high-risk` | A revert won't fully undo it |\n"
     )
 
 
@@ -40,6 +40,9 @@ def run_check(body, author="a-contributor"):
         pytest.param(risk_section(low="[x]", high="[x]"), "dev", 1, id="two_ticked"),
         pytest.param(risk_section("[x]", "[x]", "[x]"), "dev", 1, id="three_ticked"),
         pytest.param(risk_section(), "dependabot[bot]", 0, id="dependabot_skips"),
+        pytest.param(
+            "- [x] `medium-risk`: a fix.\n- [ ] `high-risk`: a rename.\n", "dev", 0, id="old_list_layout_counts"
+        ),
     ],
 )
 def test_a_pr_ticks_exactly_one_risk_level(body, author, expected_code):
@@ -57,10 +60,10 @@ def test_a_failure_lists_the_allowed_levels():
 
 
 def test_the_template_offers_the_scripts_levels():
-    """The PR template's Risk Level boxes name exactly the script's levels, so editing one can't break every PR."""
+    """The PR template's Risk Level rows name exactly the script's levels, so editing one can't break every PR."""
     template = (REPO_ROOT / ".github" / "pull_request_template.md").read_text()
     risk_section_text = template.split("## :traffic_light: Risk Level", 1)[1].split("\n## ", 1)[0]
-    template_levels = re.findall(r"^- \[ \] `([a-z-]+)`", risk_section_text, flags=re.MULTILINE)
+    template_levels = re.findall(r"^\| \[ \] \| `([a-z-]+)`", risk_section_text, flags=re.MULTILINE)
     script_levels = re.search(r"^ALLOWED_RISK_LEVELS=\((.*)\)$", SCRIPT.read_text(), flags=re.MULTILINE).group(1)
     assert template_levels == re.findall(r'"([^"]+)"', script_levels), f"template levels: {template_levels}"
 

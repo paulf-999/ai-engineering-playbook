@@ -1,4 +1,4 @@
-<!-- Replace or delete every [bracketed] placeholder line before you open the PR, but tick the - [ ] checkboxes rather than delete them. -->
+<!-- Replace or delete every [bracketed] placeholder line before you open the PR, but tick the - [ ] checkboxes and the risk table's [ ] cells rather than delete them. -->
 
 # :pencil2: Pull Request Summary
 
@@ -30,17 +30,13 @@ Instructions for reviewers:
 
 ### :traffic_light: Risk Level
 
-What's the risk of this change, and what harm would a failure do? Tick one, picking the higher if in doubt:
+What's the risk of this change, and what harm would a failure do? Put an x in one row, picking the higher if in doubt:
 
-- [ ] `low-risk`
-  - Changes only things nobody else relies on, such as docs, tests or comments.
-  - E.g., a typo fix in a README.
-- [ ] `medium-risk`
-  - Changes something others rely on, but a revert fully undoes it.
-  - E.g., a new column or a fix to one model.
-- [ ] `high-risk`
-  - A revert won't fully undo it, or it could break others' work.
-  - E.g., a renamed column or sensitive data.
+| | Level | Meaning | E.g. |
+|---|---|---|---|
+| [ ] | `low-risk` | Changes only things nobody else relies on | A typo fix in a README |
+| [ ] | `medium-risk` | Others rely on it, but a revert fully undoes it | A new column, or a fix to one model |
+| [ ] | `high-risk` | A revert won't fully undo it, or it could break others' work | A renamed column, or sensitive data |
 
 ### :microscope: Testing: How Has This PR Been Tested?
 

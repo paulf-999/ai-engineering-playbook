@@ -48,6 +48,8 @@ Rule out the cheap options in order, moving on only when the one before can't do
 
 Give the verdict as "proportionate" or "over-engineered", name the cheaper option, and credit the real problem even when the fix is too heavy.
 
+When the user asked for the heavier fix, flag it and offer the cheaper option first, then build the heavier fix only if they still want it.
+
 ## 🧪 Worked Example
 
 A developer wants a bespoke script that switches SQLFluff, a SQL linter, between its dbt and jinja templaters to speed up a slow pre-commit hook.

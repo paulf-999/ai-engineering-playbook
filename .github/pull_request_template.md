@@ -22,6 +22,8 @@ Choose one:
 
 ## :eyes: For Reviewers
 
+Instructions for reviewers:
+
 - [**Changes:** what the PR changes, named for someone new to it.]
 - [**Check:** what a reviewer should check, and why.]
 - [**Where:** a link to where to look.]
@@ -45,8 +47,7 @@ Choose one, by the harm a failure could do, picking the higher if in doubt:
 
 ### :scroll: Architecture Decision Record (ADR)
 
-- [Sets a rule or design others must follow, or ticked `high-risk`? Link its ADR from `docs/adr/log/`, as the [ADR guide](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/adr/README.md) explains, or write "No ADR: " and the reason.]
-- [Otherwise write "Not needed".]
+[Sets a rule or design others must follow, or ticked `high-risk`? Link its ADR from `docs/adr/log/`, as the [ADR guide](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/adr/README.md) explains, or write "No ADR: " and the reason. Otherwise write "Not needed" and the reason. Either way, one line with no bullet.]
 
 ### :mag: (Optional) Additional Details
 

@@ -22,7 +22,9 @@ Choose one:
 
 ## :eyes: For Reviewers
 
-[Name what the PR changes, then what a reviewer should check and why, in plain words for someone new to it, linking where to look. Up to 3 short sentences.]
+- [**Changes:** what the PR changes, named for someone new to it.]
+- [**Check:** what a reviewer should check, and why.]
+- [**Where:** a link to where to look.]
 
 ### :traffic_light: Risk Level
 

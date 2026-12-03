@@ -30,7 +30,7 @@ Instructions for reviewers:
 
 ### :traffic_light: Risk Level
 
-Choose one, by the harm a failure could do, picking the higher if in doubt:
+What's the risk of this change, and what harm would a failure do? Tick one, picking the higher if in doubt:
 
 - [ ] `low-risk`: changes nothing anyone uses, such as docs, tests or comments.
 - [ ] `medium-risk`: changes something others use, but a revert fully undoes it, such as a new column or a fix to one model.

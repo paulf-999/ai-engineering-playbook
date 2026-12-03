@@ -58,19 +58,24 @@ is_skipped_path() {
     return 1
 }
 
-# Set FLAGGED to one "- <filename>: <added> lines added for <removed> removed" line per rewritten file that grew too much
+# Set FLAGGED to one "- <filename>: <reason>" line per rewritten file that grew too much
 find_grown_files() {
-    local ADDED REMOVED FILENAME
+    local ADDED REMOVED FILENAME TIMES REASON
     FLAGGED=""
     while IFS=$'\t' read -r ADDED REMOVED FILENAME; do
         # only rewrites count: a file with few lines removed is being added to, not replaced
-        if [[ -z "${FILENAME}" || "${REMOVED}" -lt "${MIN_DELETIONS}" ]] || is_generated_file "${FILENAME}" || is_skipped_path "${FILENAME}"; then
+        if [[ -z "${FILENAME}" || "${REMOVED}" -eq 0 || "${REMOVED}" -lt "${MIN_DELETIONS}" ]] || is_generated_file "${FILENAME}" || is_skipped_path "${FILENAME}"; then
             continue
         fi
         if [[ "${ADDED}" -gt $((REMOVED * RATIO)) ]]; then
+            # the growth as a ratio to 2 decimal places, using whole-number maths
+            TIMES="$((ADDED * 100 / REMOVED))"
+            TIMES="$((TIMES / 100)).$(printf '%02d' $((TIMES % 100)))"
+            REASON="${REMOVED} lines removed, so it counts as a rewrite (${MIN_DELETIONS} or more)."
+            REASON+=" It then added ${ADDED} lines, ${TIMES} times the lines removed, over the ${RATIO}x limit."
             # an annotation on the file in the PR's checks and diff
-            echo "::error file=${FILENAME}::${ADDED} lines added for ${REMOVED} removed, over ${RATIO} times as many."
-            FLAGGED+="- ${FILENAME}: ${ADDED} lines added for ${REMOVED} removed"$'\n'
+            echo "::error file=${FILENAME}::${REASON}"
+            FLAGGED+="- ${FILENAME}: ${REASON}"$'\n'
         fi
     done <<< "${FILE_CHANGES}"
 }
@@ -79,13 +84,13 @@ find_grown_files() {
 report_verdict() {
     VERDICT_CODE=0
     if [[ -z "${FLAGGED}" ]]; then
-        echo "## Over-engineered: no" | tee -a "${SUMMARY_FILE}"
+        echo "## Over-engineered = no" | tee -a "${SUMMARY_FILE}"
         return
     fi
     VERDICT_CODE=1
     {
-        echo "## Over-engineered: yes"
-        echo "These rewritten files grew more than ${RATIO} times:"
+        echo "## Over-engineered = yes"
+        echo "These rewritten files grew more than ${RATIO} times their removed lines:"
         echo -n "${FLAGGED}"
         echo "Shrink them, or say in the PR why the new version needs to be bigger."
     } | tee -a "${SUMMARY_FILE}"

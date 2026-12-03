@@ -64,7 +64,7 @@ jobs:
               run: src/sh/git/git_validate_num_line_changes.sh "${PR_LABELS}" "$(cat "${RUNNER_TEMP}/changed_lines")"
 
     over_engineering:
-        name: "Over-engineering: check rewritten files don't more than double"
+        name: Over-engineering
         runs-on: ubuntu-latest
         timeout-minutes: 10
         steps:

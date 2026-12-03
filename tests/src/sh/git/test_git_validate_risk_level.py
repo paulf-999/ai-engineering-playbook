@@ -43,6 +43,7 @@ def run_check(body, author="a-contributor"):
         pytest.param(
             "- [x] `medium-risk`: a fix.\n- [ ] `high-risk`: a rename.\n", "dev", 0, id="old_list_layout_counts"
         ),
+        pytest.param("- [x]`medium-risk`: a fix.\n", "dev", 1, id="list_tick_without_a_space_ignored"),
     ],
 )
 def test_a_pr_ticks_exactly_one_risk_level(body, author, expected_code):

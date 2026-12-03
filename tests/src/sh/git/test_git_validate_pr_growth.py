@@ -39,6 +39,7 @@ def run_check(file_changes, extra_env=None):
         pytest.param([(100, 20, "docs/x.md")], {"GROWTH_SKIP_PATHS": "*.snap,docs/*"}, [], id="skip_path"),
         pytest.param([(50, 20, "a.py")], {"GROWTH_RATIO": "3"}, [], id="ratio_override"),
         pytest.param([(11, 5, "a.py")], {"GROWTH_MIN_DELETIONS": "5"}, ["a.py"], id="min_deletions_override"),
+        pytest.param([(30, 0, "new.py")], {"GROWTH_MIN_DELETIONS": "0"}, [], id="zero_minimum_skips_new_files"),
     ],
 )
 def test_verdict_names_each_file_that_more_than_doubles(file_changes, extra_env, flagged):
@@ -46,10 +47,21 @@ def test_verdict_names_each_file_that_more_than_doubles(file_changes, extra_env,
     result = run_check(file_changes, extra_env)
     verdict = "yes" if flagged else "no"
     assert result.returncode == (1 if flagged else 0), f"expected verdict {verdict}: {result.stdout}"
-    assert f"Over-engineered: {verdict}" in result.stdout, f"expected the verdict line: {result.stdout}"
+    assert f"Over-engineered = {verdict}" in result.stdout, f"expected the verdict line: {result.stdout}"
     for _added, _removed, filename in file_changes:
         annotated = f"::error file={filename}::" in result.stdout
         assert annotated == (filename in flagged), f"{filename} annotated={annotated}: {result.stdout}"
+
+
+def test_each_flagged_file_says_why():
+    """A flagged file's reason gives the lines removed, the rewrite threshold, the lines added and the ratio."""
+    result = run_check([(100, 23, "x.sh")])
+    reason = (
+        "23 lines removed, so it counts as a rewrite (20 or more). "
+        "It then added 100 lines, 4.34 times the lines removed, over the 2x limit."
+    )
+    assert f"::error file=x.sh::{reason}" in result.stdout, f"expected the annotation: {result.stdout}"
+    assert f"- x.sh: {reason}" in result.stdout, f"expected the summary line: {result.stdout}"
 
 
 def test_verdict_is_written_to_the_job_summary(tmp_path):
@@ -57,7 +69,7 @@ def test_verdict_is_written_to_the_job_summary(tmp_path):
     summary = tmp_path / "summary.md"
     run_check([(41, 20, "a.py")], {"GITHUB_STEP_SUMMARY": str(summary)})
     text = summary.read_text()
-    assert "Over-engineered: yes" in text, f"expected the verdict in the summary: {text}"
+    assert "Over-engineered = yes" in text, f"expected the verdict in the summary: {text}"
     assert "a.py" in text, f"expected the flagged file in the summary: {text}"
 
 

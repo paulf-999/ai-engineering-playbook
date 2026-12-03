@@ -38,7 +38,7 @@ Choose one, by the harm a failure could do, picking the higher if in doubt:
 
 | | What | Scenario | Result | Comments |
 |---|---|---|---|---|
-| [✅, or ❌ if it failed] | [Type and linked name, such as "dbt model: [order totals](<full GitHub URL>)"] | [What you tried] | [What happened] | [Anything else, or leave blank] |
+| [✅, or ❌ if it failed] | [Type and linked file path, such as "PR template: [.github/pull_request_template.md](<full GitHub URL>)"] | [What you tried] | [What happened] | [Anything else, or leave blank] |
 | ⏭️ | [Linked name of anything you couldn't check] | [What you'd have tried] | | [Why not] |
 
 ### :scroll: Architecture Decision Record (ADR)

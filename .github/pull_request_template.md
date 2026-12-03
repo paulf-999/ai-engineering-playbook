@@ -2,7 +2,7 @@
 
 # :pencil2: Pull Request Summary
 
-- [What the change does, in one sentence of about 20 words or up to 3 bullets.]
+- [**Keyword:** what the change does. Use up to 3 bullets, each one line with a bold keyword, and child bullets for detail.]
 - [Link each issue or PR it names with a full GitHub URL.]
 
 ## :thinking: Why Is This Change Needed?
@@ -22,27 +22,35 @@ Choose one:
 
 ## :eyes: For Reviewers
 
-- [Where to start and what to focus on, in one or two bullets.]
+Instructions for reviewers:
+
+- [**Changes:** the linked file it changes, and what that file is for, for someone new to it.]
+- [**Check:** what a reviewer should check, and why.]
+- [**Where:** links to the exact lines to start at.]
 
 ### :traffic_light: Risk Level
 
-Choose one, by the harm a failure could do, picking the higher if in doubt:
+> [!NOTE]
+> **Ask:** if this change broke after merge, what harm would it do?
 
-- [ ] `low-risk`: changes nothing anyone uses, such as docs, tests or comments.
-- [ ] `medium-risk`: changes something others use, but a revert fully undoes it, such as a new column or a fix to one model.
-- [ ] `high-risk`: a revert won't fully undo it, or it could break others' work, such as a renamed column or sensitive data.
+| | Level | Meaning |
+|:---|:---|:---|
+| | `low-risk` | Changes only things nobody else relies on.<br>E.g., a README typo fix. |
+| | `medium-risk` | Others rely on it, but a revert fully undoes it.<br>E.g., a new column or a fix to one model. |
+| | `high-risk` | A revert won't fully undo it or could break others' work.<br>E.g., a renamed column or sensitive data. |
 
 ### :microscope: Testing: How Has This PR Been Tested?
 
-- [Say what you proved works, in plain words a reviewer who hasn't read the code would follow, not test names or internals.]
-- [Write up to 4 bullets, as "Checked: <what> → Result: <what happened>", with any command in backticks at the end.]
-- [Example: "Checked: order totals before and after the change → Result: unchanged (compared in a dev schema)".]
-- [Skip checks CI already runs, and add "Not tested: <what>, because <reason>" for anything you couldn't check.]
+[Skip checks CI already runs, such as the test suite. One row is fine, and keep each cell to about 10 words.]
+
+| What was tested | Test | Expected result | Actual result | Test result |
+|:---|:---|:---|:---|:---|
+| [Type and linked file path, such as "PR template:<br>[.github/pull_request_template.md](<full GitHub URL>)"] | [The test you ran, such as "Ran the check with two levels marked"] | [What should happen] | [What did happen] | [✅, or ❌ if the results differ] |
+| [Linked name of anything you couldn't check] | [The test you'd have run] | [What should happen] | [Not tested, and why not] | ⏭️ |
 
 ### :scroll: Architecture Decision Record (ADR)
 
-- [Sets a rule or design others must follow, or ticked `high-risk`? Link its ADR from `docs/adr/log/`, as the [ADR guide](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/adr/README.md) explains, or write "No ADR: " and the reason.]
-- [Otherwise write "Not needed".]
+[Sets a rule or design others must follow, or ticked `high-risk`? Link its ADR from `docs/adr/log/`, as the [ADR guide](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/adr/README.md) explains, or write "No ADR: " and the reason. Otherwise write "Not needed" and the reason. Either way, one line with no bullet.]
 
 ### :mag: (Optional) Additional Details
 

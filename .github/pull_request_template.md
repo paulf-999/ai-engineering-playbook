@@ -1,9 +1,9 @@
-<!-- Replace or delete every [bracketed] placeholder line before you open the PR, but tick the - [ ] checkboxes rather than delete them. -->
+<!-- Replace or delete every [bracketed] placeholder line before you open the PR, but tick the - [ ] checkboxes rather than delete them, and put ✅ in the first cell of one Risk Level row. -->
 
 # :pencil2: Pull Request Summary
 
 - [**Keyword:** what the change does. Use up to 3 bullets, each one line with a bold keyword, and child bullets for detail.]
-- [Link each issue or PR it names with a full GitHub URL.]
+- [Link each issue or PR it names with a full GitHub URL, and write "Closes #<number>" if it fixes an issue.]
 
 ## :mag: (Optional) Additional Details
 
@@ -11,8 +11,7 @@
 
 ## :thinking: Why Is This Change Needed?
 
-- [The problem it solves, as up to 3 bullets of about 15 words each.]
-- [Write "Closes #<number>" if it fixes an issue.]
+- [The problem it solves, in up to 3 bullets of one line each.]
 
 ## :hammer_and_wrench: Type of PR Change
 
@@ -24,9 +23,7 @@ Choose one:
 - [ ] :recycle: **Refactoring/housekeeping**: Restructures code or tidies repository.
 - [ ] :book: **Documentation**: Adds or updates documentation.
 
-## :eyes: For Reviewers
-
-Instructions for reviewers:
+## :eyes: Instructions for Reviewers
 
 - [TBC]
 
@@ -43,7 +40,7 @@ Instructions for reviewers:
 
 ### :microscope: Testing: How Has This PR Been Tested?
 
-[Skip checks CI already runs, such as the test suite. One row is fine, and keep each cell to about 10 words.]
+[Skip checks CI already runs, such as the test suite. One row is fine, and keep each cell to one short line.]
 
 | What was tested | Test | Expected result | Actual result | Test result |
 |:---|:---|:---|:---|:---|

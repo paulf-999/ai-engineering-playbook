@@ -52,5 +52,5 @@ Choose one:
 
 **:scroll: (ADR) Architecture Decision Record:**
 
-- [Medium- or High-Risk change? Consider adding an ADR for it, following the [ADR guide](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/adr/README.md).\
-  A High-Risk PR must link its ADR or add a line starting "No ADR:" with the reason, or CI fails.]
+[Medium- or High-Risk change? Consider adding an ADR for it, following the [ADR guide](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/adr/README.md).\
+A High-Risk PR must link its ADR or add a line starting "No ADR:" with the reason, or CI fails.]

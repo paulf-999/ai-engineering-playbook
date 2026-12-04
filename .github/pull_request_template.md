@@ -2,7 +2,7 @@
 
 # :pencil2: Pull Request Summary
 
-- [**Keyword:** what it does. To keep it scannable, use up to 3 one-line bullets, each with up to 2 child bullets.]
+- [**Keyword:** what the change does, in up to 3 one-line bullets with up to 2 child bullets each, so it stays scannable.]
 - [Link each GitHub issue or Jira ticket, and write "Closes #<number>" if it fixes a GitHub issue.\
   Use a full URL for each issue, ticket or PR it names.]
 

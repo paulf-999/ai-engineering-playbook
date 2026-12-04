@@ -11,7 +11,8 @@
 
 ## :mag: (Optional) Additional Details
 
-- [If needed, add context a reviewer can't get from the code changes, such as a known limitation or a planned follow-up, in up to 3 bullets of one line each.]
+- [If needed, add context a reviewer can't get from the code changes, such as a known limitation or a planned follow-up.
+  Use up to 3 bullets of one line each.]
 
 ## :hammer_and_wrench: Type of PR Change
 
@@ -29,12 +30,13 @@ Choose one:
 
 ### :microscope: Testing: How Has This PR Been Tested?
 
-[List the checks you ran yourself, not the automated tests that run on every PR. One row is enough, and keep each cell to two short lines at most.]
+[List the checks you ran yourself, not the automated tests that run on every PR.
+One row is enough, and keep each cell to two short lines at most.]
 
 | Test | Expected result | Actual result | Test result |
 |:---|:---|:---|:---|
-| [Linked file, then the test you ran,<br>such as "[orders.sql](<full GitHub URL>): ran the model on last week's orders"] | [What should happen] | [What did happen] | [✅, or ❌ if the results differ] |
-| [Linked name of anything you couldn't check,<br>and the test you'd have run] | [What should happen] | [Not tested, and why not] | ⏭️ |
+| [Linked file, then the test you ran,<br>such as "[orders.sql](<full GitHub URL>): ran the model on last week's orders"] | [Describe what should happen] | [Describe what did happen] | [✅, or ❌ if the results differ] |
+| [Linked name of anything you couldn't check,<br>and the test you'd have run] | [Describe what should happen] | [Describe why it wasn't tested] | ⏭️ |
 
 ### :traffic_light: Risk Level
 

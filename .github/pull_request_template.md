@@ -36,8 +36,8 @@ Add a row for each check, and keep each cell to two short lines so the table sta
 
 | Test | Expected Result | Actual Result | Test Result |
 |:---|:---|:---|:---|
-| [Linked file, then the test you ran,<br>such as "[orders.sql](<full GitHub URL>): ran the model on last week's orders"] | [Describe what should happen] | [Describe what did happen] | [✅, or ❌ if the results differ] |
-| [Linked name of anything you couldn't check,<br>and the test you'd have run] | [Describe what should happen] | [Describe why it wasn't tested] | ⏭️ |
+| [Link the file being tested, then describe the test you ran.<br>E.g., "[orders.sql](<full GitHub URL>): ran the model on last week's orders"] | [Describe what should happen] | [Describe what did happen] | [✅, or ❌ if the results differ] |
+| [Link the file you couldn't test, then describe the test you'd have run.<br>E.g., "[orders.sql](<full GitHub URL>): ran the model on a full year's orders"] | [Describe what should happen] | [Describe why it wasn't tested] | ⏭️ |
 
 ### :traffic_light: Risk Level
 

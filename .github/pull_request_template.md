@@ -25,6 +25,15 @@ Choose one:
 
 ## :eyes: Information for Reviewers
 
+### :microscope: Testing: How Has This PR Been Tested?
+
+[Skip checks CI already runs, such as the test suite. One row is fine, and keep each cell to one short line.]
+
+| Test | Expected result | Actual result | Test result |
+|:---|:---|:---|:---|
+| [Linked file, then the test you ran,<br>such as "[pull_request_template.md](<full GitHub URL>): ran the check with two levels marked"] | [What should happen] | [What did happen] | [✅, or ❌ if the results differ] |
+| [Linked name of anything you couldn't check,<br>and the test you'd have run] | [What should happen] | [Not tested, and why not] | ⏭️ |
+
 ### :traffic_light: Risk Level
 
 > [!NOTE]
@@ -35,12 +44,3 @@ Choose one:
 | | `low-risk` | Little: nobody else relies on what it changes.<br>E.g., a README typo fix. |
 | | `medium-risk` | Some: others rely on it, but a revert fully undoes the harm.<br>E.g., a new column or a fix to one model. |
 | | `high-risk` | Lasting: a revert won't fully undo it, or it breaks others' work.<br>E.g., a renamed column or sensitive data. |
-
-### :microscope: Testing: How Has This PR Been Tested?
-
-[Skip checks CI already runs, such as the test suite. One row is fine, and keep each cell to one short line.]
-
-| Test | Expected result | Actual result | Test result |
-|:---|:---|:---|:---|
-| [Linked file, then the test you ran,<br>such as "[pull_request_template.md](<full GitHub URL>): ran the check with two levels marked"] | [What should happen] | [What did happen] | [✅, or ❌ if the results differ] |
-| [Linked name of anything you couldn't check,<br>and the test you'd have run] | [What should happen] | [Not tested, and why not] | ⏭️ |

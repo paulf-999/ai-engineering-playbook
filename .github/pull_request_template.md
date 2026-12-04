@@ -32,7 +32,7 @@ Choose one:
 ### :microscope: Testing: How Has This PR Been Tested?
 
 [List the checks you ran yourself, not the automated tests that run on every PR.\
-One row is enough, and keep each cell to two short lines at most.]
+Add a row for each check, and keep each cell to two short lines so the table stays scannable.]
 
 | Test | Expected result | Actual result | Test result |
 |:---|:---|:---|:---|

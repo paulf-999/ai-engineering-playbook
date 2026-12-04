@@ -1,4 +1,4 @@
-<!-- Replace or delete every [bracketed] placeholder line before you open the PR. Write each section for a reader with no prior knowledge of the change. Tick one Type checkbox and one Risk Level checkbox. -->
+<!-- Replace or delete every [bracketed] placeholder line before you open the PR. Write each section for a reviewer with no prior knowledge of the change, and include only what they need to know to review it. Tick one Type checkbox and one Risk Level checkbox. -->
 
 # :pencil2: Pull Request Summary
 

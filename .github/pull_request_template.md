@@ -11,7 +11,7 @@
 
 ## :mag: (Optional) Additional Details
 
-- [If needed, add context the diff won't show, in up to 3 bullets of one line each.]
+- [If needed, add context a reviewer can't get from the code changes, such as a known limitation or a planned follow-up, in up to 3 bullets of one line each.]
 
 ## :hammer_and_wrench: Type of PR Change
 
@@ -23,11 +23,13 @@ Choose one:
 - [ ] :recycle: **Refactoring/housekeeping**: Restructures code or tidies repository.
 - [ ] :book: **Documentation**: Adds or updates documentation.
 
+---
+
 ## :eyes: Information for Reviewers
 
 ### :microscope: Testing: How Has This PR Been Tested?
 
-[Skip checks CI already runs, such as the test suite. One row is fine, and keep each cell to one short line.]
+[List the checks you ran yourself, not the automated tests that run on every PR. One row is enough, and keep each cell to two short lines at most.]
 
 | Test | Expected result | Actual result | Test result |
 |:---|:---|:---|:---|

@@ -7,7 +7,7 @@
 
 ## :mag: (Optional) Additional Details
 
-- [If needed, add context the diff won't show, in up to 3 short bullets.]
+- [If needed, add context the diff won't show, in up to 3 bullets of one line each.]
 
 ## :thinking: Why Is This Change Needed?
 

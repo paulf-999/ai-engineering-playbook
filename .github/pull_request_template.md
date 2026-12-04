@@ -46,6 +46,6 @@ Add a row for each check, and keep each cell to two short lines so the table sta
 
 | | Risk Level | Description |
 |:---|:---|:---|
-| | `low-risk` | Little: nobody else relies on what it changes.<br>E.g., a README typo fix. |
-| | `medium-risk` | Some: others rely on it, but a revert fully undoes the harm.<br>E.g., a new column or a fix to one model. |
-| | `high-risk` | Lasting: a revert won't fully undo it, or it breaks others' work.<br>E.g., a renamed column or sensitive data. |
+| | 🟢 **low-risk** | Little: nobody else relies on what it changes.<br>E.g., a README typo fix. |
+| | 🟡 **medium-risk** | Some: others rely on it, but a revert fully undoes the harm.<br>E.g., a new column or a fix to one model. |
+| | 🔴 **high-risk** | Lasting: a revert won't fully undo it, or it breaks others' work.<br>E.g., a renamed column or sensitive data. |

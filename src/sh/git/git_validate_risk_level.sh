@@ -27,16 +27,19 @@ ALLOWED_RISK_LEVELS=("low-risk" "medium-risk" "high-risk")
 # Functions
 #=======================================================================
 
-# a marked risk level: a table row such as "| ✅ | `low-risk` |" or "| [x] | `low-risk` |", or a list line such as
+# a marked risk level: a table row such as "| ✅ | 🟢 **low-risk** |" or "| [x] | `low-risk` |", or a list line such as
 # "- [x] `low-risk`"
 TICKED_PREFIX='^[[:space:]]*(- \[x\][[:space:]]+|\|[[:space:]]*(\[x\]|✅)[[:space:]]*\|[[:space:]]*)'
+# a level's optional leading emoji, then the bold or backticks around its name
+LEVEL_OPEN='([^[:space:]|]+[[:space:]]+)?(`|\*\*)'
+LEVEL_CLOSE='(`|\*\*)'
 
 # Print how many lines of the PR body tick an allowed risk level
 count_ticked_levels() {
     local levels_pattern
     levels_pattern="$(IFS='|'; echo "${ALLOWED_RISK_LEVELS[*]}")"
     # grep exits 1 when nothing matches, so don't let set -e stop the script
-    grep -ciE "${TICKED_PREFIX}\`(${levels_pattern})\`" <<< "${PR_BODY}" || true
+    grep -ciE "${TICKED_PREFIX}${LEVEL_OPEN}(${levels_pattern})${LEVEL_CLOSE}" <<< "${PR_BODY}" || true
 }
 
 # Exit 1 unless exactly one allowed risk level is ticked
@@ -54,7 +57,7 @@ check_risk_level() {
 # Exit 1 if high-risk is ticked but the body neither has a markdown link to an ADR in docs/adr/log/ nor a line
 # starting "No ADR:" with a reason after it
 check_adr_for_high_risk() {
-    grep -qiE "${TICKED_PREFIX}\`high-risk\`" <<< "${PR_BODY}" || return 0
+    grep -qiE "${TICKED_PREFIX}${LEVEL_OPEN}high-risk${LEVEL_CLOSE}" <<< "${PR_BODY}" || return 0
     if grep -qE '\]\([^)]*docs/adr/log/[^)]+\)|^[[:space:]]*(- )?No ADR:[[:space:]]*[^[:space:]]' <<< "${PR_BODY}"; then
         print_section_header "${INFO}" "SUCCESS: the high-risk PR links an ADR or says why not."
         return 0

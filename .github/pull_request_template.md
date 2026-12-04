@@ -1,4 +1,4 @@
-<!-- Replace or delete every [bracketed] placeholder line before you open the PR. Tick one Type checkbox and one Risk Level checkbox. -->
+<!-- Replace or delete every [bracketed] placeholder line before you open the PR. Write each section for a reader with no prior knowledge of the change. Tick one Type checkbox and one Risk Level checkbox. -->
 
 # :pencil2: Pull Request Summary
 
@@ -53,4 +53,4 @@ Choose one:
 **:scroll: ADR (Architecture Decision Record) Needed?**
 
 [Medium- or High-Risk change? Consider adding an ADR for it, following the [ADR guide](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/adr/README.md).\
-A High-Risk PR must link its ADR or add a line starting "No ADR:" with the reason, or CI fails.]
+If it's not needed, write "ADR not needed:" then the reason. CI fails a High-Risk PR with neither.]

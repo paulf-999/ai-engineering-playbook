@@ -81,14 +81,17 @@ def test_the_template_offers_the_scripts_levels():
     [
         pytest.param("", "", "✅", 1, id="high_risk_without_adr_fails"),
         pytest.param("See [ADR 0003](docs/adr/log/0003_x.md).\n", "", "✅", 0, id="high_risk_with_adr_link_passes"),
-        pytest.param("No ADR: a one-off column rename.\n", "", "✅", 0, id="high_risk_with_no_adr_reason_passes"),
-        pytest.param("- No ADR: a one-off column rename.\n", "", "✅", 0, id="no_adr_reason_as_bullet_passes"),
-        pytest.param("No ADR:\n", "", "✅", 1, id="no_adr_without_reason_fails"),
+        pytest.param(
+            "ADR not needed: a one-off rename.\n", "", "✅", 0, id="high_risk_with_adr_not_needed_reason_passes"
+        ),
+        pytest.param("- ADR not needed: a one-off rename.\n", "", "✅", 0, id="adr_not_needed_as_bullet_passes"),
+        pytest.param("ADR not needed:\n", "", "✅", 1, id="adr_not_needed_without_reason_fails"),
+        pytest.param("No ADR: a one-off column rename.\n", "", "✅", 0, id="older_no_adr_reason_passes"),
         pytest.param("Plan: require docs/adr/log/ in the body.\n", "", "✅", 1, id="unlinked_adr_path_fails"),
         pytest.param("", "✅", "", 0, id="medium_risk_without_adr_passes"),
     ],
 )
 def test_a_high_risk_pr_links_an_adr_or_says_why_not(extra, medium, high, expected_code):
-    """A high-risk PR needs an ADR link or a "No ADR:" reason, while lower levels need neither."""
+    """A high-risk PR needs an ADR link or an "ADR not needed:" reason, while lower levels need neither."""
     result = run_check(risk_section(medium=medium, high=high) + "\n" + extra)
     assert result.returncode == expected_code, f"expected exit {expected_code}: {result.stdout}"

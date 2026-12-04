@@ -46,6 +46,8 @@ def run_check(body, author="a-contributor"):
             "- [x] `medium-risk`: a fix.\n- [ ] `high-risk`: a rename.\n", "dev", 0, id="old_list_layout_counts"
         ),
         pytest.param("- [x]`medium-risk`: a fix.\n", "dev", 1, id="list_tick_without_a_space_ignored"),
+        pytest.param("- [x] 🟡 **Medium-Risk**\n  - Some: a fix.\n", "dev", 0, id="checklist_with_emoji_counts"),
+        pytest.param("- [x] 🟢 **low-risk**\n- [x] 🔴 **high-risk**\n", "dev", 1, id="checklist_two_ticked"),
     ],
 )
 def test_a_pr_ticks_exactly_one_risk_level(body, author, expected_code):
@@ -63,10 +65,13 @@ def test_a_failure_lists_the_allowed_levels():
 
 
 def test_the_template_offers_the_scripts_levels():
-    """The PR template's Risk Level rows name exactly the script's levels, so editing one can't break every PR."""
+    """The PR template's Risk Level checkboxes name exactly the script's levels, so editing one can't break every PR."""
     template = (REPO_ROOT / ".github" / "pull_request_template.md").read_text()
     risk_section_text = template.split("## :traffic_light: Risk Level", 1)[1].split("\n## ", 1)[0]
-    template_levels = re.findall(r"^\| *\| \S+ \*\*([a-z-]+)\*\*", risk_section_text, flags=re.MULTILINE)
+    template_levels = [
+        level.lower()
+        for level in re.findall(r"^- \[ \] \S+ \*\*([A-Za-z-]+)\*\*", risk_section_text, flags=re.MULTILINE)
+    ]
     script_levels = re.search(r"^ALLOWED_RISK_LEVELS=\((.*)\)$", SCRIPT.read_text(), flags=re.MULTILINE).group(1)
     assert template_levels == re.findall(r'"([^"]+)"', script_levels), f"template levels: {template_levels}"
 

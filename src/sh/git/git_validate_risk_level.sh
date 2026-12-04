@@ -27,8 +27,8 @@ ALLOWED_RISK_LEVELS=("low-risk" "medium-risk" "high-risk")
 # Functions
 #=======================================================================
 
-# a marked risk level: a table row such as "| ✅ | 🟢 **low-risk** |" or "| [x] | `low-risk` |", or a list line such as
-# "- [x] `low-risk`"
+# a marked risk level: a list line such as "- [x] 🟢 **low-risk**" or "- [x] `low-risk`", or a table row such as
+# "| ✅ | `low-risk` |"
 TICKED_PREFIX='^[[:space:]]*(- \[x\][[:space:]]+|\|[[:space:]]*(\[x\]|✅)[[:space:]]*\|[[:space:]]*)'
 # a level's optional leading emoji, then the bold or backticks around its name
 LEVEL_OPEN='([^[:space:]|]+[[:space:]]+)?(`|\*\*)'

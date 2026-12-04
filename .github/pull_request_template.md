@@ -1,4 +1,4 @@
-<!-- Replace or delete every [bracketed] placeholder line before you open the PR. Tick one Type checkbox, and mark one Risk Level row with ✅ in its first cell. -->
+<!-- Replace or delete every [bracketed] placeholder line before you open the PR. Tick one Type checkbox and one Risk Level checkbox. -->
 
 # :pencil2: Pull Request Summary
 
@@ -36,18 +36,22 @@ Add a row for each check, and keep each cell to two short lines so the table sta
 
 | Test | Expected Result | Actual Result | Test Result |
 |:---|:---|:---|:---|
-| [Link the file and describe the test you ran.<br>E.g., "[orders.sql](<full GitHub URL>): ran on last week's data"] | [Describe what should happen] | [Describe what did happen] | [✅, or ❌ if the results differ] |
+| [Link the file being tested and describe the test you ran.<br>E.g., "[orders.sql](<full GitHub URL>): ran on last week's data"] | [Describe what should happen] | [Describe what did happen] | [✅, or ❌ if the results differ] |
 | [Link the file and describe the test you'd run.<br>E.g., "[orders.sql](<full GitHub URL>): ran on a year's data"] | [Describe what should happen] | [Describe why it wasn't tested] | ⏭️ |
 
 ### :traffic_light: Risk Level
 
 > [!NOTE]
 > **Ask:** if this change broke after merge, what harm would it do?
->
-> **Mark:** type ✅ or `[x]` in the empty first cell of the one row that fits.
 
-| | Risk Level | Description |
-|:---|:---|:---|
-| | 🟢 **low-risk** | Little: nobody else relies on what it changes.<br>E.g., a README typo fix. |
-| | 🟡 **medium-risk** | Some: others rely on it, but a revert fully undoes the harm.<br>E.g., a new column or a fix to one model. |
-| | 🔴 **high-risk** | Lasting: a revert won't fully undo it, or it breaks others' work.<br>E.g., a renamed column or sensitive data. |
+Choose one:
+
+- [ ] 🟢 **Low-Risk**
+  - Little: nobody else relies on what it changes.
+  - E.g., a README typo fix.
+- [ ] 🟡 **Medium-Risk**
+  - Some: others rely on it, but a revert fully undoes the harm.
+  - E.g., a new column or a fix to one model.
+- [ ] 🔴 **High-Risk**
+  - Lasting: a revert won't fully undo it, or it breaks others' work.
+  - E.g., a renamed column or sensitive data.

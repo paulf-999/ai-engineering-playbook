@@ -5,13 +5,13 @@
 - [**Keyword:** what the change does. Use up to 3 bullets, each one line with a bold keyword, and child bullets for detail.]
 - [Link each issue or PR it names with a full GitHub URL, and write "Closes #<number>" if it fixes an issue.]
 
+**:thinking: Why Is This Change Needed?**
+
+- [The problem it solves, in up to 3 bullets of one line each.]
+
 ## :mag: (Optional) Additional Details
 
 - [If needed, add context the diff won't show, in up to 3 bullets of one line each.]
-
-## :thinking: Why Is This Change Needed?
-
-- [The problem it solves, in up to 3 bullets of one line each.]
 
 ## :hammer_and_wrench: Type of PR Change
 

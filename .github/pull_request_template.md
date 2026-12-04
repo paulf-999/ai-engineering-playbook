@@ -2,13 +2,13 @@
 
 # :pencil2: Pull Request Summary
 
-- [**Keyword:** what it does. Up to 3 one-line bullets, each with up to 2 child bullets.]
+- [**Keyword:** what it does. To keep it scannable, use up to 3 one-line bullets, each with up to 2 child bullets.]
 - [Link each GitHub issue or Jira ticket, and write "Closes #<number>" if it fixes a GitHub issue.\
   Use a full URL for each issue, ticket or PR it names.]
 
 **:thinking: Why Is This Change Needed?**
 
-- [The business reason first, or the operational one if there's none, in up to 3 bullets of one line each.]
+- [The business reason first, otherwise the technical one, in up to 3 bullets of one line each.]
 
 ## :mag: (Optional) Additional Details
 

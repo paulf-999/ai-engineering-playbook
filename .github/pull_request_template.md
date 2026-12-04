@@ -1,4 +1,4 @@
-<!-- Replace or delete every [bracketed] placeholder line before you open the PR, but tick the - [ ] checkboxes rather than delete them, and put ✅ in the first cell of one Risk Level row. -->
+<!-- Replace or delete every [bracketed] placeholder line before you open the PR. Mark one row in each of the Type and Risk Level tables with ✅ in its first cell, and leave the reviewer checkboxes for the reviewer to tick. -->
 
 # :pencil2: Pull Request Summary
 
@@ -17,15 +17,19 @@
 
 Choose one:
 
-- [ ] :sparkles: **Feature**: Adds new functionality.
-- [ ] :feather: **Trivial Change**: Minor change with minimal impact.
-- [ ] :bug: **Bugfix**: Fixes an issue.
-- [ ] :recycle: **Refactoring/housekeeping**: Restructures code or tidies repository.
-- [ ] :book: **Documentation**: Adds or updates documentation.
+| | Type | Meaning |
+|:---|:---|:---|
+| | :sparkles: **Feature** | Adds new functionality. |
+| | :feather: **Trivial Change** | Minor change with minimal impact. |
+| | :bug: **Bugfix** | Fixes an issue. |
+| | :recycle: **Refactoring/housekeeping** | Restructures code or tidies repository. |
+| | :book: **Documentation** | Adds or updates documentation. |
 
-## :eyes: Instructions for Reviewers
+## :eyes: Information for Reviewers
 
-- [TBC]
+### :white_check_mark: Review Checklist
+
+- [ ] [Up to 3 checks only this PR needs, each one line linking to the lines to look at.]
 
 ### :traffic_light: Risk Level
 
@@ -42,7 +46,7 @@ Choose one:
 
 [Skip checks CI already runs, such as the test suite. One row is fine, and keep each cell to one short line.]
 
-| What was tested | Test | Expected result | Actual result | Test result |
-|:---|:---|:---|:---|:---|
-| [Type and linked file path, such as "PR template:<br>[.github/pull_request_template.md](<full GitHub URL>)"] | [The test you ran, such as "Ran the check with two levels marked"] | [What should happen] | [What did happen] | [✅, or ❌ if the results differ] |
-| [Linked name of anything you couldn't check] | [The test you'd have run] | [What should happen] | [Not tested, and why not] | ⏭️ |
+| Test | Expected result | Actual result | Test result |
+|:---|:---|:---|:---|
+| [Linked file, then the test you ran, such as "[pull_request_template.md](<full GitHub URL>): ran the check with two levels marked"] | [What should happen] | [What did happen] | [✅, or ❌ if the results differ] |
+| [Linked name of anything you couldn't check, and the test you'd have run] | [What should happen] | [Not tested, and why not] | ⏭️ |

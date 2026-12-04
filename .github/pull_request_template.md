@@ -7,7 +7,7 @@
 
 **:thinking: Why Is This Change Needed?**
 
-- [The problem it solves, in up to 3 bullets of one line each.]
+- [The business reason first, or the operational one if there's none, in up to 3 bullets of one line each.]
 
 ## :mag: (Optional) Additional Details
 

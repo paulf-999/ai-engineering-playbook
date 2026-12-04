@@ -3,8 +3,8 @@
 # :pencil2: Pull Request Summary
 
 - [**Keyword:** what the change does. Use up to 3 bullets, each one line with a bold keyword, and up to 2 one-line child bullets each for detail.]
-- [Link each GitHub issue, and write "Closes #<number>" if it fixes one.
-  Use a full GitHub URL for each issue or PR it names.]
+- [Link each GitHub issue or Jira ticket, and write "Closes #<number>" if it fixes a GitHub issue.
+  Use a full URL for each issue, ticket or PR it names.]
 
 **:thinking: Why Is This Change Needed?**
 

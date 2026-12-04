@@ -1,4 +1,4 @@
-<!-- Replace or delete every [bracketed] placeholder line before you open the PR. Mark one row in each of the Type and Risk Level tables with ✅ in its first cell, and leave the reviewer checkboxes for the reviewer to tick. -->
+<!-- Replace or delete every [bracketed] placeholder line before you open the PR. Tick one Type checkbox, mark one Risk Level row with ✅ in its first cell, and leave the reviewer checkboxes for the reviewer to tick. -->
 
 # :pencil2: Pull Request Summary
 
@@ -17,13 +17,11 @@
 
 Choose one:
 
-| | Type | Meaning |
-|:---|:---|:---|
-| | :sparkles: **Feature** | Adds new functionality. |
-| | :feather: **Trivial Change** | Minor change with minimal impact. |
-| | :bug: **Bugfix** | Fixes an issue. |
-| | :recycle: **Refactoring/housekeeping** | Restructures code or tidies repository. |
-| | :book: **Documentation** | Adds or updates documentation. |
+- [ ] :sparkles: **Feature**: Adds new functionality.
+- [ ] :feather: **Trivial Change**: Minor change with minimal impact.
+- [ ] :bug: **Bugfix**: Fixes an issue.
+- [ ] :recycle: **Refactoring/housekeeping**: Restructures code or tidies repository.
+- [ ] :book: **Documentation**: Adds or updates documentation.
 
 ## :eyes: Information for Reviewers
 

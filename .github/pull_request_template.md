@@ -34,7 +34,7 @@ Choose one:
 [List the checks you ran yourself, not the automated tests that run on every PR.\
 Add a row for each check, and keep each cell to two short lines so the table stays scannable.]
 
-| Test | Expected result | Actual result | Test result |
+| Test | Expected Result | Actual Result | Test Result |
 |:---|:---|:---|:---|
 | [Linked file, then the test you ran,<br>such as "[orders.sql](<full GitHub URL>): ran the model on last week's orders"] | [Describe what should happen] | [Describe what did happen] | [✅, or ❌ if the results differ] |
 | [Linked name of anything you couldn't check,<br>and the test you'd have run] | [Describe what should happen] | [Describe why it wasn't tested] | ⏭️ |
@@ -44,7 +44,7 @@ Add a row for each check, and keep each cell to two short lines so the table sta
 > [!NOTE]
 > **Ask:** if this change broke after merge, what harm would it do?
 
-| | Level | Description |
+| | Risk Level | Description |
 |:---|:---|:---|
 | | `low-risk` | Little: nobody else relies on what it changes.<br>E.g., a README typo fix. |
 | | `medium-risk` | Some: others rely on it, but a revert fully undoes the harm.<br>E.g., a new column or a fix to one model. |

@@ -2,8 +2,8 @@
 
 # :pencil2: Pull Request Summary
 
-- [**Keyword:** what the change does. Use up to 3 bullets, each one line with a bold keyword, and up to 2 one-line child bullets each for detail.]
-- [Link each GitHub issue or Jira ticket, and write "Closes #<number>" if it fixes a GitHub issue.
+- [**Keyword:** what it does. Up to 3 one-line bullets, each with up to 2 child bullets.]
+- [Link each GitHub issue or Jira ticket, and write "Closes #<number>" if it fixes a GitHub issue.\
   Use a full URL for each issue, ticket or PR it names.]
 
 **:thinking: Why Is This Change Needed?**
@@ -12,7 +12,7 @@
 
 ## :mag: (Optional) Additional Details
 
-- [If needed, add context a reviewer can't get from the code changes, such as a known limitation or a planned follow-up.
+- [If needed, add context a reviewer can't get from the code changes, such as a known limitation or a planned follow-up.\
   Use up to 3 bullets of one line each.]
 
 ## :hammer_and_wrench: Type of PR Change
@@ -31,7 +31,7 @@ Choose one:
 
 ### :microscope: Testing: How Has This PR Been Tested?
 
-[List the checks you ran yourself, not the automated tests that run on every PR.
+[List the checks you ran yourself, not the automated tests that run on every PR.\
 One row is enough, and keep each cell to two short lines at most.]
 
 | Test | Expected result | Actual result | Test result |

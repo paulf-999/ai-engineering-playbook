@@ -5,6 +5,10 @@
 - [What the change does, in one sentence of about 20 words or up to 3 bullets.]
 - [Link each issue or PR it names with a full GitHub URL.]
 
+## :mag: (Optional) Additional Details
+
+- [If needed, add context the diff won't show, in up to 3 short bullets.]
+
 ## :thinking: Why Is This Change Needed?
 
 - [The problem it solves, as up to 3 bullets of about 15 words each.]
@@ -22,7 +26,7 @@ Choose one:
 
 ## :eyes: For Reviewers
 
-- [Where to start and what to focus on, in one or two bullets.]
+- [TBC]
 
 ### :traffic_light: Risk Level
 
@@ -41,19 +45,4 @@ Choose one, by the harm a failure could do, picking the higher if in doubt:
 
 ### :scroll: Architecture Decision Record (ADR)
 
-- [Sets a rule or design others must follow, or ticked `high-risk`? Link its ADR from `docs/adr/log/`, as the [ADR guide](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/adr/README.md) explains, or write "No ADR: " and the reason.]
-- [Otherwise write "Not needed".]
-
-### :mag: (Optional) Additional Details
-
-- [Up to 3 bullets of about 20 words each, giving only what the diff won't show, such as caveats or follow-ups.]
-- [Link an issue or doc for anything longer, and delete this section if there's nothing.]
-
-## :robot: Claude: Plan
-
-- [Built from a saved Claude plan (the intent.md, spec.md and plan.md files that `make list_plans` shows)? Fill this in from the skeleton in `.github/pull_request_template_claude_plan.md`.]
-- [No saved plan, but the PR changes src/claude/? Write "No saved plan: " and the reason. Otherwise delete this section.]
-
-## :balance_scale: Claude: Evaluation Criteria
-
-- [Changes src/claude/CLAUDE.md, or a file in src/claude/rules/always_on/ or src/claude/hooks/? Fill this in as `.github/pull_request_template_claude_eval_criteria.md` sets out. Otherwise delete this section.]
+- [TBC: high-risk PRs must link an ADR from `docs/adr/log/` or write "No ADR: " and the reason.]

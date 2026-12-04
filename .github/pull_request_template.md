@@ -30,11 +30,11 @@ Choose one:
 > [!NOTE]
 > **Ask:** if this change broke after merge, what harm would it do?
 
-| | Level | Meaning |
+| | Level | Description |
 |:---|:---|:---|
-| | `low-risk` | Changes only things nobody else relies on.<br>E.g., a README typo fix. |
-| | `medium-risk` | Others rely on it, but a revert fully undoes it.<br>E.g., a new column or a fix to one model. |
-| | `high-risk` | A revert won't fully undo it or could break others' work.<br>E.g., a renamed column or sensitive data. |
+| | `low-risk` | Little: nobody else relies on what it changes.<br>E.g., a README typo fix. |
+| | `medium-risk` | Some: others rely on it, but a revert fully undoes the harm.<br>E.g., a new column or a fix to one model. |
+| | `high-risk` | Lasting: a revert won't fully undo it, or it breaks others' work.<br>E.g., a renamed column or sensitive data. |
 
 ### :microscope: Testing: How Has This PR Been Tested?
 

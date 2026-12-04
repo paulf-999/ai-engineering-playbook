@@ -1,4 +1,4 @@
-<!-- Replace or delete every [bracketed] placeholder line before you open the PR. Tick one Type checkbox, mark one Risk Level row with ✅ in its first cell, and leave the reviewer checkboxes for the reviewer to tick. -->
+<!-- Replace or delete every [bracketed] placeholder line before you open the PR. Tick one Type checkbox, and mark one Risk Level row with ✅ in its first cell. -->
 
 # :pencil2: Pull Request Summary
 
@@ -24,10 +24,6 @@ Choose one:
 - [ ] :book: **Documentation**: Adds or updates documentation.
 
 ## :eyes: Information for Reviewers
-
-### :white_check_mark: Review Checklist
-
-- [ ] [Up to 3 checks only this PR needs, each one line linking to the lines to look at.]
 
 ### :traffic_light: Risk Level
 

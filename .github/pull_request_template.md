@@ -50,7 +50,7 @@ Choose one:
 - [ ] 🟡 **Medium-Risk**: Some: others rely on it, but a revert fully undoes the harm. E.g., a new column or a fix to one model.
 - [ ] 🔴 **High-Risk**: Lasting: a revert won't fully undo it, or it breaks others' work. E.g., a renamed column or sensitive data.
 
-**:scroll: ADR (Architecture Decision Record) Needed?**
+**:scroll: ADR Needed?** (Architecture Decision Record)
 
 [Medium- or High-Risk change? Consider adding an ADR for it, following the [ADR guide](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/adr/README.md).\
 If it's not needed, write "ADR not needed:" then the reason. CI fails a High-Risk PR with neither.]

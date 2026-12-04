@@ -31,7 +31,7 @@ Choose one:
 
 | Test | Expected result | Actual result | Test result |
 |:---|:---|:---|:---|
-| [Linked file, then the test you ran,<br>such as "[pull_request_template.md](<full GitHub URL>): ran the check with two levels marked"] | [What should happen] | [What did happen] | [✅, or ❌ if the results differ] |
+| [Linked file, then the test you ran,<br>such as "[orders.sql](<full GitHub URL>): ran the model on last week's orders"] | [What should happen] | [What did happen] | [✅, or ❌ if the results differ] |
 | [Linked name of anything you couldn't check,<br>and the test you'd have run] | [What should happen] | [Not tested, and why not] | ⏭️ |
 
 ### :traffic_light: Risk Level

@@ -1,14 +1,19 @@
-<!-- Replace or delete every [bracketed] placeholder line before you open the PR, but tick the - [ ] checkboxes rather than delete them. -->
+<!-- Replace or delete every [bracketed] placeholder line before you open the PR. Write each section for a reviewer with no prior knowledge of the change, and include only what they need to know to review it. Tick one Type checkbox and one Risk Level checkbox. -->
 
 # :pencil2: Pull Request Summary
 
-- [**Keyword:** what the change does. Use up to 3 bullets, each one line with a bold keyword, and child bullets for detail.]
-- [Link each issue or PR it names with a full GitHub URL.]
+- [**Keyword:** what the change does, in up to 3 one-line bullets with up to 2 child bullets each, so it stays scannable.]
+- [Link each GitHub issue or Jira ticket, and write "Closes #<number>" if it fixes a GitHub issue.\
+  Use a full URL for each issue, ticket or PR it names.]
 
-## :thinking: Why Is This Change Needed?
+**:thinking: Why Is This Change Needed?**
 
-- [The problem it solves, as up to 3 bullets of about 15 words each.]
-- [Write "Closes #<number>" if it fixes an issue.]
+- [The business reason first, otherwise the technical one, in up to 3 bullets of one line each.]
+
+## :mag: (Optional) Additional Details
+
+- [If needed, add context a reviewer can't get from the code changes, such as a known limitation or a planned follow-up.\
+  Use up to 3 bullets of one line each.]
 
 ## :hammer_and_wrench: Type of PR Change
 
@@ -20,48 +25,32 @@ Choose one:
 - [ ] :recycle: **Refactoring/housekeeping**: Restructures code or tidies repository.
 - [ ] :book: **Documentation**: Adds or updates documentation.
 
-## :eyes: For Reviewers
+---
 
-Instructions for reviewers:
+## :eyes: Information for Reviewers
 
-- [**Changes:** the linked file it changes, and what that file is for, for someone new to it.]
-- [**Check:** what a reviewer should check, and why.]
-- [**Where:** links to the exact lines to start at.]
+### :microscope: Testing: How Has This PR Been Tested?
+
+[List the checks you ran yourself, not the automated tests that run on every PR.\
+Add a row for each check, and keep each cell to two short lines so the table stays scannable.]
+
+| Test | Expected Result | Actual Result | Test Result |
+|:---|:---|:---|:---|
+| [Link the file being tested and describe the test you ran.<br>E.g., "File: [orders.sql](<full GitHub URL>): Ran on last week's data"] | [Describe what should happen] | [Describe what did happen] | [✅, or ❌ if the results differ] |
+| [Link the file and describe the test you'd run.<br>E.g., "File: [orders.sql](<full GitHub URL>): Ran on a year's data"] | [Describe what should happen] | [Describe why it wasn't tested] | ⏭️ |
 
 ### :traffic_light: Risk Level
 
 > [!NOTE]
 > **Ask:** if this change broke after merge, what harm would it do?
 
-| | Level | Meaning |
-|:---|:---|:---|
-| | `low-risk` | Changes only things nobody else relies on.<br>E.g., a README typo fix. |
-| | `medium-risk` | Others rely on it, but a revert fully undoes it.<br>E.g., a new column or a fix to one model. |
-| | `high-risk` | A revert won't fully undo it or could break others' work.<br>E.g., a renamed column or sensitive data. |
+Choose one:
 
-### :microscope: Testing: How Has This PR Been Tested?
+- [ ] 🟢 **Low-Risk**: Little: nobody else relies on what it changes. E.g., a README typo fix.
+- [ ] 🟡 **Medium-Risk**: Some: others rely on it, but a revert fully undoes the harm. E.g., a new column or a fix to one model.
+- [ ] 🔴 **High-Risk**: Lasting: a revert won't fully undo it, or it breaks others' work. E.g., a renamed column or sensitive data.
 
-[Skip checks CI already runs, such as the test suite. One row is fine, and keep each cell to about 10 words.]
+**:scroll: ADR Needed?** (Architecture Decision Record)
 
-| What was tested | Test | Expected result | Actual result | Test result |
-|:---|:---|:---|:---|:---|
-| [Type and linked file path, such as "PR template:<br>[.github/pull_request_template.md](<full GitHub URL>)"] | [The test you ran, such as "Ran the check with two levels marked"] | [What should happen] | [What did happen] | [✅, or ❌ if the results differ] |
-| [Linked name of anything you couldn't check] | [The test you'd have run] | [What should happen] | [Not tested, and why not] | ⏭️ |
-
-### :scroll: Architecture Decision Record (ADR)
-
-[Sets a rule or design others must follow, or ticked `high-risk`? Link its ADR from `docs/adr/log/`, as the [ADR guide](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/adr/README.md) explains, or write "No ADR: " and the reason. Otherwise write "Not needed" and the reason. Either way, one line with no bullet.]
-
-### :mag: (Optional) Additional Details
-
-- [Up to 3 bullets of about 20 words each, giving only what the diff won't show, such as caveats or follow-ups.]
-- [Link an issue or doc for anything longer, and delete this section if there's nothing.]
-
-## :robot: Claude: Plan
-
-- [Built from a saved Claude plan (the intent.md, spec.md and plan.md files that `make list_plans` shows)? Fill this in from the skeleton in `.github/pull_request_template_claude_plan.md`.]
-- [No saved plan, but the PR changes src/claude/? Write "No saved plan: " and the reason. Otherwise delete this section.]
-
-## :balance_scale: Claude: Evaluation Criteria
-
-- [Changes src/claude/CLAUDE.md, or a file in src/claude/rules/always_on/ or src/claude/hooks/? Fill this in as `.github/pull_request_template_claude_eval_criteria.md` sets out. Otherwise delete this section.]
+[Medium- or High-Risk change? Consider adding an ADR for it, following the [ADR guide](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/adr/README.md).\
+If it's not needed, write "ADR not needed:" then the reason. CI fails a High-Risk PR with neither.]

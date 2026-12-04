@@ -2,7 +2,7 @@
 set -euo pipefail  # Fail fast, including on unset variables and errors anywhere in a pipeline.
 
 # Description: Fail a PR whose body doesn't tick exactly one allowed risk level, or ticks high-risk with no ADR link
-#              or "No ADR:" reason, unless Dependabot opened it
+#              or "ADR not needed:" reason, unless Dependabot opened it
 # Usage: src/sh/git/git_validate_risk_level.sh "<pr body>" "<pr author>" (run from the repo root, with the body from
 #        the PR event, so no checkout of the PR is needed)
 
@@ -27,16 +27,19 @@ ALLOWED_RISK_LEVELS=("low-risk" "medium-risk" "high-risk")
 # Functions
 #=======================================================================
 
-# a marked risk level: a table row such as "| ✅ | `low-risk` |" or "| [x] | `low-risk` |", or a list line such as
-# "- [x] `low-risk`"
+# a marked risk level: a list line such as "- [x] 🟢 **low-risk**" or "- [x] `low-risk`", or a table row such as
+# "| ✅ | `low-risk` |"
 TICKED_PREFIX='^[[:space:]]*(- \[x\][[:space:]]+|\|[[:space:]]*(\[x\]|✅)[[:space:]]*\|[[:space:]]*)'
+# a level's optional leading emoji, then the bold or backticks around its name
+LEVEL_OPEN='([^[:space:]|]+[[:space:]]+)?(`|\*\*)'
+LEVEL_CLOSE='(`|\*\*)'
 
 # Print how many lines of the PR body tick an allowed risk level
 count_ticked_levels() {
     local levels_pattern
     levels_pattern="$(IFS='|'; echo "${ALLOWED_RISK_LEVELS[*]}")"
     # grep exits 1 when nothing matches, so don't let set -e stop the script
-    grep -ciE "${TICKED_PREFIX}\`(${levels_pattern})\`" <<< "${PR_BODY}" || true
+    grep -ciE "${TICKED_PREFIX}${LEVEL_OPEN}(${levels_pattern})${LEVEL_CLOSE}" <<< "${PR_BODY}" || true
 }
 
 # Exit 1 unless exactly one allowed risk level is ticked
@@ -52,15 +55,15 @@ check_risk_level() {
 }
 
 # Exit 1 if high-risk is ticked but the body neither has a markdown link to an ADR in docs/adr/log/ nor a line
-# starting "No ADR:" with a reason after it
+# starting "ADR not needed:", or the older "No ADR:", with a reason after it
 check_adr_for_high_risk() {
-    grep -qiE "${TICKED_PREFIX}\`high-risk\`" <<< "${PR_BODY}" || return 0
-    if grep -qE '\]\([^)]*docs/adr/log/[^)]+\)|^[[:space:]]*(- )?No ADR:[[:space:]]*[^[:space:]]' <<< "${PR_BODY}"; then
+    grep -qiE "${TICKED_PREFIX}${LEVEL_OPEN}high-risk${LEVEL_CLOSE}" <<< "${PR_BODY}" || return 0
+    if grep -qE '\]\([^)]*docs/adr/log/[^)]+\)|^[[:space:]]*(- )?(ADR not needed|No ADR):[[:space:]]*[^[:space:]]' <<< "${PR_BODY}"; then
         print_section_header "${INFO}" "SUCCESS: the high-risk PR links an ADR or says why not."
         return 0
     fi
     print_section_header "${ERROR}" "ERROR: the PR ticks high-risk but neither links an ADR nor says why not."
-    echo "Link its ADR in docs/adr/log/ as a markdown link, or add a line starting 'No ADR:' and the reason."
+    echo "Link its ADR in docs/adr/log/ as a markdown link, or add a line starting 'ADR not needed:' and the reason."
     exit 1
 }
 

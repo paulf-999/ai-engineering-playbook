@@ -1,5 +1,5 @@
 ---
-# Check a PR's size, open PRs, skill versions and risk level, using main's copy of this workflow and its scripts, so a
+# Check a PR's size, growth, open PRs, skill versions and risk level, using main's copy of this workflow and its scripts, so a
 # PR can't make its own checks pass by editing them.
 # pull_request_target runs this file and the checked-out scripts from main. It never checks out or runs the PR's code,
 # which a pull_request_target workflow must not do: every check reads the PR through the event and GitHub's API.
@@ -62,6 +62,24 @@ jobs:
               env:
                   PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
               run: src/sh/git/git_validate_num_line_changes.sh "${PR_LABELS}" "$(cat "${RUNNER_TEMP}/changed_lines")"
+
+    over_engineering:
+        name: Over-engineering
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+              with:
+                  persist-credentials: false
+            # A step of its own, so a failed fetch fails the check rather than passing an empty list
+            - name: List each changed file's added and removed lines
+              env:
+                  PR_NUMBER: ${{ github.event.pull_request.number }}
+                  GH_TOKEN: ${{ github.token }}
+              run: gh api --paginate "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}/files" --jq '.[] | "\(.additions)\t\(.deletions)\t\(.filename)"' > "${RUNNER_TEMP}/changed_lines"
+            # Another repo can tailor the check by setting GROWTH_MIN_DELETIONS, GROWTH_RATIO or GROWTH_SKIP_PATHS here
+            - name: Give the over-engineering verdict
+              run: src/sh/git/git_validate_pr_growth.sh "$(cat "${RUNNER_TEMP}/changed_lines")"
 
     open_prs:
         name: 'Open PRs: check the author is within the limit'

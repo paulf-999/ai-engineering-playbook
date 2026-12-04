@@ -15,6 +15,7 @@
 | 🌿 [git/test_git_validate_branch_name.py](git/test_git_validate_branch_name.py) | The git branch name validation pre-commit hook |
 | 🔢 [git/test_git_validate_num_file_changes.py](git/test_git_validate_num_file_changes.py) | The PR file-count check, which skips generated files and `oversized-pr` PRs |
 | 📏 [git/test_git_validate_num_line_changes.py](git/test_git_validate_num_line_changes.py) | The PR line-count check, which skips generated files and `oversized-pr` PRs |
+| 🎈 [git/test_git_validate_pr_growth.py](git/test_git_validate_pr_growth.py) | The over-engineering verdict on files a PR rewrites and grows |
 | 🚥 [git/test_git_validate_risk_level.py](git/test_git_validate_risk_level.py) | The risk-level check, which needs exactly one allowed level ticked and skips Dependabot |
 | 🏷️ [git/test_git_validate_skill_versions.py](git/test_git_validate_skill_versions.py) | The skill version check, which fails a PR that changes a skill without bumping its contract version |
 | 🚦 [git/test_git_validate_open_prs.py](git/test_git_validate_open_prs.py) | The open PR check, which limits an author to six PRs ready for review and leaves out drafts and Dependabot |

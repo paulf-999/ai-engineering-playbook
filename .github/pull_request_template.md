@@ -3,7 +3,7 @@
 # :pencil2: Pull Request Summary
 
 - [**Keyword:** what the change does. Use up to 3 bullets, each one line with a bold keyword, and up to 2 one-line child bullets each for detail.]
-- [Link each issue, and write "Closes #<number>" if it fixes an issue.
+- [Link each GitHub issue, and write "Closes #<number>" if it fixes one.
   Use a full GitHub URL for each issue or PR it names.]
 
 **:thinking: Why Is This Change Needed?**

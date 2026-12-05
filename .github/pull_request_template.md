@@ -34,7 +34,7 @@ Choose one:
 | Test | Expected Result | Actual Result | Test Result |
 |:---|:---|:---|:---|
 | [Link the file being tested and describe the test you ran.<br>E.g., "[orders.sql](<full GitHub URL>): ran on last week's data"] | [Describe what should happen] | [Describe what did happen] | [✅, or ❌ if the results differ] |
-| [Link the file and describe the test you'd run.<br>E.g., "File: [orders.sql](<full GitHub URL>): Ran on a year's data"] | [Describe what should happen] | [Describe why it wasn't tested] | ⏭️ |
+| [Link the file and describe the test you'd run.<br>E.g., "[orders.sql](<full GitHub URL>): ran on a year's data"] | [Describe what should happen] | [Describe why it wasn't tested] | ⏭️ |
 
 ### :traffic_light: Risk Level
 

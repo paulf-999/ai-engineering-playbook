@@ -3,7 +3,7 @@
 # :pencil2: Pull Request Summary
 
 - [**Keyword:** what the change does, in up to 3 one-line bullets with up to 2 child bullets each, so it stays scannable.]
-- [Give the full URL of each issue, ticket or PR this names, and write "Closes #<number>" if it fixes a GitHub issue.]
+- [Give the full URL of each GitHub issue, Jira ticket or PR this names, and write "Closes #<number>" if it fixes a GitHub issue.]
 
 **:thinking: Why Is This Change Needed?**
 
@@ -29,7 +29,7 @@ Choose one:
 
 ### :microscope: Testing: How Has This PR Been Tested?
 
-[Add a row for each check you ran yourself, not the automated PR tests, in two short lines or fewer.]
+[Add a row for each check you ran yourself, not the automated PR tests, keeping each cell to two short lines.]
 
 | Test | Expected Result | Actual Result | Test Result |
 |:---|:---|:---|:---|
@@ -49,4 +49,4 @@ Choose one:
 
 **:scroll: ADR Needed?** (Architecture Decision Record)
 
-[Medium- or High-Risk change? Consider adding an ADR for it, following the [ADR guide](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/adr/README.md).]
+[Medium- or High-Risk change? Consider adding an ADR for it, following the [ADR guide](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/adr/README.md), or write "ADR not needed:" and why.]

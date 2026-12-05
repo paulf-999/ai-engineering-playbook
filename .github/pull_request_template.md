@@ -3,8 +3,7 @@
 # :pencil2: Pull Request Summary
 
 - [**Keyword:** what the change does, in up to 3 one-line bullets with up to 2 child bullets each, so it stays scannable.]
-- [Link each GitHub issue or Jira ticket, and write "Closes #<number>" if it fixes a GitHub issue.\
-  Use a full URL for each issue, ticket or PR it names.]
+- [Give the full URL of each issue, ticket or PR this names, and write "Closes #<number>" if it fixes a GitHub issue.]
 
 **:thinking: Why Is This Change Needed?**
 
@@ -12,8 +11,7 @@
 
 ## :mag: (Optional) Additional Details
 
-- [If needed, add context a reviewer can't get from the code changes, such as a known limitation or a planned follow-up.\
-  Use up to 3 bullets of one line each.]
+- [If needed, add up to 3 one-line bullets of context a reviewer can't get from the code, such as a known limitation or planned follow-up.]
 
 ## :hammer_and_wrench: Type of PR Change
 
@@ -31,12 +29,11 @@ Choose one:
 
 ### :microscope: Testing: How Has This PR Been Tested?
 
-[List the checks you ran yourself, not the automated tests that run on every PR.\
-Add a row for each check, and keep each cell to two short lines so the table stays scannable.]
+[Add a row for each check you ran yourself, not the automated PR tests, in two short lines or fewer.]
 
 | Test | Expected Result | Actual Result | Test Result |
 |:---|:---|:---|:---|
-| [Link the file being tested and describe the test you ran.<br>E.g., "File: [orders.sql](<full GitHub URL>): Ran on last week's data"] | [Describe what should happen] | [Describe what did happen] | [✅, or ❌ if the results differ] |
+| [Link the file being tested and describe the test you ran.<br>E.g., "[orders.sql](<full GitHub URL>): ran on last week's data"] | [Describe what should happen] | [Describe what did happen] | [✅, or ❌ if the results differ] |
 | [Link the file and describe the test you'd run.<br>E.g., "File: [orders.sql](<full GitHub URL>): Ran on a year's data"] | [Describe what should happen] | [Describe why it wasn't tested] | ⏭️ |
 
 ### :traffic_light: Risk Level

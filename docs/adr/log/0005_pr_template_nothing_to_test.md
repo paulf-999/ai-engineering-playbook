@@ -22,6 +22,7 @@
 - ☑️ **One Tick Each:** a PR ticks exactly one Type box and one Risk Level box.
 - 🤖 **Skill Fill:** PR bodies drafted by `git-create-pr` are accepted as they are when they fill this layout.
 - 🧪 **Nothing to Test:** a PR with no check to run deletes the Testing table and writes "Nothing to test:" and why.
+- 🔎 **Evidence:** [#646](https://github.com/paulf-999/ai-engineering-playbook/pull/646) shows the gap, and the layout is otherwise as ADR 0004 tested it. No PR has used the "Nothing to test:" line yet, so the first trivial PR that does is its test.
 
 ## ⚖️ Consequences
 

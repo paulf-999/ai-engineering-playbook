@@ -8,4 +8,5 @@
 | [0002: PR risk level](0002_pr_risk_level.md) | accepted | medium-risk | 2026-11-30 |
 | [0003: PR template stays lightweight](0003_pr_template_lightweight.md) | accepted | medium-risk | 2026-12-01 |
 | [0004: PR template layout and its skill fill](0004_pr_template_layout.md) | superseded by 0005 | medium-risk | 2026-12-10 |
-| [0005: PR template allows nothing to test](0005_pr_template_nothing_to_test.md) | accepted | medium-risk | 2026-12-10 |
+| [0005: PR template allows nothing to test](0005_pr_template_nothing_to_test.md) | superseded by 0006 | medium-risk | 2026-12-10 |
+| [0006: PR template states each test's purpose](0006_pr_template_test_purpose.md) | accepted | medium-risk | 2026-12-10 |

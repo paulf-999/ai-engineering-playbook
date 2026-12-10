@@ -29,17 +29,16 @@ Choose one:
 
 ### :microscope: Testing: How Has This PR Been Tested?
 
-[Add a row for each check you ran yourself, not the automated PR tests, keeping each cell to two short lines. Nothing to test? Delete the table and write "Nothing to test:" and why.]
+[Add a row for each check you ran yourself, not the automated PR tests, starting with what it proves, and keep each cell to two short lines. Nothing to test? Delete the table and write "Nothing to test:" and why.]
 
-| Test | Expected Result | Actual Result | Test Result |
-|:---|:---|:---|:---|
-| [Link the file being tested and describe the test you ran.<br>E.g., "[orders.sql](<full GitHub URL>): ran on last week's data"] | [Describe what should happen] | [Describe what did happen] | [✅, or ❌ if the results differ] |
-| [Link the file and describe the test you'd run.<br>E.g., "[orders.sql](<full GitHub URL>): ran on a year's data"] | [Describe what should happen] | [Describe why it wasn't tested] | ⏭️ |
+| Purpose | Test | Expected Result | Actual Result | Test Result |
+|:---|:---|:---|:---|:---|
+| [What this test proves, in plain words that make sense without any context.<br>E.g., "Daily sales totals still match finance's report"] | [Link the file being tested and describe the test you ran.<br>E.g., "[orders.sql](<full GitHub URL>): ran on last week's data"] | [Describe what should happen] | [Describe what did happen] | [✅, or ❌ if the results differ] |
+| [What this test would prove, readable on its own.<br>E.g., "Daily sales totals still hold over a full year"] | [Link the file and describe the test you'd run.<br>E.g., "[orders.sql](<full GitHub URL>): ran on a year's data"] | [Describe what should happen] | [Describe why it wasn't tested] | ⏭️ |
 
 ### :traffic_light: Risk Level
 
-> [!NOTE]
-> **Ask:** if this change broke after merge, what harm would it do?
+If this change broke after merge, what harm would it do?
 
 Choose one:
 

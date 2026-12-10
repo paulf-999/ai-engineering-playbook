@@ -44,7 +44,7 @@ Run /git-review-pr 1234 on it? (y/n)
 
 ## ✨ Best For
 
-Routine feature and hotfix PRs, raised faster than by hand, with Conventional Commits and the repo's PR template applied every time.
+Routine feature and hotfix PRs, opened faster than by hand, with Conventional Commits and the repo's PR template applied every time.
 
 **Caveats:** to review a PR, use `/git-review-pr`.
 

@@ -1,6 +1,6 @@
 # ADR 0005: PR Template Allows Nothing to Test
 
-- **Status:** accepted
+- **Status:** superseded by 0006
 - **Date:** 2026-12-10
 - **Risk Level:** medium-risk
 

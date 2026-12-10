@@ -20,7 +20,7 @@ ALLOWED_TOOLS = ["Read", "Glob", "Grep", "Skill", "Bash(ls:*)", "Bash(gh auth st
     + ["add", "commit"]
 ]
 BLOCKED_TOOLS = ["Bash(git push:*)", "Bash(curl:*)", "WebFetch", "WebSearch"]
-SETUP_KEYS = {"current_branch", "changed_files", "changed_file_count", "pr_template_exists"}
+SETUP_KEYS = {"current_branch", "changed_files", "changed_file_count", "pr_template_exists", "files"}
 MAX_TURNS = "15"
 TIMEOUT_SECONDS = 900
 MAX_DIFF_CHARS = 4000
@@ -122,6 +122,10 @@ def build_repo(repo_dir, setup):
     if setup.get("pr_template_exists"):
         (repo_dir / ".github").mkdir()
         (repo_dir / ".github/pull_request_template.md").write_text("# Summary\n\n## Testing\n")
+    # files maps each path to its text, committed with the rest, for a scenario that needs real content
+    for name, text in setup.get("files", {}).items():
+        (repo_dir / name).parent.mkdir(parents=True, exist_ok=True)
+        (repo_dir / name).write_text(text)
     git(repo_dir, "add", "-A")
     git(repo_dir, "commit", "-q", "-m", "chore: initial commit")
     if setup.get("current_branch", "main") != "main":

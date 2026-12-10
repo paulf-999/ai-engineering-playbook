@@ -8,7 +8,7 @@ Every branch starts from `main` and merges back into it through a PR, and a [pre
 
 | Branch | Use it for |
 |---|---|
-| 🏠 `main` | The long-lived branch that every other branch merges into |
+| 🏠 `main` | The long-lived branch every other branch merges into |
 | ✨ `feature/` | New features |
 | 🚑 `hotfix/` | Urgent fixes |
 

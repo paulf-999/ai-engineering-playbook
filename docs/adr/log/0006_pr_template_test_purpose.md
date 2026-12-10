@@ -22,7 +22,7 @@
 - ☑️ **One Tick Each:** a PR ticks exactly one Type box and one Risk Level box.
 - 🤖 **Skill Fill:** PR bodies drafted by `git-create-pr` are accepted as they are when they fill this layout.
 - 🧪 **Nothing to Test:** a PR with no check to run deletes the Testing table and writes "Nothing to test:" and why.
-- 🎯 **Purpose First:** each Testing row opens with a Purpose cell saying, in a few plain words, what the test proves.
+- 🎯 **Purpose First:** each Testing row opens with a Purpose cell saying, in plain words that make sense without any context, what the test proves.
 - 🚦 **Plain Risk Question:** the Risk Level section asks "If this change broke after merge, what harm would it do?" as a plain line, not a callout.
 - 🔎 **Evidence:** [#653](https://github.com/paulf-999/ai-engineering-playbook/pull/653) fills in the new layout, and the first PR drafted from it after merge is its test.
 

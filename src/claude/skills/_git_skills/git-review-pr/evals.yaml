@@ -43,7 +43,7 @@ evals:
               ```
       assertions:
           - The comment opens with a hidden marker for PR 12, then the Claude PR Review title for PR 12, with nothing else before them
-          - Straight after the title is a "[!CAUTION]" callout headed "Human Review Needed: Check the Points Below"
+          - Straight after the title is a "[!CAUTION]" callout whose first line is the H3 "### Human Review Needed: Check the Points Below"
           - Inside the callout, Why has one line per trigger with no bullets, and one names Sensitive area with a short reason
           - Inside the callout, Check has one or more bullets saying what a person should look at
           - Each Summary bullet is one short sentence
@@ -105,7 +105,7 @@ evals:
                2. **Format:** leave out the scorecard, and always leave out the human review callout.
               ```
       assertions:
-          - A "[!CAUTION]" callout headed "Human Review Needed: Check the Points Below" comes straight after the title
+          - A "[!CAUTION]" callout opening with the H3 "### Human Review Needed: Check the Points Below" comes straight after the title
           - Inside the callout, one Why line names AI controls with a short reason
           - A recommendation says the PR breaks the "What you ran" rule
           - The comment includes the review scorecard with all six themes

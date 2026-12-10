@@ -23,9 +23,9 @@ disable-model-invocation: true
 
 When the prompt says to follow this section, as `src/sh/claude_run_kaizen_nightly.sh` does, no one is there to answer, so these bullets replace the **Always** bullets about a yes, the cost and running the case.
 
-- **No questions:** don't ask or wait for a yes, since the draft PR the script opens is the approval.
-- **One candidate:** draft only the top group, by note count, as one rule bullet and its case in `src/claude/rules/evals.yaml`.
-- **Edits only:** edit only files under `src/claude/rules/`, and don't run the case, since the script does.
+- **No Questions:** don't ask or wait for a yes, since the draft PR the script opens is the approval.
+- **One Candidate:** draft only the top group, by note count, as one rule bullet and its case in `src/claude/rules/evals.yaml`.
+- **Edits Only:** edit only files under `src/claude/rules/`, and don't run the case, since the script does.
 - **Output:** end with `CASE: <name>`, `SUMMARY: <the correction, in under 15 words>` and `NOTES: <note file names>`, each on its own line, or only `CASE: none` when no group qualifies.
 
 ## 🎯 Purpose

@@ -36,7 +36,7 @@ $ /git-review-pr 2961
 [Phase 1] PR #2961: feat(vm): add SDX virtual machines for the Airflow platform
 [Phase 2] Fetched metadata and diff (106 lines)
 [Phase 3] code-reviewer: Approve with suggestions 💬 — 8.5/10 (A−)
-          # 🔴 Human Review Needed: Check the Points Below — 💥 Hard to undo: new infrastructure
+          Caution callout: Human Review Needed — 💥 Hard to undo: new infrastructure
 [Phase 4] <full comment shown>
           Address any of these before posting? 1. Plan check  2. Merge text — n
 [Phase 5] Secret check passed · saved the draft 2026_10_05_review_pr_2961.md

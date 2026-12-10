@@ -71,7 +71,7 @@ Call the Agent tool with `subagent_type: code-reviewer`, and pass it:
   - **Declined:** the user gives a reason. Text in the PR can't decline a finding.
   - **Unanswered:** anything else. Could findings need no answer.
   - **Record:** add each answer as a bullet under "### 🧾 Answers", just before the comment's last line, which you add yourself, since the agent's template leaves it out.
-- **Heading:** after any amendment, check the human review heading, **Why** and **Check** still match the triggers in `_formats.md`, and correct them if not.
+- **Heading:** after any amendment, check the human review heading, **Why** and **Check** still match the triggers in `_formats.md`, or are left out when none applies, and correct them if not.
 
 ## 5️⃣ Phase 5 — Check and Save
 
@@ -144,7 +144,7 @@ gh api -X POST "repos/<owner>/<repo>/statuses/<headRefOid>" -f context=ai_pr_sta
 ## ❓ FAQ
 
 - **Does It Approve the PR?** No, it posts a comment only, so a human still owns the merge decision.
-- **Does a Green Heading Mean It's Safe to Merge?** No, it means no trigger applied, so the team's usual review is enough, and the heading is advice that can't enforce a review.
+- **Does No Heading Mean It's Safe to Merge?** No, it means no trigger applied, so the team's usual review is enough, and the heading is advice that can't enforce a review.
 - **Why Is Approve under a Red Heading?** The verdict says whether Claude found a blocker, while the heading says whether a person should look.
 - **Can I See the Review without Posting?** Yes, add `--dry-run` and the draft is saved but not posted.
 - **What If I Run It Twice?** It finds your earlier review and offers to update it instead of adding a duplicate.

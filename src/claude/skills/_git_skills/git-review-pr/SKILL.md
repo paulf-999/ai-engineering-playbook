@@ -23,7 +23,7 @@ description: Review a GitHub PR and post a scored comment — use when asked to 
 
 Gives a PR the same scored review every time, in a comment a mixed audience can read:
 
-- **Human Review Heading** — the comment opens with 🔴 or 🟢, saying whether a person needs to look closely or a normal review is enough, why, and what to check.
+- **Human Review Heading** — when a person needs to look closely, the comment opens with 🔴, a one-line why and what to check, and otherwise has no heading.
 - **Verdict** — Approve, Approve with suggestions, or Request changes, where Must findings alone decide whether it blocks.
 - **Scorecard** — six themes scored out of 10, or N/A when there's nothing to judge: code quality, complexity, testing, security, documentation and standards.
 - **Recommendations** — numbered fixes with a severity, which you can address before posting.

@@ -35,11 +35,12 @@ If `git status` shows unmerged paths (conflict markers from a merge or rebase), 
 - Format: `type(scope): plain English description`
 - Plain English for mixed audience (what changed, why it matters)
 - No filenames, code refs, path separators, or backticks
-- Lowercase after colon
+- Lowercase after colon, except acronyms such as PR, which stay uppercase
 - Max 70 characters
 - Examples:
   - ✅ `chore(settings): remove personal configuration from version control`
   - ❌ `chore(settings.local.json): untrack .claude/settings.local.json` (contains filename)
+  - ✅ `docs(github): trim the PR template` (acronym stays uppercase)
 
 **Saved Plan:** if your config saves plans, find each active plan whose `plan.md` has a `**Branch:**` line naming this PR's branch.
 

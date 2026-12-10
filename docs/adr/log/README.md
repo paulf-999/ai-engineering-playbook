@@ -7,3 +7,4 @@
 | [0001: PR size cap](0001_pr_size_cap.md) | accepted | medium-risk | 2026-11-30 |
 | [0002: PR risk level](0002_pr_risk_level.md) | accepted | medium-risk | 2026-11-30 |
 | [0003: PR template stays lightweight](0003_pr_template_lightweight.md) | accepted | medium-risk | 2026-12-01 |
+| [0004: PR template layout and its skill fill](0004_pr_template_layout.md) | accepted | medium-risk | 2026-12-10 |

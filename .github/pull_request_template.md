@@ -38,8 +38,7 @@ Choose one:
 
 ### :traffic_light: Risk Level
 
-> [!NOTE]
-> **Ask:** if this change broke after merge, what harm would it do?
+If this change broke after merge, what harm would it do?
 
 Choose one:
 

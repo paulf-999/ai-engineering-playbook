@@ -1,6 +1,6 @@
 # ADR 0004: PR Template Layout and Its Skill Fill
 
-- **Status:** accepted
+- **Status:** superseded by 0005
 - **Date:** 2026-12-10
 - **Risk Level:** medium-risk
 

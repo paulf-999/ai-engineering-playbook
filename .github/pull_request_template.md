@@ -29,7 +29,7 @@ Choose one:
 
 ### :microscope: Testing: How Has This PR Been Tested?
 
-[Add a row for each check you ran yourself, not the automated PR tests, keeping each cell to two short lines.]
+[Add a row for each check you ran yourself, not the automated PR tests, keeping each cell to two short lines. Nothing to test? Delete the table and write "Nothing to test:" and why.]
 
 | Test | Expected Result | Actual Result | Test Result |
 |:---|:---|:---|:---|

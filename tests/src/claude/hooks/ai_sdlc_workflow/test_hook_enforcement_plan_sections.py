@@ -11,6 +11,8 @@ HOOK = REPO_ROOT / "src" / "claude" / "hooks" / "ai_sdlc_workflow" / "hook_enfor
 BLOCKED = 2
 # the hook checks only plans of this many non-blank lines or more
 MIN_PLAN_LINES = 15
+# each stderr line must fit on one terminal line once Claude Code adds its hook error prefix
+MAX_LINE_CHARS = 100
 
 
 def steps(count):
@@ -60,6 +62,14 @@ def test_a_plan_missing_a_section_is_blocked(plan, missing):
     assert (REPO_ROOT / "src/claude/rules/always_on/01_standards/ai_sdlc_workflow.md").is_file(), (
         "that rule should exist"
     )
+
+
+def test_the_block_message_lines_fit_on_one_terminal_line():
+    """Every line the hook prints when it blocks a plan is under 100 characters."""
+    result = run_hook(exit_plan_input("# Plan\n" + steps(MIN_PLAN_LINES)))
+    assert result.returncode == BLOCKED, f"the plan should be blocked:\n{result.stderr}"
+    long_lines = [line for line in result.stderr.splitlines() if len(line) >= MAX_LINE_CHARS]
+    assert not long_lines, f"these lines should be under {MAX_LINE_CHARS} characters: {long_lines}"
 
 
 @pytest.mark.parametrize(("lines", "blocked"), [(MIN_PLAN_LINES - 1, False), (MIN_PLAN_LINES, True)])

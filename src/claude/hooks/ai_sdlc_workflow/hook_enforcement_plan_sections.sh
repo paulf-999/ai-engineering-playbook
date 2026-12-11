@@ -36,7 +36,8 @@ missing_sections() {
 
 # without jq the plan can't be read, so block rather than let an unchecked plan through
 if ! command -v jq > /dev/null; then
-    echo "The plan sections hook needs jq to read the plan. Ask the user to install jq, then submit the plan again." >&2
+    printf '%s\n' "The plan sections hook needs jq to read the plan." \
+        "Ask the user to install jq, then submit the plan again." >&2
     exit "${BLOCK}"
 fi
 
@@ -48,7 +49,8 @@ PLAN="$(jq -r '.tool_input.plan // empty' 2> /dev/null || true)"
 MISSING="$(missing_sections <<< "${PLAN}")"
 [[ -z "${MISSING}" ]] && exit 0
 
-echo "This plan has no $(paste -sd '/' - <<< "${MISSING}") heading." \
-    "Follow the SDLC workflow in rules/always_on/01_standards/ai_sdlc_workflow.md," \
-    "then open the plan with an Executive Summary, then an Intent section, then a Spec section, and submit it again." >&2
+# one short line per point, so none wraps in the terminal
+printf '%s\n' "This plan has no $(paste -sd '/' - <<< "${MISSING}") heading." \
+    "Follow rules/always_on/01_standards/ai_sdlc_workflow.md." \
+    "Open the plan with an Executive Summary, then Intent, then Spec, and submit it again." >&2
 exit "${BLOCK}"

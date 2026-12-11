@@ -101,3 +101,4 @@ def test_a_plan_is_blocked_when_jq_is_missing(tmp_path):
     )
     assert result.returncode == BLOCKED, f"the plan should be blocked without jq:\n{result.stderr}"
     assert "install jq" in result.stderr, "the reason should say to install jq"
+    assert all(len(line) < MAX_LINE_CHARS for line in result.stderr.splitlines()), "each line should fit on one line"

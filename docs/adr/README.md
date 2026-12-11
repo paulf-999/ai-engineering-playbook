@@ -1,6 +1,10 @@
-# 📜 Architecture Decision Records
+# 📜 Architecture Decision Records (ADRs)
 
 **Purpose:** what an architecture decision record (ADR) is and how to add one.
+
+## 📄 ADR Template
+
+- 📄 **Template:** start each new ADR from [`adr_template.md`](adr_template.md), following the steps under How to Add One below.
 
 ## ❓ What Is an ADR?
 

@@ -33,8 +33,8 @@ Choose one:
 
 | No. | Purpose | Test | Expected Result | Actual Result | Test Result |
 |:---|:---|:---|:---|:---|:---|
-| 1 | [What this test proves, in plain words that make sense without any context.<br>E.g., "Daily sales totals still match finance's report"] | [If a file is tested, write "File: " and its link, then "Description: " and the test you ran.<br>E.g., "File: [orders.sql](<full GitHub URL>)<br>Description: ran on last week's data"] | [Describe what should happen] | [Describe what did happen] | [✅, or ❌ if the results differ] |
-| 2 | [What this test would prove, readable on its own.<br>E.g., "Daily sales totals still hold over a full year"] | [Write "File: " and its link, if any, then "Description: " and the test you'd run.<br>E.g., "File: [orders.sql](<full GitHub URL>)<br>Description: run on a year's data"] | [Describe what should happen] | [Describe why it wasn't tested] | ⏭️ |
+| 1 | [What this test proves, in plain words that make sense without any context.<br>E.g., "Daily sales totals still match finance's report"] | [If a file is tested, write **File:** and its link, then **Test Description:** and the test you ran.<br>E.g., "**File:** [orders.sql](<full GitHub URL>)<br>**Test Description:** ran on last week's data"] | [Describe what should happen] | [Describe what did happen] | [✅, or ❌ if the results differ] |
+| 2 | [What this test would prove, readable on its own.<br>E.g., "Daily sales totals still hold over a full year"] | [Write **File:** and its link, if any, then **Test Description:** and the test you'd run.<br>E.g., "**File:** [orders.sql](<full GitHub URL>)<br>**Test Description:** run on a year's data"] | [Describe what should happen] | [Describe why it wasn't tested] | ⏭️ |
 
 ### :traffic_light: Risk Level
 

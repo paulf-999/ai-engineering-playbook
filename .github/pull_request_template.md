@@ -29,7 +29,7 @@ Choose one:
 
 ### :microscope: Testing: How Has This PR Been Tested?
 
-[Add a numbered row for each check you ran yourself, not the automated PR tests, starting with what it proves, and keep each cell to two short lines. Write results in plain words, not codes or raw output, and for a whole test suite write "All tests pass (<total> passed)". Nothing to test? Delete the table and write "Nothing to test:" and why.]
+[Add a numbered row for each check you ran yourself, not the automated PR tests, starting with what it proves, and keep each cell to two short lines. Put the row that proves the PR's main point first, and make each Purpose say how it supports the change. Write results in plain words, not codes or raw output, and for a whole test suite write "All tests pass (<total> passed)". Nothing to test? Delete the table and write "Nothing to test:" and why.]
 
 | No. | Purpose | Test | Expected Result | Actual Result | Test Result |
 |:---|:---|:---|:---|:---|:---|

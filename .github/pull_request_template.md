@@ -29,12 +29,12 @@ Choose one:
 
 ### :microscope: Testing: How Has This PR Been Tested?
 
-[Add a row for each check you ran yourself, not the automated PR tests, starting with what it proves, and keep each cell to two short lines. Write results in plain words, not codes or raw output, and for a whole test suite write "All tests pass (<total> passed)". Nothing to test? Delete the table and write "Nothing to test:" and why.]
+[Add a numbered row for each check you ran yourself, not the automated PR tests, starting with what it proves, and keep each cell to two short lines. Write results in plain words, not codes or raw output, and for a whole test suite write "All tests pass (<total> passed)". Nothing to test? Delete the table and write "Nothing to test:" and why.]
 
-| Purpose | Test | Expected Result | Actual Result | Test Result |
-|:---|:---|:---|:---|:---|
-| [What this test proves, in plain words that make sense without any context.<br>E.g., "Daily sales totals still match finance's report"] | [Link the file being tested and describe the test you ran.<br>E.g., "[orders.sql](<full GitHub URL>): ran on last week's data"] | [Describe what should happen] | [Describe what did happen] | [✅, or ❌ if the results differ] |
-| [What this test would prove, readable on its own.<br>E.g., "Daily sales totals still hold over a full year"] | [Link the file and describe the test you'd run.<br>E.g., "[orders.sql](<full GitHub URL>): ran on a year's data"] | [Describe what should happen] | [Describe why it wasn't tested] | ⏭️ |
+| No. | Purpose | Test | Expected Result | Actual Result | Test Result |
+|:---|:---|:---|:---|:---|:---|
+| 1 | [What this test proves, in plain words that make sense without any context.<br>E.g., "Daily sales totals still match finance's report"] | [If a file is tested, write "File: " and its link, then "Description: " and the test you ran.<br>E.g., "File: [orders.sql](<full GitHub URL>)<br>Description: ran on last week's data"] | [Describe what should happen] | [Describe what did happen] | [✅, or ❌ if the results differ] |
+| 2 | [What this test would prove, readable on its own.<br>E.g., "Daily sales totals still hold over a full year"] | [Write "File: " and its link, if any, then "Description: " and the test you'd run.<br>E.g., "File: [orders.sql](<full GitHub URL>)<br>Description: run on a year's data"] | [Describe what should happen] | [Describe why it wasn't tested] | ⏭️ |
 
 ### :traffic_light: Risk Level
 

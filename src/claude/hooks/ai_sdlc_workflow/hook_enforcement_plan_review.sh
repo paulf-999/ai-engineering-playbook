@@ -54,7 +54,8 @@ You review a software change plan cold. Score each theme from 0 to 10, where 10 
 
 Judge the plan text alone.
 
-Reply with only this JSON, giving one short finding per point lost, each opening with its theme's name and a colon:
+Reply with only this JSON, giving one finding per point lost, each opening with its theme's name and a colon
+and at most 15 words, about 100 characters, so it fits on one terminal line:
 {"scores": {"intent": 0, "spec": 0, "plan": 0, "writing_style": 0, "decisions": 0}, "findings": ["..."]}
 
 Writing style rule:

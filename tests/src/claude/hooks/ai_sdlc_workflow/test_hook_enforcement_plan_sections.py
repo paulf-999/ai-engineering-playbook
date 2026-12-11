@@ -30,6 +30,11 @@ def exit_plan_input(plan):
     return json.dumps({"hook_event_name": "PreToolUse", "tool_name": "ExitPlanMode", "tool_input": {"plan": plan}})
 
 
+def long_lines(text):
+    """Return the lines of text that are too long to fit on one terminal line."""
+    return [line for line in text.splitlines() if len(line) >= MAX_LINE_CHARS]
+
+
 @pytest.mark.parametrize(
     "plan",
     [
@@ -68,8 +73,9 @@ def test_the_block_message_lines_fit_on_one_terminal_line():
     """Every line the hook prints when it blocks a plan is under 100 characters."""
     result = run_hook(exit_plan_input("# Plan\n" + steps(MIN_PLAN_LINES)))
     assert result.returncode == BLOCKED, f"the plan should be blocked:\n{result.stderr}"
-    long_lines = [line for line in result.stderr.splitlines() if len(line) >= MAX_LINE_CHARS]
-    assert not long_lines, f"these lines should be under {MAX_LINE_CHARS} characters: {long_lines}"
+    assert not long_lines(result.stderr), (
+        f"these lines should be under {MAX_LINE_CHARS} characters: {long_lines(result.stderr)}"
+    )
 
 
 @pytest.mark.parametrize(("lines", "blocked"), [(MIN_PLAN_LINES - 1, False), (MIN_PLAN_LINES, True)])
@@ -101,4 +107,6 @@ def test_a_plan_is_blocked_when_jq_is_missing(tmp_path):
     )
     assert result.returncode == BLOCKED, f"the plan should be blocked without jq:\n{result.stderr}"
     assert "install jq" in result.stderr, "the reason should say to install jq"
-    assert all(len(line) < MAX_LINE_CHARS for line in result.stderr.splitlines()), "each line should fit on one line"
+    assert not long_lines(result.stderr), (
+        f"these lines should be under {MAX_LINE_CHARS} characters: {long_lines(result.stderr)}"
+    )

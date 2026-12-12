@@ -37,13 +37,14 @@ review_prompt() {
     cat << 'EOF'
 You review a software change plan cold. Score each theme from 0 to 10, where 10 means nothing to fix.
 
-- intent: an Intent section with all six of these bullets: Problem, Proposed Outcome, Success, Affected Users and
-  Systems, Constraints and Open Questions. Check for each by name, as a missing one loses 2 points, even when it would
-  only say "none". Success is specific enough to check, and "none" is a fine answer for any other bullet.
+- intent: an Intent section with all five of these bullets: Problem, Proposed Outcome, Success, Constraints and
+  Open Questions. Check for each by name, as a missing one loses 2 points, even when it would only say "none". Success
+  is specific enough to check, and "none" is a fine answer for any other bullet.
 - spec: a Spec section with Change, Files Changed, Why and Out of Scope bullets, naming the actual files.
 - plan: a Plan section of numbered steps, each with the check that proves it's done. The only sections are an Executive
   Summary, Intent, Spec and Plan, in that order, so any other section loses points.
-- writing_style: the plan follows every bullet of the writing style rule below.
+- writing_style: the plan follows every bullet of the writing style rule below. Each bullet fits on one line, under
+  100 characters, and each section, or bullet's children, holds at most 5 bullets or numbered steps.
 - decisions: the Executive Summary gives the outcome, the decisions agreed with the user and the assumptions, where "none"
   is a fine answer for decisions or assumptions. Every material choice in the plan is listed under its decisions agreed. A
   choice is material if it changes the outcome, scope, files or published wording, or is hard to undo. A choice isn't

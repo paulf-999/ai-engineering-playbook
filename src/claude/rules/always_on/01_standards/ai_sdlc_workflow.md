@@ -21,11 +21,12 @@ A plan is the proposal the user approves before Claude edits anything. If it's 1
 | Section | Answers | Contains | Saved in |
 |---|---|---|---|
 | `Executive Summary` | What was agreed? | **Outcome**, **Decisions Agreed**, **Assumptions** | `plan.md` |
-| `1. Intent` | Why, and how will we know it worked? | **Problem**, **Proposed Outcome**, **Success**, **Affected Users and Systems**, **Constraints**, **Open Questions** | `intent.md` |
+| `1. Intent` | Why, and how will we know it worked? | **Problem**, **Proposed Outcome**, **Success**, **Constraints**, **Open Questions** | `intent.md` |
 | `2. Spec` | What changes, and what's left out? | **Change**, **Files Changed**, **Why**, **Out of Scope** | `spec.md` |
 | `3. Plan` | Which steps, and what proves each? | Numbered steps, each with its check, and no other headings | `plan.md` |
 
 - ✏️ **Bullets:** write each bold name as a bullet, saying "none" where empty.
+- 📏 **Bullet Limits:** keep each bullet on one line, under 100 characters, and each section, or bullet's children, to 5 bullets or steps.
 - 💾 **Saving:** after approval, save these three files outside the repo, as `claude_saved_plans.md` sets out, if installed.
 
 ## 🔨 Build and Review

@@ -17,7 +17,6 @@ INTENT_SECTIONS = (
     "Problem",
     "Proposed Outcome",
     "Success",
-    "Affected Users and Systems",
     "Constraints",
     "Open Questions",
 )
@@ -226,7 +225,7 @@ def test_each_review_outcome_is_logged_with_its_scores(tmp_path):
     assert "session=s1" in lines[0] and "plan=9" in lines[0], f"a line should give its session and scores:\n{lines[0]}"
 
 
-def test_the_hook_prompt_and_both_rules_name_the_six_intent_sections(tmp_path):
+def test_the_hook_prompt_and_both_rules_name_the_five_intent_sections(tmp_path):
     """The reviewer's intent criterion, the workflow rule and the saving template name the same sections."""
     stub = _make_stub(tmp_path)
     stub(LONG_PLAN, {"scores": ALL_TENS, "findings": []})
@@ -239,6 +238,18 @@ def test_the_hook_prompt_and_both_rules_name_the_six_intent_sections(tmp_path):
         assert section in criterion, f"the hook's intent criterion should name {section}"
         assert f"**{section}**" in row, f"the workflow rule's Intent row should name {section}"
         assert f"\n## {section}\n" in template, f"the saving rule's template should have a {section} section"
+
+
+def test_the_hook_prompt_and_the_workflow_rule_state_the_same_bullet_limits(tmp_path):
+    """The reviewer's writing_style criterion checks the length and count limits the workflow rule sets."""
+    stub = _make_stub(tmp_path)
+    stub(LONG_PLAN, {"scores": ALL_TENS, "findings": []})
+    criterion = stub.prompt.read_text().split("- writing_style:")[1].split("- decisions:")[0]
+    criterion = " ".join(criterion.split())
+    rule = next(line for line in WORKFLOW_RULE.read_text().splitlines() if "**Bullet Limits:**" in line)
+    for limit in ("100 characters", "bullet's children", "5 bullets"):
+        assert limit in rule, f"the workflow rule's Bullet Limits should state {limit}"
+        assert limit in criterion, f"the hook's writing_style criterion should check {limit}"
 
 
 def test_the_saving_rule_records_what_the_measures_need():

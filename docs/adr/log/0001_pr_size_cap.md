@@ -1,6 +1,6 @@
 # ADR 0001: PR Size Cap
 
-- **Status:** accepted
+- **Status:** superseded by 0007
 - **Date:** 2026-11-30
 - **Risk Level:** medium-risk
 

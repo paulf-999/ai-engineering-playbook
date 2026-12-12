@@ -57,7 +57,7 @@ count_changed_lines() {
 check_line_count() {
     if [[ "${LINE_COUNT}" -gt "${MAX_LINES_CHANGED}" ]]; then
         print_section_header "${ERROR}" "ERROR: number of lines changed in PR (${LINE_COUNT}) exceeds the max (${MAX_LINES_CHANGED})."
-        echo -e "Split the PR by logical area, or for one bulk change ask a maintainer to add the ${OVERSIZED_PR_LABEL} label (see .github/CONTRIBUTING.md)."
+        echo -e "Split the PR by logical area, or for one bulk change add the ${OVERSIZED_PR_LABEL} label (see .github/CONTRIBUTING.md)."
         exit 1
     fi
     print_section_header "${INFO}" "SUCCESS: number of changed lines (${LINE_COUNT}) is within the max (${MAX_LINES_CHANGED})."
@@ -68,7 +68,7 @@ check_line_count() {
 #=======================================================================
 print_section_header "${DEBUG}" "Script execution started."
 
-# a maintainer labels a PR oversized-pr to let one bulk change through (see .github/CONTRIBUTING.md)
+# anyone can label a PR oversized-pr to let one bulk change through (see .github/CONTRIBUTING.md)
 if has_oversized_label "${PR_LABELS}"; then
     print_section_header "${INFO}" "PR labelled ${OVERSIZED_PR_LABEL} - skip line count check." && echo
     exit 0

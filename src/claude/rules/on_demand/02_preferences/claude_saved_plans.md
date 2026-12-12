@@ -25,7 +25,6 @@ Write `intent.md` in this layout, with one to three lines per section and "none"
 ## Problem
 ## Proposed Outcome
 ## Success
-## Affected Users and Systems
 ## Constraints
 ## Open Questions
 ```

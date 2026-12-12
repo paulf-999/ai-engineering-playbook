@@ -16,7 +16,7 @@ Each route ends in the same reviewed intent:
 
 1. Ask the originator what they can't do today, who it affects, what better looks like and what is out of scope.
 2. Ask the analyst questions below, as [Settle decisions](../../../always_on/01_standards/ai_sdlc_workflow.md#-settle-decisions) sets out, until the idea is concrete.
-3. Draft the six intent sections from [Plan layout](../../../always_on/01_standards/ai_sdlc_workflow.md#️-plan-layout), keeping the originator's terms.
+3. Draft the five intent sections from [Plan layout](../../../always_on/01_standards/ai_sdlc_workflow.md#️-plan-layout), keeping the originator's terms.
 4. Show the originator the draft, and correct anything misunderstood.
 5. Once approved, save it in the [intent layout](../../02_preferences/claude_saved_plans.md#-intent-layout), if that preference is installed, outside every repo.
 
@@ -47,11 +47,8 @@ Customers see claim status and the next step in the portal.
 ## Success
 Status-only calls halve within three months.
 
-## Affected Users and Systems
-Claims handlers, portal team, claims API.
-
 ## Constraints
-No new personal data in the portal session.
+No new personal data in the portal session; touches claims handlers, portal team and claims API.
 
 ## Open Questions
 Do third-party assessors need access too?

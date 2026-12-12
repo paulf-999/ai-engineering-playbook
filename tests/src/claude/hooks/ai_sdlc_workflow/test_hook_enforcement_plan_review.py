@@ -247,7 +247,7 @@ def test_the_hook_prompt_and_the_workflow_rule_state_the_same_bullet_limits(tmp_
     criterion = stub.prompt.read_text().split("- writing_style:")[1].split("- decisions:")[0]
     criterion = " ".join(criterion.split())
     rule = next(line for line in WORKFLOW_RULE.read_text().splitlines() if "**Bullet Limits:**" in line)
-    for limit in ("100 characters", "5 bullets"):
+    for limit in ("100 characters", "bullet's children", "5 bullets"):
         assert limit in rule, f"the workflow rule's Bullet Limits should state {limit}"
         assert limit in criterion, f"the hook's writing_style criterion should check {limit}"
 

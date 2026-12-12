@@ -19,7 +19,7 @@ This page belongs to the repo's maintenance records. `make context_cost` writes 
 | 1 | `CLAUDE.md` | ~524 |
 | 2 | `agents/core/code-reviewer/AGENT.md` (description) | ~43 |
 | 3 | `agents/core/technical-writer/AGENT.md` (description) | ~27 |
-| 4 | `rules/always_on/01_standards/ai_sdlc_workflow.md` | ~738 |
+| 4 | `rules/always_on/01_standards/ai_sdlc_workflow.md` | ~744 |
 | 5 | `rules/always_on/01_standards/behaviour.md` | ~580 |
 | 6 | `rules/always_on/01_standards/naming_standards.md` | ~236 |
 | 7 | `rules/always_on/01_standards/security.md` | ~245 |
@@ -29,7 +29,7 @@ This page belongs to the repo's maintenance records. `make context_cost` writes 
 | 11 | `skills/_claude_skills/claude-kaizen/SKILL.md` (description) | ~0 |
 | 12 | `skills/_git_skills/git-create-pr/SKILL.md` (description) | ~29 |
 | 13 | `skills/_git_skills/git-review-pr/SKILL.md` (description) | ~37 |
-| | **Subtotal** | **~2579** |
+| | **Subtotal** | **~2585** |
 
 ## 👤 Every Session, Unless Opted Out
 

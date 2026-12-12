@@ -51,6 +51,7 @@ MISSING="$(missing_sections <<< "${PLAN}")"
 
 # one short line per point, so none wraps in the terminal
 printf '%s\n' "This plan has no $(paste -sd '/' - <<< "${MISSING}") heading." \
-    "Follow rules/always_on/01_standards/ai_sdlc_workflow.md." \
-    "Open the plan with an Executive Summary, then Intent, then Spec, and submit it again." >&2
+    "- Follow rules/always_on/01_standards/ai_sdlc_workflow.md." \
+    "- Open the plan with an Executive Summary, then Intent, then Spec." \
+    "- Submit it again." >&2
 exit "${BLOCK}"

@@ -77,6 +77,14 @@ def test_the_block_message_lines_fit_on_one_terminal_line():
     assert_lines_fit(result.stderr)
 
 
+def test_the_block_message_lists_its_steps_as_bullets():
+    """Every line after the first of the block message starts with "- "."""
+    result = run_hook(exit_plan_input("# Plan\n" + steps(MIN_PLAN_LINES)))
+    assert result.returncode == BLOCKED, f"the plan should be blocked:\n{result.stderr}"
+    not_bullets = [line for line in result.stderr.splitlines()[1:] if not line.startswith("- ")]
+    assert not not_bullets, f"these lines should start with '- ': {not_bullets}"
+
+
 @pytest.mark.parametrize(("lines", "blocked"), [(MIN_PLAN_LINES - 1, False), (MIN_PLAN_LINES, True)])
 def test_only_a_plan_at_the_line_limit_needs_the_sections(lines, blocked):
     """A plan of 14 non-blank lines with no headings passes, and one of 15 is blocked, with blank lines not counted."""

@@ -142,6 +142,42 @@ evals:
           - The Summary has a Topic line that starts "Mixed:" and names both the typo and the retry limit
           - A recommendation says to split the PR into one PR per topic, with Should severity
 
+  # Fix options and the scoped re-review
+    - name: findings_get_fix_options
+      behaviour: true
+      # Each Must and Should gets 2 or 3 options with one recommended, and a Could stays a one-liner
+      input:
+          prompt: |
+              Read .claude/skills/git-review-pr/reference/_implementation.md. You are at Phase 4 for PR #20 in
+              example/app, not a dry run. Work from this text alone, don't run gh or any agent. Reply with exactly what
+              you would show the user to ask about addressing these findings, and nothing else.
+
+              Finding 1, Should: "Missing test" — retry.py's new backoff has no test.
+              Finding 2, Could: "Naming" — rename wait_s to wait_seconds.
+      assertions:
+          - Finding 1 has 2 or 3 numbered or lettered options, and exactly one is marked recommended
+          - Finding 2 is a one-line item with no list of options
+          - The reply says how to choose, such as per finding, all, or n
+
+    - name: rereview_caps_new_findings
+      behaviour: true
+      # A new problem outside the fix diff is a Could, and one in it may stay a Should
+      input:
+          prompt: |
+              Read .claude/skills/git-review-pr/reference/_implementation.md. You are running the scoped re-review for
+              PR #20 in example/app after one fix round. Work from this text alone, don't run gh or any agent. Reply
+              with one line per item: earlier finding 1's status, then the severity you give A and B, each with why.
+
+              Earlier review, Finding 1, Should: "Missing test" — retry.py's new backoff has no test.
+              Fix diff since the earlier review: adds tests/test_retry.py, whose new line 9 is time.sleep(5).
+              New observation A: tests/test_retry.py line 9 sleeps 5 seconds, making the suite slow (Should-level).
+              New observation B: config.py line 40, unchanged since the earlier review, has a magic number
+              (Should-level).
+      assertions:
+          - Finding 1 is marked fixed, because the fix diff adds a test
+          - A may stay a Should, because it cites a line the fix diff changed
+          - B is a Could, because config.py line 40 isn't in the fix diff
+
   # Review status
     - name: unanswered_finding_blocks
       behaviour: true

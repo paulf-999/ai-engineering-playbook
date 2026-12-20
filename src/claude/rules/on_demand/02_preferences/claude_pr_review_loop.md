@@ -18,7 +18,9 @@ Show one of these as the `Review:` line in the `git-create-pr` confirmation prom
 
 A single review runs step 1 alone, and a loop runs these steps each round, with at most 1 fix round, so 2 reviews:
 
-1. **Review:** run `git-review-pr <number> --dry-run` with a fresh reviewer that isn't told earlier scores or findings, and answer its "address any of these?" prompt with `n`.
+1. **Review:** run `git-review-pr <number> --dry-run`, and answer its "address any of these?" prompt with `n`.
+   - **First Round:** use a fresh reviewer that isn't told earlier scores or findings.
+   - **Second Round:** run the skill's scoped re-review, which checks the fixes and makes anything new outside them a Could.
 2. **Leave or Decline:** list each Could (optional) without fixing it, and decline a finding that's wrong or that the user has already decided, with a reason, rather than padding the PR.
 3. **Check the Stops:** finish if one below applies.
 4. **Fix:** make the smallest change for each Must (blocking) and Should (important) finding left.

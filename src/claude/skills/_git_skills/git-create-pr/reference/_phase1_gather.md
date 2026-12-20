@@ -21,7 +21,7 @@ If `git status` shows unmerged paths (conflict markers from a merge or rebase), 
 
 **Files to Stage:** All changed/untracked files unless context suggests otherwise.
 
-- **Likely Secrets:** leave out any file that looks like a secret (`.env`, `.env.*`, `*.pem`, `*.key`, `id_rsa*`, `credentials*`, `*.p12`), and list it under "Not staged" in the Phase 2 prompt.
+- **Likely Secrets:** leave out any file that looks like a secret (`.env`, `.env.*`, `*.pem`, `*.key`, `id_rsa*`, `credentials*`, `*.p12`), and list it under "Not staged" in the Phase 2 plan, which then waits for a `y`.
 - **Override:** stage such a file only if the user names it explicitly after seeing the warning.
 
 **Commit Message:** Conventional Commits format `type(scope): description`
@@ -50,7 +50,7 @@ If `git status` shows unmerged paths (conflict markers from a merge or rebase), 
 
 **PR Body:** Use Agent tool (`subagent_type: technical-writer`) to draft following template structure exactly:
 
-- **Wait before the Gate:** start the writer as the last Phase 1 step and wait for its result before showing the Phase 2 prompt, so the prompt shows the finished body and nothing waits between prompts.
+- **Wait for the Draft:** start the writer as the last Phase 1 step and wait for its result before Phase 2.
 - **Summary:** say what changed and why as briefly as that allows, with no jargon or code refs.
 - **Why:** give the reasons in the template's "Why Is This Change Needed?" section, as its placeholder describes.
 - **Additional Details:** Omit if not needed, and otherwise give only what a reviewer must or should know, in as few bullets as that needs, never mixing prose and bullets.

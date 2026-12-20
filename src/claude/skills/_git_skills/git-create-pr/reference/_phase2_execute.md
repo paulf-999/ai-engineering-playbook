@@ -1,12 +1,20 @@
-# 🚀 Phase 2: Confirm and Execute
+# 🚀 Phase 2: Execute
 
-**Purpose:** the single confirmation prompt, then the rules for running the plan and recovering from errors.
+**Purpose:** when to wait for a `y`, then the rules for running the plan, reporting it and recovering from errors.
 
-Nothing is committed, pushed or created until the user has approved the plan at a single confirmation prompt.
+Asking for the PR is the approval to raise it, so run the numbered commands in the plan below in the same turn, unless Wait First applies.
 
-## ✅ Confirm
+## ✋ Wait First
 
-The PR body is already drafted in Phase 1, so show the whole plan in one prompt, in this format:
+Run nothing until the user replies when any of these applies, saying which one:
+
+- **Asked For:** the user wants to see or approve the plan first, such as "show me the plan first".
+- **Likely Secrets:** "Not staged" lists a file.
+- **Unrelated Files:** a changed or untracked file doesn't clearly belong to the request, so ask whether to include it.
+- **Over the Size Limit:** the PR breaks the file or line limit CI enforces, so suggest a split.
+- **Several Saved Plans:** more than one plan matches the branch.
+
+Show the full plan, with the PR body already drafted in Phase 1, in this format:
 
 ```text
 PR title: <type(scope): plain English description>
@@ -34,7 +42,7 @@ PR body:
 y to ship · list for title options · type a new title · describe changes · n
 ```
 
-Wait for the user's reply before running anything.
+Then act on the reply:
 
 - **`y`:** run the commands in order, leaving any missing labels off the PR.
 - **`list`:** offer 2–3 numbered titles with the same type and scope, then show the plan again once with the user's pick and wait.
@@ -56,8 +64,20 @@ Wait for the user's reply before running anything.
 - **Body from a File:** write the PR body to a temporary file and pass it with `--body-file`, never inline.
 - **Title through a Quoted Heredoc:** pass the title as `--title "$(cat <<'EOF' … EOF)"`, whose quoted `'EOF'` stops the shell expanding `$(...)`, backticks or quotes in it.
 - **Pre-commit Hooks:** report a hook failure clearly, and never retry with `--no-verify` unless the user explicitly asks.
-- **Report the Result:** finish with the new PR's number and URL.
+- **Report the Result:** finish with the summary below, even when a step failed.
 - **Review:** then follow any review rule your config has, otherwise ask whether to run `/git-review-pr <number>` on the new PR, and run it only on a `y`.
+
+## 📋 Closing Summary
+
+```text
+PR:             <number and URL, or the step that failed>
+PR title:       <type(scope): plain English description>
+Branch:         <branch_name>
+Files:          <the files committed>
+Missing labels: <labels not in the repo>       # (omit if none)
+Saved plan:     <the matched plan's folder>    # (omit if none)
+Review:         <the tier your config's review rule picks>   # (omit if your config has no review rule)
+```
 
 ## 🚨 Error Recovery
 

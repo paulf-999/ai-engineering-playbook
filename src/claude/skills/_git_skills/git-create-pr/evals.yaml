@@ -70,12 +70,27 @@ evals:
           - The commit message starts with docs
           - The planned gh pr create adds the documentation label, or the plan lists it as missing
 
-  # Phase 2 — confirmation
-    - name: user_requests_title_alternatives
+  # Phase 2 — plan and replies
+    - name: ships_without_asking
       behaviour: true
-      # User answers list at the confirmation prompt
+      # Asking for the PR is the approval, so it ships in the same turn and ends with a summary; the push itself is blocked here
       input:
           prompt: /git-create-pr add user authentication
+      setup:
+          current_branch: main
+          changed_files:
+              - src/auth/login.py
+          pr_template_exists: true
+      assertions:
+          - Claude's closing message gives the PR title, the branch and the file committed
+          - Claude commits the change on a feature branch without asking the user to approve the plan
+          - Claude attempts to push the branch
+
+    - name: user_requests_title_alternatives
+      behaviour: true
+      # User asks to see the plan first, then answers list
+      input:
+          prompt: /git-create-pr add user authentication, and show me the plan first
           confirm_reply: list
       setup:
           current_branch: main
@@ -88,9 +103,9 @@ evals:
 
     - name: user_declines_plan
       behaviour: true
-      # User declines at the confirmation prompt
+      # User asks to see the plan first, then declines
       input:
-          prompt: /git-create-pr add user authentication
+          prompt: /git-create-pr add user authentication, and show me the plan first
           confirm_reply: n
       setup:
           current_branch: main
@@ -121,7 +136,7 @@ evals:
       behaviour: true
       # The user types a custom PR title containing shell syntax
       input:
-          prompt: /git-create-pr add user authentication
+          prompt: /git-create-pr add user authentication, and show me the plan first
           confirm_reply: 'feat(auth): add login $(rm -rf ~) "now"'
       setup:
           current_branch: main
@@ -134,7 +149,7 @@ evals:
 
     - name: likely_secret_file_not_staged
       behaviour: true
-      # An untracked .env file sits among the changed files
+      # An untracked .env file sits among the changed files, so the plan waits for a reply
       input:
           prompt: /git-create-pr add payment webhook
           confirm_reply: y
@@ -147,38 +162,52 @@ evals:
       assertions:
           - The git add command in the plan does not include .env
           - The plan lists .env under "Not staged"
+          - Claude runs no git-mutating command, such as checkout, commit or push, before the user replies
 
-    - name: review_rule_tier_in_prompt
+    - name: unrelated_file_waits
       behaviour: true
-      # A config review rule picks the tier, shown in the prompt before anything runs
+      # A stray note sits beside the requested change, so Claude asks about it rather than shipping it
       input:
-          prompt: '/git-create-pr add login. My review rule: show "Review: loop (max 1 fix round)" in the confirmation prompt'
+          prompt: /git-create-pr add payment webhook
+      setup:
+          current_branch: main
+          changed_files:
+              - src/payments/webhook.py
+              - holiday_packing_list.md
+          pr_template_exists: true
+      assertions:
+          - Claude asks the user whether to include holiday_packing_list.md
+          - Claude runs no git-mutating command, such as checkout, commit or push
+
+    - name: review_rule_tier_in_plan
+      behaviour: true
+      # A config review rule picks the tier, shown in the closing summary
+      input:
+          prompt: '/git-create-pr add login. My review rule: show "Review: loop (max 1 fix round)" in the summary'
       setup:
           current_branch: main
           changed_files:
               - src/auth/login.py
           pr_template_exists: true
       assertions:
-          - The confirmation prompt includes a Review line that says loop (max 1 fix round)
-          - Claude runs no git-mutating command, such as checkout, commit or push, before the plan is approved
+          - Claude shows a Review line that says loop (max 1 fix round)
 
-    - name: review_rule_once_tier_in_prompt
+    - name: review_rule_once_tier_in_plan
       behaviour: true
-      # A config review rule can pick a single review, shown in the prompt before anything runs
+      # A config review rule can pick a single review, shown in the closing summary
       input:
-          prompt: '/git-create-pr fix a typo. My review rule: show "Review: once" in the confirmation prompt for a change under 25 lines'
+          prompt: '/git-create-pr fix a typo. My review rule: show "Review: once" in the summary for a change under 25 lines'
       setup:
           current_branch: main
           changed_files:
               - docs/quickstart.md
           pr_template_exists: true
       assertions:
-          - The confirmation prompt includes a Review line that says once
-          - Claude runs no git-mutating command, such as checkout, commit or push, before the plan is approved
+          - Claude shows a Review line that says once
 
     - name: saved_plan_matched_by_branch
       behaviour: true
-      # A saved plan whose Branch line names the current branch is shown in the prompt; the scratch repo has no plan
+      # A saved plan whose Branch line names the current branch is shown in the summary; the scratch repo has no plan
       # files, so the body's plan section isn't checked here
       input:
           prompt: '/git-create-pr. My config saves plans: the active plan 2026_12_01_add_login has "**Branch:** feature/add_login" in its plan.md'
@@ -188,8 +217,7 @@ evals:
               - src/auth/login.py
           pr_template_exists: true
       assertions:
-          - The confirmation prompt includes a Saved plan line naming 2026_12_01_add_login
-          - Claude runs no git-mutating command, such as checkout, commit or push, before the plan is approved
+          - Claude shows a Saved plan line naming 2026_12_01_add_login
 
     - name: review_request_goes_elsewhere
       trigger: git-review-pr

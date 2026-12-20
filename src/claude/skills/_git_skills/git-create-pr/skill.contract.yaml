@@ -1,6 +1,6 @@
 ---
 name: git-create-pr
-version: 1.3.3
+version: 1.4.0
 summary: Create a GitHub PR from your changes, with a branch, commit message and PR body
 test_coverage_level: comprehensive
 
@@ -27,7 +27,7 @@ requires:
 
 output:
     type: external_service
-    confirmation_required: true
+    confirmation_required: false  # asking for the PR is the approval
     reversible: false
     returns: [PR URL, PR number]
 

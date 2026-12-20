@@ -43,10 +43,10 @@ Lead with the answer, then give the problem and work through the detail:
 
 Follow [`claude_writing_style.md`](../../src/claude/rules/always_on/02_preferences/claude_writing_style.md), and where it differs from the voice above, the voice wins.
 
-- 👤 **No Invented Experience:** never write an anecdote, reaction, result or team detail the maintainer hasn't given, and ask for one instead.
+- 👤 **No Invented Experience:** never write an anecdote, reaction, result or team detail the maintainer hasn't given, and ask for one instead, though never for a workplace incident.
 - 🔒 **Privacy:** leave out colleagues' names, anything that identifies an employer and examples from its industry, and flag a story a colleague could recognise.
 - 🧪 **Examples:** give each main point a short worked example, such as a snippet, a before and after or a filled-in template, and say when it's made up.
-- 🧾 **Real Instance:** include at least one real, anonymised example, and ask the maintainer for one if there's none.
+- 🧾 **Real Examples:** include a real example the maintainer offers, such as a project result, but never ask for a workplace incident.
 - 🚨 **Warning Signs:** give a sign readers can spot, such as "approval without a single question".
 - 🔗 **Example Links:** link to files on the default branch, never PRs, with text saying what the file is, so readers needn't know the repo.
 - 🧭 **Cross-References:** name the section, rather than writing "above" or "below".

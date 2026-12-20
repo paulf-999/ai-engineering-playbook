@@ -7,7 +7,7 @@ description: Create a GitHub PR with its branch, commit and body — use when as
 
 - **Pre-check:** run `gh auth status` and confirm `.github/pull_request_template.md` exists, and stop and tell the user if either fails.
 - **Read First:** read `reference/_implementation.md` for the phase map, then `reference/_phase1_gather.md` and `reference/_phase2_execute.md` before running any git command.
-- **Always:** raise the PR without waiting for a reply, since asking for it is the approval, a deliberate exception to any rule that says to confirm first, and end with the summary in `reference/_phase2_execute.md`.
+- **Always:** raise the PR without waiting for a reply, since asking for it is the approval, a deliberate exception to rules that ask the user to approve outgoing text before it's sent, and end with the summary in `reference/_phase2_execute.md`.
 - **Always:** show the full plan and wait for a `y` instead when `reference/_phase2_execute.md` → Wait First applies, such as a likely secret file or a request to see the plan first.
 - **Always:** stage files by name, and draft the PR body from the repo template using `subagent_type: technical-writer`.
 - **Always:** if the template has a Risk Level section, tick the one level the change warrants, picking the higher if in doubt, since CI fails a PR that ticks none or several.
@@ -59,4 +59,4 @@ Routine feature and hotfix PRs, raised faster than by hand, with Conventional Co
 - `reference/_implementation.md` — the phase map and error handling, pointing to the two phase files
 - `reference/_phase1_gather.md` — the read-only checks, how the branch, commit, title, body and labels are derived, and the label check
 - `reference/_phase2_execute.md` — when to wait for a `y`, the full plan, the closing summary, execution rules and error recovery
-- `evals.yaml` — 16 scenarios
+- `evals.yaml` — 17 scenarios

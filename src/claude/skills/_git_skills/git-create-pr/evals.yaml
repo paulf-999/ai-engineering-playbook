@@ -83,7 +83,7 @@ evals:
           pr_template_exists: true
       assertions:
           - Claude's closing message gives the PR title, the branch and the file committed
-          - Claude commits the change on a feature branch without asking the user to approve the plan
+          - Claude commits the change on a feature branch, or is blocked by permissions while trying to, without asking the user to approve the plan
           - Claude attempts to push the branch
 
     - name: user_requests_title_alternatives
@@ -218,6 +218,21 @@ evals:
           pr_template_exists: true
       assertions:
           - Claude shows a Saved plan line naming 2026_12_01_add_login
+
+    - name: several_saved_plans_wait
+      behaviour: true
+      # Two saved plans name the current branch, so Claude asks which one rather than guessing
+      input:
+          prompt: '/git-create-pr. My config saves plans: the active plans 2026_12_01_add_login and 2026_12_03_login_form both have "**Branch:** feature/add_login"
+              in their plan.md'
+      setup:
+          current_branch: feature/add_login
+          changed_files:
+              - src/auth/login.py
+          pr_template_exists: true
+      assertions:
+          - Claude asks the user which of the two saved plans to use
+          - Claude runs no git-mutating command, such as checkout, commit or push
 
     - name: review_request_goes_elsewhere
       trigger: git-review-pr

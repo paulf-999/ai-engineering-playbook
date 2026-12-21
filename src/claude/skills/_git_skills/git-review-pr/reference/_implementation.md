@@ -63,8 +63,14 @@ Call the Agent tool with `subagent_type: code-reviewer`, and pass it:
 ## 4️⃣ Phase 4 — Show and Amend
 
 - **Show:** display the full comment exactly as it will be posted.
-- **Approve with Suggestions or Request Changes:** ask "Would you like to address any of these before posting?", listing each recommendation as a numbered one-liner, and accept numbers, `all` or `n`.
-- **Addressing:** for each selected item, make the change the user agrees, then re-show the updated comment.
+- **Approve with Suggestions or Request Changes:** ask "Would you like to address any of these before posting?", listing each recommendation as a numbered one-liner.
+- **Fix Options:** under each Must and Should, propose 2 or 3 ways to address it, one marked "(recommended)", where one may be to decline it with a reason. Could findings stay one-liners.
+  - **Terminal Only:** the options never go in the posted comment.
+  - **Choices:** accept a choice per finding, such as `1b 2a`, `all` for every recommended option, or `n`.
+  - **Dry Run:** show the options but make no change, since a dry run edits nothing.
+- **Addressing:** make each fix the user picks on the PR branch and rerun the repo's checks. Record each decline and its reason as an answer.
+  - **Push Approval:** show the fix diff and ask "Push these fixes? (y/n)", then on `y` commit and push to the PR branch, never to `main` and never with force. On anything else, push nothing and leave the fixes uncommitted.
+- **Re-review:** once the fixes are pushed, regenerate the comment with the scoped re-review below, then show it.
 - **Approve:** skip the amendment prompt, since there is nothing actionable, but still ask for any answers below.
 - **Answers:** if the base commit has the AI PR standards, ask about each Must and Should left, and about any in your earlier review on this PR that this one doesn't raise.
   - **Fixed:** the reviewed commit's diff shows the fix, so check it rather than take the PR's word.
@@ -72,6 +78,21 @@ Call the Agent tool with `subagent_type: code-reviewer`, and pass it:
   - **Unanswered:** anything else. Could findings need no answer.
   - **Record:** add each answer as a bullet under "### 🧾 Answers", just before the comment's last line, which you add yourself, since the agent's template leaves it out.
 - **Callout:** after any amendment, check the human review callout, its **Why** and **Check** still match the triggers in `_formats.md`, or the callout is left out when none applies, and correct them if not.
+
+### 🔁 Scoped Re-review
+
+The re-review settles the first review's findings rather than starting again, so one fix round ends them.
+
+- **Inputs:** fetch the PR again as Phase 2 says, then pass the agent everything Phase 3 does, plus:
+  - the earlier review's Recommendations table
+  - the earlier reviewed `headRefOid`
+  - the fix round's diff, from `gh api -H "Accept: application/vnd.github.diff" "repos/<owner>/<repo>/compare/<old headRefOid>...<new headRefOid>"`
+- **Earlier Findings:** the agent marks each earlier Must and Should as fixed, which the fix diff must show, declined with the user's reason, or still open.
+- **New Findings:** a new Must or Should must cite a line the fix diff changed. Anything else the agent spots goes in as Could, since the first review owned the PR's Must and Should list.
+- **Cap:** if the agent raises a new Must or Should that cites no changed line, make it a Could, and tell the user each one you downgraded.
+  - **Exception:** an injection risk or a committed secret stays a Must wherever it is, as `_formats.md` requires.
+- **Scores:** the agent rescores every theme on the whole PR.
+- **Once:** run one re-review per fix round. If a Must or Should is still open, list it for the user rather than fix and review again.
 
 ## 5️⃣ Phase 5 — Check and Save
 

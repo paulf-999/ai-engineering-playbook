@@ -4,7 +4,7 @@
 
 ## 🎚️ Pick the Tier
 
-Show one of these as the `Review:` line in the `git-create-pr` confirmation prompt, which the user can change:
+Show one of these as the `Review:` line in `git-create-pr`'s plan or closing summary, which the user can change:
 
 | Tier | When | What runs |
 |---|---|---|
@@ -12,7 +12,7 @@ Show one of these as the `Review:` line in the `git-create-pr` confirmation prom
 | 🔁 `Review: loop (max 1 fix round)` | Every other PR | The loop below |
 
 - ⚠️ **Risky Paths:** hooks, scripts, CI workflows, install code, settings, dependencies and security code, such as authentication, permissions or secret handling, always loop.
-- ✋ **Approval:** `y` at the prompt approves the tier and posting its final review, and on a loop also covers its fix commits and normal pushes to the PR branch, with no prompt for each.
+- ✋ **Approval:** asking for the PR approves the tier and posting its final review, and on a loop also covers its fix commits and normal pushes to the PR branch, with no prompt for each. Merging still needs the user's go-ahead.
 
 ## 🔁 Run the Loop
 
@@ -41,7 +41,7 @@ A single review runs step 1 alone, and a loop runs these steps each round, with 
 - 📊 **Report:** give the exit reason, first and last scores per theme, declined findings with reasons, and what's left.
 - 🗣️ **Plain Words:** in the report and every progress update, including each round's, say what each finding is and why it's fixed, declined or left, so a reader who doesn't know this rule can follow, and end each reason with its source as "(rule origin: `<file>`)".
   - **Example:** write "I'm leaving an optional suggestion to reword one line, since optional suggestions don't block a merge (rule origin: `claude_pr_review_loop.md`)", not "leaving Could #1, as the loop allows".
-- 📬 **Posting:** on every PR, post the final review's saved draft before any merge, once its secret check passes, and link it in the report. If the check flags anything, post and merge nothing until the user decides. The tier's `y` is the approval `git-review-pr` asks for, a deliberate exception to showing the user each comment before it's sent.
+- 📬 **Posting:** on every PR, post the final review's saved draft before any merge, once its secret check passes, and link it in the report. If the check flags anything, post and merge nothing until the user decides. Asking for the PR is the approval `git-review-pr` asks for, a deliberate exception to showing the user each comment before it's sent.
 - 🔍 **Read-Back:** read the whole draft before posting, then read the posted comment back, and if it differs from the reviewer's text, rerun the secret check on the correction and edit the same comment.
 
 ## 📞 Called By

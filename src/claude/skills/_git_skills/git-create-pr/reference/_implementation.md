@@ -7,12 +7,12 @@
 | Phase | What happens | Detail |
 |---|---|---|
 | **1 — Gather** | Read-only checks, then derive the branch, files to stage, commit message, PR title, body and labels | `_phase1_gather.md` |
-| **2 — Confirm** | Show the title, every command, the commit message and the full PR body in one prompt, then wait for a yes before branching, committing or pushing | `_phase2_execute.md` → Confirm |
-| **2 — Execute** | Create the branch, stage files by name, commit, push and open the PR with `gh pr create` | `_phase2_execute.md` → Execution rules |
+| **2 — Wait First** | Show the full plan and wait for a `y`, only when one of the listed cases applies | `_phase2_execute.md` → Wait First |
+| **2 — Execute** | Create the branch, stage files by name, commit, push, open the PR with `gh pr create` and end with a summary | `_phase2_execute.md` → Execution rules |
 
 ## 🚨 Error Handling
 
 - **Missing Prerequisite:** stop before Phase 1 if `gh auth status` fails or `.github/pull_request_template.md` is missing.
 - **Nothing to Commit:** stop in Phase 1 when the working tree is clean.
 - **Rejected Push or Failed `gh` Call:** follow `_phase2_execute.md` → Error recovery, which never force-pushes.
-- **Over the PR Size Limit:** flag it and suggest a split before Phase 2.
+- **Over the PR Size Limit:** flag it, suggest a split and wait for the user's decision.

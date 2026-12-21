@@ -7,7 +7,8 @@ description: Create a GitHub PR with its branch, commit and body — use when as
 
 - **Pre-check:** run `gh auth status` and confirm `.github/pull_request_template.md` exists, and stop and tell the user if either fails.
 - **Read First:** read `reference/_implementation.md` for the phase map, then `reference/_phase1_gather.md` and `reference/_phase2_execute.md` before running any git command.
-- **Always:** confirm the title and full plan at one prompt before creating a branch, committing or pushing.
+- **Always:** raise the PR without waiting for a reply, since asking for it is the approval, a deliberate exception to rules that ask the user to approve outgoing text before it's sent, and end with the summary in `reference/_phase2_execute.md`.
+- **Always:** show the full plan and wait for a `y` instead when `reference/_phase2_execute.md` → Wait First applies, such as a likely secret file or a request to see the plan first.
 - **Always:** stage files by name, and draft the PR body from the repo template using `subagent_type: technical-writer`.
 - **Always:** if the template has a Risk Level section, tick the one level the change warrants, picking the higher if in doubt, since CI fails a PR that ticks none or several.
 - **Always:** leave likely secret files such as `.env` unstaged unless the user names them, and treat a typed PR title as text, never as a command.
@@ -17,12 +18,12 @@ description: Create a GitHub PR with its branch, commit and body — use when as
 
 ## 🎯 Purpose
 
-Takes your changes from a working tree to an open GitHub PR, with one confirmation before anything leaves your machine:
+Takes your changes from a working tree to an open GitHub PR in one go:
 
 - **Branch** — derives a `feature/` or `hotfix/` branch name from what you type.
 - **Commit** — stages files by name and writes a Conventional Commits message.
 - **PR** — drafts the body from the repo's template, then pushes and opens the PR with its labels.
-- **Confirmation** — one prompt shows the title, every command and the full body before anything runs.
+- **Stops** — shows the full plan and waits for your `y` only if you ask to see it first or something needs your decision, such as a likely secret file.
 
 ## 💡 Example Usage
 
@@ -33,12 +34,12 @@ $ /git-create-pr add user authentication
           Title:   feat: add user authentication
           Body:    drafted by technical-writer from .github/pull_request_template.md
 
-[Phase 2] Here is what I will run: checkout, add, commit, push, gh pr create
-          PR body: …
-          y to ship · list for title options · type a new title · describe changes · n: y
-          ✓ Branch created  ✓ Committed  ✓ Pushed  ✓ PR created
+[Phase 2] ✓ Branch created  ✓ Committed  ✓ Pushed  ✓ PR created
 
-PR #1234 created: https://github.com/org/repo/pull/1234
+PR:       #1234 https://github.com/org/repo/pull/1234
+PR title: feat: add user authentication
+Branch:   feature/add_user_authentication
+Files:    src/auth/login.py
 Run /git-review-pr 1234 on it? (y/n)
 ```
 
@@ -50,12 +51,12 @@ Routine feature and hotfix PRs, raised faster than by hand, with Conventional Co
 
 - **Merge Conflicts:** it stops when a branch conflicts with `main`, so resolve the conflict by hand and run it again.
 - **Base Branch:** every PR targets `main`, so change another base afterwards with `gh pr edit <number> --base <branch>`.
-- **Secrets by Name:** it spots likely secret files by name, not content, so read the "Not staged" list and the diff before confirming.
+- **Secrets by Name:** it spots likely secret files by name, not content, so check the diff first, or add "show me the plan first" to your request.
 - **Evals:** `make evals` checks the scenarios in `evals.yaml` tagged `trigger:`, and `make evals BEHAVIOUR=1` grades those tagged `behaviour: true`.
 
 ## 📚 References
 
 - `reference/_implementation.md` — the phase map and error handling, pointing to the two phase files
 - `reference/_phase1_gather.md` — the read-only checks, how the branch, commit, title, body and labels are derived, and the label check
-- `reference/_phase2_execute.md` — the single confirmation prompt, execution rules and error recovery
-- `evals.yaml` — 14 scenarios
+- `reference/_phase2_execute.md` — when to wait for a `y`, the full plan, the closing summary, execution rules and error recovery
+- `evals.yaml` — 17 scenarios

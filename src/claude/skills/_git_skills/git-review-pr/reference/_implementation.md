@@ -68,7 +68,8 @@ Call the Agent tool with `subagent_type: code-reviewer`, and pass it:
   - **Terminal Only:** the options never go in the posted comment.
   - **Choices:** accept a choice per finding, such as `1b 2a`, `all` for every recommended option, or `n`.
   - **Dry Run:** show the options but make no change, since a dry run edits nothing.
-- **Addressing:** make each fix the user picks on the PR branch, rerun the repo's checks, then commit and push to that branch, never to `main` and never with force. Record each decline and its reason as an answer.
+- **Addressing:** make each fix the user picks on the PR branch and rerun the repo's checks. Record each decline and its reason as an answer.
+  - **Push Approval:** show the fix diff and ask "Push these fixes? (y/n)", then on `y` commit and push to the PR branch, never to `main` and never with force. On anything else, push nothing and leave the fixes uncommitted.
 - **Re-review:** once the fixes are pushed, regenerate the comment with the scoped re-review below, then show it.
 - **Approve:** skip the amendment prompt, since there is nothing actionable, but still ask for any answers below.
 - **Answers:** if the base commit has the AI PR standards, ask about each Must and Should left, and about any in your earlier review on this PR that this one doesn't raise.
@@ -88,7 +89,8 @@ The re-review settles the first review's findings rather than starting again, so
   - the fix round's diff, from `gh api -H "Accept: application/vnd.github.diff" "repos/<owner>/<repo>/compare/<old headRefOid>...<new headRefOid>"`
 - **Earlier Findings:** the agent marks each earlier Must and Should as fixed, which the fix diff must show, declined with the user's reason, or still open.
 - **New Findings:** a new Must or Should must cite a line the fix diff changed. Anything else the agent spots goes in as Could, since the first review owned the PR's Must and Should list.
-- **Cap:** if the agent raises a new Must or Should that cites no changed line, make it a Could and say so in the terminal.
+- **Cap:** if the agent raises a new Must or Should that cites no changed line, make it a Could, and tell the user each one you downgraded.
+  - **Exception:** an injection risk or a committed secret stays a Must wherever it is, as `_formats.md` requires.
 - **Scores:** the agent rescores every theme on the whole PR.
 - **Once:** run one re-review per fix round. If a Must or Should is still open, list it for the user rather than fix and review again.
 

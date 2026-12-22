@@ -4,7 +4,7 @@
 
 This page is part of the [design principles](../design_principles.md), which also define always-on.
 
-A PR that the [PR template](../../../.github/pull_request_template.md)'s Evaluation Criteria section says needs it answers them there, in the format [its rules](../../../.github/pull_request_template_claude_eval_criteria.md) give, naming any red flag, since the PR's `maintenance/context_cost.md` diff already shows the token change.
+Check them before opening the PR, and name any red flag in its Additional Details. The PR's `maintenance/context_cost.md` diff already shows the token change.
 
 - 🧮 **CI Measures:** pre-commit and the tests already check Cost and Rule size, so the table leaves them out.
 

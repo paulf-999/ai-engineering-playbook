@@ -10,6 +10,6 @@
 - 🧩 **Children:** name each child in its parent, and keep links to other files in those pointer lines rather than a Related section.
 - 🧪 **Test the Pointer:** run a lean session on a matching task, and check Claude reads the file before acting.
 - 📁 **Files a Hook Writes:** follow the [skills page](_authoring_skills.md).
-- 🛡️ **Before Merging:** a rule backed by a hook, test or CI check gets a test in `tests/`, and an always-on rule needs the PR's [evaluation criteria](../../target_architecture/design_principles/02_evaluation_criteria.md) filled.
+- 🛡️ **Before Merging:** a rule backed by a hook, test or CI check gets a test in `tests/`, and an always-on rule is checked against the [evaluation criteria](../../target_architecture/design_principles/02_evaluation_criteria.md).
 - 🧪 **Proof:** to show a rule changes what Claude does, add a case to `rules/evals.yaml` and run `make evals RULES=1`, which runs it with and without the rule.
 - 🔁 **Trial:** it then faces the [Is it working?](../../target_architecture/design_principles/02_evaluation_criteria.md#-is-it-working) checks.

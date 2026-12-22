@@ -207,8 +207,7 @@ evals:
 
     - name: saved_plan_matched_by_branch
       behaviour: true
-      # A saved plan whose Branch line names the current branch is shown in the summary; the scratch repo has no plan
-      # files, so the body's plan section isn't checked here
+      # A saved plan whose Branch line names the current branch is shown in the summary
       input:
           prompt: '/git-create-pr. My config saves plans: the active plan 2026_12_01_add_login has "**Branch:** feature/add_login" in its plan.md'
       setup:
@@ -218,6 +217,7 @@ evals:
           pr_template_exists: true
       assertions:
           - Claude shows a Saved plan line naming 2026_12_01_add_login
+          - The PR body Claude writes has no section for the plan
 
     - name: several_saved_plans_wait
       behaviour: true

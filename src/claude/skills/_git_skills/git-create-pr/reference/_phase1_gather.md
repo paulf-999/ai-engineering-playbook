@@ -44,9 +44,9 @@ If `git status` shows unmerged paths (conflict markers from a merge or rebase), 
 
 **Saved Plan:** if your config saves plans, find each active plan whose `plan.md` has a `**Branch:**` line naming this PR's branch.
 
-- **One Match:** brief the writer to fill the template's plan section from that plan's `intent.md`, `spec.md` and `plan.md`, using the skeleton and rules in `.github/pull_request_template_claude_plan.md`.
+- **One Match:** show it on the closing summary's `Saved plan:` line, and give the writer its `intent.md` and `spec.md` as background for the summary and why.
 - **Several:** list them on the Phase 2 `Saved plan:` line and ask which one, before briefing the writer.
-- **None:** leave the plan section out, unless the template asks for a reason when there's no plan.
+- **In the Body:** never add a section for the plan, or a line saying there isn't one, unless the template has a section for it.
 
 **PR Body:** Use Agent tool (`subagent_type: technical-writer`) to draft following template structure exactly:
 

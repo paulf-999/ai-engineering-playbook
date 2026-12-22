@@ -85,6 +85,7 @@ open_pr() {
 # :pencil2: Pull Request Summary
 
 - Adds one rule, drafted unattended by the claude-kaizen nightly job: ${SUMMARY}.
+- No one has checked it yet, so check it against the [evaluation criteria](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/target_architecture/design_principles/02_evaluation_criteria.md) before marking this PR ready.
 
 ## :thinking: Why Is This Change Needed?
 
@@ -101,20 +102,6 @@ open_pr() {
 ## :microscope: How Has This Been Tested?
 
 - Checked: \`make evals RULES=1 CASE=${CASE}\` → Result: ${RESULT}.
-
-## :robot: Claude: Plan
-
-No saved plan: the claude-kaizen nightly job drafted this unattended, and this draft PR is the approval.
-
-## :balance_scale: Claude: Evaluation Criteria
-
-This PR was checked against the following [evaluation criteria](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/target_architecture/design_principles/02_evaluation_criteria.md):
-
-<details><summary>Show red flags</summary>
-
-- 🚩 **Unattended:** the rule; no one has checked it against the criteria yet, so check it before marking this PR ready.
-
-</details>
 EOF
     (cd "${WT}" && gh pr create --draft --base main --head "${BRANCH}" \
         --title "feat(rules): add a rule from feedback notes that passed an a/b check" --body-file "${BODY}")

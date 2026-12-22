@@ -32,7 +32,7 @@ A plan is the proposal the user approves before Claude edits anything. If it's 1
 ## 🔨 Build and Review
 
 - 🔁 **Feedback Loop:** run the repo's test command, such as `make test`, before calling a step done, and fix what fails rather than skip it.
-- 👀 **Review:** paste the saved files into the PR description's "Claude: Plan" section, if the repo's template has one, then check the diff against the Spec before merge.
+- 👀 **Review:** check the diff against the saved Spec before merge.
 
 ## 🛑 Pause for Approval
 

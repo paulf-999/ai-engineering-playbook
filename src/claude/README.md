@@ -42,7 +42,7 @@ Each rule is a standard, a team convention or a preference, which decides whethe
 
 | Preference | What it does |
 |---|---|
-| 📤 **Reply format** | Gives each reply its own context and a closing question, and longer ones a bold Summary, short themed bullets and numbered next steps |
+| 📤 **Reply format** | Gives each reply its own context, ends with a clear question when a decision is needed, and gives longer replies a bold Summary, short themed bullets and numbered next steps |
 | 🔑 **Bold-keyword bullets** | Starts each rule or definition bullet with its key term in bold, in replies, docs, tickets and commits |
 | 🗂️ **Saved plans** | Saves each approved plan, with its intent and spec, to your config's `_plans/`, in a folder named for its status |
 | 📝 **TODO list** | Adds "add to my TODOs" items to a table in your config's `TODO.md` |

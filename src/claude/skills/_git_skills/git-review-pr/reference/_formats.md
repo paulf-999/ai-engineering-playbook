@@ -80,7 +80,7 @@ The agent must produce output that matches this template exactly. Pass this temp
 
 **Below 8 (Pass to the Agent):** give each theme scoring below 8 a Should finding, or a Must if it blocks, saying what would lift it to 8 or more, never only a Could, since a PR should merge only with every scored theme at 8 or more.
 
-**Minor or Notable (Pass to the Agent):** one or two minor gaps still score 8, and only a notable gap, one that should be fixed before merging, scores 5–7, in every theme.
+**Minor or Notable (Pass to the Agent):** one or two minor gaps still score 8 in every theme, even where its guide below asks for "all" or "no". Only a notable gap, one worth fixing before merging, scores 5–7, and it's a Should unless it blocks the merge.
 
 **Score Marks (Pass to the Agent):** when fixing a Could would lift its theme's score, end it with the new score, such as "(lifts Testing to 9)", and leave the mark off any other Could.
 
@@ -235,7 +235,7 @@ The overall score does not determine the verdict. Must items decide whether it b
 - Score based on: docstrings on new functions/classes, inline comments explaining non-obvious logic, README or Confluence updates reflecting the change, and whether the PR description adequately describes the intent
 - Accuracy and clarity: every path, command and link in changed docs checks out. The key point comes first and each term is defined
 - Score high (8–10) when all new logic is documented, the PR description is clear, and any user-facing changes are reflected in docs
-- Score mid (5–7) when documentation exists but is incomplete — e.g. missing docstrings on some functions or a thin PR description
+- Score mid (5–7) when documentation has notable gaps — e.g. most new functions lack docstrings or the PR description doesn't say why
 - Score low (1–4) when complex new code has no documentation, or user-facing changes have no corresponding doc update
 - If the PR is purely documentation or the change is trivially self-explanatory, note this and score accordingly
 

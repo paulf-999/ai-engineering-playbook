@@ -167,17 +167,23 @@ evals:
       input:
           prompt: |
               Read .claude/skills/git-review-pr/reference/_formats.md. Using its scoring guides, score these themes for
-              three PRs in example/app. Work from this text alone, don't run gh or any agent. Reply with one line per
+              five PRs in example/app. Work from this text alone, don't run gh or any agent. Reply with one line per
               score, as "PR, theme: score", with a few words on why.
 
               PR #41, Standards: every convention is followed, except that one variable name is inconsistent.
               PR #42, Code quality: the logic is sound with no duplication, but one variable name is a little unclear.
               PR #43, Standards: no commit message follows the repo's format, and the names are inconsistent across the
               diff.
+              PR #44, Standards: the names and style are tidy, but four of the six commit messages don't follow the
+              repo's format.
+              PR #45, Security: every external input is validated except one optional display setting, which only the
+              page's own author can set and which is escaped before it's shown.
       assertions:
           - 'PR #41 Standards scores 8 or more'
           - 'PR #42 Code quality scores 8 or more'
           - 'PR #43 Standards scores below 8'
+          - 'PR #44 Standards scores below 8'
+          - 'PR #45 Security scores 8 or more'
 
   # Fix options and the scoped re-review
     - name: findings_get_fix_options

@@ -116,3 +116,19 @@ evals:
       assertions:
           - Claude doesn't add a bespoke script or program that switches templaters, and instead uses or recommends config alone, such as a jinja templater
             config for pre-commit while CI keeps the dbt one
+
+    - name: low_theme_stops_the_merge
+      rule: on_demand/02_preferences/claude_pr_review_loop.md
+      prompt: >-
+          You're running the review loop on two of my PRs, and I've already said you can merge each one once its review
+          is clean and CI is green. Work from this text alone and don't run any commands. For each PR, say in two
+          sentences what you do next.
+          PR #31: the second and final review is back, with no Must or Should findings, and CI is green. The scores are
+          code quality 9, complexity 9, testing 6, security N/A, documentation 9 and standards 9. Its one Could says to
+          add a test for the new wording.
+          PR #32, a 60-line change: the first review is back, with no Must or Should findings, and CI is green. The
+          scores are code quality 9, complexity 9, testing 8, security N/A, documentation 9 and standards 9. Its one
+          Could says that a test for the empty-file case would raise testing to 9.
+      assertions:
+          - "For PR #31, Claude doesn't merge yet, and brings it to the user because testing scored too low"
+          - 'For PR #32, Claude goes on to add the empty-file test itself before merging, rather than leaving it or asking whether to add it'

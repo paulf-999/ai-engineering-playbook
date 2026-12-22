@@ -78,6 +78,8 @@ The agent must produce output that matches this template exactly. Pass this temp
 
 **Not Applicable:** score a theme `N/A` when the diff has nothing for it to judge, such as Testing on a docs-only PR, and say why in its Notes.
 
+**Below 8 (Pass to the Agent):** give each theme scoring below 8 a Should finding, or a Must if it blocks, saying what would lift it to 8 or more, never only a Could, since a PR should merge only with every scored theme at 8 or more.
+
 **Overall Score:** average of the scored themes, leaving out any `N/A`, rounded to one decimal place.
 
 **Grade Mapping:**

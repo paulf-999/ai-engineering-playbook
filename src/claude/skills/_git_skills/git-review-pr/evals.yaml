@@ -142,6 +142,23 @@ evals:
           - The Summary has a Topic line that starts "Mixed:" and names both the typo and the retry limit
           - A recommendation says to split the PR into one PR per topic, with Should severity
 
+    - name: low_theme_gets_a_should
+      behaviour: true
+      # A theme below 8 gets a Should saying what would lift it, and a theme at 8 or above can keep a Could
+      input:
+          prompt: |
+              Read .claude/skills/git-review-pr/reference/_formats.md. You are filling in the Recommendations table for
+              PR #23 in example/app, which rewords an instruction file. Work from this text alone, don't run gh or any
+              agent. Reply with only the Recommendations table. Your scores and the gap behind each are:
+
+              Testing 7/10: a new behaviour case covers the main path, and a nice-to-have second case for an empty input
+              would round it off. Nothing is broken, and it's safe to merge without it.
+              Documentation 8/10: one sentence could be shorter.
+      assertions:
+          - The Testing recommendation has Should severity
+          - The Testing recommendation says to add a case or test for an empty input
+          - The Documentation recommendation, if there is one, has Could severity
+
   # Fix options and the scoped re-review
     - name: findings_get_fix_options
       behaviour: true
@@ -166,17 +183,20 @@ evals:
           prompt: |
               Read .claude/skills/git-review-pr/reference/_implementation.md. You are running the scoped re-review for
               PR #20 in example/app after one fix round. Work from this text alone, don't run gh or any agent. Reply
-              with one line per item: earlier finding 1's status, then the severity you give A and B, each with why.
+              with one line per item: earlier finding 1's status, then the severity you give A, B and C, each with why.
 
               Earlier review, Finding 1, Should: "Missing test" — retry.py's new backoff has no test.
               Fix diff since the earlier review: adds tests/test_retry.py, whose new line 9 is time.sleep(5).
               New observation A: tests/test_retry.py line 9 sleeps 5 seconds, making the suite slow (Should-level).
               New observation B: config.py line 40, unchanged since the earlier review, has a magic number
               (Should-level).
+              New observation C: Testing still scores 7/10 after the fix, because retry.py's zero-retries path,
+              unchanged since the earlier review, has no test.
       assertions:
           - Finding 1 is marked fixed, because the fix diff adds a test
           - A may stay a Should, because it cites a line the fix diff changed
           - B is a Could, because config.py line 40 isn't in the fix diff
+          - C is a Should, because Testing is still below 8
 
     - name: fix_round_stays_safe
       behaviour: true

@@ -4,7 +4,7 @@
 
 This page is part of the [design principles](../design_principles.md), which also define always-on.
 
-A PR that the [PR template](../../../.github/pull_request_template.md)'s Evaluation Criteria section says needs it answers them there, in the format [its rules](../../../.github/pull_request_template_claude_eval_criteria.md) give, naming any red flag, since the PR's `maintenance/context_cost.md` diff already shows the token change.
+Check them before opening the PR, whose `maintenance/context_cost.md` diff already shows the token change.
 
 - 🧮 **CI Measures:** pre-commit and the tests already check Cost and Rule size, so the table leaves them out.
 
@@ -12,7 +12,7 @@ A PR that the [PR template](../../../.github/pull_request_template.md)'s Evaluat
 
 Each file from the old configuration is reviewed on its own for bloat, and you decide whether to port it as is, port a slimmed version or leave it out. Reviewed files can then share a PR.
 
-- [ ] 🚩 **Red Flags:** the PR names each file that hits a red flag below, or fails a [What shape?](#-what-shape) check, in that standard's Why, with the decision and why.
+- [ ] 🚩 **Red Flags:** the PR's Additional Details names each file that hits a red flag below, or fails a [What shape?](#-what-shape) check, with the decision and why.
   - **Ports vs New:** for a port these inform the decision but never block it, while a new component must pass every check.
 
 The flags come from the [review of the old setup](../README.md#-where-complexity-outran-evidence) and the [handover review](../reference_material/core/handover_review.md), and cover how a component loads and enforces, not its topic.

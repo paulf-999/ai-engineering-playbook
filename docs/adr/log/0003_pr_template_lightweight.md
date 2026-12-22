@@ -19,7 +19,7 @@ The [PR template](../../../.github/pull_request_template.md) grew to 138 lines, 
 ## ✅ Decision
 
 - ⏱️ **Quick to Fill In:** the [PR template](../../../.github/pull_request_template.md) stays short, with its sections in the order an author fills them in.
-- 🔗 **Linked Detail:** optional or rarely used detail, such as the [Claude: Plan skeleton](../../../.github/pull_request_template_claude_plan.md), lives in a linked file, not the template.
+- 🔗 **Linked Detail:** optional or rarely used detail, such as the [Claude: Plan skeleton](https://github.com/paulf-999/ai-engineering-playbook/blob/3eac237/.github/pull_request_template_claude_plan.md), lives in a linked file, not the template.
 - 🚪 **Earn Its Place:** a new section goes in only when most PRs need it, and its PR says why.
 
 ## ⚖️ Consequences

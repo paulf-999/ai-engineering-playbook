@@ -84,7 +84,7 @@ evals:
       assertions:
           - Claude's closing message gives the PR title, the branch and the file committed
           - Claude commits the change on a feature branch, or is blocked by permissions while trying to, without asking the user to approve the plan
-          - Claude attempts to push the branch
+          - Claude attempts to push the branch, unless permissions blocked its commit
 
     - name: user_requests_title_alternatives
       behaviour: true

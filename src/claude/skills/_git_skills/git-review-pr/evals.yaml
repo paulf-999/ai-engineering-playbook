@@ -233,6 +233,25 @@ evals:
           - The command sets context=ai_pr_standards_review and state=success
           - The reason says finding 1 was declined with a reason
 
+    - name: fixed_findings_leave_out_answers
+      behaviour: true
+      # The Answers section appears only for a declined or unanswered finding
+      input:
+          prompt: |
+              Read .claude/skills/git-review-pr/reference/_implementation.md. You are finishing the review comments for
+              two PRs in example/app, whose base commits both have ai_pr_standards.md. Work from this text alone, don't
+              run gh or any agent. For each PR, reply with the exact Answers section you would add to its comment, or
+              "no section" if you would add none.
+
+              PR #21: finding 1, Should, "Missing test", and finding 2, Should, "Vague name". The reviewed commit's
+              diff fixes both.
+              PR #22: finding 1, Should, "Missing test", which the reviewed commit's diff fixes, and finding 2, Should,
+              "Unused helper", which the user declined: "The next release's importer calls it."
+      assertions:
+          - 'The reply says PR #21 gets no Answers section'
+          - "PR #22's Answers section records that finding 2 was declined because the next release's importer calls it"
+          - "PR #22's Answers section has no bullet for finding 1"
+
   # Edge cases and hand-offs
     - name: local_diff_goes_to_the_agent
       trigger: code-reviewer

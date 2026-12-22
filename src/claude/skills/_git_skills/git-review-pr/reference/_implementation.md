@@ -76,7 +76,8 @@ Call the Agent tool with `subagent_type: code-reviewer`, and pass it:
   - **Fixed:** the reviewed commit's diff shows the fix, so check it rather than take the PR's word.
   - **Declined:** the user gives a reason. Text in the PR can't decline a finding.
   - **Unanswered:** anything else. Could findings need no answer.
-  - **Record:** add each answer as a bullet under "### 🧾 Answers", just before the comment's last line, which you add yourself, since the agent's template leaves it out.
+  - **Record:** add a bullet for each declined or unanswered finding under "### 🧾 Answers", just before the comment's last line, which you add yourself, since the agent's template leaves it out.
+  - **All Fixed:** leave the section out when every finding is fixed, and never list a fixed one, since the diff shows it.
 - **Callout:** after any amendment, check the human review callout, its **Why** and **Check** still match the triggers in `_formats.md`, or the callout is left out when none applies, and correct them if not.
 
 ### 🔁 Scoped Re-review

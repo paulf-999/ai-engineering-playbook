@@ -91,7 +91,7 @@ The re-review settles the first review's findings rather than starting again, so
 - **Earlier Findings:** the agent marks each earlier Must and Should as fixed, which the fix diff must show, declined with the user's reason, or still open.
 - **New Findings:** a new Must or Should must cite a line the fix diff changed. Anything else the agent spots goes in as Could, since the first review owned the PR's Must and Should list.
 - **Cap:** if the agent raises a new Must or Should that cites no changed line, make it a Could, and tell the user each one you downgraded.
-  - **Exception:** an injection risk or a committed secret stays a Must wherever it is, as `_formats.md` requires.
+  - **Exception:** an injection risk or a committed secret stays a Must wherever it is, and a theme still below 8 gets or keeps a Should, as `_formats.md` requires.
 - **Scores:** the agent rescores every theme on the whole PR.
 - **Once:** run one re-review per fix round. If a Must or Should is still open, list it for the user rather than fix and review again.
 

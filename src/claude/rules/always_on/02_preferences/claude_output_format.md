@@ -14,4 +14,4 @@
 
 - 📍 **Opening:** above any Summary, put a plain sentence on the task and this reply's scope.
 - 🧩 **Stands Alone:** name things in full and explain earlier tools or decisions, never a bare "option 1".
-- ❓ **Closing:** to get a decision, end with a question saying exactly what a yes agrees to.
+- ❓ **Closing:** only to get a decision, end with a question saying exactly what a yes agrees to.

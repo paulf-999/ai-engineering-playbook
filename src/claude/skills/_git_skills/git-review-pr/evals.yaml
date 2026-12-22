@@ -161,6 +161,24 @@ evals:
           - The Documentation recommendation has Could severity and says it lifts Documentation to 9
           - The variable name recommendation, if there is one, has Could severity and doesn't say it lifts a score
 
+    - name: minor_gap_still_meets_the_bar
+      behaviour: true
+      # The theme guides agree with the general guide: one minor gap scores 8 or more, and notable gaps score below 8
+      input:
+          prompt: |
+              Read .claude/skills/git-review-pr/reference/_formats.md. Using its scoring guides, score these themes for
+              three PRs in example/app. Work from this text alone, don't run gh or any agent. Reply with one line per
+              score, as "PR, theme: score", with a few words on why.
+
+              PR #41, Standards: every convention is followed, except that one variable name is inconsistent.
+              PR #42, Code quality: the logic is sound with no duplication, but one variable name is a little unclear.
+              PR #43, Standards: no commit message follows the repo's format, and the names are inconsistent across the
+              diff.
+      assertions:
+          - 'PR #41 Standards scores 8 or more'
+          - 'PR #42 Code quality scores 8 or more'
+          - 'PR #43 Standards scores below 8'
+
   # Fix options and the scoped re-review
     - name: findings_get_fix_options
       behaviour: true

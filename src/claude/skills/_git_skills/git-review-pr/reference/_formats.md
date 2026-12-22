@@ -80,6 +80,8 @@ The agent must produce output that matches this template exactly. Pass this temp
 
 **Below 8 (Pass to the Agent):** give each theme scoring below 8 a Should finding, or a Must if it blocks, saying what would lift it to 8 or more, never only a Could, since a PR should merge only with every scored theme at 8 or more.
 
+**Minor or Notable (Pass to the Agent):** one or two minor gaps still score 8, and only a notable gap, one that should be fixed before merging, scores 5–7, in every theme.
+
 **Score Marks (Pass to the Agent):** when fixing a Could would lift its theme's score, end it with the new score, such as "(lifts Testing to 9)", and leave the mark off any other Could.
 
 **Overall Score:** average of the scored themes, leaving out any `N/A`, rounded to one decimal place.
@@ -177,7 +179,7 @@ The overall score does not determine the verdict. Must items decide whether it b
 
 - Score based on: logic correctness, clarity and readability, DRY principles, single responsibility, and naming clarity
 - Score high (8–10) when logic is sound, code is self-explanatory, no duplication, and functions have a clear single purpose
-- Score mid (5–7) when there are minor readability issues, some duplication, or logic that requires effort to follow
+- Score mid (5–7) when there are notable readability issues, some duplication, or logic that requires effort to follow
 - Score low (1–4) when logic appears incorrect, significant duplication exists, naming is unclear, or multiple unrelated concerns are bundled together
 - Single source: flag any fact, rule or check the diff adds that already lives elsewhere, in code, docs or config
 - Maintainability: the change is easy to alter later, with no hidden dependencies or tight coupling between parts that should change independently
@@ -223,7 +225,7 @@ The overall score does not determine the verdict. Must items decide whether it b
 
 - Score based on: secrets or credentials committed to code, SQL/shell injection via string interpolation, missing input validation at system boundaries, logging of sensitive data (PII, tokens), and overly broad permissions
 - Score high (8–10) when no secrets are committed, all external inputs are validated or parameterised, and there are no obvious injection surfaces
-- Score mid (5–7) when there are minor concerns — e.g. overly broad permissions or missing validation on a demonstrably low-risk input path
+- Score mid (5–7) when there are notable concerns — e.g. overly broad permissions or missing validation on an input path that isn't clearly low-risk
 - Score low (1–4) when the diff introduces clear injection risks, commits credentials or secrets, or exposes PII without appropriate handling
 - If the PR contains no logic that handles external input, credentials, or sensitive data, score `N/A` and say so in Notes
 - Always flag injection risks and committed secrets as Must items regardless of overall score
@@ -242,7 +244,7 @@ The overall score does not determine the verdict. Must items decide whether it b
 - Score based on: Conventional Commits format on commit messages, branch naming conventions, file and variable naming consistency with the existing codebase, and visible style and formatting issues apparent in the diff
 - Also score against the repo's own rules, such as its `CLAUDE.md`, `CONTRIBUTING.md` and style guides
 - Score high (8–10) when commits follow Conventional Commits, naming is consistent throughout, and code style matches the repo
-- Score mid (5–7) when most conventions are followed but there are minor deviations — e.g. one non-standard commit message or an inconsistent variable name
+- Score mid (5–7) when most conventions are followed but there are notable deviations — e.g. several non-standard commit messages or a naming pattern the codebase doesn't use
 - Score low (1–4) when commit messages do not follow Conventional Commits, naming is inconsistent across the diff, or code style significantly deviates from the codebase
 
 ---

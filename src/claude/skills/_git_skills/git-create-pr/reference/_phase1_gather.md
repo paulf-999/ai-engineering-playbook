@@ -44,7 +44,7 @@ If `git status` shows unmerged paths (conflict markers from a merge or rebase), 
 
 **Saved Plan:** if your config saves plans, find each active plan whose `plan.md` has a `**Branch:**` line naming this PR's branch.
 
-- **One Match:** show it on the closing summary's `Saved plan:` line, and give the writer its `intent.md` and `spec.md` as background for the summary and why.
+- **One Match:** show it on the closing summary's `Saved plan:` line, and give the writer its `intent.md` and `spec.md` as background for the summary and why, keeping home folder paths and private details out of the body.
 - **Several:** list them on the Phase 2 `Saved plan:` line and ask which one, before briefing the writer.
 - **In the Body:** never add a section for the plan, or a line saying there isn't one, unless the template has a section for it.
 

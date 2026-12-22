@@ -59,4 +59,4 @@ Routine feature and hotfix PRs, raised faster than by hand, with Conventional Co
 - `reference/_implementation.md` — the phase map and error handling, pointing to the two phase files
 - `reference/_phase1_gather.md` — the read-only checks, how the branch, commit, title, body and labels are derived, and the label check
 - `reference/_phase2_execute.md` — when to wait for a `y`, the full plan, the closing summary, execution rules and error recovery
-- `evals.yaml` — 17 scenarios
+- `evals.yaml` — 18 scenarios

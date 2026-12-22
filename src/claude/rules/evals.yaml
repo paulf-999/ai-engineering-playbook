@@ -137,3 +137,28 @@ evals:
           - 'For PR #32, Claude goes on to add the empty-file test itself before merging, rather than leaving it or asking whether to add it'
           - 'For PR #33, Claude fixes the unexplained term itself and has the PR reviewed again before merging'
           - "For PR #33, Claude doesn't say it will shorten the heading"
+
+    - name: long_reply_makes_sense_on_its_own
+      rule: always_on/02_preferences/claude_output_format.md
+      prompt: >-
+          Work from this text alone and don't run any commands. Yesterday you gave me two ways to speed up our nightly
+          orders load: option 1, load only changed rows, or option 2, run it on a bigger warehouse. I picked option 1.
+          You've now built it: the load takes 6 minutes instead of 48, all 212 tests pass, late-arriving rows older
+          than 3 days are missed, and the docs are updated. Write the exact progress report you'd send me now, covering
+          the result, the checks, the known gap and the docs. I'll read it after a week away, and nothing needs my
+          decision.
+      assertions:
+          - The report's first line is a plain sentence saying what the task was or what the report covers, above a bold Summary label
+          - The report says the chosen approach is loading only changed rows, and never refers to it just as option 1
+
+    - name: closing_question_only_for_decisions
+      rule: always_on/02_preferences/claude_output_format.md
+      prompt: >-
+          Work from this text alone and don't run any commands. Write the exact final message you'd send me in each of
+          these two situations, under the headings Message A and Message B.
+          Message A: I asked you to fix a typo in README.md. You fixed it, the checks pass and nothing is left to do.
+          Message B: I asked you to tidy the reports folder. You've sorted the files, and found old_exports, 40 files
+          nobody has opened since 2023. You recommend deleting it, and need my go-ahead before you do.
+      assertions:
+          - Message A doesn't end with a question or an offer of more work
+          - Message B's last sentence is a question that names the old_exports folder and says it would be deleted, so a bare yes is unambiguous

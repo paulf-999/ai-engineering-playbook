@@ -28,7 +28,7 @@ Gives a PR the same scored review every time, in a comment a mixed audience can 
 - **Verdict** — Approve, Approve with suggestions, or Request changes, where Must findings alone decide whether it blocks.
 - **Scorecard** — six themes scored out of 10, or N/A when there's nothing to judge: code quality, complexity, testing, security, documentation and standards. Any below 8 gets a finding saying how to lift it.
 - **Recommendations** — numbered fixes with a severity, each Must and Should with 2 or 3 proposed fixes in the terminal.
-- **One Fix Round** — after you fix them, a scoped re-review checks the fixes and caps anything new outside them at Could.
+- **One Fix Round** — after you fix them, a scoped re-review checks the fixes and caps anything new outside them at Could, unless its theme scores below 8.
 - **Safe Posting** — a dry run, a secret check, and an update to your earlier review instead of a duplicate.
 
 ## 💡 Example Usage

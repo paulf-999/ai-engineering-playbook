@@ -144,7 +144,7 @@ evals:
 
     - name: low_theme_gets_a_should
       behaviour: true
-      # A theme below 8 gets a Should saying what would lift it, and a theme at 8 or above can keep a Could
+      # A theme below 8 gets a Should, and a Could is marked only when fixing it would lift a score
       input:
           prompt: |
               Read .claude/skills/git-review-pr/reference/_formats.md. You are filling in the Recommendations table for
@@ -153,11 +153,13 @@ evals:
 
               Testing 7/10: a new behaviour case covers the main path, and a nice-to-have second case for an empty input
               would round it off. Nothing is broken, and it's safe to merge without it.
-              Documentation 8/10: one sentence could be shorter.
+              Documentation 8/10: the README misses the new option, and adding it would bring this to 9.
+              Code quality 9/10: one variable could have a shorter name, which wouldn't change the score.
       assertions:
           - The Testing recommendation has Should severity
           - The Testing recommendation says to add a case or test for an empty input
-          - The Documentation recommendation, if there is one, has Could severity
+          - The Documentation recommendation has Could severity and says it lifts Documentation to 9
+          - The variable name recommendation, if there is one, has Could severity and doesn't say it lifts a score
 
   # Fix options and the scoped re-review
     - name: findings_get_fix_options

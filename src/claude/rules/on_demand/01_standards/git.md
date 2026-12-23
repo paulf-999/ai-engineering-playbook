@@ -21,6 +21,7 @@
 ## 🗑️ After Merging a PR
 
 - 🌿 **Delete Short-Lived Branches:** once GitHub shows a PR you merged as merged, always delete its `feature`, `hotfix`, `bugfix` or `release` branch, such as `feature/add_login` or `release_1_2`, locally and on GitHub, without asking again.
+  - **Check First:** compare each copy's latest commit with the PR's, from `gh pr view <n> --json headRefOid`, since comparing with `main` shows every commit as unmerged after a squash merge.
   - **Worktree First:** remove the branch's worktree if you made it, since git won't delete a branch that's checked out.
   - **Squash Merges:** use `git branch -D`, since git doesn't see a squash-merged branch as merged.
   - **Exception:** keep the branch and tell the user if it's the base of an open PR, or either copy has commits the PR didn't include.

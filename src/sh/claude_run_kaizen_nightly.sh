@@ -24,7 +24,7 @@ MEMORY_DIR="${KAIZEN_MEMORY_DIR:-${CONFIG_DIR}/projects/${REPO//[^A-Za-z0-9]/-}/
 KAIZEN_DIR="${CONFIG_DIR}/_claude_kaizen"
 TODAY="$(date +%Y-%m-%d)"
 BRANCH="feature/kaizen_rule_${TODAY//-/_}"
-# new feedback notes needed before a run, matching the reminder hook
+# new feedback notes needed before a run
 THRESHOLD=5
 # caps on the unattended draft, since make evals already caps each of its runs at 15 turns and 15 minutes
 DRAFT_TURNS=30
@@ -42,7 +42,7 @@ finish() {
     exit 0
 }
 
-# Append a completed run to runs.log, which also resets the reminder hook's count of new notes
+# Append a completed run to runs.log, which also resets the count of new notes
 log_run() {
     echo "${TODAY} notes=${NEW_NOTES} proposed=${1} kept=${2}" >> "${KAIZEN_DIR}/runs.log"
 }
@@ -117,7 +117,7 @@ mkdir -p "${KAIZEN_DIR}/locks"
 mkdir "${KAIZEN_DIR}/locks/nightly_${TODAY}" 2> /dev/null || finish already_ran
 
 [[ -d "${MEMORY_DIR}" ]] || finish no_notes_folder
-# count notes the way the reminder hook does: those newer than the last completed run
+# count only the notes newer than the last completed run
 if [[ -f "${KAIZEN_DIR}/runs.log" ]]; then
     NEW_NOTES="$(find "${MEMORY_DIR}" -maxdepth 1 -name 'feedback_*.md' -newer "${KAIZEN_DIR}/runs.log" 2> /dev/null | wc -l | tr -d ' ')"
 else

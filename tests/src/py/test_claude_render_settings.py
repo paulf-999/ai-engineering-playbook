@@ -72,11 +72,11 @@ def test_an_unlisted_hook_stops_it(tmp_path):
 
 def test_hooks_the_repo_doesnt_ship_are_left_out(tmp_path):
     """Only hooks the repo ships are printed, with the deny rules, and a helper beside them needs no entry."""
-    kaizen = "claude_kaizen/hook_reminder_kaizen_due.sh"
-    result = run_renderer(_make_repo(tmp_path, [kaizen, "git/helper.sh"]), "/hooks", "--all-hooks")
+    shipped = "ai_sdlc_workflow/hook_enforcement_plan_sections.sh"
+    result = run_renderer(_make_repo(tmp_path, [shipped, "git/helper.sh"]), "/hooks", "--all-hooks")
     assert result.returncode == 0, result.stderr
     settings = json.loads(result.stdout)
-    assert renderer.named_hooks(settings, "/hooks") == {kaizen} and list(settings["hooks"]) == ["SessionStart"]
+    assert renderer.named_hooks(settings, "/hooks") == {shipped} and list(settings["hooks"]) == ["PreToolUse"]
     assert settings["permissions"]["deny"], "the deny rules should be printed"
 
 

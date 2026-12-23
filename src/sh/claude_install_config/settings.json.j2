@@ -32,19 +32,13 @@ The hooks and deny rules make install merges into settings.json, filled in by sr
           }
         ]
       }
-    ],
-{% if all_hooks %}
+    ]{% if all_hooks %},
     "Stop": [
       {
         "hooks": [{"type": "command", "command": "bash \"{{ hooks_dir }}/ai_sdlc_workflow/hook_enforcement_done_checks.sh\""}]
       }
-    ],
-{% endif %}
-    "SessionStart": [
-      {
-        "hooks": [{"type": "command", "command": "bash \"{{ hooks_dir }}/claude_kaizen/hook_reminder_kaizen_due.sh\""}]
-      }
     ]
+{% endif %}
   },
   "permissions": {
     "deny": ["Read(.env)", "Read(.env.*)", "Read(!.env.example)"]

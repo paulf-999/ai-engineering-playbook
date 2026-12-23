@@ -1,6 +1,6 @@
 ---
 name: claude-kaizen
-version: 1.7.1
+version: 1.8.0
 maturity: experimental  # until it has 2 kept rules; review due 2027-01-31
 summary: Turn corrections that keep recurring in your feedback notes into proposed rules, each proved by an A/B eval
 test_coverage_level: basic
@@ -9,8 +9,7 @@ dispatch:
     triggers:
         explicit:
             - /claude-kaizen
-        contextual:
-            - the session-start reminder suggests a run, and the user types /claude-kaizen
+        contextual: []
 
     not_for:
         - starting from a plain request such as "run kaizen", since it's slash-only to keep its description out of every session

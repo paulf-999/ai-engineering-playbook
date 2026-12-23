@@ -24,56 +24,55 @@ Evidence covers 618 sessions from 2026-09-21 to 2026-12-23, and CI runs since 20
 | 3 | 🔍 [Plan review hook](../../src/claude/hooks/ai_sdlc_workflow/hook_enforcement_plan_review.sh) | Unclear plans, or ones hiding a decision | Of 200 reviews: 131 blocked, 58 let through at the cap, 10 passed, 1 failed to run | Reminder | 4 | Should | 🔧 Revise |
 | 4 | ✅ [Done checks hook](../../src/claude/hooks/ai_sdlc_workflow/hook_enforcement_done_checks.sh) | Finishing without running the repo's checks | 20 sessions | Reminder | 5 | Should | 🔧 Revise |
 | 5 | 🌳 [Worktree edits hook](../../src/claude/hooks/git/hook_enforcement_worktree_edits.sh) | Two sessions editing the same files | 41 sessions | Reminder | 6 | Should | ✅ Keep |
-| 6 | 💡 [Kaizen reminder hook](../../src/claude/hooks/claude_kaizen/hook_reminder_kaizen_due.sh) | Repeated corrections never becoming rules | Nudged in 26 sessions | Reported | 4 | Could | ✅ Keep |
-| 7 | 🔐 [Security rule](../../src/claude/rules/always_on/01_standards/security.md) | Leaked secrets, injected instructions and `rm -rf` | An A/B eval case covers injected instructions | Advisory | 4 | Must | 📉 Not Doing Enough |
-| 8 | 🧱 [Code security rule](../../src/claude/rules/path_scoped/01_standards/code_security.md) | Hard-coded secrets and queries built from input | Loaded in 55 sessions | Advisory | 4 | Should | 📉 Not Doing Enough |
-| 9 | 🚦 [Behaviour rule](../../src/claude/rules/always_on/01_standards/behaviour.md) | Large changes, or messages sent, without your go-ahead | Not tracked | Advisory | 4 | Must | 📉 Not Doing Enough |
-| 10 | 🔄 [SDLC workflow rule](../../src/claude/rules/always_on/01_standards/ai_sdlc_workflow.md) | Building before you approve the plan | An A/B eval case covers swapped approaches | Advisory | 6 | Must | ✅ Keep |
-| 11 | 🌿 [Git rule](../../src/claude/rules/on_demand/01_standards/git.md) | Stacked PRs, mixed-up changes and lost branches | Read in 144 sessions, while 334 ran git | Advisory | 4 | Should | 🔧 Revise |
-| 12 | 🔁 [Loop](../../src/claude/rules/on_demand/01_standards/conduct/claude_loops_and_batches.md) and [turn](../../src/claude/rules/on_demand/01_standards/claude_config/claude_turn_limits.md) limits | Unattended runs that loop or overspend | Loop rule read in 17 sessions, turn rule in 7 | Advisory | 3 | Should | 📉 Not Doing Enough |
-| 13 | 🗝️ [Permission rule](../../src/claude/rules/on_demand/01_standards/claude_config/permission_recommendations.md) | Permissions wider than a task needs | Read in 13 sessions | Advisory | 4 | Could | ✅ Keep |
+| 6 | 🔐 [Security rule](../../src/claude/rules/always_on/01_standards/security.md) | Leaked secrets, injected instructions and `rm -rf` | An A/B eval case covers injected instructions | Advisory | 4 | Must | 📉 Not Doing Enough |
+| 7 | 🧱 [Code security rule](../../src/claude/rules/path_scoped/01_standards/code_security.md) | Hard-coded secrets and queries built from input | Loaded in 55 sessions | Advisory | 4 | Should | 📉 Not Doing Enough |
+| 8 | 🚦 [Behaviour rule](../../src/claude/rules/always_on/01_standards/behaviour.md) | Large changes, or messages sent, without your go-ahead | Not tracked | Advisory | 4 | Must | 📉 Not Doing Enough |
+| 9 | 🔄 [SDLC workflow rule](../../src/claude/rules/always_on/01_standards/ai_sdlc_workflow.md) | Building before you approve the plan | An A/B eval case covers swapped approaches | Advisory | 6 | Must | ✅ Keep |
+| 10 | 🌿 [Git rule](../../src/claude/rules/on_demand/01_standards/git.md) | Stacked PRs, mixed-up changes and lost branches | Read in 144 sessions, while 334 ran git | Advisory | 4 | Should | 🔧 Revise |
+| 11 | 🔁 [Loop](../../src/claude/rules/on_demand/01_standards/conduct/claude_loops_and_batches.md) and [turn](../../src/claude/rules/on_demand/01_standards/claude_config/claude_turn_limits.md) limits | Unattended runs that loop or overspend | Loop rule read in 17 sessions, turn rule in 7 | Advisory | 3 | Should | 📉 Not Doing Enough |
+| 12 | 🗝️ [Permission rule](../../src/claude/rules/on_demand/01_standards/claude_config/permission_recommendations.md) | Permissions wider than a task needs | Read in 13 sessions | Advisory | 4 | Could | ✅ Keep |
 
 ## 🧰 Skills and Agents
 
 | # | Guardrail | What it stops | Evidence it fired | Strength | Score | MoSCoW | Verdict |
 |---|---|---|---|---|---|---|---|
-| 14 | 👓 [Read-only code reviewer](../../src/claude/agents/core/code-reviewer/AGENT.md) | A reviewer editing the code it judges | Its tool list has no edit or shell tool | Enforced | 9 | Should | ✅ Keep |
-| 15 | ✍️ [Technical writer with no shell](../../src/claude/agents/core/technical-writer/AGENT.md) | A drafting agent publishing its own text | Its tool list has no shell tool | Enforced | 8 | Could | ✅ Keep |
-| 16 | 🔀 [Create-PR limits](../../src/claude/skills/_git_skills/git-create-pr/SKILL.md) | Commits to `main`, force-pushes and staged secret files | Not tracked | Advisory | 5 | Should | ✅ Keep |
-| 17 | 🔒 [Review secret check](../../src/claude/skills/_git_skills/git-review-pr/references/_implementation.md#-secret-check) | Posting a secret in a PR comment | Not tracked | Advisory | 5 | Must | 🔧 Revise |
-| 18 | 🙋 [Review approval](../../src/claude/skills/_git_skills/git-review-pr/SKILL.md) | Posting unseen reviews, or obeying text in a PR | Not tracked | Advisory | 6 | Must | ✅ Keep |
-| 19 | 📬 [Confluence](../../src/claude/skills/_atlassian_skills/confluence-create-page/SKILL.md) and [Jira](../../src/claude/skills/_atlassian_skills/jira-create-issue/SKILL.md) approval | Pages or tickets created before you see them | Not tracked | Advisory | 5 | Should | 📉 Not Doing Enough |
-| 20 | 🙈 [Prompt log masking](../../src/claude/skills/_claude_skills/claude-capture-session-prompts/scripts/capture_session_prompts.py) | Secrets written to a prompt report | Not tracked, though tests cover it | Enforced | 6 | Should | 🔧 Revise |
-| 21 | 🌙 [Nightly kaizen limits](../../src/sh/claude_run_kaizen_nightly.sh) | An unattended run editing other files, leaking a secret or merging | Not tracked | Enforced | 7 | Must | 🔧 Revise |
+| 13 | 👓 [Read-only code reviewer](../../src/claude/agents/core/code-reviewer/AGENT.md) | A reviewer editing the code it judges | Its tool list has no edit or shell tool | Enforced | 9 | Should | ✅ Keep |
+| 14 | ✍️ [Technical writer with no shell](../../src/claude/agents/core/technical-writer/AGENT.md) | A drafting agent publishing its own text | Its tool list has no shell tool | Enforced | 8 | Could | ✅ Keep |
+| 15 | 🔀 [Create-PR limits](../../src/claude/skills/_git_skills/git-create-pr/SKILL.md) | Commits to `main`, force-pushes and staged secret files | Not tracked | Advisory | 5 | Should | ✅ Keep |
+| 16 | 🔒 [Review secret check](../../src/claude/skills/_git_skills/git-review-pr/references/_implementation.md#-secret-check) | Posting a secret in a PR comment | Not tracked | Advisory | 5 | Must | 🔧 Revise |
+| 17 | 🙋 [Review approval](../../src/claude/skills/_git_skills/git-review-pr/SKILL.md) | Posting unseen reviews, or obeying text in a PR | Not tracked | Advisory | 6 | Must | ✅ Keep |
+| 18 | 📬 [Confluence](../../src/claude/skills/_atlassian_skills/confluence-create-page/SKILL.md) and [Jira](../../src/claude/skills/_atlassian_skills/jira-create-issue/SKILL.md) approval | Pages or tickets created before you see them | Not tracked | Advisory | 5 | Should | 📉 Not Doing Enough |
+| 19 | 🙈 [Prompt log masking](../../src/claude/skills/_claude_skills/claude-capture-session-prompts/scripts/capture_session_prompts.py) | Secrets written to a prompt report | Not tracked, though tests cover it | Enforced | 6 | Should | 🔧 Revise |
+| 20 | 🌙 [Nightly kaizen limits](../../src/sh/claude_run_kaizen_nightly.sh) | An unattended run editing other files, leaking a secret or merging | Not tracked | Enforced | 7 | Must | 🔧 Revise |
 
 ## 🔀 Before Merge
 
-Pre-commit hooks run on each commit, though `--no-verify` skips them. CI is the set of checks GitHub runs on each PR, and only rows 22 to 24, 33 and 34 can block a merge or push there.
+Pre-commit hooks run on each commit, though `--no-verify` skips them. CI is the set of checks GitHub runs on each PR, and only rows 21 to 23, 32 and 33 can block a merge or push there.
 
 | # | Guardrail | What it stops | Evidence it fired | Strength | Score | MoSCoW | Verdict |
 |---|---|---|---|---|---|---|---|
-| 22 | 🏰 `protect_main` ruleset: PRs only | Direct pushes, force-pushes and deletion of `main`, with no bypass | Not tracked | Enforced | 9 | Must | ✅ Keep |
-| 23 | 🚧 `protect_main` ruleset: required checks | Merging while the tests or PR file limit fail | Not tracked | Enforced | 8 | Must | ✅ Keep |
-| 24 | 🕵️ GitHub push protection | Pushing a known type of secret | Not tracked | Enforced | 8 | Must | ✅ Keep |
-| 25 | 🏠 [No commits to `main`](../../.pre-commit-config.yaml) | Local commits on `main` | 26 sessions | Enforced | 7 | Could | ✅ Keep |
-| 26 | 🌱 [Branch name](../../src/sh/git/git_validate_branch_name.sh) | Branches that break the naming rules | 47 sessions | Enforced | 7 | Could | 🔧 Revise |
-| 27 | 🏷️ [Commit message](../../.pre-commit-config.yaml) | Messages that aren't Conventional Commits | 7 sessions | Enforced | 5 | Could | 🔧 Revise |
-| 28 | 🔏 [Private key check](../../.pre-commit-config.yaml) | Committing a private key | Never | Enforced | 7 | Should | ✅ Keep |
-| 29 | 💰 [Always-on budget](../../src/sh/claude_validate_always_on_budget.sh) | Too much text loading into every session | 24 sessions | Enforced | 8 | Should | ✅ Keep |
-| 30 | 💸 [Context-cost report](../../src/sh/claude_report_context_cost.sh) | A stale token report | Rewrites and stages the report itself | Reported | 4 | Won't | 🔒 Keep (protected) |
-| 31 | 🧹 [Linters](../../.pre-commit-config.yaml) for Python, shell, YAML, Makefile and markdown | Badly formatted or risky code | 97 sessions | Enforced | 7 | Should | ✅ Keep |
-| 32 | 🗑️ [Housekeeping hooks](../../.pre-commit-config.yaml), such as large files and whitespace | Clutter and merge markers in commits | Not tracked | Enforced | 6 | Could | ✅ Keep |
-| 33 | 🧪 [Tests job](../../.github/workflows/ci.yml), including [rule size](../../tests/src/claude/test_rules_structure.py) | Broken scripts and hooks, and rules over 110 lines | Failed on 1 branch | Enforced | 8 | Must | ✅ Keep |
-| 34 | 📦 [PR file limit](../../src/sh/git/git_validate_num_file_changes.sh) | PRs of over 20 files | Failed on 6 branches | Enforced | 7 | Should | ✅ Keep |
-| 35 | 📏 [PR line limit](../../src/sh/git/git_validate_num_line_changes.sh) | PRs of over 200 lines | Failed on 1 branch | Reported | 5 | Could | ✅ Keep |
-| 36 | 🧼 [Lint job](../../.github/workflows/ci.yml) | Commits that skipped the pre-commit hooks | Failed on 9 branches | Reported | 5 | Must | 📉 Not Doing Enough |
-| 37 | 🎈 [Over-engineering](../../src/sh/git/git_validate_pr_growth.sh) | Rewrites that add over twice the lines they remove | Failed on 2 branches | Reported | 4 | Could | 🔧 Revise |
-| 38 | 🚶 [Open PRs](../../src/sh/git/git_validate_open_prs.sh) | An author opening PRs faster than they're reviewed | Failed on 5 branches | Reported | 5 | Could | ✅ Keep |
-| 39 | 🔖 [Skill versions](../../src/sh/git/git_validate_skill_versions.sh) | Skill changes with no version bump | Failed on 4 branches | Reported | 6 | Could | ✅ Keep |
-| 40 | 🚥 [Risk level](../../src/sh/git/git_validate_risk_level.sh) | PRs that state no risk level | Failed on 3 branches | Reported | 5 | Could | ✅ Keep |
-| 41 | 🩺 [pip-audit](../../.github/workflows/pip_audit.yml), weekly | Known vulnerabilities in dependencies | Never | Reported | 6 | Should | ✅ Keep |
-| 42 | 👤 [Code owners](../../.github/CODEOWNERS) | High-risk changes going unnoticed | Not tracked | Reported | 2 | Won't | ❌ Not Justified |
-| 43 | 🤖 [AI PR standards](../../ai_pr_standards.md) and review status | Unneeded AI additions and unreviewed findings | Not tracked | Reported | 3 | Could | ✅ Keep |
+| 21 | 🏰 `protect_main` ruleset: PRs only | Direct pushes, force-pushes and deletion of `main`, with no bypass | Not tracked | Enforced | 9 | Must | ✅ Keep |
+| 22 | 🚧 `protect_main` ruleset: required checks | Merging while the tests or PR file limit fail | Not tracked | Enforced | 8 | Must | ✅ Keep |
+| 23 | 🕵️ GitHub push protection | Pushing a known type of secret | Not tracked | Enforced | 8 | Must | ✅ Keep |
+| 24 | 🏠 [No commits to `main`](../../.pre-commit-config.yaml) | Local commits on `main` | 26 sessions | Enforced | 7 | Could | ✅ Keep |
+| 25 | 🌱 [Branch name](../../src/sh/git/git_validate_branch_name.sh) | Branches that break the naming rules | 47 sessions | Enforced | 7 | Could | 🔧 Revise |
+| 26 | 🏷️ [Commit message](../../.pre-commit-config.yaml) | Messages that aren't Conventional Commits | 7 sessions | Enforced | 5 | Could | 🔧 Revise |
+| 27 | 🔏 [Private key check](../../.pre-commit-config.yaml) | Committing a private key | Never | Enforced | 7 | Should | ✅ Keep |
+| 28 | 💰 [Always-on budget](../../src/sh/claude_validate_always_on_budget.sh) | Too much text loading into every session | 24 sessions | Enforced | 8 | Should | ✅ Keep |
+| 29 | 💸 [Context-cost report](../../src/sh/claude_report_context_cost.sh) | A stale token report | Rewrites and stages the report itself | Reported | 4 | Won't | 🔒 Keep (protected) |
+| 30 | 🧹 [Linters](../../.pre-commit-config.yaml) for Python, shell, YAML, Makefile and markdown | Badly formatted or risky code | 97 sessions | Enforced | 7 | Should | ✅ Keep |
+| 31 | 🗑️ [Housekeeping hooks](../../.pre-commit-config.yaml), such as large files and whitespace | Clutter and merge markers in commits | Not tracked | Enforced | 6 | Could | ✅ Keep |
+| 32 | 🧪 [Tests job](../../.github/workflows/ci.yml), including [rule size](../../tests/src/claude/test_rules_structure.py) | Broken scripts and hooks, and rules over 110 lines | Failed on 1 branch | Enforced | 8 | Must | ✅ Keep |
+| 33 | 📦 [PR file limit](../../src/sh/git/git_validate_num_file_changes.sh) | PRs of over 20 files | Failed on 6 branches | Enforced | 7 | Should | ✅ Keep |
+| 34 | 📏 [PR line limit](../../src/sh/git/git_validate_num_line_changes.sh) | PRs of over 200 lines | Failed on 1 branch | Reported | 5 | Could | ✅ Keep |
+| 35 | 🧼 [Lint job](../../.github/workflows/ci.yml) | Commits that skipped the pre-commit hooks | Failed on 9 branches | Reported | 5 | Must | 📉 Not Doing Enough |
+| 36 | 🎈 [Over-engineering](../../src/sh/git/git_validate_pr_growth.sh) | Rewrites that add over twice the lines they remove | Failed on 2 branches | Reported | 4 | Could | 🔧 Revise |
+| 37 | 🚶 [Open PRs](../../src/sh/git/git_validate_open_prs.sh) | An author opening PRs faster than they're reviewed | Failed on 5 branches | Reported | 5 | Could | ✅ Keep |
+| 38 | 🔖 [Skill versions](../../src/sh/git/git_validate_skill_versions.sh) | Skill changes with no version bump | Failed on 4 branches | Reported | 6 | Could | ✅ Keep |
+| 39 | 🚥 [Risk level](../../src/sh/git/git_validate_risk_level.sh) | PRs that state no risk level | Failed on 3 branches | Reported | 5 | Could | ✅ Keep |
+| 40 | 🩺 [pip-audit](../../.github/workflows/pip_audit.yml), weekly | Known vulnerabilities in dependencies | Never | Reported | 6 | Should | ✅ Keep |
+| 41 | 👤 [Code owners](../../.github/CODEOWNERS) | High-risk changes going unnoticed | Not tracked | Reported | 2 | Won't | ❌ Not Justified |
+| 42 | 🤖 [AI PR standards](../../ai_pr_standards.md) and review status | Unneeded AI additions and unreviewed findings | Not tracked | Reported | 3 | Could | ✅ Keep |
 
 ## 🔧 Needs Work
 
@@ -82,22 +81,22 @@ The guardrails with a verdict other than Keep, with the ones the repo needs most
 | # | Guardrail | Why | Suggested change |
 |---|---|---|---|
 | 1 | 🔑 `.env` deny rules | Scripts can still read `.env`, and no other secret files are covered | Deny key and credential files too, and turn on Claude Code's sandbox |
-| 7 | 🔐 Security rule | Nothing blocks `rm -rf` or a printed secret | Add `rm -rf` deny rules to the installed settings |
-| 9 | 🚦 Behaviour rule | Nothing stops a message being sent without approval | Make Claude Code ask before any tool that sends or publishes |
-| 36 | 🧼 Lint job | A PR that fails it can still merge | Make it a required check in `protect_main` |
-| 17 | 🔒 Review secret check | It runs only if Claude remembers it | Check and post in one script, so posting can't skip the check |
-| 21 | 🌙 Nightly kaizen limits | `--allowedTools` approves tools but doesn't remove the others | Restrict the run with `--tools` as well |
-| 12 | 🔁 Loop and turn limits | Rarely read, and nothing enforces a cap | Test that scripted `claude -p` runs set a turn or time limit |
+| 6 | 🔐 Security rule | Nothing blocks `rm -rf` or a printed secret | Add `rm -rf` deny rules to the installed settings |
+| 8 | 🚦 Behaviour rule | Nothing stops a message being sent without approval | Make Claude Code ask before any tool that sends or publishes |
+| 35 | 🧼 Lint job | A PR that fails it can still merge | Make it a required check in `protect_main` |
+| 16 | 🔒 Review secret check | It runs only if Claude remembers it | Check and post in one script, so posting can't skip the check |
+| 20 | 🌙 Nightly kaizen limits | `--allowedTools` approves tools but doesn't remove the others | Restrict the run with `--tools` as well |
+| 11 | 🔁 Loop and turn limits | Rarely read, and nothing enforces a cap | Test that scripted `claude -p` runs set a turn or time limit |
 | 3 | 🔍 Plan review hook | Only 10 of 200 reviews passed its 10 out of 10 bar | Block only below 8, or on an undisclosed decision |
-| 8 | 🧱 Code security rule | It's only advice, and Ruff's security checks are off | Turn on Ruff's `S` rules |
-| 11 | 🌿 Git rule | Read in under half of the sessions that ran git | Move its key lines to an always-on rule, or load it by hook |
+| 7 | 🧱 Code security rule | It's only advice, and Ruff's security checks are off | Turn on Ruff's `S` rules |
+| 10 | 🌿 Git rule | Read in under half of the sessions that ran git | Move its key lines to an always-on rule, or load it by hook |
 | 4 | ✅ Done checks hook | It misses committed work, new files and failed checks | Compare with the session's starting commit, and check results |
-| 19 | 📬 Confluence and Jira approval | Creating a page or ticket outside the skills skips approval | Make Claude Code ask before the Confluence and Jira create tools |
-| 20 | 🙈 Prompt log masking | It misses Google and Stripe keys, and quoted JSON secrets | Reuse the review secret check's patterns |
-| 37 | 🎈 Over-engineering | It asks for a reason in the PR but never reads one | Pass a PR that gives a reason |
-| 27 | 🏷️ Commit message | CI doesn't recheck messages, so `--no-verify` skips it | Decide whether to restore the PR title check removed in [#604](https://github.com/paulf-999/ai-engineering-playbook/pull/604) |
-| 26 | 🌱 Branch name | Its header and the git rule mention `release` branches, which it rejects | Make all three agree |
-| 42 | 👤 Code owners | The repo has one owner, and their review isn't required | Drop it until there's a second maintainer |
+| 18 | 📬 Confluence and Jira approval | Creating a page or ticket outside the skills skips approval | Make Claude Code ask before the Confluence and Jira create tools |
+| 19 | 🙈 Prompt log masking | It misses Google and Stripe keys, and quoted JSON secrets | Reuse the review secret check's patterns |
+| 36 | 🎈 Over-engineering | It asks for a reason in the PR but never reads one | Pass a PR that gives a reason |
+| 26 | 🏷️ Commit message | CI doesn't recheck messages, so `--no-verify` skips it | Decide whether to restore the PR title check removed in [#604](https://github.com/paulf-999/ai-engineering-playbook/pull/604) |
+| 25 | 🌱 Branch name | Its header and the git rule mention `release` branches, which it rejects | Make all three agree |
+| 41 | 👤 Code owners | The repo has one owner, and their review isn't required | Drop it until there's a second maintainer |
 
 ## 🕳️ Known Gaps
 

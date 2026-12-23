@@ -1,11 +1,14 @@
 # 📝 TODO Logging
 
-**Purpose:** what to do when the user says "add to TODOs" or similar.
+**Purpose:** what to do when the user says "add to TODOs", finishes one, or similar.
+
+This is a bespoke list of the user's own tasks. Claude Code's built-in [todo tracking](https://code.claude.com/docs/en/agent-sdk/todo-tracking) is separate, and follows Claude's own steps as it works.
 
 - 📂 **Where:** add a row to the pending items table in `TODO.md` in your Claude config directory, unless the user names another place, and ask before creating the file if it doesn't exist.
-- 🔢 **Number:** give it the next number after the highest in the table.
+- 🔢 **Number:** give it the next number after the highest anywhere in `TODO.md`, including completed items.
 - 🧱 **Columns:** match the existing table's columns and their emoji values, such as `🔴 High` for the priority.
 - 📝 **Description:** bullet the context and what "done" means, joining bullets with `<br>` inside the cell.
+- ✅ **Done:** when the user finishes an item, move its row to the completed items table, keep its number, match that table's columns and strike through each cell (`~~text~~`).
 
 ## 📚 Read on Demand
 
@@ -13,4 +16,4 @@
 
 ## 📞 Called By
 
-This rule is invoked by [`rules/always_on/02_preferences/claude_working_files.md`](../../../always_on/02_preferences/claude_working_files.md), when the user asks to add something to their TODOs.
+This rule is invoked by [`rules/always_on/02_preferences/claude_working_files.md`](../../../always_on/02_preferences/claude_working_files.md), when the user asks to add or complete a TODO.

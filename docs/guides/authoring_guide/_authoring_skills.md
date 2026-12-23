@@ -5,6 +5,10 @@
 - 📄 **SKILL.md:** about 60 lines from `_templates/skills/SKILL.md.template`, leaving longer detail to `reference/`.
 - 📜 **Contract:** a `skill.contract.yaml` from its template, written before `SKILL.md`, since it sets the scope.
 - 🏷️ **Version:** bump the contract's `version` in any PR that changes the skill, the minor number for a behaviour change and the patch for a fix, which CI checks.
+- 🌱 **Maturity:** set the contract's `maturity` and the same value in the group's `README.md` index, which a test compares.
+  - **Experimental:** still being tried out, with an exit test in a comment beside it: what makes it stable, and a review date.
+  - **Stable:** proven in use, so people can rely on it.
+  - **Deprecated:** due to be removed, so people should stop using it.
 - 🧪 **Coverage Level:** set the contract's `test_coverage_level` to `none` with no evals, `basic` with trigger evals only, or `comprehensive` once `behaviour: true` evals also check its main steps and stop conditions.
 - 📚 **Folders:** `reference/` for the files Claude reads while running the skill, starting with `_implementation.md`, and `evals.yaml` at the root, with nothing else apart from one script there if it runs code.
 - 🏷️ **Name:** follow [`claude_naming_patterns.md`](../../../src/claude/rules/on_demand/01_standards/claude_config/claude_naming_patterns.md), matching the folder name.

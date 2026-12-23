@@ -16,7 +16,7 @@
 - 📁 **Files It Writes:** keep any that a skill or hook saves in `_<name>/` in the Claude config directory, never in `memory/`.
 - 🚧 **Not For:** list in the contract's `not_for` what the skill doesn't do, since that boundary matters most.
 - 🗣️ **Description:** use the phrases people type to ask for it, and keep it short, since every description loads in every session.
-- 🔇 **Slash-Only:** set `disable-model-invocation: true` for a skill people run on purpose, such as a periodic review, since its description then costs no always-on context.
+- 🔇 **Slash-Only:** set `disable-model-invocation: true` for a skill people run on purpose, such as a periodic review, since its description then costs no always-on context. Only Claude Code accepts this field, so claude.ai uploads reject the skill.
 - ✋ **Confirm First:** set `confirmation_required: true` for anything irreversible or visible to others, such as a push, unless asking for the skill is itself the approval, as with `git-create-pr`.
 - 🔐 **Safety:** read secrets from the environment, validate input before it reaches a shell or API, and hard-code no paths.
 

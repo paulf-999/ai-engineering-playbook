@@ -4,6 +4,10 @@
 
 These rules cover markdown docs, while chat replies follow `claude_output_format.md`.
 
+## 🪜 Page Structure
+
+- 🥇 **Answer First:** open with the answer, and put detail lower down or on a child page.
+
 ## 😀 Emojis
 
 - ✅ **Give One To:** each heading, each top-level bullet in a rule or definition list and each table body row, in its first cell, before the bullet's first word.

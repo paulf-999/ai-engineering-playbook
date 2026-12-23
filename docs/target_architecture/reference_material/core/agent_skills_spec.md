@@ -31,6 +31,7 @@ The pages make these points, by section:
 ### ➕ Also on the Pages
 
 - 📏 **Size:** keep `SKILL.md` under 500 lines, and keep file references one level deep (spec, "Progressive disclosure" and "File references").
+- 📁 **Folders:** `scripts/` for code, `references/` for extra documentation and `assets/` for static files are recommended, not required (spec, "Optional directories").
 - ✅ **Validation:** the `skills-ref validate` tool checks the frontmatter and naming rules (spec, "Validation").
 
 ## 🎯 What It Means for This Repo

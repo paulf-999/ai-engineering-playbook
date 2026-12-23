@@ -3,41 +3,21 @@
 > [!NOTE]
 > **For Repo Maintainers Only:** you don't need this page to install or use the Claude Code instructions.
 
-**Purpose:** the latest verdict on each guard, recurring review and test file: the problem it prevents, the evidence that it fired or helped, and whether to keep, slim or drop it.
+**Purpose:** the latest verdict on each recurring review and test file: the problem it prevents, the evidence that it fired or helped, and whether to keep, slim or drop it. The verdicts on guards and hooks are in [AI Guardrails](../../docs/guides/ai_guardrails.md).
 
-An external review asked whether each guard prevents a real problem, or only adds process. This run, on 2026-11-18 against `main` at `3f966a8`, gathered each item's evidence from the CI run history and a search of 132 session transcripts. A transcript count is the number of sessions holding the guard's failure message, so the figures are approximate. The tests were added on 2026-11-19 from a search of 152 transcripts, and the last 3 on 2026-11-21 without one. Earlier runs are in git history.
+An external review asked whether each part of this repo's process prevents a real problem, or only adds process. This run, on 2026-11-18 against `main` at `3f966a8`, gathered each item's evidence from the CI run history and a search of 132 session transcripts. A transcript count is the number of sessions holding the item's failure message, so the figures are approximate. The tests were added on 2026-11-19 from a search of 152 transcripts, and the last 3 on 2026-11-21 without one. Earlier runs are in git history.
 
 ## ⚖️ Verdict Totals
 
-How many of the 33 guards, hooks, recurring reviews and test files in this audit got each verdict.
+How many of the 23 recurring reviews and test files in this audit got each verdict.
 
 | Verdict | Items |
 |---|---|
-| ✅ **Keep** | 23 |
-| 🔒 **Keep (decided)** | 8 |
-| ✂️ **Slim** | 2 |
+| ✅ **Keep** | 19 |
+| 🔒 **Keep (decided)** | 3 |
+| ✂️ **Slim** | 1 |
 
 "Keep (decided)" marks an item the maintainer has already chosen to keep, so this audit records its evidence without re-proposing it.
-
-## 🛡️ Guards
-
-| # | Guard | Problem it prevents | Evidence it fired or helped | Verdict |
-|---|---|---|---|---|
-| 1 | 💰 [Always-on budget](../../src/sh/claude_validate_always_on_budget.sh), 3,000 tokens | Context bloat in every session | Caught one overrun at about 3,887 tokens | ✅ Keep |
-| 2 | 📏 [Rule size](../../tests/src/claude/test_rules_structure.py), 110 lines | Rules too long to read in one go | Failed in 2 sessions, each followed by a split | ✅ Keep |
-| 3 | 📦 [PR size](../../src/sh/git/git_validate_num_file_changes.sh) | PRs too big to review | 3 CI failures, each moved onto a `release/` branch | 🔒 Keep (decided) |
-| 4 | 🌿 [Branch name](../../src/sh/git/git_validate_branch_name.sh), in CI and pre-commit | Branches that break the naming rules | Caught bad prefixes in 6 sessions, with 1 false fire on a detached HEAD | 🔒 Keep (decided) |
-| 5 | 🏷️ Commitlint, as a local hook | Messages that aren't Conventional Commits | Caught bad commit messages in 4 sessions | 🔒 Keep (decided) |
-| 7 | 💸 [Context-cost table](../../src/sh/claude_report_context_cost.sh) | A stale token report | The most frequent failure: 3 of the 14 CI failures, and 14 sessions locally. CI skips it since #473, and the local hook stages the report | 🔒 Keep (decided) |
-| 8 | 🔐 [pip-audit](../../.github/workflows/pip_audit.yml), weekly | Known vulnerabilities in dependencies | Never fired, and costs nothing to run | ✅ Keep |
-
-## 🪝 Hooks
-
-| # | Hook | Problem it prevents | Evidence it fired or helped | Verdict |
-|---|---|---|---|---|
-| 9 | 📋 [Plan sections](../../src/claude/hooks/ai_sdlc_workflow/hook_enforcement_plan_sections.sh) | Plans with no Intent or Spec | Blocked plans in 29 sessions | 🔒 Keep (decided) |
-| 10 | ✅ [Done checks](../../src/claude/hooks/ai_sdlc_workflow/hook_enforcement_done_checks.sh) | Finishing without running the repo's checks | Fired in 15 sessions, though `CLAUDE.md` alone had Claude run the tests in 42. It also fired on another session's uncommitted changes | ✂️ Slim: now fires only for changed files the session itself edited |
-| 11 | 🌳 [Worktree edits](../../src/claude/hooks/git/hook_enforcement_worktree_edits.sh) | Two sessions editing the same working tree | Fired in 7 sessions on its first day, and a session that day found another session's changes on `main` | ✅ Keep, too new to judge |
 
 ## 🔁 Recurring Reviews and Measures
 
@@ -76,6 +56,6 @@ Each test file is judged against the [keep or delete criteria](../../tests/READM
 
 ## 🎯 Findings for the Team
 
-Points this run raised outside the guards, for the team to decide rather than to cut:
+Points this run raised outside the reviews and tests, for the team to decide rather than to cut:
 
 1. 📸 **The Snapshot Convention Scored Lowest:** in the blind review of the [outcome runs](../../docs/examples/dbt/dbt_outcomes_measured.md), all 3 reviewers gave the snapshot built to the [team's convention](../../src/claude/rules/path_scoped/style_guides/dbt_team_conventions.md#-snapshots) 2 out of 5. They called the extra `dim_` model, the `check` strategy and the `WAREHOUSE` schema over-built. The reviewers didn't know the team's reasons, so the convention is left unchanged.

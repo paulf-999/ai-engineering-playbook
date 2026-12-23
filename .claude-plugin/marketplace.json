@@ -7,7 +7,7 @@
     {
       "name": "claude-kaizen",
       "source": "./plugins/claude-kaizen",
-      "description": "Turn recurring corrections in your feedback notes into rules that pass an A/B check"
+      "description": "Experimental: turn recurring corrections in your feedback notes into rules that pass an A/B check"
     }
   ]
 }

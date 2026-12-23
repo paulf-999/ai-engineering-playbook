@@ -7,6 +7,7 @@
 - 🏷️ **Version:** bump the contract's `version` in any PR that changes the skill, the minor number for a behaviour change and the patch for a fix, which CI checks.
 - 🌱 **Maturity:** set the contract's `maturity` and the same value in the group's `README.md` index, which a test compares.
   - **Experimental:** still being tried out, with an exit test in a comment beside it: what makes it stable, and a review date.
+  - **Experimental Warning:** start its `SKILL.md` description with "Experimental:", and have it open each run a person starts with the exit test, as [`claude-kaizen`](../../../src/claude/skills/_claude_skills/claude-kaizen/SKILL.md) does.
   - **Stable:** proven in use, so people can rely on it.
   - **Deprecated:** due to be removed, so people should stop using it.
 - 🧪 **Coverage Level:** set the contract's `test_coverage_level` to `none` with no evals, `basic` with trigger evals only, or `comprehensive` once `behaviour: true` evals also check its main steps and stop conditions.

@@ -21,7 +21,7 @@ Evidence covers 618 sessions from 2026-09-21 to 2026-12-23, and CI runs since 20
 |---|---|---|---|---|---|---|---|
 | 1 | 🔑 [`.env` deny rules](../../src/sh/claude_install_config/settings.json.j2) | Claude reading `.env` files | In a test, blocked `cat` and `grep` but not a Python script | Enforced | 4 | Must | 📉 Not Doing Enough |
 | 2 | 📋 [Plan sections hook](../../src/claude/hooks/ai_sdlc_workflow/hook_enforcement_plan_sections.sh) | Long plans with no Intent or Spec | 49 sessions | Enforced | 7 | Should | ✅ Keep |
-| 3 | 🔍 [Plan review hook](../../src/claude/hooks/ai_sdlc_workflow/hook_enforcement_plan_review.sh) | Unclear plans, or ones hiding a decision | Of 200 reviews: 131 blocked, 58 let through at the cap, 10 passed | Reminder | 4 | Should | 🔧 Revise |
+| 3 | 🔍 [Plan review hook](../../src/claude/hooks/ai_sdlc_workflow/hook_enforcement_plan_review.sh) | Unclear plans, or ones hiding a decision | Of 200 reviews: 131 blocked, 58 let through at the cap, 10 passed, 1 failed to run | Reminder | 4 | Should | 🔧 Revise |
 | 4 | ✅ [Done checks hook](../../src/claude/hooks/ai_sdlc_workflow/hook_enforcement_done_checks.sh) | Finishing without running the repo's checks | 20 sessions | Reminder | 5 | Should | 🔧 Revise |
 | 5 | 🌳 [Worktree edits hook](../../src/claude/hooks/git/hook_enforcement_worktree_edits.sh) | Two sessions editing the same files | 41 sessions | Reminder | 6 | Should | ✅ Keep |
 | 6 | 💡 [Kaizen reminder hook](../../src/claude/hooks/claude_kaizen/hook_reminder_kaizen_due.sh) | Repeated corrections never becoming rules | Nudged in 26 sessions | Reported | 4 | Could | ✅ Keep |

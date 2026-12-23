@@ -5,7 +5,7 @@
 
 **Purpose:** the latest verdict on each recurring review and test file: the problem it prevents, the evidence that it fired or helped, and whether to keep, slim or drop it. The verdicts on guards and hooks are in [AI Guardrails](../../docs/guides/ai_guardrails.md).
 
-An external review asked whether each guard prevents a real problem, or only adds process. This run, on 2026-11-18 against `main` at `3f966a8`, gathered each item's evidence from the CI run history and a search of 132 session transcripts. A transcript count is the number of sessions holding the guard's failure message, so the figures are approximate. The tests were added on 2026-11-19 from a search of 152 transcripts, and the last 3 on 2026-11-21 without one, and the kaizen reminder tests on the same day, after #419. Earlier runs are in git history.
+An external review asked whether each part of this repo's process prevents a real problem, or only adds process. This run, on 2026-11-18 against `main` at `3f966a8`, gathered each item's evidence from the CI run history and a search of 132 session transcripts. A transcript count is the number of sessions holding the item's failure message, so the figures are approximate. The tests were added on 2026-11-19 from a search of 152 transcripts, and the last 3 on 2026-11-21 without one, and the kaizen reminder tests on the same day, after #419. Earlier runs are in git history.
 
 ## ⚖️ Verdict Totals
 
@@ -57,6 +57,6 @@ Each test file is judged against the [keep or delete criteria](../../tests/READM
 
 ## 🎯 Findings for the Team
 
-Points this run raised outside the guards, for the team to decide rather than to cut:
+Points this run raised outside the reviews and tests, for the team to decide rather than to cut:
 
 1. 📸 **The Snapshot Convention Scored Lowest:** in the blind review of the [outcome runs](../../docs/examples/dbt/dbt_outcomes_measured.md), all 3 reviewers gave the snapshot built to the [team's convention](../../src/claude/rules/path_scoped/style_guides/dbt_team_conventions.md#-snapshots) 2 out of 5. They called the extra `dim_` model, the `check` strategy and the `WAREHOUSE` schema over-built. The reviewers didn't know the team's reasons, so the convention is left unchanged.

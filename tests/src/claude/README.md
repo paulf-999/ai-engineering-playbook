@@ -12,5 +12,6 @@
 | 📁 [hooks/test_hook_log_folders.py](hooks/test_hook_log_folders.py) | No hook writes its log to the auto-memory folder, apart from one exempted while its trial runs |
 | 📐 [test_rules_structure.py](test_rules_structure.py) | Every rule file under `src/claude/rules/` meets the rule template's structural gates |
 | 🔗 [test_skill_file_paths.py](skills/test_skill_file_paths.py) | Each `references/` and `scripts/` file a skill names is in the skill's folder |
+| 🌱 [test_skill_maturity.py](skills/test_skill_maturity.py) | Every skill's contract states a valid maturity, and its group's index shows the same one |
 | 🔎 [test_git_review_pr_comment_lookup.py](skills/_git_skills/git-review-pr/test_git_review_pr_comment_lookup.py) | `git-review-pr` finds the user's own earlier review of the same PR, in the current or older comment format, and no other comment |
 | 🔐 [test_git_review_pr_secret_check.py](skills/_git_skills/git-review-pr/test_git_review_pr_secret_check.py) | `git-review-pr`'s secret check flags known secret shapes by line number only, and passes ordinary review text |

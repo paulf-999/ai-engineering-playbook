@@ -18,6 +18,14 @@
 - 🌳 **Worktrees:** before your first edit or branch switch, move into your own `git worktree` if another session or sub-agent works in the same repo, so neither sees the other's changes.
   - **Signs:** the user mentions one, `ListAgents` shows another session in this repo, or commits or staged files appear that you didn't make.
 
+## 🗑️ After Merging a PR
+
+- 🌿 **Delete Short-Lived Branches:** once GitHub shows a PR you merged as merged, always delete its `feature`, `hotfix`, `bugfix` or `release` branch, such as `feature/add_login` or `release_1_2`, locally and on GitHub, without asking again.
+  - **Worktree First:** remove the branch's worktree if you made it, since git won't delete a branch that's checked out.
+  - **Squash Merges:** use `git branch -D`, since git doesn't see a squash-merged branch as merged.
+  - **Exception:** keep the branch and tell the user if it's the base of an open PR, or either copy has commits the PR didn't include.
+- 🛡️ **Never Delete Long-Lived Branches:** keep `main`, `develop`, any protected branch and any other type of branch, even after merging a PR from one.
+
 ## 🔒 Safe Patterns
 
 - 📍 **Use `git -C`:** write `git -C <repo> <command>` rather than `cd`, so later commands run in the right folder.

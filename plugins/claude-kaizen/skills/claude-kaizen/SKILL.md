@@ -1,12 +1,13 @@
 ---
 name: claude-kaizen
-description: Turn recurring corrections into rules that pass an A/B check — run /claude-kaizen, or when the reminder suggests it
+description: "Experimental: turn recurring corrections into rules that pass an A/B check — run /claude-kaizen, or when the reminder suggests it"
 # slash-only, so its description costs no always-on context; the reminder hook names the command instead
 disable-model-invocation: true
 ---
 
 ## 🤖 Instructions for Claude
 
+- **First Line:** open every run with "🧪 Experimental until it has 2 kept rules. Review due 2027-01-31.", before anything else.
 - **Pre-check:** pick the flow, and stop if neither fits.
   - **Playbook:** the current repo has `src/claude/rules/evals.yaml` and a `make evals` target, so rules and cases go there and `make evals RULES=1` runs them.
   - **Plugin:** Claude Code fills in the paths below for a plugin install, so they start with a real folder rather than a dollar sign. Rules go in your Claude config directory's `rules/`, cases in `${CLAUDE_PLUGIN_DATA}/evals.yaml`, and the runner is `"${CLAUDE_PLUGIN_DATA}/venv/bin/python" "${CLAUDE_PLUGIN_ROOT}/scripts/claude_run_rule_evals.py"`, run with `RULE_EVALS_FILE` set to that cases file, `RULES_DIR` to that `rules/` folder, and `CASE=<name>`.
@@ -21,7 +22,7 @@ disable-model-invocation: true
 
 ## 🌙 Unattended
 
-When the prompt says to follow this section, as `src/sh/claude_run_kaizen_nightly.sh` does, no one is there to answer, so these bullets replace the **Always** bullets about a yes, the cost and running the case.
+When the prompt says to follow this section, as `src/sh/claude_run_kaizen_nightly.sh` does, no one is there to answer, so skip the **First Line** reminder, and these bullets replace the **Always** bullets about a yes, the cost and running the case.
 
 - **No Questions:** don't ask or wait for a yes, since the draft PR the script opens is the approval.
 - **One Candidate:** draft only the top group, by note count, as one rule bullet and its case in `src/claude/rules/evals.yaml`.
@@ -40,6 +41,7 @@ Turns the corrections you keep giving Claude into team rules, but only those tha
 
 ```text
 $ /claude-kaizen
+🧪 Experimental until it has 2 kept rules. Review due 2027-01-31.
 Read 31 feedback notes. 2 candidates recur and apply beyond this repo:
   1. Write dates as YYYY-MM-DD (4 notes)
   2. Quote test output when reporting a failure (2 notes)

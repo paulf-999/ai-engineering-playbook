@@ -40,4 +40,5 @@ This section is this repo's reading, not the pages':
 
 - 🏷️ **Naming:** the [naming standards](../../../../src/claude/rules/always_on/01_standards/naming_standards.md) make skills an exception to snake_case because of the `name` rule.
 - 🧾 **House Fields:** this repo's [skill template](../../../../src/claude/_templates/skills/SKILL.md.template) uses only the spec's fields, so a strict validator accepts it.
+- 🔇 **Exception:** `claude-kaizen` also sets `disable-model-invocation`, a [Claude Code field](https://code.claude.com/docs/en/skills#using-skill-frontmatter-outside-claude-code) that keeps it slash-only, so a strict validator and claude.ai uploads reject it.
 - ⚠️ **Limit:** the standard covers skills only, and says nothing about agents.

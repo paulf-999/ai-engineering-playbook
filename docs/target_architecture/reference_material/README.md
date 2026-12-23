@@ -23,6 +23,8 @@ These back specific limits and naming rules, so recheck the live page before rel
 - 🧪 **[Demystifying Evals for AI Agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents):** how to design the rule, trigger and behaviour evals that check the config does what it says.
 - 🔁 **[How Warp Builds Self-Improving Agents on Claude](https://claude.com/resources/articles/how-warp-builds-self-improving-agents-on-claude):** the feedback loop behind /claude-kaizen, and writing skills as principles with their reasons.
 
+## 🚫 Not Used
+
 The design doesn't build on Claude Code's built-in [todo tracking](https://code.claude.com/docs/en/agent-sdk/todo-tracking), which follows Claude's own steps as it works. The user's own tasks go in a separate list, set out in [`_todo_logging.md`](../../../src/claude/rules/on_demand/02_preferences/claude_working_files/_todo_logging.md).
 
 ## 🧭 Weighing Them

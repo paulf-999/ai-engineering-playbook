@@ -67,6 +67,17 @@ repos:
             language: script
             pass_filenames: false
             files: ^(src/claude/.*|maintenance/context_cost\.md)$
+          - id: skills_ref  # Check each skill against the Agent Skills spec, using the spec's own validator
+            name: Claude checks — skills follow the Agent Skills spec?
+            description: Fails when a SKILL.md's name, description or fields break https://agentskills.io/specification.
+            # the validator takes one skill at a time, so loop over the files pre-commit passes
+            entry: bash -c 'rc=0; for file; do skills-ref validate "$file" || rc=1; done; exit $rc' --
+            language: python
+            # pinned to a commit, since the spec's repo has no hook of its own to point at
+            additional_dependencies: [skills-ref @ git+https://github.com/agentskills/agentskills@83021e2be457a9b6679148719c1f6074f0ad975e#subdirectory=skills-ref]
+            files: ^src/claude/skills/.+/SKILL\.md$
+            # claude-kaizen is slash-only through disable-model-invocation, a Claude Code field the spec doesn't have
+            exclude: /claude-kaizen/SKILL\.md$
     # Shell script validation hook - ensures shell scripts conform to shellcheck
     - repo: https://github.com/jumanjihouse/pre-commit-hooks
       rev: 3.0.0

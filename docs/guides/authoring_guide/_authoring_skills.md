@@ -17,6 +17,7 @@
 - 🚧 **Not For:** list in the contract's `not_for` what the skill doesn't do, since that boundary matters most.
 - 🗣️ **Description:** use the phrases people type to ask for it, and keep it short, since every description loads in every session.
 - 🔇 **Slash-Only:** set `disable-model-invocation: true` for a skill people run on purpose, such as a periodic review, since its description then costs no always-on context. The field isn't in the Agent Skills spec, which [limits where else the skill works](../../target_architecture/reference_material/core/agent_skills_spec.md#-what-it-means-for-this-repo).
+- 📐 **Spec Check:** the `skills_ref` pre-commit hook checks each `SKILL.md` against the [Agent Skills spec](https://agentskills.io/specification), so exempt a slash-only skill in the hook's `exclude`, as `claude-kaizen` is. An exempt skill gets no spec checks, so check its name and description by hand.
 - ✋ **Confirm First:** set `confirmation_required: true` for anything irreversible or visible to others, such as a push, unless asking for the skill is itself the approval, as with `git-create-pr`.
 - 🔐 **Safety:** read secrets from the environment, validate input before it reaches a shell or API, and hard-code no paths.
 

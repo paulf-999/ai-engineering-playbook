@@ -1,6 +1,6 @@
 {
   "name": "claude-kaizen",
-  "version": "1.7.0",
+  "version": "1.7.1",
   "description": "Experimental: turn recurring corrections in your feedback notes into rules that pass an A/B check",
   "author": {
     "name": "paulf-999"

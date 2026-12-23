@@ -52,13 +52,13 @@ def test_nudges_and_logs_at_the_threshold(tmp_path):
     project_dir = project(tmp_path, 5)
     stdout = run_hook(project_dir)
     assert "5 feedback notes have been saved since the last /claude-kaizen run" in stdout
-    assert "skills/claude-kaizen/reference/_draft.md" in stdout
+    assert "skills/claude-kaizen/references/_draft.md" in stdout
     assert "new_notes=5" in (kaizen_dir(project_dir) / "nudges.log").read_text()
 
 
 def test_the_draft_page_it_names_exists():
     """The page the nudge sends Claude to ships with the skill."""
-    assert (REPO_ROOT / "src/claude/skills/_claude_skills/claude-kaizen/reference/_draft.md").is_file()
+    assert (REPO_ROOT / "src/claude/skills/_claude_skills/claude-kaizen/references/_draft.md").is_file()
 
 
 def test_nudges_once_a_day(tmp_path):

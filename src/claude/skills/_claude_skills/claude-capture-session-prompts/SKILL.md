@@ -6,8 +6,8 @@ description: Write one day's Claude Code prompts to a table, secrets masked — 
 ## 🤖 Instructions for Claude
 
 - **Pre-check:** confirm `python3 --version` is 3.10 or newer, and if not tell the user and stop.
-- **Read First:** read `reference/_implementation.md` for the output folder, the overwrite check and the errors.
-- **Always:** run `python3 "${CLAUDE_SKILL_DIR}/capture_session_prompts.py" --output-dir <folder> [--date YYYY-MM-DD]`, and never build the table by hand.
+- **Read First:** read `references/_implementation.md` for the output folder, the overwrite check and the errors.
+- **Always:** run `python3 "${CLAUDE_SKILL_DIR}/scripts/capture_session_prompts.py" --output-dir <folder> [--date YYYY-MM-DD]`, and never build the table by hand.
 - **Always:** pick `<folder>` from any session notes rule your config has, and otherwise use the current folder, as an absolute path.
 - **Never:** paste raw `history.jsonl` lines into the chat, since they skip the script's secret masking.
 - **Never:** re-run with `--force` without asking, since the report may hold the user's edits.
@@ -41,6 +41,6 @@ Looking back over one day's prompts to spot pending work for the next session.
 
 ## 📚 References
 
-- `capture_session_prompts.py` — the script the skill runs
-- `reference/_implementation.md` — the output folder, the overwrite check and errors
+- `scripts/capture_session_prompts.py` — the script the skill runs
+- `references/_implementation.md` — the output folder, the overwrite check and errors
 - `evals.yaml` — 3 scenarios, each run by `make evals`

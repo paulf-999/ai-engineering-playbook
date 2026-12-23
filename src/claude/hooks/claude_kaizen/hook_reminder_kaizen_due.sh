@@ -56,5 +56,5 @@ fi
 mkdir -p "${KAIZEN_DIR}"
 echo "${TODAY} new_notes=${NEW_NOTES}" >> "${NUDGES_LOG}"
 echo "${NEW_NOTES} feedback notes have been saved since the last /claude-kaizen run." \
-    "Once the user's first task in this session is done, read skills/claude-kaizen/reference/_draft.md in your Claude" \
+    "Once the user's first task in this session is done, read skills/claude-kaizen/references/_draft.md in your Claude" \
     "config directory (\$CLAUDE_CONFIG_DIR, or ~/.claude when unset) and follow it. Don't interrupt the task for it."

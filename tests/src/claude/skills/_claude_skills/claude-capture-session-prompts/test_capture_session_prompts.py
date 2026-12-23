@@ -10,7 +10,8 @@ from datetime import datetime
 import pytest
 from _paths import REPO_ROOT
 
-SCRIPT = REPO_ROOT / "src/claude/skills/_claude_skills/claude-capture-session-prompts/capture_session_prompts.py"
+SKILL = REPO_ROOT / "src/claude/skills/_claude_skills/claude-capture-session-prompts"
+SCRIPT = SKILL / "scripts/capture_session_prompts.py"
 spec = importlib.util.spec_from_file_location("capture_session_prompts", SCRIPT)
 capture = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(capture)

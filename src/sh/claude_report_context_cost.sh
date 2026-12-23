@@ -33,7 +33,7 @@ REPORT="maintenance/context_cost.md"
 # Print when a file loads: on demand, with matching files, or in every session
 load_condition() {
     local file="${1}" globs
-    # a skill's other files, such as its reference/ files, load only while it runs
+    # a skill's other files, such as its references/ files, load only while it runs
     if [[ "${file}" == "${CONFIG_DIR}/rules/on_demand/"* || "${file}" == "${CONFIG_DIR}/_templates/"* \
         || "${file}" == "${CONFIG_DIR}/skills/"* ]]; then
         echo "On demand, via a pointer"

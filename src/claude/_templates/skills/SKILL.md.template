@@ -8,7 +8,7 @@ description: One-line description of what the skill does, using the phrases user
 - **Pre-check:** [the call to make first, and what to tell the user if it fails]
 - **Never:** [an action Claude must not take, e.g. publish before the user approves]
 - **Always:** [an action Claude must take, e.g. save drafts as Markdown]
-- **Read First:** read `reference/_implementation.md` before acting
+- **Read First:** read `references/_implementation.md` before acting
 
 ## 🎯 Purpose
 
@@ -34,13 +34,13 @@ and what the user gets back. Keep it to 10–15 lines.]
 
 ## 📚 References
 
-- `reference/_implementation.md` — phases, logic and error handling
-- `reference/_formats.md` — standards, validation rules and examples (if applicable)
+- `references/_implementation.md` — phases, logic and error handling
+- `references/_formats.md` — standards, validation rules and examples (if applicable)
 - `evals.yaml` — [N] test scenarios covering [what they cover]
 
 ---
 
 **Notes:**
-- Keep `SKILL.md` to about 60 lines, not counting Instructions for Claude — detail belongs in `reference/`, not here
+- Keep `SKILL.md` to about 60 lines, not counting Instructions for Claude — detail belongs in `references/`, not here
 - Use only these five headed sections, in this order, each with its emoji
 - One sentence per bullet, each opening with a bold keyword

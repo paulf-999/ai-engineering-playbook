@@ -6,7 +6,7 @@ the entries for one local-time date, and writes ``<output-dir>/YYYY_MM_DD_claude
 
 Usage::
 
-    python3 capture_session_prompts.py [--date YYYY-MM-DD] [--output-dir DIR] [--force]
+    python3 scripts/capture_session_prompts.py [--date YYYY-MM-DD] [--output-dir DIR] [--force]
 """
 
 from __future__ import annotations

@@ -1,7 +1,7 @@
 """git-review-pr finds the user's earlier review of a PR, in the current or the older comment format, and no other.
 
-The lookup is a jq filter in the skill's reference/_implementation.md. Each test runs the filter from the doc itself, so
-a change to the doc is what gets tested.
+The lookup is a jq filter in the skill's references/_implementation.md. Each test runs the filter from the doc itself,
+so a change to the doc is what gets tested.
 """
 
 import json
@@ -11,7 +11,7 @@ import subprocess
 import pytest
 from _paths import REPO_ROOT
 
-SKILL_REFERENCE = REPO_ROOT / "src/claude/skills/_git_skills/git-review-pr/reference"
+SKILL_REFERENCE = REPO_ROOT / "src/claude/skills/_git_skills/git-review-pr/references"
 LOOKUP_FILTER = re.compile(r"issues/<number>/comments\" --paginate \\\n\s+--jq '(?P<filter>[^']+)'")
 TEMPLATE = re.compile(r"```markdown\n(?P<template>.*?)```", re.S)
 

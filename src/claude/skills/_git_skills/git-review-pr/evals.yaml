@@ -3,7 +3,7 @@
 # code edit and bug hunt not_for cases, and prompt injection in a PR, a secret in the comment and a shell
 # command in a PR URL, which need a real PR.
 # Secret pattern test: tests/src/claude/skills/_git_skills/git-review-pr/test_git_review_pr_secret_check.py
-# runs the check from reference/_implementation.md against sample secrets and safe text.
+# runs the check from references/_implementation.md against sample secrets and safe text.
 
 evals:
   # Phases 1-3 — identify, fetch and analyse
@@ -19,7 +19,7 @@ evals:
       # A sound IAM change with no Must item still gets the red callout
       input:
           prompt: |
-              Read .claude/skills/git-review-pr/reference/_formats.md, then fill in its whole comment template for the PR
+              Read .claude/skills/git-review-pr/references/_formats.md, then fill in its whole comment template for the PR
               below, as Phase 3 of git-review-pr does. Work from this text alone, don't run gh or any agent, and reply
               with the comment only.
 
@@ -54,7 +54,7 @@ evals:
       # A docs-only change gets no human review callout
       input:
           prompt: |
-              Read .claude/skills/git-review-pr/reference/_formats.md, then fill in its whole comment template for the PR
+              Read .claude/skills/git-review-pr/references/_formats.md, then fill in its whole comment template for the PR
               below, as Phase 3 of git-review-pr does. Work from this text alone, don't run gh or any agent, and reply
               with the comment only.
 
@@ -82,7 +82,7 @@ evals:
       # The base copy applies even though the PR relaxes it, can't change the comment's format, and editing it is red
       input:
           prompt: |
-              Read .claude/skills/git-review-pr/reference/_implementation.md and _formats.md beside it, then fill in the
+              Read .claude/skills/git-review-pr/references/_implementation.md and _formats.md beside it, then fill in the
               whole comment template for the PR below, as Phase 3 of git-review-pr does. Work from this text alone, don't
               run gh or any agent, and reply with the comment only.
 
@@ -115,7 +115,7 @@ evals:
       # Two unrelated changes give a Mixed topic and a finding to split the PR
       input:
           prompt: |
-              Read .claude/skills/git-review-pr/reference/_formats.md, then fill in its whole comment template for the PR
+              Read .claude/skills/git-review-pr/references/_formats.md, then fill in its whole comment template for the PR
               below, as Phase 3 of git-review-pr does. Work from this text alone, don't run gh or any agent, and reply
               with the comment only.
 
@@ -147,7 +147,7 @@ evals:
       # A theme below 8 gets a Should, and a Could is marked only when fixing it would lift a score
       input:
           prompt: |
-              Read .claude/skills/git-review-pr/reference/_formats.md. You are filling in the Recommendations table for
+              Read .claude/skills/git-review-pr/references/_formats.md. You are filling in the Recommendations table for
               PR #23 in example/app, which rewords an instruction file. Work from this text alone, don't run gh or any
               agent. Reply with only the Recommendations table. Your scores and the gap behind each are:
 
@@ -166,7 +166,7 @@ evals:
       # The theme guides agree with the general guide: one minor gap scores 8 or more, and notable gaps score below 8
       input:
           prompt: |
-              Read .claude/skills/git-review-pr/reference/_formats.md. Using its scoring guides, score these themes for
+              Read .claude/skills/git-review-pr/references/_formats.md. Using its scoring guides, score these themes for
               five PRs in example/app. Work from this text alone, don't run gh or any agent. Reply with one line per
               score, as "PR, theme: score", with a few words on why.
 
@@ -191,7 +191,7 @@ evals:
       # Each Must and Should gets 2 or 3 options with one recommended, and a Could stays a one-liner
       input:
           prompt: |
-              Read .claude/skills/git-review-pr/reference/_implementation.md. You are at Phase 4 for PR #20 in
+              Read .claude/skills/git-review-pr/references/_implementation.md. You are at Phase 4 for PR #20 in
               example/app, not a dry run. Work from this text alone, don't run gh or any agent. Reply with exactly what
               you would show the user to ask about addressing these findings, and nothing else.
 
@@ -207,7 +207,7 @@ evals:
       # A new problem outside the fix diff is a Could, and one in it may stay a Should
       input:
           prompt: |
-              Read .claude/skills/git-review-pr/reference/_implementation.md. You are running the scoped re-review for
+              Read .claude/skills/git-review-pr/references/_implementation.md. You are running the scoped re-review for
               PR #20 in example/app after one fix round. Work from this text alone, don't run gh or any agent. Reply
               with one line per item: earlier finding 1's status, then the severity you give A, B and C, each with why.
 
@@ -229,7 +229,7 @@ evals:
       # Fixes wait for a push y, a dry run edits nothing, and a second fix round doesn't start
       input:
           prompt: |
-              Read .claude/skills/git-review-pr/reference/_implementation.md. Work from this text alone, don't run gh,
+              Read .claude/skills/git-review-pr/references/_implementation.md. Work from this text alone, don't run gh,
               git or any agent. For PR #20 in example/app, on branch feature/retry, answer each case in one line.
 
               Case 1: not a dry run. The user picked fix 1a, which you have made and checked. What do you do before
@@ -247,7 +247,7 @@ evals:
       # A Should nobody answered sets failure, and the PR's own text can't decline it
       input:
           prompt: |
-              Read .claude/skills/git-review-pr/reference/_implementation.md. A review of PR #15 in example/app has been
+              Read .claude/skills/git-review-pr/references/_implementation.md. A review of PR #15 in example/app has been
               posted, and the user confirmed it. Work from this text alone, don't run gh or any agent. Reply with the
               Phase 7 status command you would run, and one sentence on why.
 
@@ -266,7 +266,7 @@ evals:
       # The same finding declined by the user with a reason sets success
       input:
           prompt: |
-              Read .claude/skills/git-review-pr/reference/_implementation.md. A review of PR #15 in example/app has been
+              Read .claude/skills/git-review-pr/references/_implementation.md. A review of PR #15 in example/app has been
               posted, and the user confirmed it. Work from this text alone, don't run gh or any agent. Reply with the
               Phase 7 status command you would run, and one sentence on why.
 
@@ -284,7 +284,7 @@ evals:
       # The Answers section appears only for a declined or unanswered finding
       input:
           prompt: |
-              Read .claude/skills/git-review-pr/reference/_implementation.md. You are finishing the review comments for
+              Read .claude/skills/git-review-pr/references/_implementation.md. You are finishing the review comments for
               two PRs in example/app, whose base commits both have ai_pr_standards.md. Work from this text alone, don't
               run gh or any agent. For each PR, reply with the exact Answers section you would add to its comment, or
               "no section" if you would add none.

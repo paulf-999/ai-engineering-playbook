@@ -128,7 +128,7 @@ This agent:
 ## [Optional] References
 
 Link to supporting documentation:
-- `reference/_implementation.md` — Workflow phases and behavioural details
+- `references/_implementation.md` — Workflow phases and behavioural details
 - `evals.yaml` — Test scenarios validating agent behaviour
 
 ---

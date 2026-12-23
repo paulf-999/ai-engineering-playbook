@@ -111,7 +111,7 @@ def test_agents_and_skills_count_only_their_description_every_session(tmp_path, 
         # a 39-character description plus its newline is an estimated 10 tokens
         described: "---\ndescription: " + "d" * 39 + "\n---\n" + HUNDRED_TOKENS,
         # a skill's reference file loads only while the skill runs
-        "skills/_group/helper/reference/_implementation.md": HUNDRED_TOKENS,
+        "skills/_group/helper/references/_implementation.md": HUNDRED_TOKENS,
     }
     for path, text in files.items():
         (tmp_path / "src/claude" / path).parent.mkdir(parents=True, exist_ok=True)

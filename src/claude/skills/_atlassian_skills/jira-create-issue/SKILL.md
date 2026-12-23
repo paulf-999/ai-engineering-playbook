@@ -6,7 +6,7 @@ description: Create a Jira ticket in the team's conventions — use when asked t
 ## 🤖 Instructions for Claude
 
 - **Pre-check:** call `getAccessibleAtlassianResources` to get the cloud ID, and if it fails tell the user to enable the Atlassian MCP server and restart Claude Code, then stop.
-- **Read First:** read `reference/_implementation.md`, then `_on_demand/style_guides/jira.md`, `_on_demand/style_guides/jira/jira_team_conventions.md` and `_local/jira_values.md` in your Claude config directory before drafting.
+- **Read First:** read `references/_implementation.md`, then `_on_demand/style_guides/jira.md`, `_on_demand/style_guides/jira/jira_team_conventions.md` and `_local/jira_values.md` in your Claude config directory before drafting.
 - **Always:** draft a Story with a parent epic unless the user names another type, ask for the values the user can give, and mark the rest `< TODO >`.
 - **Always:** show the full ticket and wait for an explicit yes before calling `createJiraIssue`.
 - **Never:** infer the Jira project, so take it from the user or the values file and confirm it.
@@ -45,6 +45,6 @@ Raising one well-formed ticket quickly, without looking up field IDs, sprint IDs
 
 ## 📚 References
 
-- `reference/_implementation.md` — the phase map and what each phase reads
-- `reference/_error_handling.md` — what to do when the MCP server or Jira rejects a call
+- `references/_implementation.md` — the phase map and what each phase reads
+- `references/_error_handling.md` — what to do when the MCP server or Jira rejects a call
 - `evals.yaml` — 3 scenarios

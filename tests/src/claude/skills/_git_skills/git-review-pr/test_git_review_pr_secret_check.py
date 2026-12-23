@@ -1,6 +1,6 @@
 """git-review-pr's secret check catches known secret shapes, passes ordinary review text, and never echoes a secret.
 
-The check is a bash block in the skill's reference/_implementation.md, run on the comment before it's saved. Each test
+The check is a bash block in the skill's references/_implementation.md, run on the comment before it's saved. Each test
 runs the block from the doc itself, so a change to the doc is what gets tested.
 
 Sample secrets are built by joining pieces, so this file holds no literal that secret scanners or the private-key
@@ -13,7 +13,7 @@ import subprocess
 import pytest
 from _paths import REPO_ROOT
 
-IMPLEMENTATION = REPO_ROOT / "src/claude/skills/_git_skills/git-review-pr/reference/_implementation.md"
+IMPLEMENTATION = REPO_ROOT / "src/claude/skills/_git_skills/git-review-pr/references/_implementation.md"
 CHECK_BLOCK = re.compile(r"```bash\n(?P<code>[^`]*?^grep -[^`]*?)```", re.M)
 
 SECRETS = {

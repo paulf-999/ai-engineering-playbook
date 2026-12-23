@@ -15,8 +15,8 @@ HOOK = PLUGIN / "hooks" / "hook_setup_kaizen_venv.sh"
 # A plugin can use only files inside its own folder, so it ships copies, which must match the repo's
 COPIES = {
     "skills/claude-kaizen/SKILL.md": SKILL / "SKILL.md",
-    "skills/claude-kaizen/reference/_implementation.md": SKILL / "reference" / "_implementation.md",
-    "skills/claude-kaizen/reference/_draft.md": SKILL / "reference" / "_draft.md",
+    "skills/claude-kaizen/references/_implementation.md": SKILL / "references" / "_implementation.md",
+    "skills/claude-kaizen/references/_draft.md": SKILL / "references" / "_draft.md",
     "scripts/claude_run_rule_evals.py": REPO_ROOT / "src" / "py" / "claude_run_rule_evals.py",
     "scripts/claude_evals_common.py": REPO_ROOT / "src" / "py" / "claude_evals_common.py",
 }

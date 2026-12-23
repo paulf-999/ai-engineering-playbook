@@ -11,7 +11,7 @@ disable-model-invocation: true
   - **Playbook:** the current repo has `src/claude/rules/evals.yaml` and a `make evals` target, so rules and cases go there and `make evals RULES=1` runs them.
   - **Plugin:** Claude Code fills in the paths below for a plugin install, so they start with a real folder rather than a dollar sign. Rules go in your Claude config directory's `rules/`, cases in `${CLAUDE_PLUGIN_DATA}/evals.yaml`, and the runner is `"${CLAUDE_PLUGIN_DATA}/venv/bin/python" "${CLAUDE_PLUGIN_ROOT}/scripts/claude_run_rule_evals.py"`, run with `RULE_EVALS_FILE` set to that cases file, `RULES_DIR` to that `rules/` folder, and `CASE=<name>`.
 - **Drafts Ready:** if this session already drafted rules, start from those the user likes.
-- **Read First:** read `reference/_implementation.md` for how to pick notes, draft a case and read the verdict.
+- **Read First:** read `references/_implementation.md` for how to pick notes, draft a case and read the verdict.
 - **Always:** show each draft rule bullet and its case as a diff, and edit files only after an explicit yes.
 - **Always:** say a case costs 10 to 20 runs and as many grades of plan usage, before running it with `CASE=<name>`.
 - **Always:** keep a rule only on a **helps** verdict, and for any other verdict undo your own edits, logging a **no effect** or **hurts** verdict to `_claude_kaizen/rejections.md` in your Claude config directory (`$CLAUDE_CONFIG_DIR`, or `~/.claude` when unset).
@@ -62,7 +62,7 @@ A periodic look back, such as once a sprint, at what you've had to correct Claud
 
 ## 📚 References
 
-- `reference/_draft.md` — drafting without being asked, when the playbook's session-start reminder fires
-- `reference/_implementation.md` — picking notes, drafting a case, the budget and the verdicts
+- `references/_draft.md` — drafting without being asked, when the playbook's session-start reminder fires
+- `references/_implementation.md` — picking notes, drafting a case, the budget and the verdicts
 - `evals.yaml` — 4 scenarios, each run by `make evals`, in the playbook repo only
 - [How Warp builds self-improving agents on Claude](https://claude.com/resources/articles/how-warp-builds-self-improving-agents-on-claude) — the feedback-to-edit loop this skill follows

@@ -6,7 +6,7 @@ description: Create a Confluence page from the team's templates — use when ask
 ## 🤖 Instructions for Claude
 
 - **Pre-check:** call `getAccessibleAtlassianResources` to get the cloud ID, and if it fails tell the user to enable the Atlassian MCP server and restart Claude Code, then stop.
-- **Read First:** read `reference/_implementation.md` for the phases, then the chosen pattern in `reference/` and both files in `reference/` before drafting.
+- **Read First:** read `references/_implementation.md` for the phases, then the chosen pattern in `references/` and both files in `references/` before drafting.
 - **Always:** save the draft with the topic `confluence_<slug>`, following any drafts rule your config has, and otherwise write it to a temporary file, then tell the user where it is.
 - **Always:** show the draft and wait for an explicit approval before calling `createConfluencePage`, even when asked to "just publish".
 - **Always:** create the page with `status: draft`, so nothing goes live until the user publishes it in Confluence.
@@ -46,8 +46,8 @@ One new page at a time that follows the team's header, formatting and page patte
 
 ## 📚 References
 
-- `reference/_implementation.md` — the phase map, the pattern choice and the draft review rules
-- `reference/_general_page.md` and `reference/_platform_risk_assessment.md` — what each pattern gathers and how its page is laid out
-- `reference/_common_header.md` and `reference/_common_formatting.md` — the page header and formatting every pattern uses
-- `reference/_troubleshooting.md` — symptoms, causes and fixes when access, drafting or publishing fails
+- `references/_implementation.md` — the phase map, the pattern choice and the draft review rules
+- `references/_general_page.md` and `references/_platform_risk_assessment.md` — what each pattern gathers and how its page is laid out
+- `references/_common_header.md` and `references/_common_formatting.md` — the page header and formatting every pattern uses
+- `references/_troubleshooting.md` — symptoms, causes and fixes when access, drafting or publishing fails
 - `evals.yaml` — 5 scenarios, each run by `make evals`

@@ -116,14 +116,15 @@ def assert_no_problems(paths, find_problems):
     assert not failures, "\n" + "\n".join(failures)
 
 
-def test_a_file_that_crashes_a_check_is_named_with_the_other_bad_files():
+@pytest.mark.parametrize("error", [ValueError("unclosed block"), yaml.YAMLError("bad YAML")], ids=["block", "yaml"])
+def test_a_file_that_crashes_a_check_is_named_with_the_other_bad_files(error):
     """A file whose check raises is named, and a bad file after it is still reported."""
     crashing, bad = RULES_DIR / "crashing.md", RULES_DIR / "bad.md"
 
     def find_problems(path):
-        """Raise for the crashing file, as an unclosed '---' block does, and return a problem for the other."""
+        """Raise for the crashing file, and return a problem for the other."""
         if path == crashing:
-            raise ValueError("unclosed block")
+            raise error
         return ["a problem"]
 
     with pytest.raises(AssertionError) as failure:
@@ -492,7 +493,8 @@ def globs_problem(team, guide):
 def paths_of(path):
     """Return a rule's paths: globs, or an empty list."""
     frontmatter, _ = split_frontmatter(path.read_text().split("\n"))
-    return (yaml.safe_load("\n".join(frontmatter)) or {}).get("paths", []) if frontmatter else []
+    data = yaml.safe_load("\n".join(frontmatter))
+    return data.get("paths", []) if isinstance(data, dict) else []
 
 
 def test_team_conventions_load_with_their_guide():

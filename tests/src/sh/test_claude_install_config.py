@@ -473,6 +473,7 @@ def test_project_install_registers_only_the_hooks_asked_for_and_their_pointer_pr
     )
     assert not stop_hook_commands(target), "no done checks hook should be registered by default"
     assert not edit_hook_commands(target), "no worktree edits hook should be registered by default"
+    assert "hook_notification_long_turn" not in (target / "settings.json").read_text(), "nor should the long turn hook"
 
     _, target = project_install(tmp_path / "with", HOOKS="1")
     done = 'bash "$CLAUDE_PROJECT_DIR/.claude/hooks/ai_sdlc_workflow/hook_enforcement_done_checks.sh"'

@@ -27,7 +27,7 @@ See [1_intent.md](1_intent.md) and [2_spec.md](2_spec.md).
 | # | Step | Check | Status |
 |---|---|---|---|
 | 1 | Add three evals: a plan PR, a build PR, and a teammate's build PR, which review added. | All fail against the current skill. | ✅ Done |
-| 2 | Update the skill and bump it to 1.10.0, since PR #717 took 1.9.0. | The new and existing plan evals pass. | ✅ Done |
+| 2 | Update the skill and bump it to 1.11.0, since PRs #717 and #719 took 1.9.0 and 1.10.0. | The new and existing plan evals pass. | ✅ Done |
 | 3 | Update the two rules and the change plans README. | They agree on status wording and owner. | ✅ Done |
 | 4 | Add ADR 0011 and update the docs. | `make test` and `pre-commit run --all-files` pass. | ✅ Done |
 | 5 | Raise the PR with its plan. | CI passes, and the diff matches the saved Spec. | 🔄 In progress |

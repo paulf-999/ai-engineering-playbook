@@ -14,6 +14,9 @@ Run nothing until the user replies when any of these applies, saying which one:
 - **Over the Size Limit:** the PR breaks the file or line limit CI enforces, so suggest a split.
 - **Several Saved Plans:** more than one plan matches the branch.
 - **Private Plan Details:** the Secret Check stopped a shared plan, or cleaning it took something out, so show what will be committed.
+- **Private Ticket in the Branch Name:** the repo is public and the current branch's name holds a private ticket's number, so offer a new name without it.
+  - **Once Accepted:** run `git branch -m <new_name>` before any commit or push, and keep the saved plan already matched.
+  - **Already Pushed:** if the old name is on the remote, say its number is already public.
 
 Show the full plan, with the PR body already drafted in Phase 1, in this format:
 
@@ -22,7 +25,7 @@ PR title: <type(scope): plain English description>
 
 Here is what I will run:
 
-1. git checkout -b <branch_name>        # (omit if already on feature/hotfix branch)
+1. git checkout -b <branch_name>        # (omit if already on feature/hotfix branch, or git branch -m <new_name> to drop a private ticket number)
 2. copy the cleaned plan files to docs/decisions/claude_change_plans/YYYY/MM/<change>/   # (omit without a shared plan; in a build PR, set the merged 3_plan.md to ✅ Built instead)
 3. git add <file1> <file2> ...         # (omit steps 3–4 if the work and any shared plan are already committed)
 4. git commit -m "<commit message>"

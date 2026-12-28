@@ -32,6 +32,8 @@ Evidence covers 618 sessions from 2026-09-21 to 2026-12-23, and CI runs since 20
 | 11 | 🔁 [Loop](../../../src/claude/rules/on_demand/01_standards/conduct/claude_loops_and_batches.md) and [turn](../../../src/claude/rules/on_demand/01_standards/claude_config/claude_turn_limits.md) limits | Unattended runs that loop or overspend | Loop rule read in 17 sessions, turn rule in 7 | Advisory | 3 | Should | 📉 Not Doing Enough |
 | 12 | 🗝️ [Permission rule](../../../src/claude/rules/on_demand/01_standards/claude_config/permission_recommendations.md) | Permissions wider than a task needs | Read in 13 sessions | Advisory | 4 | Could | ✅ Keep |
 
+The [long turn hook](../../../src/claude/hooks/session/hook_notification_long_turn.sh) isn't rated, since its pop-up only tells you that a turn is running long and limits nothing.
+
 ## 🧰 Skills and Agents
 
 | # | Guardrail | What it stops | Evidence it fired | Strength | Score | MoSCoW | Verdict |

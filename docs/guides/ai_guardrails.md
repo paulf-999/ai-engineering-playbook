@@ -72,7 +72,7 @@ Pre-commit hooks run on each commit, though `--no-verify` skips them. CI is the 
 | 39 | 🚥 [Risk level](../../src/sh/git/git_validate_risk_level.sh) | PRs that state no risk level | Failed on 3 branches | Reported | 5 | Could | ✅ Keep |
 | 40 | 🩺 [pip-audit](../../.github/workflows/pip_audit.yml), weekly | Known vulnerabilities in dependencies | Never | Reported | 6 | Should | ✅ Keep |
 | 41 | 👤 [Code owners](../../.github/CODEOWNERS) | High-risk changes going unnoticed | Not tracked | Reported | 2 | Won't | ❌ Not Justified |
-| 42 | 🤖 [AI PR standards](../../ai_pr_standards.md) and review status | Unneeded AI additions and unreviewed findings | Not tracked | Reported | 3 | Could | ✅ Keep |
+| 42 | 🤖 [AI PR standards](../../.github/ai_pr_standards.md) and review status | Unneeded AI additions and unreviewed findings | Not tracked | Reported | 3 | Could | ✅ Keep |
 
 ## 🔧 Needs Work
 

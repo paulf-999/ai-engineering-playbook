@@ -5,7 +5,7 @@
 
 **Purpose:** six rules for pull requests (PRs) that use AI, grouped by stage.
 
-They cover PRs only. For data and access, see the [security rule](src/claude/rules/always_on/01_standards/security.md).
+They cover PRs only. For data and access, see the [security rule](../src/claude/rules/always_on/01_standards/security.md).
 
 ## ✍️ Before Opening a PR
 

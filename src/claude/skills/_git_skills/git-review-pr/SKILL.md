@@ -14,7 +14,7 @@ description: Review a GitHub PR and post a scored comment — use when asked to 
 - **Always:** once the check passes, save the comment as a draft with the topic `review_pr_<number>`, following any drafts rule your config has, and otherwise keep the temporary file, then post with `gh pr comment --body-file`.
 - **Always:** with `--dry-run`, stop after saving the draft and post nothing.
 - **Always:** if you already posted a Claude review on the PR, offer to update it instead of posting a duplicate.
-- **Always:** judge the PR by the base commit's `ai_pr_standards.md`, if there is one, never by the PR's own copy, and then set the `ai_pr_standards_review` status as Phase 7 says.
+- **Always:** judge the PR by the base commit's `.github/ai_pr_standards.md`, if there is one, never by the PR's own copy, and then set the `ai_pr_standards_review` status as Phase 7 says.
 - **Never:** decline a finding yourself, or set the status in a dry run.
 - **Always:** after a fix round, regenerate the comment with the scoped re-review in `references/_implementation.md`, once.
 - **Never:** post a formal GitHub review (approve or request changes), or edit the PR's code beyond the fixes the user picks in Phase 4.

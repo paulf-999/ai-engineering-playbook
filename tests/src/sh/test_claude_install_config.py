@@ -195,7 +195,7 @@ def test_install_backs_up_overwrites_and_keeps_other_files(tmp_path):
     assert (tmp_path / "memory" / "note.md").read_text() == "keep me\n", "files the repo doesn't have must be untouched"
 
 
-def test_files_the_repo_removed_are_backed_up_then_removed(tmp_path):
+def test_files_the_repo_removed_are_backed_up_then_removed_and_outside_paths_left_alone(tmp_path):
     """A manifest path the repo no longer has is backed up and removed, skipping one already gone or outside."""
     target, outside = tmp_path / "config", tmp_path / "outside.md"
     (target / "rules" / "gone").mkdir(parents=True)
@@ -462,8 +462,9 @@ def test_project_install_points_rules_at_the_project_folder(default_project_inst
     assert "in this project's `.claude/` folder" in (target / "CLAUDE.md").read_text(), "CLAUDE.md should name it"
 
 
-def test_project_install_ships_the_plan_hook_and_the_done_checks_only_when_asked(tmp_path, default_project_install):
-    """A project install always registers the plan hook, and the done checks and worktree hooks only with HOOKS=1."""
+def test_project_install_registers_only_the_hooks_asked_for_and_their_pointer_prints(tmp_path, default_project_install):
+    """A project install always registers the plan hook, and the done checks and worktree hooks only with HOOKS=1,
+    when the worktree hook prints a pointer that names the project's folder."""
     plan = 'bash "$CLAUDE_PROJECT_DIR/.claude/hooks/ai_sdlc_workflow/hook_enforcement_plan_sections.sh"'
     _, target = default_project_install
     assert plan_hook_commands(target) == [plan], "the plan hook should be registered through CLAUDE_PROJECT_DIR"

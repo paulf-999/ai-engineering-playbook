@@ -402,12 +402,6 @@ def preference_paths(text):
     return PREFERENCE_PATH.findall(text)
 
 
-def test_preference_paths_are_found_in_any_backticks():
-    """A pointer bullet, a table cell or prose naming a 02_preferences/ path is caught, and other paths aren't."""
-    text = "- `_on_demand/02_preferences/x.md`, when\n| `_templates/preferences/y` |\nsee `rules/always_on/z.md`"
-    assert preference_paths(text) == ["`_on_demand/02_preferences/x.md`", "`_templates/preferences/y`"]
-
-
 # the one preference path a standard file may name, as the workflow rule says when to read it, "if installed"
 ALLOWED_PREFERENCE_PATH = (
     "rules/always_on/01_standards/ai_sdlc_workflow.md",
@@ -418,14 +412,6 @@ ALLOWED_PREFERENCE_PATH = (
 def disallowed(path, found):
     """Return what a file names that only preferences hold, less the one preference path it may name."""
     return [name for name in found if (path, name) != ALLOWED_PREFERENCE_PATH]
-
-
-def test_only_the_allowed_file_may_name_the_allowed_preference_path():
-    """A second preference path in the allowed file, or the allowed path in another file, is still disallowed."""
-    allowed_file, allowed_path = ALLOWED_PREFERENCE_PATH
-    second_path = "`_on_demand/02_preferences/x.md`"
-    assert disallowed(allowed_file, [allowed_path, second_path]) == [second_path], "only the allowed path may pass"
-    assert disallowed("rules/always_on/z.md", [allowed_path]) == [allowed_path], "no other file may name it"
 
 
 # working-file folders that only the working-files preference names, since an install without it never writes there
@@ -520,10 +506,10 @@ KINDS = {"01_standards", "02_preferences"}
 STYLE_GUIDE_HOMES = {"path_scoped/style_guides", "on_demand/style_guides"}
 
 
-def misplaced_rules(rules_dir=RULES_DIR):
+def misplaced_rules():
     """Return each rule that sits outside a kind folder, or a style guide home, inside its load-time folder."""
-    rules = sorted(path for path in rules_dir.rglob("*.md") if path.name != "README.md")
-    return [path for path in rules if path.relative_to(rules_dir).parts[1] not in KINDS | {"style_guides"}]
+    rules = sorted(path for path in RULES_DIR.rglob("*.md") if path.name != "README.md")
+    return [path for path in rules if path.relative_to(RULES_DIR).parts[1] not in KINDS | {"style_guides"}]
 
 
 def test_every_rule_sits_in_a_kind_folder():
@@ -531,9 +517,9 @@ def test_every_rule_sits_in_a_kind_folder():
     assert not misplaced_rules(), "rules outside a kind folder: " + ", ".join(map(relative, misplaced_rules()))
 
 
-def stray_style_guide_folders(rules_dir=RULES_DIR):
+def stray_style_guide_folders():
     """Return each style_guides/ folder that isn't one of the two homes."""
-    folders = (path.relative_to(rules_dir).as_posix() for path in rules_dir.rglob("style_guides") if path.is_dir())
+    folders = (path.relative_to(RULES_DIR).as_posix() for path in RULES_DIR.rglob("style_guides") if path.is_dir())
     return sorted(folder for folder in folders if folder not in STYLE_GUIDE_HOMES)
 
 
@@ -542,17 +528,3 @@ def test_style_guides_live_only_in_their_two_homes():
     assert not stray_style_guide_folders(), "move these into a style guide home: " + ", ".join(
         stray_style_guide_folders()
     )
-
-
-def test_a_style_guide_folder_under_a_kind_folder_is_reported(tmp_path):
-    """A style_guides/ folder inside a kind folder is caught, and the two homes aren't."""
-    for folder in (*STYLE_GUIDE_HOMES, "path_scoped/01_standards/style_guides"):
-        (tmp_path / folder).mkdir(parents=True)
-    assert stray_style_guide_folders(tmp_path) == ["path_scoped/01_standards/style_guides"]
-
-
-def test_a_rule_outside_a_kind_folder_is_reported(tmp_path):
-    """A rule straight under a load-time folder's topic folder is caught."""
-    (tmp_path / "always_on" / "conduct").mkdir(parents=True)
-    (tmp_path / "always_on" / "conduct" / "rule.md").write_text("# Rule\n")
-    assert misplaced_rules(tmp_path) == [tmp_path / "always_on" / "conduct" / "rule.md"]

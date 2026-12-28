@@ -50,7 +50,7 @@ If `git status` shows unmerged paths (conflict markers from a merge or rebase), 
 
 **Shared Plan:** if one saved plan matches, or the user picks one from several, and the repo has a `docs/decisions/claude_change_plans/` folder, which is how a repo opts in, commit the plan with the change:
 
-- **Copy:** draft the saved `intent.md`, `spec.md` and `plan.md` as `1_intent.md`, `2_spec.md` and `3_plan.md` in a new `mktemp -d` folder, with links between them updated to match, and leave the saved plan itself unchanged. Phase 2 writes them to `docs/decisions/claude_change_plans/YYYY/MM/<saved plan's folder name>/`, updating any already there, with the year and month from the date in that name, such as `2026/12/2026_12_01_add_login/`.
+- **Copy:** draft the saved `intent.md`, `spec.md` and `plan.md` as `1_intent.md`, `2_spec.md` and `3_plan.md` in a new `mktemp -d` folder, with links between them updated to match, and leave the saved plan itself unchanged. Phase 2 writes them to `docs/decisions/claude_change_plans/YYYY/MM/<saved plan's folder name>/`, less any private ticket number as Private Links below says, updating any already there, with the year and month from the date in that name, such as `2026/12/2026_12_01_add_login/`.
 - **Clean First:** take home folder paths, people's names and other private details out of the drafts, since git history keeps whatever is committed.
 - **Source Line:** keep each file's `**Source:**` line, with any private link replaced as Private Links below says.
 - **Check for Secrets:** run the Secret Check in [`git-review-pr`](../../git-review-pr/references/_implementation.md#-secret-check) on each draft before it enters the repo, and on a match or an error leave all three out, then wait as Phase 2 says.
@@ -60,7 +60,8 @@ If `git status` shows unmerged paths (conflict markers from a merge or rebase), 
 
 **Private Links:** a private link is one the public can't open, such as a Jira ticket or an issue in a private repo. Check the repo with `gh repo view --json visibility -q .visibility`, and treat it as public if that fails.
 
-- **Public Repo:** write "private ticket" in place of each private link in the shared plan, including its link text, and leave the link and its ticket number out of the PR title, PR body, commit message and writer's brief.
+- **Public Repo:** write "private ticket" in place of each private link or its ticket number in the shared plan, including link text, and leave the link and its ticket number out of the PR title, PR body, commit message and writer's brief.
+- **Names in a Public Repo:** leave a private ticket's number, in any form such as `login_42`, out of a new branch name and the shared plan's folder name. If the current branch's name already holds one, wait as Phase 2 says, and use the new name on the shared plan's `**Branch:**` line.
 - **Any Other Repo:** keep the link.
 
 **PR Body:** Use Agent tool (`subagent_type: technical-writer`) to draft following template structure exactly:

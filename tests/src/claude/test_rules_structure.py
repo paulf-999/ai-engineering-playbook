@@ -108,11 +108,29 @@ def assert_no_problems(paths, find_problems):
     for path in paths:
         try:
             problems = find_problems(path)
-        except ValueError as error:  # such as an unclosed '---' block, so name the file and check the rest
+        # such as an unclosed '---' block or bad YAML, so name the file and check the rest
+        except (ValueError, yaml.YAMLError) as error:
             problems = [f"couldn't be checked: {error!r}"]
         if problems:
             failures.append(f"{path.relative_to(CONFIG_DIR).as_posix()}: " + "; ".join(problems))
     assert not failures, "\n" + "\n".join(failures)
+
+
+@pytest.mark.parametrize("error", [ValueError("unclosed block"), yaml.YAMLError("bad YAML")], ids=["block", "yaml"])
+def test_a_file_that_crashes_a_check_is_named_with_the_other_bad_files(error):
+    """A file whose check raises is named, and a bad file after it is still reported."""
+    crashing, bad = RULES_DIR / "crashing.md", RULES_DIR / "bad.md"
+
+    def find_problems(path):
+        """Raise for the crashing file, and return a problem for the other."""
+        if path == crashing:
+            raise error
+        return ["a problem"]
+
+    with pytest.raises(AssertionError) as failure:
+        assert_no_problems([crashing, bad], find_problems)
+    assert "rules/crashing.md: couldn't be checked" in str(failure.value)
+    assert "rules/bad.md: a problem" in str(failure.value)
 
 
 def test_rule_opens_with_h1_and_purpose():
@@ -125,15 +143,10 @@ def test_rule_size():
     assert_no_problems(RULE_FILES, lambda path: size_problems(path.read_text()))
 
 
-@pytest.mark.parametrize(
-    "path",
-    [path for path in RULE_FILES if relative(path).startswith("path_scoped/")],
-    ids=relative,
-)
-def test_path_scoped_frontmatter_parses(path):
+def test_path_scoped_frontmatter_parses():
     """Each path-scoped rule's '---' block is valid YAML with a non-empty 'paths' list."""
-    problems = frontmatter_problems(path.read_text())
-    assert not problems, f"{relative(path)}: " + "; ".join(problems)
+    path_scoped = [path for path in RULE_FILES if relative(path).startswith("path_scoped/")]
+    assert_no_problems(path_scoped, lambda path: frontmatter_problems(path.read_text()))
 
 
 def find_parent(path, rules_dir=RULES_DIR):
@@ -193,15 +206,9 @@ def resolve(target):
     return RULES_DIR / target.removeprefix("_") if target.startswith("_on_demand/") else CONFIG_DIR / target
 
 
-@pytest.mark.parametrize(
-    "path",
-    [path for path in RULE_FILES if not is_entry_point(path)],
-    ids=relative,
-)
-def test_child_is_named_by_its_parent(path):
+def test_child_is_named_by_its_parent():
     """Each child sits in a folder named after its parent, has a sibling, is long enough, and is named by the parent."""
-    problems = child_problems(path)
-    assert not problems, f"{relative(path)}: " + "; ".join(problems)
+    assert_no_problems([path for path in RULE_FILES if not is_entry_point(path)], child_problems)
 
 
 def test_a_short_child_is_reported_unless_its_parent_is_always_on(tmp_path):
@@ -219,16 +226,17 @@ def test_a_short_child_is_reported_unless_its_parent_is_always_on(tmp_path):
     assert not child_problems(tmp_path / "always_on" / "parent" / "_short.md", tmp_path)
 
 
-@pytest.mark.parametrize(
-    "path",
-    [path for path in RULE_FILES if is_entry_point(path) and relative(path).startswith("on_demand/")],
-    ids=relative,
-)
-def test_on_demand_rule_has_an_inbound_pointer(path):
-    """Each on-demand entry-point rule is named in a pointer elsewhere in the config, or in a hook's block message."""
+def inbound_pointer_problems(path):
+    """Return a problem if no pointer elsewhere in the config, and no hook's block message, names the rule."""
     names_it = [source for target, source in pointer_targets() if resolve(target) == path and source != path]
     names_it += [hook for hook in (CONFIG_DIR / "hooks").rglob("*.sh") if relative(path) in hook.read_text()]
-    assert names_it, f"{relative(path)}: point to it from another config file's '## 📚 Read on Demand' section"
+    return [] if names_it else ["point to it from another config file's '## 📚 Read on Demand' section"]
+
+
+def test_on_demand_rule_has_an_inbound_pointer():
+    """Each on-demand entry-point rule is named in a pointer elsewhere in the config, or in a hook's block message."""
+    entry_points = [path for path in RULE_FILES if is_entry_point(path) and relative(path).startswith("on_demand/")]
+    assert_no_problems(entry_points, inbound_pointer_problems)
 
 
 # a mention names the installed path, _on_demand/<file>, and captures the file's path under rules/
@@ -292,11 +300,9 @@ def called_by_problems(path, config_dir=CONFIG_DIR):
     return problems
 
 
-@pytest.mark.parametrize("path", [path for path in RULE_FILES if relative(path).startswith("on_demand/")], ids=relative)
-def test_on_demand_rule_lists_its_callers(path):
+def test_on_demand_rule_lists_its_callers():
     """Each on-demand rule ends with a Called By section listing every file that names it, with each trigger."""
-    problems = called_by_problems(path)
-    assert not problems, f"{relative(path)}: " + "; ".join(problems)
+    assert_no_problems([path for path in RULE_FILES if relative(path).startswith("on_demand/")], called_by_problems)
 
 
 def test_a_missing_caller_or_stale_trigger_is_reported(tmp_path):
@@ -487,13 +493,14 @@ def globs_problem(team, guide):
 def paths_of(path):
     """Return a rule's paths: globs, or an empty list."""
     frontmatter, _ = split_frontmatter(path.read_text().split("\n"))
-    return (yaml.safe_load("\n".join(frontmatter)) or {}).get("paths", []) if frontmatter else []
+    data = yaml.safe_load("\n".join(frontmatter))
+    return data.get("paths", []) if isinstance(data, dict) else []
 
 
-@pytest.mark.parametrize(("team", "guide"), team_convention_pairs(), ids=lambda path: relative(path))
-def test_team_conventions_load_with_their_guide(team, guide):
+def test_team_conventions_load_with_their_guide():
     """Each guide's team conventions have the same paths: list, so Claude loads both on a matching file."""
-    assert globs_problem(team, guide) is None, globs_problem(team, guide)
+    guides = dict(team_convention_pairs())
+    assert_no_problems(guides, lambda team: [problem] if (problem := globs_problem(team, guides[team])) else [])
 
 
 def test_mismatched_team_convention_globs_are_reported(tmp_path):

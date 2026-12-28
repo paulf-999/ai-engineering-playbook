@@ -1,6 +1,6 @@
 # Plan: Slim the Test Suite
 
-**Plan Status:** 🟢 Active · updated 2026-12-28
+**Plan Status:** ✅ Done · updated 2026-12-28
 **Branch:** feature/delete_agreed_tests
 
 See [1_intent.md](1_intent.md) and [2_spec.md](2_spec.md).

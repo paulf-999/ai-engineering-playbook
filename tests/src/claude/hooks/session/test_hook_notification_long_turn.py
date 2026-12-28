@@ -21,44 +21,6 @@ echo "$* ${LONG_TURN_MESSAGE:-}" >> "$TMPDIR/alerts"
 """
 
 
-class Machine:
-    """A Mac or WSL machine, with its commands in one folder and its state in another."""
-
-    def __init__(self, commands, folder):
-        """Keep both folders, and open the pipe that shows when every timer has finished."""
-        self.commands, self.folder = commands, folder
-        # each timer holds the pipe's write end open until it finishes, so reading to the end waits for them all
-        self.timers, self.held_by_timers = os.pipe()
-
-    def send(self, *events):
-        """Run the hook for each event in turn, checking it exits 0, prints nothing and doesn't wait for its timer."""
-        env = {"PATH": str(self.commands), "TMPDIR": str(self.folder), "CLAUDE_PROJECT_DIR": "/code/my $(project)"}
-        for event in events:
-            payload = json.dumps({"hook_event_name": event, "session_id": "s1"})
-            result = subprocess.run(
-                ["bash", str(HOOK)],
-                input=payload,
-                env=env,
-                pass_fds=[self.held_by_timers],
-                capture_output=True,
-                text=True,
-                check=False,
-                timeout=10,
-            )
-            assert (result.returncode, result.stdout, result.stderr) == (0, "", ""), f"{event}: {result}"
-
-    def alerts_once_time_is_up(self):
-        """Let 10 minutes pass, wait for every timer to finish, then count the alerts that name the project."""
-        (self.folder / "time_is_up").touch()
-        os.close(self.held_by_timers)
-        os.read(self.timers, 1)
-        os.close(self.timers)
-        self.timers, self.held_by_timers = os.pipe()
-        (self.folder / "time_is_up").unlink()
-        log = self.folder / "alerts"
-        return log.read_text().count("still working in my $(project).") if log.exists() else 0
-
-
 @pytest.fixture(scope="module", params=["osascript", "powershell.exe"])
 def commands(request, tmp_path_factory):
     """Return a folder with only the hook's tools, a fake sleep and macOS's notifier, then the same with WSL's."""
@@ -72,31 +34,35 @@ def commands(request, tmp_path_factory):
     return folder
 
 
-@pytest.fixture
-def machine(commands, tmp_path):
-    """Return a machine with its own empty state."""
-    return Machine(commands, tmp_path)
-
-
-def test_a_long_turn_alerts_once(machine):
-    """A turn past the limit alerts once, naming the project, even if a second message restarted its timer."""
-    machine.send("UserPromptSubmit", "UserPromptSubmit")
-    assert machine.alerts_once_time_is_up() == 1
-
-
-@pytest.mark.parametrize("end", ["Stop", "StopFailure", "Interrupt", "SessionEnd"])
-def test_a_turn_that_ends_in_time_never_alerts(machine, end):
-    """However the turn ends, its timer is cancelled."""
-    machine.send("UserPromptSubmit", end)
-    assert machine.alerts_once_time_is_up() == 0
-
-
-def test_a_waiting_prompt_pauses_the_timer_until_its_answered(machine):
-    """A question or plan prompt cancels the timer, and your answer starts it again from zero."""
-    machine.send("UserPromptSubmit", "PermissionRequest")
-    assert machine.alerts_once_time_is_up() == 0, "time spent waiting for you shouldn't count"
-    machine.send("PostToolUse")
-    assert machine.alerts_once_time_is_up() == 1, "the timer should start again once you answer"
+@pytest.mark.parametrize(
+    ("events", "expected"),
+    [
+        (["UserPromptSubmit"], 1),
+        (["UserPromptSubmit", "UserPromptSubmit"], 1),
+        (["UserPromptSubmit", "Stop"], 0),
+        (["UserPromptSubmit", "StopFailure"], 0),
+        (["UserPromptSubmit", "Interrupt"], 0),
+        (["UserPromptSubmit", "SessionEnd"], 0),
+        (["UserPromptSubmit", "PermissionRequest"], 0),
+        (["UserPromptSubmit", "PermissionRequest", "PostToolUse"], 1),
+    ],
+)
+def test_only_a_turn_still_running_at_the_limit_alerts_and_only_once(commands, tmp_path, events, expected):
+    """A running turn alerts once, naming the project, but not one that ended, or is waiting for you to answer."""
+    env = {"PATH": str(commands), "TMPDIR": str(tmp_path), "CLAUDE_PROJECT_DIR": "/code/my $(project)"}
+    # each timer holds the pipe's write end open until it finishes, so reading to the end waits for them all
+    timers, held_by_timers = os.pipe()
+    for event in events:
+        payload = json.dumps({"hook_event_name": event, "session_id": "s1"})
+        options = {"env": env, "pass_fds": [held_by_timers], "capture_output": True, "text": True, "timeout": 10}
+        result = subprocess.run(["bash", str(HOOK)], input=payload, check=False, **options)
+        assert (result.returncode, result.stdout, result.stderr) == (0, "", ""), f"{event}: {result}"
+    (tmp_path / "time_is_up").touch()
+    os.close(held_by_timers)
+    os.read(timers, 1)
+    os.close(timers)
+    alerts = (tmp_path / "alerts").read_text() if (tmp_path / "alerts").exists() else ""
+    assert alerts.count("still working in my $(project).") == expected
 
 
 @pytest.mark.parametrize("payload", ["", "not json", json.dumps({"hook_event_name": "UserPromptSubmit"})])

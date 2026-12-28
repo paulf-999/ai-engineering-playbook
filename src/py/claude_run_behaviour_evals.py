@@ -3,7 +3,7 @@
 Each scenario gets its own scratch git repo, built from its `setup:` keys, with no remote and only this repo's
 skills and agents. Push, gh and web tools are blocked and MCP servers are dropped, so nothing leaves the machine.
 A `confirm_reply` is sent by resuming the session. An agent's scenario with a `run:` block sends its self-contained
-prompt straight to that agent in a bare repo, and checks Claude's text matches each `must_match` pattern and no
+prompt straight to that agent, and checks Claude's text matches each `must_match` pattern and no
 `must_not_match` pattern. The grader is a `claude -p --safe-mode` run that sees only the assertions, the transcript
 and the repo's final state. Scenarios run in parallel. `CASE` runs only the scenarios it names, separated by commas.
 """
@@ -80,7 +80,7 @@ def run_scenario(scenario, repo_dir):
     repo_dir.mkdir()
     direct = scenario.get("run") if scenario["agent"] else None
     try:
-        build_repo(repo_dir, {} if direct else scenario.get("setup", {}))
+        build_repo(repo_dir, scenario.get("setup", {}))
     except ValueError as error:
         return [], str(error)
     copy_components(SOURCE_DIR, repo_dir)

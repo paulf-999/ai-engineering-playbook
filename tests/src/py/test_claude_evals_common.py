@@ -55,8 +55,8 @@ def test_build_repo_commits_the_files_setup(tmp_path):
 def test_build_repo_gives_changed_files_their_own_text(tmp_path):
     """changed_files can map each path to its text, which replaces the committed text and stays uncommitted."""
     common.build_repo(tmp_path, {"files": {"guide.md": "old\n"}, "changed_files": {"guide.md": "new\n"}})
-    assert (tmp_path / "guide.md").read_text() == "new\n"
-    assert [line for line in git_status(tmp_path) if line] == [" M guide.md"]
+    assert (tmp_path / "guide.md").read_text() == "new\n", "the mapped text should win"
+    assert [line for line in git_status(tmp_path) if line] == [" M guide.md"], "the change should stay uncommitted"
 
 
 def test_build_repo_without_template_or_changes_is_clean(tmp_path):

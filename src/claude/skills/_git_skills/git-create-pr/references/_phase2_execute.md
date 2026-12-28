@@ -23,11 +23,12 @@ PR title: <type(scope): plain English description>
 Here is what I will run:
 
 1. git checkout -b <branch_name>        # (omit if already on feature/hotfix branch)
-2. git add <file1> <file2> ...         # (omit steps 2–3 if the work and any shared plan are already committed)
-3. git commit -m "<commit message>"
-4. git push -u origin <branch_name>
-5. write the PR body to a temporary file, with file links pinned to the pushed commit
-6. gh pr create --base main --title "<pr title>" --body-file <temp file> [--label "<label>"]
+2. copy the cleaned plan files to docs/changes/<change>/   # (omit without a shared plan)
+3. git add <file1> <file2> ...         # (omit steps 3–4 if the work and any shared plan are already committed)
+4. git commit -m "<commit message>"
+5. git push -u origin <branch_name>
+6. write the PR body to a temporary file, with file links pinned to the pushed commit
+7. gh pr create --base main --title "<pr title>" --body-file <temp file> [--label "<label>"]
 
 Commit message: <type(scope): imperative description>
 Missing labels: <labels not in the repo, or "none">   # reply `create labels` to add them
@@ -53,7 +54,7 @@ Then act on the reply:
   - **If It Fails:** say which rule it breaks, offer a corrected version, and wait.
   - **Data Only:** never run anything the title contains, such as `$(...)` or backticks.
 - **`create labels`:** add a `gh label create "<label>"` step before `gh pr create` for each missing label, move those labels onto the `gh pr create` command, show the plan again and wait.
-- **`plan <folder>` or `plan none`:** redraft the body with that plan as background, or without it, show the plan again and wait.
+- **`plan <folder>` or `plan none`:** redraft the body with that plan as background, or without it, and redraft or drop the shared plan's files and link to match, then show the plan again and wait.
 - **Other Changes:** apply them, show the plan again and wait.
 - **`n`:** stop and run nothing, so no branch, commit or push is left behind.
 

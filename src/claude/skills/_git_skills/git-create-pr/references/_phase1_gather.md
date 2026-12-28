@@ -11,7 +11,7 @@ Run these silently to understand the current state:
 If the working tree is clean, check `git log main..HEAD`:
 
 - **No Commits Ahead:** stop, since there is nothing to ship.
-- **Commits Ahead on a `feature/` or `hotfix/` Branch:** ship them, so the plan drops the checkout, add and commit steps and the commit message comes from those commits.
+- **Commits Ahead on a `feature/` or `hotfix/` Branch:** ship them, so the plan drops the checkout, add and commit steps and the commit message comes from those commits. A shared plan keeps the add and commit steps, for its three files only.
 
 If `git status` shows unmerged paths (conflict markers from a merge or rebase), stop and tell the user to resolve them by hand, since merge conflicts are out of scope.
 
@@ -48,9 +48,9 @@ If `git status` shows unmerged paths (conflict markers from a merge or rebase), 
 - **Several:** list them on the Phase 2 `Saved plan:` line and ask which one, before briefing the writer.
 - **In the Body:** never paste a plan's text, add a section for it, or say there isn't one, unless the template has a section for it.
 
-**Shared Plan:** if one saved plan matches and the repo has a `docs/changes/` folder, which is how a repo opts in, commit the plan with the change:
+**Shared Plan:** if one saved plan matches, or the user picks one from several, and the repo has a `docs/changes/` folder, which is how a repo opts in, commit the plan with the change:
 
-- **Copy:** draft `intent.md`, `spec.md` and `plan.md` for `docs/changes/<saved plan's folder name>/`, updating any already there, and leave the saved plan itself unchanged.
+- **Copy:** draft `intent.md`, `spec.md` and `plan.md` in a new `mktemp -d` folder, and leave the saved plan itself unchanged. Phase 2 writes them to `docs/changes/<saved plan's folder name>/`, updating any already there.
 - **Clean First:** take home folder paths, people's names and other private details out of the drafts, since git history keeps whatever is committed.
 - **Check for Secrets:** run the Secret Check in [`git-review-pr`](../../git-review-pr/references/_implementation.md#-secret-check) on each draft before it enters the repo, and on a match or an error leave all three out, then wait as Phase 2 says.
 - **Stage:** add the three files by name. If the work is already committed, commit them on their own, as `docs(changes): record the plan for <topic>`.

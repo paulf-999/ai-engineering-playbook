@@ -1,10 +1,10 @@
-"""Tests that docs/guides/claude/config_by_topic.md links every parent rule, so a new rule can't be left off the map."""
+"""Tests that claude_config_by_topic.md links every parent rule, so a new rule can't be left off the map."""
 
 import re
 
 from _paths import REPO_ROOT
 
-MAP = REPO_ROOT / "docs" / "guides" / "claude" / "config_by_topic.md"
+MAP = REPO_ROOT / "docs" / "guides" / "claude" / "claude_config_by_topic.md"
 CONFIG_DIR = REPO_ROOT / "src" / "claude"
 MAPPED_FOLDERS = ("rules",)
 

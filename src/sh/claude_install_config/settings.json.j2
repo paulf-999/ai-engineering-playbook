@@ -6,8 +6,9 @@ The hooks and deny rules make install merges into settings.json, filled in by sr
   CLAUDE_CONFIG_DIR.
 - all_hooks: false in a project install without HOOKS=1, which leaves out the hooks inside the ifs.
 - Every hook file under src/claude/hooks/ needs an entry here, or the install stops.
-- The deny rules keep Claude's file tools out of .env files. A bare filename matches at any depth, and a "!" rule carves
-  out of earlier rules, so keep it after them: https://code.claude.com/docs/en/permissions.md
+- The deny rules block forced recursive deletes, though not every spelling, such as rm -Rf, and reads of .env files.
+  A bare filename matches at any depth, and a "!" rule carves out of earlier rules, so keep it after them:
+  https://code.claude.com/docs/en/permissions.md
 #}
 {
   "hooks": {
@@ -41,6 +42,14 @@ The hooks and deny rules make install merges into settings.json, filled in by sr
 {% endif %}
   },
   "permissions": {
-    "deny": ["Read(.env)", "Read(.env.*)", "Read(!.env.example)"]
+    "deny": [
+      "Bash(rm -rf:*)",
+      "Bash(rm -fr:*)",
+      "Bash(rm -r -f:*)",
+      "Bash(rm -f -r:*)",
+      "Read(.env)",
+      "Read(.env.*)",
+      "Read(!.env.example)"
+    ]
   }
 }

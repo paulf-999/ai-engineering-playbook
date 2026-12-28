@@ -291,18 +291,26 @@ def test_install_registers_the_hooks_and_keeps_existing_settings(tmp_path):
 
 
 # the deny rules install keeps last in permissions.deny, in order, so the carve-out follows the rules it narrows
-ENV_DENY_RULES = ["Read(.env)", "Read(.env.*)", "Read(!.env.example)"]
+DENY_RULES = [
+    "Bash(rm -rf:*)",
+    "Bash(rm -fr:*)",
+    "Bash(rm -r -f:*)",
+    "Bash(rm -f -r:*)",
+    "Read(.env)",
+    "Read(.env.*)",
+    "Read(!.env.example)",
+]
 
 
-def test_install_adds_the_env_deny_rules_after_existing_ones(tmp_path):
-    """Install appends the .env deny rules to permissions.deny and keeps the rules already there."""
+def test_install_adds_the_deny_rules_after_existing_ones(tmp_path):
+    """Install appends the deny rules to permissions.deny and keeps the rules already there."""
     (tmp_path / "settings.json").write_text(json.dumps({"permissions": {"deny": ["Bash(rm:*)"]}}))
 
     result = run_install(tmp_path, answer="install")
 
     assert result.returncode == 0, f"install should succeed:\n{result.stdout}{result.stderr}"
     deny = json.loads((tmp_path / "settings.json").read_text())["permissions"]["deny"]
-    assert deny == ["Bash(rm:*)", *ENV_DENY_RULES], "existing rules come first, then the .env rules in order"
+    assert deny == ["Bash(rm:*)", *DENY_RULES], "existing rules come first, then the config's in order"
 
 
 def test_install_removes_a_deny_rule_it_no_longer_ships(tmp_path):
@@ -314,7 +322,7 @@ def test_install_removes_a_deny_rule_it_no_longer_ships(tmp_path):
 
     assert result.returncode == 0, f"install should succeed:\n{result.stdout}{result.stderr}"
     deny = json.loads((tmp_path / "settings.json").read_text())["permissions"]["deny"]
-    assert deny == ["Bash(rm:*)", *ENV_DENY_RULES], "the dropped rule should go and the user's rule stay"
+    assert deny == ["Bash(rm:*)", *DENY_RULES], "the dropped rule should go and the user's rule stay"
 
 
 def test_reinstalling_registers_each_hook_once(tmp_path):
@@ -325,7 +333,7 @@ def test_reinstalling_registers_each_hook_once(tmp_path):
     assert len(plan_hook_commands(tmp_path)) == 1, "the plan hook should be registered once"
     assert len(stop_hook_commands(tmp_path)) == 1, "the stop hook should be registered once"
     deny = json.loads((tmp_path / "settings.json").read_text())["permissions"]["deny"]
-    assert deny == ENV_DENY_RULES, "each .env deny rule should be added once"
+    assert deny == DENY_RULES, "each deny rule should be added once"
     assert not (tmp_path / "backups").exists(), "an unchanged settings.json should not be backed up"
 
 

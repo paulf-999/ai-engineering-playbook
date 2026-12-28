@@ -19,12 +19,12 @@ Evidence covers 618 sessions from 2026-09-21 to 2026-12-23, and CI runs since 20
 
 | # | Guardrail | What it stops | Evidence it fired | Strength | Score | MoSCoW | Verdict |
 |---|---|---|---|---|---|---|---|
-| 1 | 🔑 [`.env` deny rules](../../src/sh/claude_install_config/settings.json.j2) | Claude reading `.env` files | In a test, blocked `cat` and `grep` but not a Python script | Enforced | 4 | Must | 📉 Not Doing Enough |
+| 1 | 🔑 [Deny rules](../../src/sh/claude_install_config/settings.json.j2) | Claude reading `.env` files or running `rm -rf` | In tests, blocked `cat .env` and four forms of `rm -rf`, but not a Python script reading `.env` | Enforced | 6 | Must | 📉 Not Doing Enough |
 | 2 | 📋 [Plan sections hook](../../src/claude/hooks/ai_sdlc_workflow/hook_enforcement_plan_sections.sh) | Long plans with no Intent or Spec | 49 sessions | Enforced | 7 | Should | ✅ Keep |
 | 3 | 🔍 [Plan review hook](../../src/claude/hooks/ai_sdlc_workflow/hook_enforcement_plan_review.sh) | Unclear plans, or ones hiding a decision | Of 200 reviews: 131 blocked, 58 let through at the cap, 10 passed, 1 failed to run | Reminder | 4 | Should | 🔧 Revise |
 | 4 | ✅ [Done checks hook](../../src/claude/hooks/ai_sdlc_workflow/hook_enforcement_done_checks.sh) | Finishing without running the repo's checks | 20 sessions | Reminder | 5 | Should | 🔧 Revise |
 | 5 | 🌳 [Worktree edits hook](../../src/claude/hooks/git/hook_enforcement_worktree_edits.sh) | Two sessions editing the same files | 41 sessions | Reminder | 6 | Should | ✅ Keep |
-| 6 | 🔐 [Security rule](../../src/claude/rules/always_on/01_standards/security.md) | Leaked secrets, injected instructions and `rm -rf` | An A/B eval case covers injected instructions | Advisory | 4 | Must | 📉 Not Doing Enough |
+| 6 | 🔐 [Security rule](../../src/claude/rules/always_on/01_standards/security.md) | Leaked secrets, injected instructions and `rm -rf` | An A/B eval case covers injected instructions, and row 1 blocks `rm -rf` | Advisory | 5 | Must | ✅ Keep |
 | 7 | 🧱 [Code security rule](../../src/claude/rules/path_scoped/01_standards/code_security.md) | Hard-coded secrets and queries built from input | Loaded in 55 sessions | Advisory | 4 | Should | 📉 Not Doing Enough |
 | 8 | 🚦 [Behaviour rule](../../src/claude/rules/always_on/01_standards/behaviour.md) | Large changes, or messages sent, without your go-ahead | Not tracked | Advisory | 4 | Must | 📉 Not Doing Enough |
 | 9 | 🔄 [SDLC workflow rule](../../src/claude/rules/always_on/01_standards/ai_sdlc_workflow.md) | Building before you approve the plan | An A/B eval case covers swapped approaches | Advisory | 6 | Must | ✅ Keep |
@@ -47,12 +47,12 @@ Evidence covers 618 sessions from 2026-09-21 to 2026-12-23, and CI runs since 20
 
 ## 🔀 Before Merge
 
-Pre-commit hooks run on each commit, though `--no-verify` skips them. CI is the set of checks GitHub runs on each PR, and only rows 21 to 23, 32 and 33 can block a merge or push there.
+Pre-commit hooks run on each commit, though `--no-verify` skips them. CI is the set of checks GitHub runs on each PR, and only rows 21 to 23, 32, 33 and 35 can block a merge or push there.
 
 | # | Guardrail | What it stops | Evidence it fired | Strength | Score | MoSCoW | Verdict |
 |---|---|---|---|---|---|---|---|
 | 21 | 🏰 `protect_main` ruleset: PRs only | Direct pushes, force-pushes and deletion of `main`, with no bypass | Not tracked | Enforced | 9 | Must | ✅ Keep |
-| 22 | 🚧 `protect_main` ruleset: required checks | Merging while the tests or PR file limit fail | Not tracked | Enforced | 8 | Must | ✅ Keep |
+| 22 | 🚧 `protect_main` ruleset: required checks | Merging while the tests, lint or PR file limit fail | Not tracked | Enforced | 9 | Must | ✅ Keep |
 | 23 | 🕵️ GitHub push protection | Pushing a known type of secret | Not tracked | Enforced | 8 | Must | ✅ Keep |
 | 24 | 🏠 [No commits to `main`](../../.pre-commit-config.yaml) | Local commits on `main` | 26 sessions | Enforced | 7 | Could | ✅ Keep |
 | 25 | 🌱 [Branch name](../../src/sh/git/git_validate_branch_name.sh) | Branches that break the naming rules | 47 sessions | Enforced | 7 | Could | 🔧 Revise |
@@ -65,7 +65,7 @@ Pre-commit hooks run on each commit, though `--no-verify` skips them. CI is the 
 | 32 | 🧪 [Tests job](../../.github/workflows/ci.yml), including [rule size](../../tests/src/claude/test_rules_structure.py) | Broken scripts and hooks, and rules over 110 lines | Failed on 1 branch | Enforced | 8 | Must | ✅ Keep |
 | 33 | 📦 [PR file limit](../../src/sh/git/git_validate_num_file_changes.sh) | PRs of over 20 files | Failed on 6 branches | Enforced | 7 | Should | ✅ Keep |
 | 34 | 📏 [PR line limit](../../src/sh/git/git_validate_num_line_changes.sh) | PRs of over 200 lines | Failed on 1 branch | Reported | 5 | Could | ✅ Keep |
-| 35 | 🧼 [Lint job](../../.github/workflows/ci.yml) | Commits that skipped the pre-commit hooks | Failed on 9 branches | Reported | 5 | Must | 📉 Not Doing Enough |
+| 35 | 🧼 [Lint job](../../.github/workflows/ci.yml) | Commits that skipped the pre-commit hooks | Failed on 9 branches | Enforced | 8 | Must | ✅ Keep |
 | 36 | 🎈 [Over-engineering](../../src/sh/git/git_validate_pr_growth.sh) | Rewrites that add over twice the lines they remove | Failed on 2 branches | Reported | 4 | Could | 🔧 Revise |
 | 37 | 🚶 [Open PRs](../../src/sh/git/git_validate_open_prs.sh) | An author opening PRs faster than they're reviewed | Failed on 5 branches | Reported | 5 | Could | ✅ Keep |
 | 38 | 🔖 [Skill versions](../../src/sh/git/git_validate_skill_versions.sh) | Skill changes with no version bump | Failed on 4 branches | Reported | 6 | Could | ✅ Keep |
@@ -80,10 +80,8 @@ The guardrails with a verdict other than Keep, with the ones the repo needs most
 
 | # | Guardrail | Why | Suggested change |
 |---|---|---|---|
-| 1 | 🔑 `.env` deny rules | Scripts can still read `.env`, and no other secret files are covered | Deny key and credential files too, and turn on Claude Code's sandbox |
-| 6 | 🔐 Security rule | Nothing blocks `rm -rf` or a printed secret | Add `rm -rf` deny rules to the installed settings |
+| 1 | 🔑 Deny rules | Scripts can still read `.env`, and some spellings of `rm -rf` still run | Turn on Claude Code's sandbox, and deny key and credential files too |
 | 8 | 🚦 Behaviour rule | Nothing stops a message being sent without approval | Make Claude Code ask before any tool that sends or publishes |
-| 35 | 🧼 Lint job | A PR that fails it can still merge | Make it a required check in `protect_main` |
 | 16 | 🔒 Review secret check | It runs only if Claude remembers it | Check and post in one script, so posting can't skip the check |
 | 20 | 🌙 Nightly kaizen limits | `--allowedTools` approves tools but doesn't remove the others | Restrict the run with `--tools` as well |
 | 11 | 🔁 Loop and turn limits | Rarely read, and nothing enforces a cap | Test that scripted `claude -p` runs set a turn or time limit |
@@ -103,9 +101,9 @@ The guardrails with a verdict other than Keep, with the ones the repo needs most
 What no guardrail here stops, each confirmed in the settings or by a test:
 
 - 🐍 **Scripts Reading `.env`:** a Python script or `source .env` still reads the file, although `cat .env` is blocked.
-- 🚦 **Most CI Checks Don't Block:** `protect_main` requires only the tests and the PR file limit, so a PR can merge while others fail.
+- 🚦 **Most CI Checks Don't Block:** `protect_main` requires only the tests, lint and the PR file limit, so a PR can merge while others fail.
 - 🙋 **No Human Approval:** `protect_main` requires no approving review, so a PR can merge without a person reading it.
-- 📨 **Sending and Deleting:** the installed settings deny only `.env` reads, so approval before sending and the `rm -rf` ban rest on instructions.
+- 📨 **Sending and Deleting:** approval before sending rests on instructions, and the deny rules miss some spellings of `rm -rf`, such as `rm -Rf` and `rm -rfv`.
 - 🔎 **Secrets of an Unknown Shape:** before a commit, only private keys are detected by content, and push protection catches only known types.
 
 ## 🧪 How These Were Scored
@@ -114,3 +112,4 @@ What no guardrail here stops, each confirmed in the settings or by a test:
 - 🙈 **Cold:** they had no session context, and their copies left out the earlier verdicts and the protected files list.
 - 🧮 **Median:** each rating is the middle of the three, with MoSCoW and verdicts ordered from best to worst as the key lists them.
 - 🔁 **Second Run:** the first run was discarded, because some of the evidence it was given was out of date.
+- 🔄 **Re-Rated Rows:** three new cold Sonnet readers re-rated rows 1, 6, 22 and 35 the same day, on `58a1e06` plus the `rm -rf` rules and required lint check. An earlier run was discarded, because its readers could see the old ratings.

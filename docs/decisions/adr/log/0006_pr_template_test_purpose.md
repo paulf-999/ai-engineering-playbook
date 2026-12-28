@@ -6,7 +6,7 @@
 
 ## 🧩 Problem
 
-[ADR 0005](0005_pr_template_nothing_to_test.md) accepted the [PR template](../../../.github/pull_request_template.md) layout, but its Testing table said what was run and its result, not what each test proves. A reviewer couldn't tell what a passing row meant. The Risk Level question also sat in a Note callout that added clutter. [#653](https://github.com/paulf-999/ai-engineering-playbook/pull/653) changes both.
+[ADR 0005](0005_pr_template_nothing_to_test.md) accepted the [PR template](../../../../.github/pull_request_template.md) layout, but its Testing table said what was run and its result, not what each test proves. A reviewer couldn't tell what a passing row meant. The Risk Level question also sat in a Note callout that added clutter. [#653](https://github.com/paulf-999/ai-engineering-playbook/pull/653) changes both.
 
 ## 🔀 Options Considered
 

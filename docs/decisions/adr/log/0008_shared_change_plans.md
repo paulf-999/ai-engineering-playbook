@@ -19,7 +19,7 @@ Approved plans stay in the author's own Claude config directory, so reviewers ca
 ## ✅ Decision
 
 - 📁 **Files:** `git-create-pr` commits `1_intent.md`, `2_spec.md` and `3_plan.md`, numbered in reading order, to `docs/change_plans/<change>/`, when the change has a saved plan.
-- 🔗 **In the PR:** one bullet links them, so the [template](../../../.github/pull_request_template.md) doesn't change and [ADR 0003](0003_pr_template_lightweight.md) stands.
+- 🔗 **In the PR:** one bullet links them, so the [template](../../../../.github/pull_request_template.md) doesn't change and [ADR 0003](0003_pr_template_lightweight.md) stands.
 - 🔀 **Opt-In:** it happens only in a repo that has a `docs/change_plans/` folder.
 - 📏 **Size Limits:** those three files don't count towards the limits in [ADR 0007](0007_pr_size_cap_open_label.md), so sharing a plan never forces a split.
 

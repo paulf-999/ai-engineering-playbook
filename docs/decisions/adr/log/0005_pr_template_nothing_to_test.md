@@ -6,7 +6,7 @@
 
 ## 🧩 Problem
 
-[ADR 0004](0004_pr_template_layout.md) accepted the [PR template](../../../.github/pull_request_template.md) layout, but its Testing table had no way to say a PR has nothing to test. The dummy [#646](https://github.com/paulf-999/ai-engineering-playbook/pull/646) had to make up a test row to fill it.
+[ADR 0004](0004_pr_template_layout.md) accepted the [PR template](../../../../.github/pull_request_template.md) layout, but its Testing table had no way to say a PR has nothing to test. The dummy [#646](https://github.com/paulf-999/ai-engineering-playbook/pull/646) had to make up a test row to fill it.
 
 ## 🔀 Options Considered
 

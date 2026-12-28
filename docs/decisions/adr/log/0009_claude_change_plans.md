@@ -1,6 +1,6 @@
 # ADR 0009: Claude Change Plans Are Grouped by Month
 
-- **Status:** accepted
+- **Status:** superseded by 0010
 - **Date:** 2026-12-28
 - **Risk Level:** high-risk
 

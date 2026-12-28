@@ -31,7 +31,7 @@ A short page that records one lasting decision and why it was made. It sits besi
 | Field | Values | Meaning |
 |---|---|---|
 | 🚦 Status | `proposed`, `accepted`, `superseded by NNNN` | Open, in force, or replaced |
-| 🎚️ Risk Level | `low-risk`, `medium-risk`, `high-risk` | The harm from reversing the decision, as the [PR template](../../.github/pull_request_template.md) defines |
+| 🎚️ Risk Level | `low-risk`, `medium-risk`, `high-risk` | The harm from reversing the decision, as the [PR template](../../../.github/pull_request_template.md) defines |
 
 ## 🗂️ Records
 

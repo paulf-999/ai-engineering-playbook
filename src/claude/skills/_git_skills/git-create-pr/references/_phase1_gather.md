@@ -48,14 +48,14 @@ If `git status` shows unmerged paths (conflict markers from a merge or rebase), 
 - **Several:** list them on the Phase 2 `Saved plan:` line and ask which one, before briefing the writer.
 - **In the Body:** never paste a plan's text, add a section for it, or say there isn't one, unless the template has a section for it.
 
-**Shared Plan:** if one saved plan matches, or the user picks one from several, and the repo has a `docs/claude_change_plans/` folder, which is how a repo opts in, commit the plan with the change:
+**Shared Plan:** if one saved plan matches, or the user picks one from several, and the repo has a `docs/decisions/claude_change_plans/` folder, which is how a repo opts in, commit the plan with the change:
 
-- **Copy:** draft the saved `intent.md`, `spec.md` and `plan.md` as `1_intent.md`, `2_spec.md` and `3_plan.md` in a new `mktemp -d` folder, with links between them updated to match, and leave the saved plan itself unchanged. Phase 2 writes them to `docs/claude_change_plans/YYYY/MM/<saved plan's folder name>/`, updating any already there, with the year and month from the date in that name, such as `2026/12/2026_12_01_add_login/`.
+- **Copy:** draft the saved `intent.md`, `spec.md` and `plan.md` as `1_intent.md`, `2_spec.md` and `3_plan.md` in a new `mktemp -d` folder, with links between them updated to match, and leave the saved plan itself unchanged. Phase 2 writes them to `docs/decisions/claude_change_plans/YYYY/MM/<saved plan's folder name>/`, updating any already there, with the year and month from the date in that name, such as `2026/12/2026_12_01_add_login/`.
 - **Clean First:** take home folder paths, people's names and other private details out of the drafts, since git history keeps whatever is committed.
 - **Check for Secrets:** run the Secret Check in [`git-review-pr`](../../git-review-pr/references/_implementation.md#-secret-check) on each draft before it enters the repo, and on a match or an error leave all three out, then wait as Phase 2 says.
 - **Stage:** add the three files by name. If the work is already committed, commit them on their own, as `docs(change-plans): record the plan for <topic>`.
 - **Link:** add one bullet to the body's Additional Details, **Plan:** with links to the three files, and nothing else from them.
-- **No Folder:** without `docs/claude_change_plans/`, copy nothing and add no link.
+- **No Folder:** without `docs/decisions/claude_change_plans/`, copy nothing and add no link.
 
 **PR Body:** Use Agent tool (`subagent_type: technical-writer`) to draft following template structure exactly:
 

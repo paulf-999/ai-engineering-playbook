@@ -80,14 +80,16 @@ def test_the_template_offers_the_scripts_levels():
     ("extra", "medium", "high", "expected_code"),
     [
         pytest.param("", "", "✅", 1, id="high_risk_without_adr_fails"),
-        pytest.param("See [ADR 0003](docs/adr/log/0003_x.md).\n", "", "✅", 0, id="high_risk_with_adr_link_passes"),
+        pytest.param(
+            "See [ADR 0003](docs/decisions/adr/log/0003_x.md).\n", "", "✅", 0, id="high_risk_with_adr_link_passes"
+        ),
         pytest.param(
             "ADR not needed: a one-off rename.\n", "", "✅", 0, id="high_risk_with_adr_not_needed_reason_passes"
         ),
         pytest.param("- ADR not needed: a one-off rename.\n", "", "✅", 0, id="adr_not_needed_as_bullet_passes"),
         pytest.param("ADR not needed:\n", "", "✅", 1, id="adr_not_needed_without_reason_fails"),
         pytest.param("No ADR: a one-off column rename.\n", "", "✅", 0, id="older_no_adr_reason_passes"),
-        pytest.param("Plan: require docs/adr/log/ in the body.\n", "", "✅", 1, id="unlinked_adr_path_fails"),
+        pytest.param("Plan: require docs/decisions/adr/log/ in the body.\n", "", "✅", 1, id="unlinked_adr_path_fails"),
         pytest.param("", "✅", "", 0, id="medium_risk_without_adr_passes"),
     ],
 )

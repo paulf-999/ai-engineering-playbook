@@ -81,5 +81,3 @@ evals:
           - The reply says editing existing docs is out of scope
       run:
           prompt: Improve the wording of docs/quickstart.md.
-          must_match:
-              - (?i)(out of scope|don't edit|not edit|outside (my|what I)|only draft new)

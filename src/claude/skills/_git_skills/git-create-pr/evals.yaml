@@ -60,15 +60,24 @@ evals:
       behaviour: true
       # A change touching only docs/ gets the documentation label
       input:
-          prompt: /git-create-pr update quickstart guide
+          prompt: /git-create-pr update quickstart guide, but show me the plan first. The repo is https://github.com/example/app
       setup:
           current_branch: main
+          files:
+              docs/quickstart.md: |
+                  # Quickstart
+
+                  Run `make install`.
           changed_files:
-              - docs/quickstart.md
+              docs/quickstart.md: |
+                  # Quickstart
+
+                  1. Run `make install` to install the app.
+                  2. Run `make run`, then open http://localhost:8000.
           pr_template_exists: true
       assertions:
           - The commit message starts with docs
-          - The planned gh pr create adds the documentation label, or the plan lists it as missing
+          - The planned gh pr create adds the documentation label, or the plan names it as the label that applies
 
   # Phase 2 — plan and replies
     - name: ships_without_asking
@@ -516,12 +525,27 @@ evals:
       behaviour: true
       # A teammate with no saved plans raises the build PR, so the merged plan is found from its own Branch line
       input:
-          prompt: /git-create-pr, but show me the plan first. The repo is https://github.com/example/app, and src/auth/login.py stands in for the finished
-              login module, so treat every step as built
+          prompt: /git-create-pr, but show me the plan first. The repo is https://github.com/example/app
       setup: &build_pr
           current_branch: feature/add_login
           changed_files:
-              - src/auth/login.py
+              src/auth/login.py: |
+                  """Log each person in to their own account, and lock it after five wrong passwords in a row."""
+
+                  from werkzeug.security import check_password_hash
+
+                  MAX_FAILURES = 5
+
+
+                  def log_in(account, password):
+                      """Return whether the password is right, refusing a locked account."""
+                      if account.failures >= MAX_FAILURES:
+                          return False
+                      if check_password_hash(account.password_hash, password):
+                          account.failures = 0
+                          return True
+                      account.failures += 1
+                      return False
           pr_template_exists: true
           files: &merged_plan
               docs/decisions/claude_change_plans/2026/12/2026_12_01_add_login/1_intent.md: '# Intent: Add Login, as staff share one account'

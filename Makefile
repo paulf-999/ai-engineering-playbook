@@ -76,10 +76,13 @@ context_cost:
 	@echo "${INFO}\nCalled makefile target 'context_cost'. Rewrite maintenance/context_cost.md from src/claude/.${COLOUR_OFF}\n"
 	@bash src/sh/claude_report_context_cost.sh
 
+# with no active virtualenv, use the main checkout's .venv, which its git worktrees share
 test:
 	@echo "${INFO}\nCalled makefile target 'test'. Perform any required tests.${COLOUR_OFF}\n"
-	@python -m pytest --help 2> /dev/null | grep -q -- --numprocesses || { echo "pytest or pytest-xdist is missing, and the tests need both. Run make deps first."; exit 1; }
-	@python -m pytest
+	@has_pytest() { python -m pytest --help 2> /dev/null | grep -q -- --numprocesses; }; \
+		has_pytest || PATH="$$(dirname "$$(git rev-parse --path-format=absolute --git-common-dir)")/.venv/bin:$$PATH"; \
+		has_pytest || { echo "pytest or pytest-xdist is missing, and the tests need both. Run make deps first."; exit 1; }; \
+		python -m pytest
 
 $(EVALS_VENV)/.evals_ready:
 	@echo "${INFO}\nCalled makefile target '$@'. Create the evals virtualenv.${COLOUR_OFF}\n"

@@ -56,12 +56,12 @@ def test_generated_files_dont_count():
 @pytest.mark.parametrize(
     ("path", "expected_code"),
     [
-        pytest.param("docs/change_plans/2026_12_27_x/intent.md", 0, id="intent"),
-        pytest.param("docs/change_plans/2026_12_27_x/spec.md", 0, id="spec"),
-        pytest.param("docs/change_plans/2026_12_27_x/plan.md", 0, id="plan"),
+        pytest.param("docs/change_plans/2026_12_27_x/1_intent.md", 0, id="intent"),
+        pytest.param("docs/change_plans/2026_12_27_x/2_spec.md", 0, id="spec"),
+        pytest.param("docs/change_plans/2026_12_27_x/3_plan.md", 0, id="plan"),
         pytest.param("docs/change_plans/2026_12_27_x/script.py", 1, id="another_file_beside_them"),
         pytest.param("docs/change_plans/README.md", 1, id="the_folder_readme"),
-        pytest.param("src/docs/change_plans/x/plan.md", 1, id="the_same_path_elsewhere"),
+        pytest.param("src/docs/change_plans/x/3_plan.md", 1, id="the_same_path_elsewhere"),
     ],
 )
 def test_only_shared_plan_files_dont_count(path, expected_code):

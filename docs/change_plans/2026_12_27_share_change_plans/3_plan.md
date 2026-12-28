@@ -3,9 +3,9 @@
 **Plan Status:** 🟢 Active · updated 2026-12-28
 **Branch:** feature/share_change_plans
 
-> 🗺️ **Plan:** This file lists the steps for making a change to this repo, and the check that proves each step worked.
+> 🗺️ **Plan:** This file lists HOW a change will be made, step by step, and what proves each step worked.
 
-See [intent.md](intent.md) and [spec.md](spec.md).
+See [1_intent.md](1_intent.md) and [2_spec.md](2_spec.md).
 
 ## Executive Summary
 

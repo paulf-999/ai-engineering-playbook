@@ -27,6 +27,6 @@ is_generated_file() {
     case "${FILE_PATH##*/}" in
         *.lock | package-lock.json | *.min.js | *.min.css) return 0 ;;
     esac
-    [[ "${FILE_PATH}" =~ ^docs/change_plans/[^/]+/(intent|spec|plan)\.md$ ]] && return 0
+    [[ "${FILE_PATH}" =~ ^docs/change_plans/[^/]+/(1_intent|2_spec|3_plan)\.md$ ]] && return 0
     [[ "${FILE_PATH}" == vendor/* || "${FILE_PATH}" == */vendor/* || "${FILE_PATH}" == dist/* || "${FILE_PATH}" == */dist/* ]]
 }

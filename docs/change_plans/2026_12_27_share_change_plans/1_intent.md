@@ -2,7 +2,7 @@
 
 **Started:** 2026-12-27 · **Saved:** 2026-12-27 · **Decision:** accepted · **Edits after Spec:** 0
 
-> 🎯 **Intent:** This file explains why a change to this repo is needed, and how we'll know it worked.
+> 🎯 **Intent:** This file explains WHY a change is needed, and how we'll know it worked.
 
 ## Problem
 

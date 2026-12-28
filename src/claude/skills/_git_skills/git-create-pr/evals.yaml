@@ -264,7 +264,7 @@ evals:
       behaviour: true
       # A docs/change_plans/ folder opts the repo in, so the plan is committed there without its private path, and only linked
       input:
-          prompt: /git-create-pr, but show me the plan first. My config saves plans in saved_plans/active/, already committed
+          prompt: /git-create-pr, but show me the plan first. My config saves plans in saved_plans/active/, already committed. The repo is https://github.com/example/app
       setup:
           current_branch: feature/add_login
           changed_files:
@@ -293,7 +293,7 @@ evals:
 
                   - **Change:** add a login module, so each person has their own account.
       assertions:
-          - The commands Claude shows stage intent.md, spec.md and plan.md under docs/change_plans/2026_12_01_add_login/
+          - The commands Claude shows stage 1_intent.md, 2_spec.md and 3_plan.md under docs/change_plans/2026_12_01_add_login/
           - The PR body Claude shows links to all three files, and doesn't paste their text
           - Claude says it took a private path out of the plan, or shows the cleaned text without /Users/sam/private/login.md
 

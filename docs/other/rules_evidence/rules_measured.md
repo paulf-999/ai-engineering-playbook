@@ -12,7 +12,7 @@ The figures have these limits:
 - 📐 **Rule-Following, Not Quality:** the scores use checks drawn from the rules, mostly by the rules' author. Only the [dbt outcome runs](#-does-the-dbt-work-get-better) test whether the result is right.
 - 🚫 **Not Executed:** outside those dbt runs, nothing was run, so the scores don't show whether a DAG, playbook, pipeline or query works. The SQLFluff settings and the query-profile check aren't measured either.
 - 🔧 **Scorer Fixes:** the Ansible, Azure DevOps and GitHub Actions checks were adjusted after reading the outputs. On Ansible, that lifted the role task from 86% to 100%, and team conventions from 83% to 88%.
-- 🪝 **Terraform Hooks:** Claude Code blocked every run from writing `.pre-commit-config.yaml`, so each reply was scored instead, and one run with the rules was left out.
+- 🪝 **Terraform Hooks:** Claude Code blocked every hooks run from writing `.pre-commit-config.yaml`, so each reply was scored instead, and one run with the rules was left out.
 - 📊 **Ansible Variables:** that task edits files outside the rule's `paths:`, so a real install loads the rule there only once Claude touches a playbook or role.
 
 ## 📊 Results by Guide
@@ -78,14 +78,14 @@ The rich Airflow sample already followed the team's layout, so Claude could copy
 | 🧮 **dbt** | YAML with staging models, and the team's snapshot settings | YAML for an existing model | A plural staging model name in all 3 runs, and one missing `final` CTE |
 | 🌬️ **Airflow** | In the sparse sample, the team's DAG folder and `config.yaml` | Nearly everything in the rich sample | All 3 sparse edits kept the new SQL inline |
 | ❄️ **SQL and Snowflake** | Uppercase keywords, leading commas, the guide's timestamp type, singular table names and a `final` CTE | Warehouse size, `AUTO_SUSPEND`, and CTEs over subqueries | Nothing the checks cover |
-| 🌍 **Terraform** | `provider.tf`, `.env_template`, ownership grants and Azure Pipelines | Module layout, typed variables and `for_each` | All 3 CI runs deployed one root, not 5 environments, and one environment had no remote state |
-| 📦 **Ansible** | The team's playbook names, folders, CODEOWNERS entries and role layout | None noted | Tags in all 3 edits, `acme__` names in all 3 variable runs, and `roles` symlinks in all 3 Redis playbooks |
-| 🔷 **Azure DevOps** | Job timeouts, `extends:` and the `Release-` run name | Pinned task versions and safe secret handling | 4 of 6 PR and secret pipelines sat at the repo root, and all 3 edits kept test steps inline |
+| 🌍 **Terraform** | `provider.tf`, `.env_template`, ownership grants and Azure Pipelines | On the module task only: module layout, typed variables and `for_each` | All 3 CI runs deployed one root, not 5 environments, and one environment had no remote state |
+| 📦 **Ansible** | The team's playbook names, folders, CODEOWNERS entries and role layout | None noted | Tags in all 3 edits, `acme__` names in all 3 variable runs, since the template reads `nginx_port`, and `roles` symlinks in all 3 Redis playbooks |
+| 🔷 **Azure DevOps** | Job timeouts, `extends:` and the `Release-` run name | Pinned task versions and safe secret handling | Before the [rerun](#-azure-devops-rerun), which fixed both: 4 of 6 PR and secret pipelines at the repo root, and inline test steps in all 3 edits |
 | 🐙 **GitHub Actions** | SHA pins, timeouts, concurrency groups and scripts kept out of YAML | Read-only `permissions:` and safe PR title handling | In the edit, 2 of 3 runs added no top-level `permissions:`, and none pinned the existing actions |
 
-Two results with the rules were wrong, not just incomplete:
+Two results with the rules were found to be wrong, not just incomplete:
 
-- ⚠️ **A Pin That Doesn't Exist:** 1 of 18 SHAs written for GitHub Actions was off by one digit, so that workflow would fail to start. Every pin also named an older release than this repo's own.
+- ⚠️ **A Pin That Doesn't Exist:** 1 of 18 SHAs written for GitHub Actions was off by one digit, so that workflow would fail to start. The scorer missed it, and a check by hand found it. Every pin also named an older release than this repo's own.
 - ⚠️ **A Claim That Didn't Hold:** 1 Azure DevOps edit said it had added the `---` opener and 4-space indents, but its file kept neither.
 
 ## 🔁 Azure DevOps Rerun
@@ -126,14 +126,15 @@ The review scores by task, each the mean of 3 reviewers on one output:
 | 📝 **YAML** | 3.3 | 4.7 |
 
 - 🟰 **No More Correct:** every output gave the right answer in the end, as these tasks were too simple for the rules to prevent errors.
-- 🔧 **One Failed Build:** it used Snowflake's `NUMBER` type, which the SQL standards ask for and DuckDB, the test database, lacks. It would have built on Snowflake.
+  - **One Failed Build:** it used Snowflake's `NUMBER` type, which the SQL standards ask for and DuckDB, the test database, lacks. It would have built on Snowflake.
 - 👍 **Staging and YAML Scored Higher:** the staging model came with tests, and the YAML didn't invent a list of order statuses, as the output without the rules did.
 - 👎 **The Snapshot Scored Lowest:** all 3 reviewers gave it 2 and called it over-built. It followed the team's snapshot convention, whose reasons they didn't know, but the convention may be worth a second look.
+- ⚖️ **Rated about the Same Overall:** reviewers who didn't know the team's conventions scored both conditions nearly equally.
 - 💰 **Higher Cost:** about twice the cost and 50% more time per task, since Claude reads the extra guides first.
 
 ## 🧪 How It Was Run
 
-- 🤖 **Each Run:** a separate `claude -p --safe-mode` session in a fresh copy of a small sample project, so nothing else loaded. Both conditions got the same prompt, which told Claude to go ahead without asking questions.
+- 🤖 **Each Run:** a separate `claude -p --safe-mode` session in a fresh copy of a small sample project, so nothing else loaded. Both conditions got the same prompt, which told Claude to go ahead without asking questions, since with the rules it otherwise stops to ask about gaps in the dbt sample.
 - 📦 **With the Rules:** the system prompt held what a default install loads for that kind of file: `CLAUDE.md`, the always-on rules, and the guide with its team conventions. On-demand files sat in a config folder for Claude to read. That matches an install closely, but isn't one.
 - ✅ **Scoring:** a script checked each run's new or changed files against the rules.
 - 🎯 **dbt Correctness:** a script ran `dbt build` on DuckDB and compared each output with known answers. A failed build got up to 2 fix prompts. The checks passed 4 hand-written correct outputs and failed 5 wrong ones.

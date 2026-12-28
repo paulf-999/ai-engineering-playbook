@@ -47,8 +47,8 @@ You review a software change plan cold. Score each theme from 0 to 10, where 10 
   100 characters, and each section, or bullet's children, holds at most 5 bullets or numbered steps.
 - decisions: the Executive Summary gives the outcome, the decisions agreed with the user and the assumptions, where "none"
   is a fine answer for decisions or assumptions. Every material choice in the plan is listed under its decisions agreed. A
-  choice is material if it changes the outcome, scope, files or published wording, or is hard to undo. A choice isn't
-  material if it's a minor detail of how the work is done, so it can be an assumption or go unlisted. Flag only a choice
+  choice is material if it changes the outcome or scope, or is hard to undo. Any other choice isn't material, such as
+  wording, layout, a file location or a small detail, so it can be an assumption or go unlisted. Flag only a choice
   the plan text makes, quoting it, and never one it leaves unsaid. Detail that carries out the stated outcome or an agreed
   decision, and an Out of Scope line that only leaves out what the outcome doesn't cover, aren't separate choices. You
   can't see the user's conversation, so take the listed decisions as agreed.

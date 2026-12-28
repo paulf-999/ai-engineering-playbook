@@ -8,9 +8,9 @@ Claude loads this rule in every session. It's based on Anthropic's [AI-native SD
 
 ## 🤝 Settle Decisions
 
-- 🎯 **Material Choice:** one that changes the outcome, scope, files or published wording, or is hard to undo.
+- 🎯 **Material Choice:** one that changes the outcome or scope, or is hard to undo.
 - 💬 **Discuss First:** before writing a plan, ask about material choices in rounds of up to 4 questions until none is open.
-- 📌 **Minor Choices:** list them as assumptions rather than ask.
+- 📌 **Minor Choices:** list them as assumptions rather than ask, such as wording, layout, file locations and small details.
 - 🔄 **Chosen Approach:** if an approach the user picked stops fitting, bring the problem and the options back to them rather than switching.
 - 🧾 **Decisions Agreed:** list only choices the user made.
 

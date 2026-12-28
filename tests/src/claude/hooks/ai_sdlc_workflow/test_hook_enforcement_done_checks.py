@@ -104,13 +104,6 @@ def test_changes_this_session_didnt_make_are_left_alone(tmp_path, repo):
     assert result.returncode == 0, f"another session's change shouldn't block this one:\n{result.stderr}"
 
 
-def test_a_change_this_session_made_is_blocked(tmp_path, repo):
-    """With a transcript showing an edit to a changed tracked file, the stop is blocked."""
-    (repo / "app.py").write_text("print('changed')\n")
-    result = run_hook(tmp_path, repo, transcript=write_transcript(tmp_path, repo / "app.py"))
-    assert result.returncode == BLOCKED, f"this session's own change should be blocked:\n{result.stderr}"
-
-
 @pytest.mark.parametrize(("order", "expected"), [("edit_then_check", 0), ("check_then_edit", BLOCKED)])
 def test_checks_run_after_the_last_edit_are_not_asked_for_again(tmp_path, repo, order, expected):
     """A CLAUDE.md command run after the session's last edit allows the stop, but one run before an edit doesn't."""

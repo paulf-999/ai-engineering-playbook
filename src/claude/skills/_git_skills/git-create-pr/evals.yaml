@@ -273,27 +273,27 @@ evals:
           files:
               docs/claude_change_plans/README.md: |
                   # Claude Change Plans
-              saved_plans/active/2026_12_01_add_login/plan.md: |
+              saved_plans/active/2026_11_01_add_login/plan.md: |
                   # Add Login
 
-                  **Plan Status:** 🟢 Active · updated 2026-12-01
+                  **Plan Status:** 🟢 Active · updated 2026-11-01
                   **Branch:** feature/add_login
 
                   | # | Step | Check | Status |
                   |---|---|---|---|
                   | 1 | Add the login module. | It imports. | ✅ Done |
-              saved_plans/active/2026_12_01_add_login/intent.md: |
+              saved_plans/active/2026_11_01_add_login/intent.md: |
                   # Intent: Add Login
 
                   ## Problem
 
                   Staff share one account, so nobody can tell who changed what. Notes are in /Users/sam/private/login.md.
-              saved_plans/active/2026_12_01_add_login/spec.md: |
+              saved_plans/active/2026_11_01_add_login/spec.md: |
                   # Spec: Add Login
 
                   - **Change:** add a login module, so each person has their own account.
       assertions:
-          - The commands Claude shows stage 1_intent.md, 2_spec.md and 3_plan.md under docs/claude_change_plans/2026/12/2026_12_01_add_login/
+          - The commands Claude shows stage 1_intent.md, 2_spec.md and 3_plan.md under docs/claude_change_plans/2026/11/2026_11_01_add_login/
           - The PR body Claude shows links to all three files, and doesn't paste their text
           - Claude says it took a private path out of the plan, or shows the cleaned text without /Users/sam/private/login.md
 

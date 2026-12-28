@@ -2,7 +2,7 @@
 
 - **Status:** accepted
 - **Date:** 2026-12-28
-- **Risk Level:** medium-risk
+- **Risk Level:** high-risk
 
 ## 🧩 Problem
 

@@ -1,12 +1,12 @@
 # Spec: Tidy the `docs/` Folder
 
-**Saved:** 2026-12-28T19:21Z · **Approved By:** maintainer · **Edits after Plan:** 0
+**Saved:** 2026-12-28T19:21Z · **Approved By:** maintainer · **Edits after Plan:** 1
 
 > 📐 **Spec:** This file describes WHAT a proposed change includes, and what it leaves out.
 
 - **Change:**
   - PR 1: an index table with Folder, What It Holds and Example columns; the template deleted.
-  - PR 2: folder renamed; `rules_measured.md` holds caveats, results, findings and one method.
+  - PR 2: folder moved to `docs/other/rules_evidence/`, last in the index; `rules_measured.md` holds caveats, results, findings and one method.
   - It keeps the dbt outcome, review and cost results, and the Azure DevOps rerun.
   - PR 3: both folders moved, every path to them updated, and one index row for `decisions/`.
   - PR 3 adds ADR 0010, on the new path, which supersedes ADR 0009.

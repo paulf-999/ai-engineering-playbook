@@ -2,7 +2,7 @@
 
 **Source:** follow-up to [PR #695](https://github.com/paulf-999/ai-engineering-playbook/pull/695)
 
-**Saved:** 2026-12-28 20:54 UTC · **Approved By:** maintainer · **Edits after Plan:** 0
+**Saved:** 2026-12-28 20:54 UTC · **Approved By:** maintainer · **Edits after Plan:** 1
 
 > 📐 **Spec:** This file describes WHAT a proposed change includes, and what it leaves out.
 
@@ -18,6 +18,7 @@
   - `src/claude/skills/_git_skills/git-create-pr/references/_phase1_gather.md`
   - `git-create-pr/evals.yaml` (new checks) and `git-create-pr/skill.contract.yaml` (version)
   - `docs/target_architecture/reference_material/README.md`
+  - `docs/target_architecture/reference_material/core/anthropic_ai_native_sdlc.md` (quote, added in review)
 - **Why:** Anthropic's article says "All artifacts note the record ID", and our layouts don't.
 - **Out of Scope:**
   - `ai_sdlc_workflow.md`, which loads in every session.

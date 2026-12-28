@@ -44,7 +44,7 @@ If `git status` shows unmerged paths (conflict markers from a merge or rebase), 
 
 **Saved Plan:** if your config saves plans, find each active plan whose `plan.md` has a `**Branch:**` line naming this PR's branch.
 
-- **One Match:** show it on the closing summary's `Saved plan:` line, and give the writer its `intent.md` and `spec.md` as background for the summary and why, keeping home folder paths and private details out of the body.
+- **One Match:** show it on the closing summary's `Saved plan:` line, and give the writer its `intent.md` and `spec.md`, with private links replaced as Private Links below says, as background for the summary and why, keeping home folder paths and private details out of the body.
 - **Several:** list them on the Phase 2 `Saved plan:` line and ask which one, before briefing the writer.
 - **In the Body:** never paste a plan's text, add a section for it, or say there isn't one, unless the template has a section for it.
 
@@ -60,7 +60,7 @@ If `git status` shows unmerged paths (conflict markers from a merge or rebase), 
 
 **Private Links:** a private link is one the public can't open, such as a Jira ticket or an issue in a private repo. Check the repo with `gh repo view --json visibility -q .visibility`, and treat it as public if that fails.
 
-- **Public Repo:** write "private ticket" in place of each private link in the shared plan, including its link text, and leave the link out of the PR body, commit message and writer's brief.
+- **Public Repo:** write "private ticket" in place of each private link in the shared plan, including its link text, and leave the link and its ticket number out of the PR title, PR body, commit message and writer's brief.
 - **Any Other Repo:** keep the link.
 
 **PR Body:** Use Agent tool (`subagent_type: technical-writer`) to draft following template structure exactly:

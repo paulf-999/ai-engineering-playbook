@@ -30,4 +30,4 @@ See [1_intent.md](1_intent.md) and [2_spec.md](2_spec.md).
 | 2 | Add the capture step to `_01_plan_stage.md`. | The ticket route says to record its link. | ✅ Done |
 | 3 | Update `git-create-pr` and its version. | Evals pass for these two cases: **Public Link:** it appears in all three committed files and the PR body. **Private Link, Public Repo:** the files say "private ticket", and the link appears nowhere. | ✅ Done |
 | 4 | Add the article to the `reference_material/` README. | The link opens. | ✅ Done |
-| 5 | Run all checks, then raise the PR. | `make test` and `pre-commit run --all-files` pass. | 🔄 In progress |
+| 5 | Run all checks, then raise the PR. | `make test` and `pre-commit run --all-files` pass. | ✅ Done |

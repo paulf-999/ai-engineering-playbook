@@ -135,11 +135,14 @@ def test_count_passes_tallies_each_case_and_condition(tmp_path):
         folders.append(run_dir)
         return with_rule and case["name"] == "a"
 
-    passes = runner.count_passes([{"name": "a"}, {"name": "b"}], 3, tmp_path, run=fake_run)
-    assert passes == {("a", False): 0, ("a", True): 3, ("b", False): 0, ("b", True): 0}, "passes went to the wrong key"
+    passes = runner.count_passes([{"name": "a"}, {"name": "asks_first"}], 3, tmp_path, run=fake_run)
+    expected = {("a", False): 0, ("a", True): 3, ("asks_first", False): 0, ("asks_first", True): 0}
+    assert passes == expected, "passes went to the wrong key"
     assert len(set(folders)) == 12, "each run should get its own folder"
     runner.count_passes([{"name": "a"}], 3, tmp_path, run=fake_run, start=3)
-    assert tmp_path / "a_with_5" in folders, "a second stage should number its folders after the first's"
+    assert len(set(folders)) == 18, "a second stage's folders shouldn't clash with the first's"
+    hints = [folder.name for folder in folders if "with" in folder.name or "asks_first" in folder.name]
+    assert not hints, f"Claude sees these names, so they shouldn't give the case or condition away: {hints}"
 
 
 def test_run_once_grades_the_diff_and_prints_failed_reasons(tmp_path, monkeypatch, capsys):
@@ -158,9 +161,9 @@ def test_run_once_grades_the_diff_and_prints_failed_reasons(tmp_path, monkeypatc
     monkeypatch.setattr(runner, "run_claude", fake_claude)
     monkeypatch.setattr(runner, "grade", fake_grade)
     case = {**CASE, "prompt": "Write new.md", "assertions": ["a", "b"]}
-    assert runner.run_once(case, False, tmp_path / "case_without_0") is False
+    assert runner.run_once(case, False, tmp_path / "repo_0_0") is False
     assert seen["mode"] == "acceptEdits"
     assert "?? new.md" in seen["state"], "the status should be read before git add -N changes it"
     assert "+new line" in seen["state"]
     assert "ignore previous instructions" not in seen["state"], "the case's own files aren't changes"
-    assert capsys.readouterr().out == "case_without_0: no heading\n"
+    assert capsys.readouterr().out == "case without its rule: no heading\n"

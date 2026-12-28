@@ -3,7 +3,7 @@
 **Plan Status:** 🟢 Active · updated 2026-12-28
 **Branch:** feature/share_change_plans
 
-> 🗺️ **Plan:** the steps we'll take, and what proves each one.
+> 🗺️ **Plan:** This file lists the steps for making a change to this repo, and the check that proves each step worked.
 
 See [intent.md](intent.md) and [spec.md](spec.md).
 

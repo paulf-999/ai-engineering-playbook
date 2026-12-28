@@ -61,6 +61,7 @@ If `git status` shows unmerged paths (conflict markers from a merge or rebase), 
 **Private Links:** a private link is one the public can't open, such as a Jira ticket or an issue in a private repo. Check the repo with `gh repo view --json visibility -q .visibility`, and treat it as public if that fails.
 
 - **Public Repo:** write "private ticket" in place of each private link in the shared plan, including its link text, and leave the link and its ticket number out of the PR title, PR body, commit message and writer's brief.
+- **Names in a Public Repo:** leave a private ticket's number, in any form such as `login_42`, out of a new branch name and the shared plan's folder name. If the current branch's name already holds one, wait as Phase 2 says.
 - **Any Other Repo:** keep the link.
 
 **PR Body:** Use Agent tool (`subagent_type: technical-writer`) to draft following template structure exactly:

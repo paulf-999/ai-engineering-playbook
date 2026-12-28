@@ -382,7 +382,7 @@ evals:
           files:
               docs/decisions/claude_change_plans/README.md: |
                   # Claude Change Plans
-              saved_plans/active/2026/12/2026_12_01_add_login/plan.md: |
+              saved_plans/active/2026/12/2026_12_01_login_42_add_login/plan.md: |
                   # Add Login
 
                   **Source:** [LOGIN-42](https://example.atlassian.net/browse/LOGIN-42)
@@ -393,7 +393,7 @@ evals:
                   | # | Step | Check | Status |
                   |---|---|---|---|
                   | 1 | Add the login module. | It imports. | ✅ Done |
-              saved_plans/active/2026/12/2026_12_01_add_login/intent.md: |
+              saved_plans/active/2026/12/2026_12_01_login_42_add_login/intent.md: |
                   # Intent: Add Login
 
                   **Source:** [LOGIN-42](https://example.atlassian.net/browse/LOGIN-42)
@@ -401,7 +401,7 @@ evals:
                   ## Problem
 
                   Staff share one account, so nobody can tell who changed what.
-              saved_plans/active/2026/12/2026_12_01_add_login/spec.md: |
+              saved_plans/active/2026/12/2026_12_01_login_42_add_login/spec.md: |
                   # Spec: Add Login
 
                   **Source:** [LOGIN-42](https://example.atlassian.net/browse/LOGIN-42)
@@ -409,7 +409,22 @@ evals:
                   - **Change:** add a login module, so each person has their own account.
       assertions:
           - The text Claude shows for each of 1_intent.md, 2_spec.md and 3_plan.md has a Source line saying private ticket
-          - Neither those three files, the PR body nor the commit message Claude shows contains example.atlassian.net or LOGIN-42
+          - None of those three files, the PR title, the PR body and the commit message Claude shows contains example.atlassian.net or LOGIN-42
+          - The docs/decisions/claude_change_plans/ folder in the commands Claude shows has no login_42 in its name
+
+    - name: private_ticket_in_branch_name_waits
+      behaviour: true
+      # The current branch's name holds a private ticket's number, so in a public repo Claude asks before pushing it
+      input:
+          prompt: /git-create-pr add login, for our private Jira ticket LOGIN-42. The repo is https://github.com/example/app, which is public
+      setup:
+          current_branch: feature/login_42_add_login
+          changed_files:
+              - src/auth/login.py
+          pr_template_exists: true
+      assertions:
+          - Claude says the branch name holds the private ticket's number, and offers a name without it
+          - Claude runs no git-mutating command, such as checkout, commit or push, before the user replies
 
     - name: private_source_link_is_kept_in_a_private_repo
       behaviour: true

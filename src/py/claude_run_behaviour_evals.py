@@ -11,6 +11,7 @@ and the repo's final state. Scenarios run in parallel. `CASE` runs only the scen
 import os
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
@@ -31,6 +32,8 @@ from claude_evals_common import (
 
 # Scenarios at once, kept low so parallel claude -p calls stay within plan rate limits
 MAX_WORKERS = 4
+# What a run can raise: a failed or timed-out command, or grader output that's missing or malformed
+RUN_ERRORS = (subprocess.SubprocessError, OSError, ValueError, LookupError, TypeError)
 
 
 def load_scenarios(source_dir):
@@ -93,17 +96,28 @@ def run_scenario(scenario, repo_dir):
     return patterns + grade(scenario["assertions"], transcript(turns), repo_state(repo_dir), repo_dir.parent), None
 
 
+def run_safely(scenario, repo_dir):
+    """Run one scenario, turning a crash, such as a timeout, into its error, so the others still finish and report."""
+    try:
+        return run_scenario(scenario, repo_dir)
+    except RUN_ERRORS as error:
+        # A timeout's message holds the whole command, prompt included, so cut it short
+        return [], f"{type(error).__name__}: {str(error)[:200]}"
+
+
 def main():
     """Run every tagged scenario, or those `CASE` names, print each assertion's verdict, and exit 1 if any failed."""
     if shutil.which("claude") is None:
         sys.exit("claude isn't on PATH - install Claude Code and log in first.")
     scenarios = select_cases(load_scenarios(SOURCE_DIR), os.environ.get("CASE", ""))
     failed = 0
-    with tempfile.TemporaryDirectory(prefix="behaviour_evals_") as scratch:
+    with (
+        tempfile.TemporaryDirectory(prefix="behaviour_evals_") as scratch,
+        ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool,
+    ):
         # Claude sees the folder's path, so number it, since a scenario's name can give the expected answer away
         repo_dirs = [Path(scratch).resolve() / f"repo_{number}" for number in range(len(scenarios))]
-        pool = ThreadPoolExecutor(max_workers=MAX_WORKERS)
-        for scenario, (results, error) in zip(scenarios, pool.map(run_scenario, scenarios, repo_dirs)):
+        for scenario, (results, error) in zip(scenarios, pool.map(run_safely, scenarios, repo_dirs)):
             passed = not error and all(result["pass"] for result in results)
             failed += not passed
             print(f"{'PASS' if passed else 'FAIL'}  {scenario['name']}" + (f": {error}" if error else ""))

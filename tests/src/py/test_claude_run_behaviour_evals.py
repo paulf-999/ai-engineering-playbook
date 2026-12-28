@@ -66,3 +66,22 @@ def test_main_keeps_scenario_names_out_of_the_scratch_folders(monkeypatch):
         runner.main()
     assert len(set(folders)) == 2, f"expected a folder per scenario: {folders}"
     assert not any(name in folder for folder in folders for name in ("marks_it_built", "stops")), folders
+
+
+def test_main_reports_a_crashed_scenario_and_runs_the_rest(monkeypatch, capsys):
+    """One scenario crashing, such as on a timeout, fails that scenario alone, and the run exits 1."""
+
+    def run(scenario, _):
+        if scenario["name"] == "crashes":
+            raise TimeoutError("took too long")
+        return [], None
+
+    monkeypatch.delenv("CASE", raising=False)
+    monkeypatch.setattr(runner.shutil, "which", lambda _: "claude")
+    monkeypatch.setattr(runner, "load_scenarios", lambda _: [{"name": "crashes"}, {"name": "works"}])
+    monkeypatch.setattr(runner, "run_scenario", run)
+    with pytest.raises(SystemExit) as result:
+        runner.main()
+    output = capsys.readouterr().out
+    assert result.value.code == 1, "a crashed scenario should fail the run"
+    assert "FAIL  crashes: TimeoutError: took too long" in output and "PASS  works" in output, output

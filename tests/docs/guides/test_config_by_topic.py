@@ -27,3 +27,10 @@ def test_map_links_every_parent_config_file():
     links = set(re.findall(r"\]\(\.\./\.\./src/claude/([^)#]+)", MAP.read_text()))
     missing = sorted(parent_config_files() - links)
     assert not missing, f"add these to {MAP.name}: {missing}"
+
+
+def test_map_links_only_files_that_exist():
+    """A row left behind after its file is moved or deleted fails, naming each stale link."""
+    links = set(re.findall(r"\]\(\.\./\.\./src/claude/([^)#]+)", MAP.read_text()))
+    stale = sorted(link for link in links if not (CONFIG_DIR / link).exists())
+    assert not stale, f"remove or repoint these in {MAP.name}: {stale}"

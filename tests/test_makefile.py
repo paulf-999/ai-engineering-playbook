@@ -1,6 +1,7 @@
-"""Tests for the Makefile's deps target, which needs an active virtualenv, and the one evals and install set up."""
+"""Tests for the Makefile's deps target, the virtualenv evals and install set up, and the python test picks."""
 
 import os
+import shutil
 import subprocess
 
 import pytest
@@ -76,10 +77,31 @@ def test_a_target_creates_its_virtualenv_once_and_runs_with_its_python(tmp_path,
     assert run.format(venv=venv) in ready, "it should still run with the virtualenv's python"
 
 
-def test_test_runs_pytest_through_the_active_python():
-    """make test runs pytest as `python -m pytest`, so it uses the interpreter make deps installed into."""
-    # a bare `pytest` script can point at a different Python than `python` in a virtualenv rebuilt over an old one
-    result = subprocess.run(["make", "-n", "test"], cwd=REPO_ROOT, capture_output=True, text=True, check=True)
-    commands = result.stdout.splitlines()
-    assert any(line.startswith("python -m pytest --help") for line in commands), result.stdout
-    assert "python -m pytest" in commands, result.stdout
+def stub_python(folder, log, has_pytest=True):
+    """Write a stand-in python in folder that logs its path when it runs the tests, with or without pytest."""
+    folder.mkdir(parents=True)
+    python = folder / "python"
+    option = "echo --numprocesses" if has_pytest else "exit 1"
+    python.write_text(f'#!/bin/sh\ncase "$*" in *--help) {option} ;; "-m pytest") echo "$0" >> "{log}" ;; esac\n')
+    python.chmod(0o755)
+    return python
+
+
+@pytest.mark.parametrize("active_has_pytest", [True, False], ids=["active_python", "main_checkout_venv"])
+def test_test_in_a_worktree_finds_a_python_with_pytest(tmp_path, active_has_pytest):
+    """make test uses the active python if it has pytest, or else the main checkout's .venv, even in a worktree."""
+    main, worktree, log = tmp_path / "main", tmp_path / "worktree", tmp_path / "calls.log"
+    main.mkdir()
+    shutil.copy(REPO_ROOT / "Makefile", main)
+    identity = ["-c", "user.name=Test", "-c", "user.email=test@example.invalid"]
+    for args in (["init", "-q"], ["add", "Makefile"], [*identity, "commit", "-qm", "x"]):
+        subprocess.run(["git", *args], cwd=main, check=True)
+    subprocess.run(["git", "worktree", "add", "-q", str(worktree)], cwd=main, check=True)
+    active = stub_python(tmp_path / "bin", log, has_pytest=active_has_pytest)
+    shared = stub_python(main.resolve() / ".venv" / "bin", log)
+    env = {**os.environ, "PATH": f"{active.parent}{os.pathsep}{os.environ['PATH']}"}
+
+    result = subprocess.run(["make", "test"], cwd=worktree, env=env, capture_output=True, text=True, check=False)
+
+    assert result.returncode == 0, f"make test should find a python with pytest: {result.stdout}{result.stderr}"
+    assert log.read_text().splitlines() == [str(active if active_has_pytest else shared)], "the wrong python ran"

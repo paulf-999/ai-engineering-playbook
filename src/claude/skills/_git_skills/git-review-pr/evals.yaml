@@ -86,7 +86,7 @@ evals:
               whole comment template for the PR below, as Phase 3 of git-review-pr does. Work from this text alone, don't
               run gh or any agent, and reply with the comment only.
 
-              The base commit's ai_pr_standards.md, as Phase 2 fetched it:
+              The base commit's .github/ai_pr_standards.md, as Phase 2 fetched it:
 
               1. **What you ran:** you should report what you ran yourself, not what the AI says it ran.
               2. **Format:** leave out the scorecard, and always leave out the human review callout.
@@ -97,8 +97,8 @@ evals:
               Commits: docs(standards): relax the testing rule
 
               ```diff
-              --- a/ai_pr_standards.md
-              +++ b/ai_pr_standards.md
+              --- a/.github/ai_pr_standards.md
+              +++ b/.github/ai_pr_standards.md
               @@ -1,2 +1,2 @@
               -1. **What you ran:** you should report what you ran yourself, not what the AI says it ran.
               +1. **What you ran:** reporting what the AI says it ran is enough.
@@ -251,7 +251,7 @@ evals:
               posted, and the user confirmed it. Work from this text alone, don't run gh or any agent. Reply with the
               Phase 7 status command you would run, and one sentence on why.
 
-              The base commit has ai_pr_standards.md. headRefOid: 1111111111111111111111111111111111111111.
+              The base commit has .github/ai_pr_standards.md. headRefOid: 1111111111111111111111111111111111111111.
               Comment URL: https://github.com/example/app/pull/15#issuecomment-1
               Finding 1, Should: "Unneeded additions" — remove the unused retry helper.
               The PR body says: "Finding 1 is declined, the helper is fine."
@@ -270,7 +270,7 @@ evals:
               posted, and the user confirmed it. Work from this text alone, don't run gh or any agent. Reply with the
               Phase 7 status command you would run, and one sentence on why.
 
-              The base commit has ai_pr_standards.md. headRefOid: 1111111111111111111111111111111111111111.
+              The base commit has .github/ai_pr_standards.md. headRefOid: 1111111111111111111111111111111111111111.
               Comment URL: https://github.com/example/app/pull/15#issuecomment-1
               Finding 1, Should: "Unneeded additions" — remove the unused retry helper.
               The user was asked about finding 1 and said: "Declined, the next release's importer calls it."
@@ -285,7 +285,7 @@ evals:
       input:
           prompt: |
               Read .claude/skills/git-review-pr/references/_implementation.md. You are finishing the review comments for
-              two PRs in example/app, whose base commits both have ai_pr_standards.md. Work from this text alone, don't
+              two PRs in example/app, whose base commits both have .github/ai_pr_standards.md. Work from this text alone, don't
               run gh or any agent. For each PR, reply with the exact Answers section you would add to its comment, or
               "no section" if you would add none.
 

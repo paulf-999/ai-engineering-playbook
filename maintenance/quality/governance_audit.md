@@ -58,4 +58,4 @@ Each test file is judged against the [keep or delete criteria](../../tests/READM
 
 Points this run raised outside the reviews and tests, for the team to decide rather than to cut:
 
-1. 📸 **The Snapshot Convention Scored Lowest:** in the blind review of the [outcome runs](../../docs/examples/dbt/dbt_outcomes_measured.md), all 3 reviewers gave the snapshot built to the [team's convention](../../src/claude/rules/path_scoped/style_guides/dbt_team_conventions.md#-snapshots) 2 out of 5. They called the extra `dim_` model, the `check` strategy and the `WAREHOUSE` schema over-built. The reviewers didn't know the team's reasons, so the convention is left unchanged.
+1. 📸 **The Snapshot Convention Scored Lowest:** in the blind review of the [outcome runs](../../docs/other/rules_evidence/rules_measured.md#-does-the-dbt-work-get-better), all 3 reviewers gave the snapshot built to the [team's convention](../../src/claude/rules/path_scoped/style_guides/dbt_team_conventions.md#-snapshots) 2 out of 5. They called the extra `dim_` model, the `check` strategy and the `WAREHOUSE` schema over-built. The reviewers didn't know the team's reasons, so the convention is left unchanged.

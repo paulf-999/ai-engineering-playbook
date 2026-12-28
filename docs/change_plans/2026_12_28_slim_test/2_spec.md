@@ -11,7 +11,7 @@
   - **Install:** six repeated installs and one "no terminal" test merge into tests that remain.
   - **Makefile:** three virtualenv tests become one test with an `evals` and an `install` case.
 - **Files Changed:**
-  - **PRs 1 and 2:** `test_rules_structure.py`
+  - **PRs 1–2:** `test_rules_structure.py`
   - **PR 3:** the seven files in the table below
   - **PR 4:** `test_claude_install_config.py`, `test_confirmation.py`, `test_makefile.py`
   - **PR 5:** the files holding the nine agreed tests, including `test_rules_structure.py`

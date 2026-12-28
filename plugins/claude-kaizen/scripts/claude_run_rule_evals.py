@@ -78,25 +78,25 @@ def run_once(case, with_rule, run_dir):
     results = grade(case["assertions"], transcript([(case["prompt"], events)]), state, run_dir.parent, GRADER_MODEL)
     for result in results:
         if not result["pass"]:
-            print(f"{run_dir.name}: {result['reason']}")
+            print(f"{case['name']} {'with' if with_rule else 'without'} its rule: {result['reason']}")
     return all(result["pass"] for result in results)
 
 
 def count_passes(cases, runs, scratch, run=run_once, start=0):
     """Run every case's runs in both conditions in parallel, returning passing counts keyed by (name, with_rule).
 
-    Run folders are numbered from start, so a second stage's folders don't clash with the first's.
+    Claude sees its folder's path, so folders are numbered rather than named after the case or condition, which could
+    give the expected answer away. The number includes start, so a second stage's folders don't clash with the first's.
     """
-    jobs = [(case, with_rule, n) for case in cases for with_rule in (False, True) for n in range(start, start + runs)]
+    jobs = [(case, with_rule) for case in cases for with_rule in (False, True) for _ in range(runs)]
 
-    def run_job(job):
-        case, with_rule, n = job
-        label = "with" if with_rule else "without"
-        return (case["name"], with_rule), run(case, with_rule, scratch / f"{case['name']}_{label}_{n}")
+    def run_job(number, job):
+        case, with_rule = job
+        return (case["name"], with_rule), run(case, with_rule, scratch / f"repo_{start}_{number}")
 
     passes = {(case["name"], with_rule): 0 for case in cases for with_rule in (False, True)}
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
-        for key, passed in pool.map(run_job, jobs):
+        for key, passed in pool.map(run_job, range(len(jobs)), jobs):
             passes[key] += passed
     return passes
 

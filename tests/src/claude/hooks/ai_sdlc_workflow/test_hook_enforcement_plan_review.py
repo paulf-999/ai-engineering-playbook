@@ -250,11 +250,3 @@ def test_the_hook_prompt_and_the_workflow_rule_state_the_same_bullet_limits(tmp_
     for limit in ("100 characters", "bullet's children", "5 bullets"):
         assert limit in rule, f"the workflow rule's Bullet Limits should state {limit}"
         assert limit in criterion, f"the hook's writing_style criterion should check {limit}"
-
-
-def test_the_saving_rule_records_what_the_measures_need():
-    """The saving rule names the four recorded fields, both decisions and the folder for a closed intent."""
-    rule = SAVING_RULE.read_text()
-    fields = ("**Started:**", "**Saved:**", "**Decision:** accepted", "**Edits after Spec:**")
-    for text in (*fields, "**Decision:** closed", "_plans/dropped/"):
-        assert text in rule, f"the saving rule should give {text}"

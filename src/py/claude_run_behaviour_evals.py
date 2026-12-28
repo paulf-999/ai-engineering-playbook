@@ -5,14 +5,16 @@ skills and agents. Push, gh and web tools are blocked and MCP servers are droppe
 A `confirm_reply` is sent by resuming the session. An agent's scenario with a `run:` block sends its self-contained
 prompt straight to that agent in a bare repo, and checks Claude's text matches each `must_match` pattern and no
 `must_not_match` pattern. The grader is a `claude -p --safe-mode` run that sees only the assertions, the transcript
-and the repo's final state. `CASE` runs only the scenario with that name.
+and the repo's final state. Scenarios run in parallel. `CASE` runs only the scenarios it names, separated by commas.
 """
 
 import os
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import yaml
@@ -27,6 +29,11 @@ from claude_evals_common import (
     select_cases,
     transcript,
 )
+
+# Scenarios at once, kept low so parallel claude -p calls stay within plan rate limits
+MAX_WORKERS = 4
+# What a run can raise: a failed or timed-out command, or grader output that's missing or malformed
+RUN_ERRORS = (subprocess.SubprocessError, OSError, ValueError, LookupError, TypeError)
 
 
 def load_scenarios(source_dir):
@@ -68,9 +75,8 @@ def pattern_results(patterns, text, must_match=True):
     ]
 
 
-def run_scenario(scenario, scratch_dir):
-    """Build, run and grade one scenario, returning (results, error), and delete its projects/ folder."""
-    repo_dir = scratch_dir / scenario["name"]
+def run_scenario(scenario, repo_dir):
+    """Build, run and grade one scenario in repo_dir, returning (results, error), and delete its projects/ folder."""
     repo_dir.mkdir()
     direct = scenario.get("run") if scenario["agent"] else None
     try:
@@ -87,18 +93,31 @@ def run_scenario(scenario, scratch_dir):
     text, checks = claude_text(turns), direct or {}
     patterns = pattern_results(checks.get("must_match", []), text)
     patterns += pattern_results(checks.get("must_not_match", []), text, must_match=False)
-    return patterns + grade(scenario["assertions"], transcript(turns), repo_state(repo_dir), scratch_dir), None
+    return patterns + grade(scenario["assertions"], transcript(turns), repo_state(repo_dir), repo_dir.parent), None
+
+
+def run_safely(scenario, repo_dir):
+    """Run one scenario, turning a crash, such as a timeout, into its error, so the others still finish and report."""
+    try:
+        return run_scenario(scenario, repo_dir)
+    except RUN_ERRORS as error:
+        # A timeout's message holds the whole command, prompt included, so cut it short
+        return [], f"{type(error).__name__}: {str(error)[:200]}"
 
 
 def main():
-    """Run every tagged scenario, or the one `CASE` names, print each assertion's verdict, and exit 1 if any failed."""
+    """Run every tagged scenario, or those `CASE` names, print each assertion's verdict, and exit 1 if any failed."""
     if shutil.which("claude") is None:
         sys.exit("claude isn't on PATH - install Claude Code and log in first.")
     scenarios = select_cases(load_scenarios(SOURCE_DIR), os.environ.get("CASE", ""))
     failed = 0
-    with tempfile.TemporaryDirectory(prefix="behaviour_evals_") as scratch:
-        for scenario in scenarios:
-            results, error = run_scenario(scenario, Path(scratch).resolve())
+    with (
+        tempfile.TemporaryDirectory(prefix="behaviour_evals_") as scratch,
+        ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool,
+    ):
+        # Claude sees the folder's path, so number it, since a scenario's name can give the expected answer away
+        repo_dirs = [Path(scratch).resolve() / f"repo_{number}" for number in range(len(scenarios))]
+        for scenario, (results, error) in zip(scenarios, pool.map(run_safely, scenarios, repo_dirs)):
             passed = not error and all(result["pass"] for result in results)
             failed += not passed
             print(f"{'PASS' if passed else 'FAIL'}  {scenario['name']}" + (f": {error}" if error else ""))

@@ -10,7 +10,7 @@ A ready-made set of Claude instructions your team installs with one command, so 
 It's built around two ideas:
 
 - ⚡ **Selective Context Loading:** Claude reads [only the instructions a task needs](src/claude/rules/README.md), so it stays fast and focused.
-- 🔄 **AI-SDLC:** following Anthropic's [course on the SDLC for AI](https://academy.claude.com/courses/ai-native-sdlc-playbook), Claude writes an [intent, spec and plan](src/claude/rules/always_on/01_standards/ai_sdlc_workflow.md) for you to approve, then builds to it.
+- 🔄 **AI-SDLC:** following Anthropic's [course on the software development lifecycle (SDLC) for AI](https://academy.claude.com/courses/ai-native-sdlc-playbook), Claude writes an [intent, spec and plan](docs/change_plans/2026_12_27_share_change_plans/) for you to approve, then builds to it.
 
 For details, see the [implementation overview](docs/target_architecture/implementation_overview.md).
 

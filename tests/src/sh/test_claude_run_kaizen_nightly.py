@@ -112,19 +112,15 @@ def test_other_verdicts_open_no_pr(tmp_path, verdict, rejected):
     assert _worktrees(env) == 1
 
 
-def test_a_failed_eval_logs_and_opens_no_pr(tmp_path):
-    """A crashed eval run logs eval_failed, opens no PR and writes no rejection."""
-    env = _make_env(tmp_path)
-    assert "result=eval_failed" in _run(env, STUB_VERDICT="")
-    assert not _read(env, "rejections.md") and _worktrees(env) == 1
-
-
 @pytest.mark.parametrize(
     ("overrides", "result"),
     [
         ({"STUB_DRAFT": "fail"}, "draft_failed"),
         ({"STUB_CASE": "Bad-Name"}, "bad_case_name"),
         ({"STUB_DRAFT": "no_edit"}, "no_edits"),
+        ({"STUB_EDIT": "README.md"}, "unexpected_edits"),
+        # the eval run itself fails, then one that runs but prints no verdict
+        ({"STUB_VERDICT": ""}, "eval_failed"),
         ({"STUB_VERDICT": "no verdict line here"}, "eval_failed"),
         ({"STUB_GH_FAIL": "1"}, "pr_failed"),
         ({"STUB_LINE": "- Ask jane@example.invalid first."}, "leak_suspected"),
@@ -137,17 +133,12 @@ def test_a_failed_eval_logs_and_opens_no_pr(tmp_path):
     ],
 )
 def test_each_failure_logs_its_own_result(tmp_path, overrides, result):
-    """Each failure path writes its own nightly.log result rather than dying silently under set -e."""
+    """Each failure path writes its own nightly.log result, opens no PR and records no rejection."""
     env = _make_env(tmp_path)
     assert f"result={result}" in _run(env, **overrides)
+    assert not _stub_log(env, "gh_args").exists(), "no PR should be opened after a failure"
+    assert not _read(env, "rejections.md"), "a failure isn't a verdict, so it shouldn't be recorded as a rejection"
     assert _worktrees(env) == 1, "the scratch worktree should be removed"
-
-
-def test_a_leak_opens_no_pr(tmp_path):
-    """A draft holding an email address is stopped before anything is pushed or a PR opened."""
-    env = _make_env(tmp_path)
-    _run(env, STUB_LINE="- Ask jane@example.invalid first.")
-    assert not _stub_log(env, "gh_args").exists()
 
 
 # --- draft tests ---
@@ -158,12 +149,6 @@ def test_no_candidate_counts_as_a_run(tmp_path):
     env = _make_env(tmp_path)
     assert "result=no_candidate" in _run(env, STUB_DRAFT="none")
     assert "proposed=0" in _read(env, "runs.log")
-
-
-def test_an_edit_outside_the_rules_folder_is_refused(tmp_path):
-    """A draft that edits anything outside src/claude/rules/ is discarded before any eval runs."""
-    env = _make_env(tmp_path)
-    assert "result=unexpected_edits" in _run(env, STUB_EDIT="README.md")
 
 
 # --- early exit tests ---

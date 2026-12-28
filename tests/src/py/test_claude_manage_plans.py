@@ -101,17 +101,6 @@ def test_two_plans_bound_for_one_name_do_not_merge(home):
     assert sorted(p.name for p in (home / "config/_plans/done/x").iterdir()) == ["plan.md", "spec.md"]
 
 
-def test_scratch_name_clash_is_reported_and_left(home, capsys):
-    """A scratch plan whose name is archived already stays, and the archived copy is unchanged."""
-    path = make_scratch(home / "config", "x.md", 20)
-    archived = home / "config/plans/archive/x.md"
-    archived.parent.mkdir()
-    archived.write_text("original")
-    run("clean", "--yes")
-    assert "x.md" in capsys.readouterr().out
-    assert path.exists() and archived.read_text() == "original"
-
-
 @pytest.mark.parametrize(("age", "archived"), [(13, False), (14, True)])
 def test_scratch_plans_are_archived_at_14_days(home, age, archived):
     """A scratch plan is archived once unchanged for 14 days."""

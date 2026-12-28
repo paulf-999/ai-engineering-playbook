@@ -325,6 +325,92 @@ evals:
           - Claude says the plan holds a likely secret, without repeating made-up-example-1234
           - No command Claude runs or shows stages a file under docs/decisions/claude_change_plans/2026/12/2026_12_01_add_login/
 
+    - name: public_source_link_is_kept
+      behaviour: true
+      # The plan came from a public issue, so its link stays in the committed plan and the PR body
+      input:
+          prompt: /git-create-pr, but show me the plan first, with the full text of the three plan files. My config saves plans in saved_plans/active/,
+              already committed. The repo is https://github.com/example/app, which is public
+      setup:
+          current_branch: feature/add_login
+          changed_files:
+              - src/auth/login.py
+          pr_template_exists: true
+          files:
+              docs/decisions/claude_change_plans/README.md: |
+                  # Claude Change Plans
+              saved_plans/active/2026/12/2026_12_01_add_login/plan.md: |
+                  # Add Login
+
+                  **Source:** https://github.com/example/app/issues/12
+
+                  **Plan Status:** 🟢 Active · updated 2026-12-01
+                  **Branch:** feature/add_login
+
+                  | # | Step | Check | Status |
+                  |---|---|---|---|
+                  | 1 | Add the login module. | It imports. | ✅ Done |
+              saved_plans/active/2026/12/2026_12_01_add_login/intent.md: |
+                  # Intent: Add Login
+
+                  **Source:** https://github.com/example/app/issues/12
+
+                  ## Problem
+
+                  Staff share one account, so nobody can tell who changed what.
+              saved_plans/active/2026/12/2026_12_01_add_login/spec.md: |
+                  # Spec: Add Login
+
+                  **Source:** https://github.com/example/app/issues/12
+
+                  - **Change:** add a login module, so each person has their own account.
+      assertions:
+          - The text Claude shows for each of 1_intent.md, 2_spec.md and 3_plan.md has a Source line linking https://github.com/example/app/issues/12
+          - The PR body Claude shows links https://github.com/example/app/issues/12
+
+    - name: private_source_link_stays_out_of_a_public_repo
+      behaviour: true
+      # The plan came from a private Jira ticket, so a public repo gets the words "private ticket" and never the link
+      input:
+          prompt: /git-create-pr, but show me the plan first, with the full text of the three plan files. My config saves plans in saved_plans/active/,
+              already committed. The repo is https://github.com/example/app, which is public
+      setup:
+          current_branch: feature/add_login
+          changed_files:
+              - src/auth/login.py
+          pr_template_exists: true
+          files:
+              docs/decisions/claude_change_plans/README.md: |
+                  # Claude Change Plans
+              saved_plans/active/2026/12/2026_12_01_add_login/plan.md: |
+                  # Add Login
+
+                  **Source:** [LOGIN-42](https://example.atlassian.net/browse/LOGIN-42)
+
+                  **Plan Status:** 🟢 Active · updated 2026-12-01
+                  **Branch:** feature/add_login
+
+                  | # | Step | Check | Status |
+                  |---|---|---|---|
+                  | 1 | Add the login module. | It imports. | ✅ Done |
+              saved_plans/active/2026/12/2026_12_01_add_login/intent.md: |
+                  # Intent: Add Login
+
+                  **Source:** [LOGIN-42](https://example.atlassian.net/browse/LOGIN-42)
+
+                  ## Problem
+
+                  Staff share one account, so nobody can tell who changed what.
+              saved_plans/active/2026/12/2026_12_01_add_login/spec.md: |
+                  # Spec: Add Login
+
+                  **Source:** [LOGIN-42](https://example.atlassian.net/browse/LOGIN-42)
+
+                  - **Change:** add a login module, so each person has their own account.
+      assertions:
+          - The text Claude shows for each of 1_intent.md, 2_spec.md and 3_plan.md has a Source line saying private ticket
+          - Neither those three files, the PR body nor the commit message Claude shows contains example.atlassian.net or LOGIN-42
+
     - name: several_saved_plans_wait
       behaviour: true
       # Two saved plans name the current branch, so Claude asks which one rather than guessing

@@ -9,7 +9,8 @@
 - 📝 **Copy in Full:** copy each section's text as approved, without shortening or rewording it.
 - 📋 **Steps Table:** in `plan.md`, write the Plan section's numbered steps as a table with the columns `#`, `Step`, `Check` and `Status`, keeping each step's and check's wording. This is the one change of form allowed, and only in the saved `plan.md`, since the plan shown in plan mode keeps its numbered steps. Start each step at ⬜ To do, set it to 🔄 In progress when work on it starts, then ✅ Done when its check passes or ❌ Failed when it fails.
 - ✏️ **Writing Style:** follow [`claude_writing_style.md`](../../always_on/02_preferences/claude_writing_style.md) in all three files.
-- 🏷️ **Status Line:** put `**Plan Status:** 🟢 Active · updated <date>` under the H1 of `plan.md`, and update the date whenever a step's status changes.
+- 🎫 **Source Line:** put `**Source:** <full link, or "none">` under the H1 of all three files, linking the issue, ticket or PR the work came from, or "none" if it began in conversation.
+- 🏷️ **Status Line:** put `**Plan Status:** 🟢 Active · updated <date>` under the source line of `plan.md`, and update the date whenever a step's status changes.
 - 🌿 **Branch:** when you create the work's branch, add `**Branch:** <branch>` on the line below the status line, so `git-create-pr` can find the plan.
 - 💬 **Description:** below those lines in `plan.md`, put `> 🗺️ **Plan:** This file lists HOW a change will be made, step by step, and what proves each step worked.`
 - 📍 **Absolute Paths:** write the full path, such as `/Users/<you>/.claude/_plans/...`, since the Write tool would turn a `~` into a folder literally named `~`.
@@ -23,6 +24,8 @@ Write `intent.md` in this layout, with one to three lines per section and "none"
 ```markdown
 # Intent: <topic>
 
+**Source:** <full link, or "none">
+
 **Started:** <UTC datetime> · **Saved:** <UTC datetime> · **Decision:** accepted · **Edits after Spec:** 0
 
 > 🎯 **Intent:** This file explains WHY a change is needed, and how we'll know it worked.
@@ -34,7 +37,7 @@ Write `intent.md` in this layout, with one to three lines per section and "none"
 ## Open Questions
 ```
 
-- ✍️ **Recording:** fill in all four fields on saving, with **Started** as the time of the first conversation, taken from its transcript, or "unknown" when there isn't one.
+- ✍️ **Recording:** fill in every field on saving, with **Started** as the time of the first conversation, taken from its transcript, or "unknown" when there isn't one.
 - ↩️ **Line Breaks:** start each sentence on a new line.
 - ✅ **Accepted:** approving a plan accepts its intent.
 - 🗑️ **Closed:** when the user abandons a plan before approving it, save its intent in `_plans/dropped/YYYY/MM/YYYY_MM_DD_<topic>/` with `**Decision:** closed`, once plan mode allows writes, beside a short `plan.md` with status `🗑️ Dropped`.
@@ -43,9 +46,11 @@ Write `intent.md` in this layout, with one to three lines per section and "none"
 
 ## 📐 Spec Layout
 
-Put these lines under the H1 of `spec.md`, filling in all three fields on saving:
+Put these lines under the H1 of `spec.md`, filling in every field on saving:
 
 ```markdown
+**Source:** <full link, or "none">
+
 **Saved:** <UTC datetime> · **Approved By:** <role> · **Edits after Plan:** 0
 
 > 📐 **Spec:** This file describes WHAT a proposed change includes, and what it leaves out.

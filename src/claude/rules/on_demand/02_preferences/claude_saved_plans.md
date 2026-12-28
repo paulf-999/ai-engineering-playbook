@@ -10,7 +10,9 @@
 - ✏️ **Writing Style:** follow [`claude_writing_style.md`](../../always_on/02_preferences/claude_writing_style.md) in all three files.
 - 🏷️ **Status Line:** put `**Plan Status:** 🟢 Active · updated <date>` under the H1 of `plan.md`, and update the date whenever a step's status changes.
 - 🌿 **Branch:** when you create the work's branch, add `**Branch:** <branch>` on the line below the status line, so `git-create-pr` can find the plan.
+- 💬 **Description:** below those lines in `plan.md`, put `> 🗺️ **Plan:** This file lists HOW a change will be made, step by step, and what proves each step worked.`
 - 📍 **Absolute Paths:** write the full path, such as `/Users/<you>/.claude/_plans/...`, since the Write tool would turn a `~` into a folder literally named `~`.
+- 🔗 **Shared Copy:** in a repo with a `docs/change_plans/` folder, `git-create-pr` commits a cleaned copy of the three files with the change. Keep working from the saved plan, and don't write there yourself.
 - 🗑️ **Scratch Copy:** treat plan mode's own file as disposable once split, and don't refer to it again.
 
 ## 🎯 Intent Layout
@@ -21,6 +23,8 @@ Write `intent.md` in this layout, with one to three lines per section and "none"
 # Intent: <topic>
 
 **Started:** <UTC datetime> · **Saved:** <UTC datetime> · **Decision:** accepted · **Edits after Spec:** 0
+
+> 🎯 **Intent:** This file explains WHY a change is needed, and how we'll know it worked.
 
 ## Problem
 ## Proposed Outcome
@@ -38,10 +42,12 @@ Write `intent.md` in this layout, with one to three lines per section and "none"
 
 ## 📐 Spec Layout
 
-Put this line under the H1 of `spec.md`, filling in all three fields on saving:
+Put these lines under the H1 of `spec.md`, filling in all three fields on saving:
 
 ```markdown
 **Saved:** <UTC datetime> · **Approved By:** <role> · **Edits after Plan:** 0
+
+> 📐 **Spec:** This file describes WHAT a proposed change includes, and what it leaves out.
 ```
 
 - 👤 **Approved By:** give a role, such as maintainer, never a name.

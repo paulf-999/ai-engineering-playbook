@@ -1,7 +1,7 @@
 #!/bin/bash
 
-# Description: Shared helpers for the PR size checks: the oversized-pr label that exempts a PR, and the generated
-#              files that don't count towards a limit
+# Description: Shared helpers for the PR size checks: the oversized-pr label that exempts a PR, and the files
+#              that don't count towards a limit: generated ones and shared plans
 # Usage: source "$(dirname "${BASH_SOURCE[0]}")/_git_pr_size_utils.sh" (from a script in src/sh/git/)
 
 #=======================================================================
@@ -20,11 +20,13 @@ has_oversized_label() {
     [[ ",${1}," == *",${OVERSIZED_PR_LABEL},"* ]]
 }
 
-# Check whether the file path in $1 is generated, such as a lock file or minified or vendored code
+# Check whether the file path in $1 is generated, such as a lock file or minified or vendored code, or is one of the
+# three plan files git-create-pr copies into docs/change_plans/<change>/ (docs/adr/log/0008_shared_change_plans.md)
 is_generated_file() {
     local FILE_PATH="${1}"
     case "${FILE_PATH##*/}" in
         *.lock | package-lock.json | *.min.js | *.min.css) return 0 ;;
     esac
+    [[ "${FILE_PATH}" =~ ^docs/change_plans/[^/]+/(1_intent|2_spec|3_plan)\.md$ ]] && return 0
     [[ "${FILE_PATH}" == vendor/* || "${FILE_PATH}" == */vendor/* || "${FILE_PATH}" == dist/* || "${FILE_PATH}" == */dist/* ]]
 }

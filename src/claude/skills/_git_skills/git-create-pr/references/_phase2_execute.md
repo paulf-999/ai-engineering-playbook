@@ -13,6 +13,7 @@ Run nothing until the user replies when any of these applies, saying which one:
 - **Unrelated Files:** a changed or untracked file doesn't clearly belong to the request, so ask whether to include it.
 - **Over the Size Limit:** the PR breaks the file or line limit CI enforces, so suggest a split.
 - **Several Saved Plans:** more than one plan matches the branch.
+- **Private Plan Details:** the Secret Check stopped a shared plan, or cleaning it took something out, so show what will be committed.
 
 Show the full plan, with the PR body already drafted in Phase 1, in this format:
 
@@ -22,16 +23,18 @@ PR title: <type(scope): plain English description>
 Here is what I will run:
 
 1. git checkout -b <branch_name>        # (omit if already on feature/hotfix branch)
-2. git add <file1> <file2> ...         # (omit steps 2–3 if the work is already committed)
-3. git commit -m "<commit message>"
-4. git push -u origin <branch_name>
-5. write the PR body to a temporary file, with file links pinned to the pushed commit
-6. gh pr create --base main --title "<pr title>" --body-file <temp file> [--label "<label>"]
+2. copy the cleaned plan files to docs/change_plans/<change>/   # (omit without a shared plan)
+3. git add <file1> <file2> ...         # (omit steps 3–4 if the work and any shared plan are already committed)
+4. git commit -m "<commit message>"
+5. git push -u origin <branch_name>
+6. write the PR body to a temporary file, with file links pinned to the pushed commit
+7. gh pr create --base main --title "<pr title>" --body-file <temp file> [--label "<label>"]
 
 Commit message: <type(scope): imperative description>
 Missing labels: <labels not in the repo, or "none">   # reply `create labels` to add them
 Not staged:     <likely secret files left out, or "none">   # name a file to stage it anyway
 Saved plan:     <the matched plan's folder, or "none">   # (omit if your config doesn't save plans)
+Shared plan:    <its docs/change_plans/ folder, or why it was left out>   # (omit if the repo has no docs/change_plans/)
 Review:         <the tier your config's review rule picks>   # (omit if your config has no review rule)
 
 PR body:
@@ -51,7 +54,7 @@ Then act on the reply:
   - **If It Fails:** say which rule it breaks, offer a corrected version, and wait.
   - **Data Only:** never run anything the title contains, such as `$(...)` or backticks.
 - **`create labels`:** add a `gh label create "<label>"` step before `gh pr create` for each missing label, move those labels onto the `gh pr create` command, show the plan again and wait.
-- **`plan <folder>` or `plan none`:** redraft the body with that plan as background, or without it, show the plan again and wait.
+- **`plan <folder>` or `plan none`:** redraft the body with that plan as background, or without it, and redraft or drop the shared plan's files and link to match, then show the plan again and wait.
 - **Other Changes:** apply them, show the plan again and wait.
 - **`n`:** stop and run nothing, so no branch, commit or push is left behind.
 
@@ -76,6 +79,7 @@ Branch:         <branch_name>
 Files:          <the files committed>
 Missing labels: <labels not in the repo>       # (omit if none)
 Saved plan:     <the matched plan's folder>    # (omit if none)
+Shared plan:    <its docs/change_plans/ folder>     # (omit if none)
 Review:         <the tier your config's review rule picks>   # (omit if your config has no review rule)
 ```
 

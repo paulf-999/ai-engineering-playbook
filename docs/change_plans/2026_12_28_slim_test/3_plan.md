@@ -13,8 +13,9 @@ See [1_intent.md](1_intent.md) and [2_spec.md](2_spec.md).
   - Delete the two plan message layout tests and the saved plans wording test.
   - Delete the hook log folder test file, which holds two tests.
   - Delete four self-checks of simple helpers in `test_rules_structure.py`.
+  - Split the work into a few more PRs, ordered from least to most risky.
 - **Assumptions:**
-  - Three PRs, each branched from `main` in its own worktree, to fit the 200-line limit.
+  - Each PR branches from `main` in its own worktree, once the one before it has merged.
   - Work stops after each PR for your go-ahead.
   - The counts come from reading the code, so each step confirms its own.
 
@@ -23,8 +24,10 @@ See [1_intent.md](1_intent.md) and [2_spec.md](2_spec.md).
 | # | Step | Check | Status |
 |---|---|---|---|
 | 1 | Save this plan's three files. | All three exist in the change folder. | ✅ Done |
-| 2 | PR 1: loop the nine rule checks. | 23 cases there, two broken rules both named, all pass. | ✅ Done |
-| 3 | PR 2: delete, fold and trim. | 12 tests gone, 10 kaizen cases, 4 limit cases, all pass. | ⬜ To do |
-| 4 | PR 3: merge install and Makefile tests. | Every merged assertion remains, and all pass. | ⬜ To do |
+| 2 | PR 1: loop the four checks that read one rule at a time. | 736 cases, broken rules all named, all pass. | ✅ Done |
+| 3 | PR 2: loop the five checks that compare files. | 559 cases, broken rules all named, all pass. | ⬜ To do |
+| 4 | PR 3: fold and trim overlapping tests. | 3 duplicates gone, 10 kaizen cases, 4 limit cases, all pass. | ⬜ To do |
+| 5 | PR 4: merge install and Makefile tests. | Every merged assertion remains, and all pass. | ⬜ To do |
+| 6 | PR 5: delete the nine agreed tests. | Only those nine are gone, and all pass. | ⬜ To do |
 
 "All pass" means `make test` and `pre-commit run --all-files` both succeed before the PR.

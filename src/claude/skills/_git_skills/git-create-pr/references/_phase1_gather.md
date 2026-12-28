@@ -59,9 +59,9 @@ If `git status` shows unmerged paths (conflict markers from a merge or rebase), 
 - **Link:** add one bullet to the body's Additional Details, **Plan:** with links to the three files, and nothing else from them.
 - **No Folder:** without `docs/decisions/claude_change_plans/`, copy nothing and add no link.
 
-**Two PRs:** a saved plan with a `**PRs:** two, plan first` line merges its plan in one PR, then its build in another. In a repo with a `docs/decisions/claude_change_plans/` folder, check which one this is before following Shared Plan:
+**Two PRs:** some plans merge in one PR and are built in another. In a repo with a `docs/decisions/claude_change_plans/` folder, check for both before following Saved Plan or Shared Plan, even if your config saves no plans, since a teammate can build from a merged one:
 
-- **Plan PR:** the matching saved plan has that line, and `main` doesn't hold its change folder yet. Follow Shared Plan, except:
+- **Plan PR:** the matching saved plan has a `**PRs:** two, plan first` line, and `main` doesn't hold its change folder yet. Follow Shared Plan, except:
   - **Only the Plan:** stage the three files alone, and name any other changed file in the closing summary. If the branch already has other commits, stop and tell the user.
   - **Status:** in the draft `3_plan.md`, write `**Plan Status:** ⏳ Approved, not built · updated <date>`, and set `**Branch:**` to the build's branch, which is this one without `plan_`, such as `feature/add_login` for `feature/plan_add_login`.
   - **Wording:** commit as `docs(change-plans): agree the plan for <topic>`, and have the body say the build follows in a later PR, by this PR's author unless the user names someone else.

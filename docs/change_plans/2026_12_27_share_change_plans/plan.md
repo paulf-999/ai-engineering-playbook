@@ -3,13 +3,15 @@
 **Plan Status:** 🟢 Active · updated 2026-12-28
 **Branch:** feature/share_change_plans
 
+> 🗺️ **Plan:** the steps we'll take, and what proves each one.
+
 See [intent.md](intent.md) and [spec.md](spec.md).
 
 ## Executive Summary
 
 - **Outcome:** planned changes carry their reasoning into the repo and the PR.
 - **Decisions Agreed:** commit all three files in one folder per change, and link to them rather than paste them.
-- **Assumptions:** a `docs/changes/` folder is how a repo opts in, and the three files don't count towards the PR size limits.
+- **Assumptions:** a `docs/change_plans/` folder is how a repo opts in, and the three files don't count towards the PR size limits.
 
 ## Plan
 

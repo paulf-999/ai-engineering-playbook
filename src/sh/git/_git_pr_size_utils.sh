@@ -21,12 +21,12 @@ has_oversized_label() {
 }
 
 # Check whether the file path in $1 is generated, such as a lock file or minified or vendored code, or is one of the
-# three plan files git-create-pr copies into docs/changes/<change>/ (docs/adr/log/0008_shared_change_plans.md)
+# three plan files git-create-pr copies into docs/change_plans/<change>/ (docs/adr/log/0008_shared_change_plans.md)
 is_generated_file() {
     local FILE_PATH="${1}"
     case "${FILE_PATH##*/}" in
         *.lock | package-lock.json | *.min.js | *.min.css) return 0 ;;
     esac
-    [[ "${FILE_PATH}" =~ ^docs/changes/[^/]+/(intent|spec|plan)\.md$ ]] && return 0
+    [[ "${FILE_PATH}" =~ ^docs/change_plans/[^/]+/(intent|spec|plan)\.md$ ]] && return 0
     [[ "${FILE_PATH}" == vendor/* || "${FILE_PATH}" == */vendor/* || "${FILE_PATH}" == dist/* || "${FILE_PATH}" == */dist/* ]]
 }

@@ -10,6 +10,7 @@ Run these silently to understand the current state:
 
 If the working tree is clean, check `git log main..HEAD`:
 
+- **Plan PR:** carry on, since its files come from the saved plan, as Two PRs below says.
 - **No Commits Ahead:** stop, since there is nothing to ship.
 - **Commits Ahead on a `feature/` or `hotfix/` Branch:** ship them, so the plan drops the checkout, add and commit steps and the commit message comes from those commits. A shared plan keeps the add and commit steps, for its three files only.
 
@@ -57,6 +58,18 @@ If `git status` shows unmerged paths (conflict markers from a merge or rebase), 
 - **Stage:** add the three files by name. If the work is already committed, commit them on their own, as `docs(change-plans): record the plan for <topic>`.
 - **Link:** add one bullet to the body's Additional Details, **Plan:** with links to the three files, and nothing else from them.
 - **No Folder:** without `docs/decisions/claude_change_plans/`, copy nothing and add no link.
+
+**Two PRs:** some plans merge in one PR and are built in another. In a repo with a `docs/decisions/claude_change_plans/` folder, check for both before following Saved Plan or Shared Plan, even if your config saves no plans, since a teammate can build from a merged one:
+
+- **Plan PR:** the matching saved plan has a `**PRs:** two, plan first` line, and `main` doesn't hold its change folder yet. Follow Shared Plan, except:
+  - **Only the Plan:** stage the three files alone, and name any other changed file in the closing summary. If the branch already has other commits, stop and tell the user.
+  - **Status:** in the draft `3_plan.md`, write `**Plan Status:** ⏳ Approved, not built · updated <date>`, and set `**Branch:**` to the build's branch, which is this one without `plan_`, such as `feature/add_login` for `feature/plan_add_login`.
+  - **Wording:** commit as `docs(change-plans): agree the plan for <topic>`, and have the body say the build follows in a later PR, by this PR's author unless the user names someone else.
+- **Build PR:** `main` holds a plan marked `⏳ Approved, not built` whose `**Branch:**` line names this PR's branch, whose folder has the matching saved plan's name, or which the user names. Skip Saved Plan and Shared Plan, so a teammate's PR works the same way, and:
+  - **Keep the Merged Plan:** never copy a saved plan over it, since review may have changed it.
+  - **Status:** in the merged `3_plan.md`, write `**Plan Status:** ✅ Built · updated <date>`, unless steps are left for a later PR.
+  - **Stage:** add each merged plan file that changed, after Shared Plan's Clean First and Check for Secrets. If the work is already committed, commit them on their own, as `docs(change-plans): mark the plan for <topic> as built`.
+  - **Body:** give the writer the merged `1_intent.md` and `2_spec.md` as background, and link all three files as Shared Plan's Link says.
 
 **Private Links:** a private link is one the public can't open, such as a Jira ticket or an issue in a private repo. Check the repo with `gh repo view --json visibility -q .visibility`, and treat it as public if that fails.
 

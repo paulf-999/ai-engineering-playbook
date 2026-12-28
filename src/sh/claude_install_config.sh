@@ -69,7 +69,7 @@ run_uninstall() {
     rm -f "${DENY_MANIFEST}"
 }
 
-# File saved plans by status and archive old drafts, which is a preference, so it's skipped with PREFERENCES=0 and in a project
+# File saved plans by status and month, and archive old drafts, which is a preference, so it's skipped with PREFERENCES=0 and in a project
 file_plans() {
     [[ "${PREFERENCES}" == 1 ]] || return 0
     if ! python3 "$(dirname "${BASH_SOURCE[0]}")/../py/claude_manage_plans.py" clean --yes; then

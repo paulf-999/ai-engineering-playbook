@@ -22,7 +22,7 @@ SHELL = /bin/sh
 # make architecture_review TARGET=<path> OUT=<file>	# write the review's report to a file
 # make context_cost	# rewrite maintenance/context_cost.md from src/claude/
 # make list_plans	# list your saved plans by status, flagging misfiled and stale ones
-# make clean_plans	# file saved plans by status and archive old scratch plans and drafts, after a preview
+# make clean_plans	# file saved plans by status and month, and archive old scratch plans and drafts, after a preview
 # make clean		# delete the pytest, ruff and Python caches
 
 #=======================================================================
@@ -101,7 +101,7 @@ list_plans:
 	@python3 src/py/claude_manage_plans.py list
 
 clean_plans:
-	@echo "${INFO}\nCalled makefile target 'clean_plans'. File saved plans by status and archive old scratch plans and drafts.${COLOUR_OFF}\n"
+	@echo "${INFO}\nCalled makefile target 'clean_plans'. File saved plans by status and month, and archive old scratch plans and drafts.${COLOUR_OFF}\n"
 	@python3 src/py/claude_manage_plans.py clean
 
 clean:

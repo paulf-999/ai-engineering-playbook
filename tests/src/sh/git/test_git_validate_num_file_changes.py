@@ -51,3 +51,20 @@ def test_generated_files_dont_count():
     generated = ["uv.lock", "web/package-lock.json", "app.min.js", "site.min.css", "vendor/lib.py", "dist/app.js"]
     result = run_check("", 20, extra_files=generated)
     assert result.returncode == 0, f"generated files should be skipped: {result.stdout}"
+
+
+@pytest.mark.parametrize(
+    ("path", "expected_code"),
+    [
+        pytest.param("docs/changes/2026_12_27_x/intent.md", 0, id="intent"),
+        pytest.param("docs/changes/2026_12_27_x/spec.md", 0, id="spec"),
+        pytest.param("docs/changes/2026_12_27_x/plan.md", 0, id="plan"),
+        pytest.param("docs/changes/2026_12_27_x/script.py", 1, id="another_file_beside_them"),
+        pytest.param("docs/changes/README.md", 1, id="the_folder_readme"),
+        pytest.param("src/docs/changes/x/plan.md", 1, id="the_same_path_elsewhere"),
+    ],
+)
+def test_only_shared_plan_files_dont_count(path, expected_code):
+    """A change's three plan files don't count towards the limit, while anything else in or like that folder does."""
+    result = run_check("", 20, extra_files=[path])
+    assert result.returncode == expected_code, f"expected exit {expected_code}: {result.stdout}"

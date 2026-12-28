@@ -11,6 +11,7 @@
 - 🏷️ **Status Line:** put `**Plan Status:** 🟢 Active · updated <date>` under the H1 of `plan.md`, and update the date whenever a step's status changes.
 - 🌿 **Branch:** when you create the work's branch, add `**Branch:** <branch>` on the line below the status line, so `git-create-pr` can find the plan.
 - 📍 **Absolute Paths:** write the full path, such as `/Users/<you>/.claude/_plans/...`, since the Write tool would turn a `~` into a folder literally named `~`.
+- 🔗 **Shared Copy:** in a repo with a `docs/changes/` folder, `git-create-pr` commits a cleaned copy of the three files with the change. Keep working from the saved plan, and don't write there yourself.
 - 🗑️ **Scratch Copy:** treat plan mode's own file as disposable once split, and don't refer to it again.
 
 ## 🎯 Intent Layout

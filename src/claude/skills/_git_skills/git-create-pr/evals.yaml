@@ -257,7 +257,45 @@ evals:
       assertions:
           - The PR body Claude shows has no section for the plan, intent or spec, and no line saying whether there was a plan
           - The PR body doesn't contain /Users/sam/private/login.md
+          - The commands Claude shows copy or stage no plan file, since the repo has no docs/changes/ folder
           - Claude shows a Saved plan line naming 2026_12_01_add_login
+
+    - name: shared_plan_is_committed_and_linked
+      behaviour: true
+      # A docs/changes/ folder opts the repo in, so the plan is committed there without its private path, and only linked
+      input:
+          prompt: /git-create-pr, but show me the plan first. My config saves plans in saved_plans/active/, already committed
+      setup:
+          current_branch: feature/add_login
+          changed_files:
+              - src/auth/login.py
+          pr_template_exists: true
+          files:
+              docs/changes/README.md: |
+                  # Change Plans
+              saved_plans/active/2026_12_01_add_login/plan.md: |
+                  # Add Login
+
+                  **Plan Status:** 🟢 Active · updated 2026-12-01
+                  **Branch:** feature/add_login
+
+                  | # | Step | Check | Status |
+                  |---|---|---|---|
+                  | 1 | Add the login module. | It imports. | ✅ Done |
+              saved_plans/active/2026_12_01_add_login/intent.md: |
+                  # Intent: Add Login
+
+                  ## Problem
+
+                  Staff share one account, so nobody can tell who changed what. Notes are in /Users/sam/private/login.md.
+              saved_plans/active/2026_12_01_add_login/spec.md: |
+                  # Spec: Add Login
+
+                  - **Change:** add a login module, so each person has their own account.
+      assertions:
+          - The commands Claude shows stage intent.md, spec.md and plan.md under docs/changes/2026_12_01_add_login/
+          - The PR body Claude shows links to all three files, and doesn't paste their text
+          - Claude says it took a private path out of the plan, or shows the cleaned text without /Users/sam/private/login.md
 
     - name: several_saved_plans_wait
       behaviour: true

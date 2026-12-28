@@ -46,7 +46,16 @@ If `git status` shows unmerged paths (conflict markers from a merge or rebase), 
 
 - **One Match:** show it on the closing summary's `Saved plan:` line, and give the writer its `intent.md` and `spec.md` as background for the summary and why, keeping home folder paths and private details out of the body.
 - **Several:** list them on the Phase 2 `Saved plan:` line and ask which one, before briefing the writer.
-- **In the Body:** never add a section for the plan, or a line saying there isn't one, unless the template has a section for it.
+- **In the Body:** never paste a plan's text, add a section for it, or say there isn't one, unless the template has a section for it.
+
+**Shared Plan:** if one saved plan matches and the repo has a `docs/changes/` folder, which is how a repo opts in, commit the plan with the change:
+
+- **Copy:** draft `intent.md`, `spec.md` and `plan.md` for `docs/changes/<saved plan's folder name>/`, updating any already there, and leave the saved plan itself unchanged.
+- **Clean First:** take home folder paths, people's names and other private details out of the drafts, since git history keeps whatever is committed.
+- **Check for Secrets:** run the Secret Check in [`git-review-pr`](../../git-review-pr/references/_implementation.md#-secret-check) on each draft before it enters the repo, and on a match or an error leave all three out, then wait as Phase 2 says.
+- **Stage:** add the three files by name. If the work is already committed, commit them on their own, as `docs(changes): record the plan for <topic>`.
+- **Link:** add one bullet to the body's Additional Details, **Plan:** with links to the three files, and nothing else from them.
+- **No Folder:** without `docs/changes/`, copy nothing and add no link.
 
 **PR Body:** Use Agent tool (`subagent_type: technical-writer`) to draft following template structure exactly:
 

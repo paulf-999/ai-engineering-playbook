@@ -1,8 +1,9 @@
-"""Tests for the Makefile's deps target, which must only install into an active virtualenv, and evals' own setup."""
+"""Tests for the Makefile's deps target, which needs an active virtualenv, and the one evals and install set up."""
 
 import os
 import subprocess
 
+import pytest
 from _paths import REPO_ROOT
 
 
@@ -47,33 +48,32 @@ def test_deps_installs_with_the_virtualenv_python(tmp_path):
     )
 
 
-def dry_run_evals(venv):
-    """Return the commands `make -n evals` would run with its virtualenv at venv."""
-    result = subprocess.run(
-        ["make", "-n", "evals", f"EVALS_VENV={venv}"], cwd=REPO_ROOT, capture_output=True, text=True, check=True
-    )
-    return result.stdout
-
-
-def test_evals_creates_its_own_virtualenv_on_first_use(tmp_path):
-    """Without a ready virtualenv, evals creates one, installs only the pinned pyyaml, then runs with its python."""
+@pytest.mark.parametrize(
+    ("target", "package", "run"),
+    [
+        ("evals", "pyyaml", "{venv}/bin/python src/py/claude_run_trigger_evals.py"),
+        ("install", "jinja2", 'RENDER_PYTHON="{venv}/bin/python" bash src/sh/claude_install_config.sh'),
+    ],
+    ids=["evals", "install"],
+)
+def test_a_target_creates_its_virtualenv_once_and_runs_with_its_python(tmp_path, target, package, run):
+    """On first use, evals and install each create the virtualenv with one pinned package, then reuse it once ready."""
     venv = tmp_path / "venv"
-    commands = dry_run_evals(venv)
-    assert f"test -x {venv}/bin/python || python3 -m venv {venv}" in commands, (
-        "never rebuild over an existing virtualenv"
-    )
-    assert "grep -i '^pyyaml==' requirements.txt" in commands
-    assert f"{venv}/bin/python src/py/claude_run_trigger_evals.py" in commands
 
+    def dry_run():
+        """Return the commands `make -n` would run for the target, with its virtualenv at venv."""
+        command = ["make", "-n", target, f"EVALS_VENV={venv}"]
+        return subprocess.run(command, cwd=REPO_ROOT, capture_output=True, text=True, check=True).stdout
 
-def test_evals_reuses_a_ready_virtualenv(tmp_path):
-    """Once the virtualenv is ready, evals runs straight away without creating or installing anything."""
-    venv = tmp_path / "venv"
+    first = dry_run()
+    assert f"test -x {venv}/bin/python || python3 -m venv {venv}" in first, "never rebuild over an existing virtualenv"
+    assert f"grep -i '^{package}==' requirements.txt" in first, "only the pinned package should be installed"
+    assert run.format(venv=venv) in first, "it should run with the virtualenv's python"
     venv.mkdir()
-    (venv / ".evals_ready").touch()
-    commands = dry_run_evals(venv)
-    assert "-m venv" not in commands and "pip install" not in commands
-    assert f"{venv}/bin/python src/py/claude_run_trigger_evals.py" in commands
+    (venv / f".{target}_ready").touch()
+    ready = dry_run()
+    assert "-m venv" not in ready and "pip install" not in ready, "a ready virtualenv should be reused"
+    assert run.format(venv=venv) in ready, "it should still run with the virtualenv's python"
 
 
 def test_test_runs_pytest_through_the_active_python():

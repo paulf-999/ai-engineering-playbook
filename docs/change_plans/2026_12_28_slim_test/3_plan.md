@@ -1,7 +1,7 @@
 # Plan: Slim the Test Suite
 
 **Plan Status:** 🟢 Active · updated 2026-12-28
-**Branch:** feature/trim_overlapping_tests
+**Branch:** feature/merge_install_tests
 
 See [1_intent.md](1_intent.md) and [2_spec.md](2_spec.md).
 
@@ -27,7 +27,7 @@ See [1_intent.md](1_intent.md) and [2_spec.md](2_spec.md).
 | 2 | PR 1: loop the four checks that read one rule at a time. | 736 cases, broken rules all named, all pass. | ✅ Done |
 | 3 | PR 2: loop the five checks that compare files. | 561 cases with a new crash test, broken rules all named, all pass. | ✅ Done |
 | 4 | PR 3: fold and trim overlapping tests. | 549 cases, 3 duplicates gone, 10 kaizen cases, 4 limit cases, all pass. | ✅ Done |
-| 5 | PR 4: merge install and Makefile tests. | Every merged assertion remains, and all pass. | ⬜ To do |
+| 5 | PR 4: merge install and Makefile tests. | 541 cases, every merged assertion remains, and all pass. | ✅ Done |
 | 6 | PR 5: delete the nine agreed tests. | Only those nine are gone, and all pass. | ⬜ To do |
 
 "All pass" means `make test` and `pre-commit run --all-files` both succeed before the PR.

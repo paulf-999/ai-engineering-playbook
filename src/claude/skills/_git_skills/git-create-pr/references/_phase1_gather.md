@@ -44,7 +44,7 @@ If `git status` shows unmerged paths (conflict markers from a merge or rebase), 
 
 **Saved Plan:** if your config saves plans, find each active plan whose `plan.md` has a `**Branch:**` line naming this PR's branch.
 
-- **One Match:** show it on the closing summary's `Saved plan:` line, and give the writer its `intent.md` and `spec.md` as background for the summary and why, keeping home folder paths and private details out of the body.
+- **One Match:** show it on the closing summary's `Saved plan:` line, and give the writer its `intent.md` and `spec.md`, with private links replaced as Private Links below says, as background for the summary and why, keeping home folder paths and private details out of the body.
 - **Several:** list them on the Phase 2 `Saved plan:` line and ask which one, before briefing the writer.
 - **In the Body:** never paste a plan's text, add a section for it, or say there isn't one, unless the template has a section for it.
 
@@ -52,10 +52,16 @@ If `git status` shows unmerged paths (conflict markers from a merge or rebase), 
 
 - **Copy:** draft the saved `intent.md`, `spec.md` and `plan.md` as `1_intent.md`, `2_spec.md` and `3_plan.md` in a new `mktemp -d` folder, with links between them updated to match, and leave the saved plan itself unchanged. Phase 2 writes them to `docs/decisions/claude_change_plans/YYYY/MM/<saved plan's folder name>/`, updating any already there, with the year and month from the date in that name, such as `2026/12/2026_12_01_add_login/`.
 - **Clean First:** take home folder paths, people's names and other private details out of the drafts, since git history keeps whatever is committed.
+- **Source Line:** keep each file's `**Source:**` line, with any private link replaced as Private Links below says.
 - **Check for Secrets:** run the Secret Check in [`git-review-pr`](../../git-review-pr/references/_implementation.md#-secret-check) on each draft before it enters the repo, and on a match or an error leave all three out, then wait as Phase 2 says.
 - **Stage:** add the three files by name. If the work is already committed, commit them on their own, as `docs(change-plans): record the plan for <topic>`.
 - **Link:** add one bullet to the body's Additional Details, **Plan:** with links to the three files, and nothing else from them.
 - **No Folder:** without `docs/decisions/claude_change_plans/`, copy nothing and add no link.
+
+**Private Links:** a private link is one the public can't open, such as a Jira ticket or an issue in a private repo. Check the repo with `gh repo view --json visibility -q .visibility`, and treat it as public if that fails.
+
+- **Public Repo:** write "private ticket" in place of each private link in the shared plan, including its link text, and leave the link and its ticket number out of the PR title, PR body, commit message and writer's brief.
+- **Any Other Repo:** keep the link.
 
 **PR Body:** Use Agent tool (`subagent_type: technical-writer`) to draft following template structure exactly:
 
@@ -66,7 +72,7 @@ If `git status` shows unmerged paths (conflict markers from a merge or rebase), 
 - **Links:** give every issue or PR the body names, and any file it links, a full GitHub URL, with file links on the branch until the push pins them to the head commit, because CI rejects relative links in some repos and they never work in a PR.
 - **Brief the Writer:** pass these limits to `technical-writer` with only the must-know facts, because it keeps whatever detail the brief gives it.
 - **Checkboxes:** Tick only applicable one
-- **Tickets:** link a known Jira ticket or team by its full URL, and leave it out when you don't know the URL.
+- **Tickets:** link the issue or ticket on the saved plan's `**Source:**` line, and any other known Jira ticket or team, by its full URL, and leave it out when you don't know the URL or Private Links rules it out.
 
 **Labels:** Map using file paths, branch name, commit message:
 

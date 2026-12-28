@@ -8,7 +8,7 @@ You don't need these to use the Claude Code instructions: they're the sources th
 
 The design is built on these, so each has a summary in this repo:
 
-- 🔄 **[The AI-Native SDLC Playbook](https://academy.claude.com/courses/ai-native-sdlc-playbook)** ([summary](core/anthropic_ai_native_sdlc.md)): lifecycle and workflow guidance, from Anthropic.
+- 🔄 **[The AI-Native SDLC Playbook](https://academy.claude.com/courses/ai-native-sdlc-playbook)** ([summary](core/anthropic_ai_native_sdlc.md)): lifecycle and workflow guidance, from Anthropic, with a companion [article](https://claude.com/resources/articles/the-ai-native-sdlc-playbook) that says each plan file should note the record it came from.
 - 📊 **[DORA AI Capabilities Model Report](https://dora.dev/ai/capabilities-model/report/)** ([summary](core/dora_ai_capabilities.md)): the seven capabilities and how to build them, from DORA.
 - 🧑‍💼 **[Handover Review](core/handover_review.md)**, sections 4 and 6: an outside reviewer's view of the [old Claude configuration](../README.md#️-the-old-setup), which sets the design's stance and priorities.
 - 🧩 **[Agent Skills Specification](https://agentskills.io/specification)** ([summary](core/agent_skills_spec.md)): the required format and naming of a skill.

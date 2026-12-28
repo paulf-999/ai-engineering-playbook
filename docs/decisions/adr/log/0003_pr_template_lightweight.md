@@ -6,7 +6,7 @@
 
 ## 🧩 Problem
 
-The [PR template](../../../.github/pull_request_template.md) grew to 138 lines, about 70 of them a hidden Claude: Plan skeleton that most PRs never use. Testing, which every PR fills in, sat behind the ADR section. Filling it in was becoming an overhead.
+The [PR template](../../../../.github/pull_request_template.md) grew to 138 lines, about 70 of them a hidden Claude: Plan skeleton that most PRs never use. Testing, which every PR fills in, sat behind the ADR section. Filling it in was becoming an overhead.
 
 ## 🔀 Options Considered
 
@@ -18,7 +18,7 @@ The [PR template](../../../.github/pull_request_template.md) grew to 138 lines, 
 
 ## ✅ Decision
 
-- ⏱️ **Quick to Fill In:** the [PR template](../../../.github/pull_request_template.md) stays short, with its sections in the order an author fills them in.
+- ⏱️ **Quick to Fill In:** the [PR template](../../../../.github/pull_request_template.md) stays short, with its sections in the order an author fills them in.
 - 🔗 **Linked Detail:** optional or rarely used detail, such as the [Claude: Plan skeleton](https://github.com/paulf-999/ai-engineering-playbook/blob/3eac237/.github/pull_request_template_claude_plan.md), lives in a linked file, not the template.
 - 🚪 **Earn Its Place:** a new section goes in only when most PRs need it, and its PR says why.
 

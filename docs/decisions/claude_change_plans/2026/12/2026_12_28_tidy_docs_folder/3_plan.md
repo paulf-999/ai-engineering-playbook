@@ -1,7 +1,7 @@
 # Plan: Tidy the `docs/` Folder: Evidence, Decisions, Index and Template
 
 **Plan Status:** 🟢 Active · updated 2026-12-28
-**Branch:** feature/rules_evidence
+**Branch:** feature/decisions_folder
 
 > 🗺️ **Plan:** This file lists HOW a change will be made, step by step, and what proves each step worked.
 
@@ -28,6 +28,6 @@ See [1_intent.md](1_intent.md) and [2_spec.md](2_spec.md).
 |---|---|---|---|
 | 1 | PR 1: build the table and delete the template. | `docs/templates/` is gone; others have rows. | ✅ Done |
 | 2 | PR 2: merge the pages and fix links. | Figures match, and no `docs/examples` link is left. | ✅ Done |
-| 3 | PR 3: update the two path tests first, then move the folders. | They fail, then pass. | ⬜ To do |
-| 4 | PR 3: update the other paths and add ADR 0010. | Old paths remain only in dated records. | ⬜ To do |
+| 3 | PR 3: update the two path tests first, then move the folders. | They fail, then pass. | ✅ Done |
+| 4 | PR 3: update the other paths and add ADR 0010. | Old paths remain only in dated records. | ✅ Done |
 | 5 | Ship each PR, pausing after it. | `make test`, `pre-commit run --all-files` and CI pass. | 🔄 In progress |

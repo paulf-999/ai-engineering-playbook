@@ -55,13 +55,17 @@ def test_generated_files_dont_count():
 @pytest.mark.parametrize(
     ("path", "expected_code"),
     [
-        pytest.param("docs/claude_change_plans/2026/12/2026_12_27_x/1_intent.md", 0, id="intent"),
-        pytest.param("docs/claude_change_plans/2026/12/2026_12_27_x/2_spec.md", 0, id="spec"),
-        pytest.param("docs/claude_change_plans/2026/12/2026_12_27_x/3_plan.md", 0, id="plan"),
-        pytest.param("docs/claude_change_plans/2026/12/2026_12_27_x/script.py", 1, id="another_file_beside_them"),
-        pytest.param("docs/claude_change_plans/README.md", 1, id="the_folder_readme"),
-        pytest.param("docs/claude_change_plans/2026_12_27_x/3_plan.md", 1, id="outside_a_month_folder"),
-        pytest.param("src/docs/claude_change_plans/2026/12/2026_12_27_x/3_plan.md", 1, id="the_same_path_elsewhere"),
+        pytest.param("docs/decisions/claude_change_plans/2026/12/2026_12_27_x/1_intent.md", 0, id="intent"),
+        pytest.param("docs/decisions/claude_change_plans/2026/12/2026_12_27_x/2_spec.md", 0, id="spec"),
+        pytest.param("docs/decisions/claude_change_plans/2026/12/2026_12_27_x/3_plan.md", 0, id="plan"),
+        pytest.param(
+            "docs/decisions/claude_change_plans/2026/12/2026_12_27_x/script.py", 1, id="another_file_beside_them"
+        ),
+        pytest.param("docs/decisions/claude_change_plans/README.md", 1, id="the_folder_readme"),
+        pytest.param("docs/decisions/claude_change_plans/2026_12_27_x/3_plan.md", 1, id="outside_a_month_folder"),
+        pytest.param(
+            "src/docs/decisions/claude_change_plans/2026/12/2026_12_27_x/3_plan.md", 1, id="the_same_path_elsewhere"
+        ),
     ],
 )
 def test_only_shared_plan_files_dont_count(path, expected_code):

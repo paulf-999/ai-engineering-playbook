@@ -23,7 +23,7 @@ PR title: <type(scope): plain English description>
 Here is what I will run:
 
 1. git checkout -b <branch_name>        # (omit if already on feature/hotfix branch)
-2. copy the cleaned plan files to docs/claude_change_plans/YYYY/MM/<change>/   # (omit without a shared plan)
+2. copy the cleaned plan files to docs/decisions/claude_change_plans/YYYY/MM/<change>/   # (omit without a shared plan)
 3. git add <file1> <file2> ...         # (omit steps 3–4 if the work and any shared plan are already committed)
 4. git commit -m "<commit message>"
 5. git push -u origin <branch_name>
@@ -34,7 +34,7 @@ Commit message: <type(scope): imperative description>
 Missing labels: <labels not in the repo, or "none">   # reply `create labels` to add them
 Not staged:     <likely secret files left out, or "none">   # name a file to stage it anyway
 Saved plan:     <the matched plan's folder, or "none">   # (omit if your config doesn't save plans)
-Shared plan:    <its docs/claude_change_plans/ folder, or why it was left out>   # (omit if the repo has no docs/claude_change_plans/)
+Shared plan:    <its docs/decisions/claude_change_plans/ folder, or why it was left out>   # (omit if the repo has no docs/decisions/claude_change_plans/)
 Review:         <the tier your config's review rule picks>   # (omit if your config has no review rule)
 
 PR body:
@@ -79,7 +79,7 @@ Branch:         <branch_name>
 Files:          <the files committed>
 Missing labels: <labels not in the repo>       # (omit if none)
 Saved plan:     <the matched plan's folder>    # (omit if none)
-Shared plan:    <its docs/claude_change_plans/ folder>     # (omit if none)
+Shared plan:    <its docs/decisions/claude_change_plans/ folder>     # (omit if none)
 Review:         <the tier your config's review rule picks>   # (omit if your config has no review rule)
 ```
 

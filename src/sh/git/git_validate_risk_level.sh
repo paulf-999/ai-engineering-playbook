@@ -54,16 +54,16 @@ check_risk_level() {
     print_section_header "${INFO}" "SUCCESS: the PR ticks one risk level."
 }
 
-# Exit 1 if high-risk is ticked but the body neither has a markdown link to an ADR in docs/adr/log/ nor a line
+# Exit 1 if high-risk is ticked but the body neither has a markdown link to an ADR in docs/decisions/adr/log/ nor a line
 # starting "ADR not needed:", or the older "No ADR:", with a reason after it
 check_adr_for_high_risk() {
     grep -qiE "${TICKED_PREFIX}${LEVEL_OPEN}high-risk${LEVEL_CLOSE}" <<< "${PR_BODY}" || return 0
-    if grep -qE '\]\([^)]*docs/adr/log/[^)]+\)|^[[:space:]]*(- )?(ADR not needed|No ADR):[[:space:]]*[^[:space:]]' <<< "${PR_BODY}"; then
+    if grep -qE '\]\([^)]*docs/decisions/adr/log/[^)]+\)|^[[:space:]]*(- )?(ADR not needed|No ADR):[[:space:]]*[^[:space:]]' <<< "${PR_BODY}"; then
         print_section_header "${INFO}" "SUCCESS: the high-risk PR links an ADR or says why not."
         return 0
     fi
     print_section_header "${ERROR}" "ERROR: the PR ticks high-risk but neither links an ADR nor says why not."
-    echo "Link its ADR in docs/adr/log/ as a markdown link, or add a line starting 'ADR not needed:' and the reason."
+    echo "Link its ADR in docs/decisions/adr/log/ as a markdown link, or add a line starting 'ADR not needed:' and the reason."
     exit 1
 }
 

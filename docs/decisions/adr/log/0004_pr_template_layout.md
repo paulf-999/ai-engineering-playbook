@@ -6,7 +6,7 @@
 
 ## 🧩 Problem
 
-[#645](https://github.com/paulf-999/ai-engineering-playbook/pull/645) trimmed the [PR template](../../../.github/pull_request_template.md) and made Risk Level a checkbox, as Type already was. Nothing yet showed that the `git-create-pr` skill fills the new layout well on a real PR, so the layout wasn't settled.
+[#645](https://github.com/paulf-999/ai-engineering-playbook/pull/645) trimmed the [PR template](../../../../.github/pull_request_template.md) and made Risk Level a checkbox, as Type already was. Nothing yet showed that the `git-create-pr` skill fills the new layout well on a real PR, so the layout wasn't settled.
 
 ## 🔀 Options Considered
 

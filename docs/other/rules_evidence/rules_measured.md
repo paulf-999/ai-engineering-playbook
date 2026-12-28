@@ -17,7 +17,7 @@ The figures have these limits:
 
 ## 📊 Results by Guide
 
-Each figure is the share of rule checks passed, without the rules → with them. "All checks" is the mean of the guide's 4 task figures, and the last two columns split the checks by [kind of rule](../../guides/authoring_guide/_rule_classification.md):
+Each figure is the share of rule checks passed, without the rules → with them. "All checks" is the mean of the guide's 4 task figures, and the last two columns split the checks by [kind of rule](../../guides/claude/authoring_guide/_rule_classification.md):
 
 | Guide | All checks | Standards | Team conventions |
 |---|---|---|---|

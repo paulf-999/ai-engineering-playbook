@@ -16,7 +16,7 @@
 - ↩️ **Easy to Remove:** keep each piece small and single-purpose, so one small PR can take it out.
 - 💸 **Automation Pays Back:** automate only work done about 5 or more times a month.
 - 🔗 **Live Sources:** link to the source of truth rather than keeping lists that go stale.
-- 🛠️ **Writing One:** follow the playbook repo's [authoring guide](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/guides/authoring_guide.md), which also covers portable paths for hooks, scripts and tests.
+- 🛠️ **Writing One:** follow the playbook repo's [authoring guide](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/guides/claude/authoring_guide.md), which also covers portable paths for hooks, scripts and tests.
 
 ## 📚 Read on Demand
 

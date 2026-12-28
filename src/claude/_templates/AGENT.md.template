@@ -142,7 +142,7 @@ Link to supporting documentation:
 5. **Write Constraints** — explicit boundaries (what agent does NOT do)
 6. **Create evals.yaml** — scenarios covering its main triggers and one case where it shouldn't fire
 
-**See Also:** the playbook repo's [authoring guide](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/guides/authoring_guide.md), for the full creation guidelines.
+**See Also:** the playbook repo's [authoring guide](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/guides/claude/authoring_guide.md), for the full creation guidelines.
 
 ---
 
@@ -159,5 +159,5 @@ Before finalising:
 - [ ] evals.yaml created, covering the main triggers and one case where it shouldn't fire
 
 **Resources:**
-- Full guidance: the playbook repo's [authoring guide](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/guides/authoring_guide.md)
+- Full guidance: the playbook repo's [authoring guide](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/guides/claude/authoring_guide.md)
 - Testing: `_on_demand/01_standards/testing/_testing_design_pattern.md`, in your Claude config directory

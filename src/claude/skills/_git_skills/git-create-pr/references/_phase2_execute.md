@@ -10,7 +10,7 @@ Run nothing until the user replies when any of these applies, saying which one:
 
 - **Asked For:** the user wants to see or approve the plan first, such as "show me the plan first".
 - **Likely Secrets:** "Not staged" lists a file.
-- **Unrelated Files:** a changed or untracked file doesn't clearly belong to the request, so ask whether to include it.
+- **Unrelated Files:** a changed or untracked file doesn't clearly belong to the request, so ask whether to include it. A plan PR leaves it out without asking.
 - **Over the Size Limit:** the PR breaks the file or line limit CI enforces, so suggest a split.
 - **Several Saved Plans:** more than one plan matches the branch.
 - **Private Plan Details:** the Secret Check stopped a shared plan, or cleaning it took something out, so show what will be committed.
@@ -23,7 +23,7 @@ PR title: <type(scope): plain English description>
 Here is what I will run:
 
 1. git checkout -b <branch_name>        # (omit if already on feature/hotfix branch)
-2. copy the cleaned plan files to docs/decisions/claude_change_plans/YYYY/MM/<change>/   # (omit without a shared plan)
+2. copy the cleaned plan files to docs/decisions/claude_change_plans/YYYY/MM/<change>/   # (omit without a shared plan; in a build PR, set the merged 3_plan.md to ✅ Built instead)
 3. git add <file1> <file2> ...         # (omit steps 3–4 if the work and any shared plan are already committed)
 4. git commit -m "<commit message>"
 5. git push -u origin <branch_name>
@@ -34,7 +34,7 @@ Commit message: <type(scope): imperative description>
 Missing labels: <labels not in the repo, or "none">   # reply `create labels` to add them
 Not staged:     <likely secret files left out, or "none">   # name a file to stage it anyway
 Saved plan:     <the matched plan's folder, or "none">   # (omit if your config doesn't save plans)
-Shared plan:    <its docs/decisions/claude_change_plans/ folder, or why it was left out>   # (omit if the repo has no docs/decisions/claude_change_plans/)
+Shared plan:    <its docs/decisions/claude_change_plans/ folder, with "plan PR" or "build PR" if it uses two, or why it was left out>   # (omit if the repo has no docs/decisions/claude_change_plans/)
 Review:         <the tier your config's review rule picks>   # (omit if your config has no review rule)
 
 PR body:
@@ -68,6 +68,7 @@ Then act on the reply:
 - **Title through a Quoted Heredoc:** pass the title as `--title "$(cat <<'EOF' … EOF)"`, whose quoted `'EOF'` stops the shell expanding `$(...)`, backticks or quotes in it.
 - **Pre-commit Hooks:** report a hook failure clearly, and never retry with `--no-verify` unless the user explicitly asks.
 - **Report the Result:** finish with the summary below, even when a step failed.
+- **After a Plan PR:** say the build starts from `main` once this PR merges, and don't start it before then.
 - **Review:** then follow any review rule your config has, otherwise ask whether to run `/git-review-pr <number>` on the new PR, and run it only on a `y`.
 
 ## 📋 Closing Summary
@@ -79,7 +80,7 @@ Branch:         <branch_name>
 Files:          <the files committed>
 Missing labels: <labels not in the repo>       # (omit if none)
 Saved plan:     <the matched plan's folder>    # (omit if none)
-Shared plan:    <its docs/decisions/claude_change_plans/ folder>     # (omit if none)
+Shared plan:    <its docs/decisions/claude_change_plans/ folder, with "plan PR" or "build PR" if it uses two>     # (omit if none)
 Review:         <the tier your config's review rule picks>   # (omit if your config has no review rule)
 ```
 

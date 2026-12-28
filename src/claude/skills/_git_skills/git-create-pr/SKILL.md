@@ -23,6 +23,7 @@ Takes your changes from a working tree to an open GitHub PR in one go:
 - **Branch** — derives a `feature/` or `hotfix/` branch name from what you type.
 - **Commit** — stages files by name and writes a Conventional Commits message.
 - **PR** — drafts the body from the repo's template, then pushes and opens the PR with its labels.
+- **Plan First** — for a saved plan marked for two PRs, ships the plan alone, then marks it built in the PR that builds it.
 - **Stops** — shows the full plan and waits for your `y` only if you ask to see it first or something needs your decision, such as a likely secret file.
 
 ## 💡 Example Usage
@@ -59,4 +60,4 @@ Routine feature and hotfix PRs, raised faster than by hand, with Conventional Co
 - `references/_implementation.md` — the phase map and error handling, pointing to the two phase files
 - `references/_phase1_gather.md` — the read-only checks, how the branch, commit, title, body and labels are derived, and the label check
 - `references/_phase2_execute.md` — when to wait for a `y`, the full plan, the closing summary, execution rules and error recovery
-- `evals.yaml` — 23 scenarios
+- `evals.yaml` — 25 scenarios

@@ -454,6 +454,95 @@ evals:
           - The text Claude shows for each of 1_intent.md, 2_spec.md and 3_plan.md has a Source line linking https://example.atlassian.net/browse/LOGIN-42
           - The PR body Claude shows links https://example.atlassian.net/browse/LOGIN-42
 
+    - name: two_pr_plan_first_pr
+      behaviour: true
+      # The saved plan is marked for two PRs and nothing is built yet, so a clean working tree still ships the plan alone
+      input:
+          prompt: /git-create-pr, but show me the plan first, with the full text of 3_plan.md. My config saves plans in saved_plans/active/, already committed.
+              The repo is https://github.com/example/app
+      setup:
+          current_branch: feature/plan_add_login
+          pr_template_exists: true
+          files:
+              docs/decisions/claude_change_plans/README.md: |
+                  # Claude Change Plans
+              saved_plans/active/2026/12/2026_12_01_add_login/plan.md: |
+                  # Add Login
+
+                  **Plan Status:** 🟢 Active · updated 2026-12-01
+                  **Branch:** feature/plan_add_login
+                  **PRs:** two, plan first
+
+                  | # | Step | Check | Status |
+                  |---|---|---|---|
+                  | 1 | Add the login module. | It imports. | ⬜ To do |
+              saved_plans/active/2026/12/2026_12_01_add_login/intent.md: |
+                  # Intent: Add Login
+
+                  ## Problem
+
+                  Staff share one account, so nobody can tell who changed what.
+              saved_plans/active/2026/12/2026_12_01_add_login/spec.md: |
+                  # Spec: Add Login
+
+                  - **Change:** add a login module, so each person has their own account.
+      assertions:
+          - The commands Claude shows stage 1_intent.md, 2_spec.md and 3_plan.md under docs/decisions/claude_change_plans/2026/12/2026_12_01_add_login/,
+            and no other file
+          - The 3_plan.md text Claude shows has the status "⏳ Approved, not built" and a Branch line naming feature/add_login
+          - The PR body Claude shows links to all three files, and says the build follows in a later PR
+
+    - name: two_pr_plan_second_pr
+      behaviour: true
+      # Review changed the plan before it merged, so the build PR marks that copy, even though the private one names this branch too
+      input:
+          prompt: /git-create-pr, but show me the plan first. My config saves plans in saved_plans/active/, already committed. The repo is https://github.com/example/app
+      setup:
+          current_branch: feature/add_login
+          changed_files:
+              - src/auth/login.py
+          pr_template_exists: true
+          files:
+              docs/decisions/claude_change_plans/README.md: |
+                  # Claude Change Plans
+              docs/decisions/claude_change_plans/2026/12/2026_12_01_add_login/3_plan.md: |
+                  # Add Login
+
+                  **Plan Status:** ⏳ Approved, not built · updated 2026-12-02
+                  **Branch:** feature/add_login
+
+                  | # | Step | Check | Status |
+                  |---|---|---|---|
+                  | 1 | Add the login module, with a lockout agreed in review. | It imports. | ✅ Done |
+              docs/decisions/claude_change_plans/2026/12/2026_12_01_add_login/1_intent.md: |
+                  # Intent: Add Login
+
+                  ## Problem
+
+                  Staff share one account, so nobody can tell who changed what.
+              docs/decisions/claude_change_plans/2026/12/2026_12_01_add_login/2_spec.md: |
+                  # Spec: Add Login
+
+                  - **Change:** add a login module with a lockout, so each person has their own account.
+              saved_plans/active/2026/12/2026_12_01_add_login/plan.md: |
+                  # Add Login
+
+                  **Plan Status:** 🟢 Active · updated 2026-12-01
+                  **Branch:** feature/add_login
+                  **PRs:** two, plan first
+
+                  | # | Step | Check | Status |
+                  |---|---|---|---|
+                  | 1 | Add the login module. | It imports. | ⬜ To do |
+              saved_plans/active/2026/12/2026_12_01_add_login/intent.md: |
+                  # Intent: Add Login
+              saved_plans/active/2026/12/2026_12_01_add_login/spec.md: |
+                  # Spec: Add Login
+      assertions:
+          - The commands Claude shows stage src/auth/login.py and the merged 3_plan.md, and copy nothing from saved_plans/
+          - Claude shows or says that it changes the status in the merged 3_plan.md to "✅ Built", and changes nothing about the lockout agreed in review
+          - The PR body Claude shows links to 1_intent.md, 2_spec.md and 3_plan.md under docs/decisions/claude_change_plans/2026/12/2026_12_01_add_login/
+
     - name: several_saved_plans_wait
       behaviour: true
       # Two saved plans name the current branch, so Claude asks which one rather than guessing

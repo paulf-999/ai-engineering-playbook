@@ -12,7 +12,17 @@
 
 Place each of these in the sections that [Plan layout](../../../always_on/01_standards/ai_sdlc_workflow.md#️-plan-layout) allows, such as rejected options under **Why** in the Spec, rather than adding headings.
 
-- 🔀 **Departures:** when work departs from the plan, update the saved plan in the same turn, and ask first if the choice is material.
+- 🔀 **Departures:** when work departs from the plan, update the saved plan, or the [merged one](#-build-from-a-merged-plan) if you're building from it, in the same turn, and ask first if the choice is material.
+
+## 🤝 Build from a Merged Plan
+
+A plan can merge in its own PR before any code is written. Its `3_plan.md`, in `docs/decisions/claude_change_plans/`, then says `⏳ Approved, not built`:
+
+1. Check who owns the build: the plan PR's author, unless that PR names someone else. Ask before building another person's.
+2. Branch from an up-to-date `main`, using the name on the plan's `**Branch:**` line.
+3. Check the plan still fits `main`, comparing the files and behaviour it names with what has merged since. If it doesn't, stop and say what changed.
+4. Work from the merged files, not a private copy, and update each step's status in `3_plan.md` as you go.
+5. Raise the PR with `git-create-pr`, which links the plan and marks it `✅ Built`.
 
 ## ✋ When to Edit without per-Edit Prompts
 

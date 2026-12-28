@@ -14,8 +14,18 @@
 - 🌿 **Branch:** when you create the work's branch, add `**Branch:** <branch>` on the line below the status line, so `git-create-pr` can find the plan.
 - 💬 **Description:** below those lines in `plan.md`, put `> 🗺️ **Plan:** This file lists HOW a change will be made, step by step, and what proves each step worked.`
 - 📍 **Absolute Paths:** write the full path, such as `/Users/<you>/.claude/_plans/...`, since the Write tool would turn a `~` into a folder literally named `~`.
-- 🔗 **Shared Copy:** in a repo with a `docs/decisions/claude_change_plans/` folder, `git-create-pr` commits a cleaned copy of the three files with the change. Keep working from the saved plan, and don't write there yourself.
+- 🔗 **Shared Copy:** in a repo with a `docs/decisions/claude_change_plans/` folder, `git-create-pr` commits a cleaned copy of the three files with the change. Keep working from the saved plan, and don't write there yourself, except when [building from a merged plan](#-one-pr-or-two).
 - 🗑️ **Scratch Copy:** treat plan mode's own file as disposable once split, and don't refer to it again.
+
+## 🔀 One PR or Two
+
+A planned change ships in one PR, with its plan, unless a team needs the plan first:
+
+- 🤝 **Two PRs:** merge the plan in one PR, then build from it in a second, when a teammate should agree the approach first or the build runs out of hours. This needs a repo with a `docs/decisions/claude_change_plans/` folder.
+- 💬 **Settle It First:** if either case may apply, ask before submitting the plan for approval, and list the answer under **Decisions Agreed**.
+- 🏷️ **Recording It:** for two PRs, name the first branch `feature/plan_<topic>`, add `**PRs:** two, plan first` below the branch line in `plan.md`, and raise the plan PR before building anything.
+- 🔨 **After the Merge:** build from the merged files rather than the saved plan, as the [Build stage](../01_standards/ai_sdlc_stages/_03_build_stage.md#-build-from-a-merged-plan) sets out.
+- ✅ **Finishing:** keep the saved plan 🟢 Active until the merged `3_plan.md` says `✅ Built`, then set it to ✅ Done.
 
 ## 🎯 Intent Layout
 

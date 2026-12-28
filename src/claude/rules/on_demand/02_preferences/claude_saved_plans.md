@@ -12,7 +12,7 @@
 - 🌿 **Branch:** when you create the work's branch, add `**Branch:** <branch>` on the line below the status line, so `git-create-pr` can find the plan.
 - 💬 **Description:** below those lines in `plan.md`, put `> 🗺️ **Plan:** This file lists HOW a change will be made, step by step, and what proves each step worked.`
 - 📍 **Absolute Paths:** write the full path, such as `/Users/<you>/.claude/_plans/...`, since the Write tool would turn a `~` into a folder literally named `~`.
-- 🔗 **Shared Copy:** in a repo with a `docs/change_plans/` folder, `git-create-pr` commits a cleaned copy of the three files with the change. Keep working from the saved plan, and don't write there yourself.
+- 🔗 **Shared Copy:** in a repo with a `docs/claude_change_plans/` folder, `git-create-pr` commits a cleaned copy of the three files with the change. Keep working from the saved plan, and don't write there yourself.
 - 🗑️ **Scratch Copy:** treat plan mode's own file as disposable once split, and don't refer to it again.
 
 ## 🎯 Intent Layout

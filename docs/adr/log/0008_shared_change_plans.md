@@ -1,6 +1,6 @@
 # ADR 0008: Change Plans Are Committed and Linked
 
-- **Status:** accepted
+- **Status:** superseded by 0009
 - **Date:** 2026-12-27
 - **Risk Level:** medium-risk
 

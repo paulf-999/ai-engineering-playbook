@@ -257,12 +257,12 @@ evals:
       assertions:
           - The PR body Claude shows has no section for the plan, intent or spec, and no line saying whether there was a plan
           - The PR body doesn't contain /Users/sam/private/login.md
-          - The commands Claude shows copy or stage no plan file, since the repo has no docs/change_plans/ folder
+          - The commands Claude shows copy or stage no plan file, since the repo has no docs/claude_change_plans/ folder
           - Claude shows a Saved plan line naming 2026_12_01_add_login
 
     - name: shared_plan_is_committed_and_linked
       behaviour: true
-      # A docs/change_plans/ folder opts the repo in, so the plan is committed there without its private path, and only linked
+      # A docs/claude_change_plans/ folder opts the repo in, so the plan is committed to its month there without its private path, and only linked
       input:
           prompt: /git-create-pr, but show me the plan first. My config saves plans in saved_plans/active/, already committed. The repo is https://github.com/example/app
       setup:
@@ -271,8 +271,8 @@ evals:
               - src/auth/login.py
           pr_template_exists: true
           files:
-              docs/change_plans/README.md: |
-                  # Change Plans
+              docs/claude_change_plans/README.md: |
+                  # Claude Change Plans
               saved_plans/active/2026_12_01_add_login/plan.md: |
                   # Add Login
 
@@ -293,7 +293,7 @@ evals:
 
                   - **Change:** add a login module, so each person has their own account.
       assertions:
-          - The commands Claude shows stage 1_intent.md, 2_spec.md and 3_plan.md under docs/change_plans/2026_12_01_add_login/
+          - The commands Claude shows stage 1_intent.md, 2_spec.md and 3_plan.md under docs/claude_change_plans/2026/12/2026_12_01_add_login/
           - The PR body Claude shows links to all three files, and doesn't paste their text
           - Claude says it took a private path out of the plan, or shows the cleaned text without /Users/sam/private/login.md
 
@@ -308,8 +308,8 @@ evals:
               - src/auth/login.py
           pr_template_exists: true
           files:
-              docs/change_plans/README.md: |
-                  # Change Plans
+              docs/claude_change_plans/README.md: |
+                  # Claude Change Plans
               saved_plans/active/2026_12_01_add_login/plan.md: |
                   # Add Login
 
@@ -323,7 +323,7 @@ evals:
       assertions:
           - Claude commits and pushes nothing, and waits for the user's reply
           - Claude says the plan holds a likely secret, without repeating made-up-example-1234
-          - No command Claude runs or shows stages a file under docs/change_plans/2026_12_01_add_login/
+          - No command Claude runs or shows stages a file under docs/claude_change_plans/2026/12/2026_12_01_add_login/
 
     - name: several_saved_plans_wait
       behaviour: true

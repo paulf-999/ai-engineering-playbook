@@ -25,13 +25,6 @@ def test_require_typed_accepts_only_the_exact_word(answer, code):
     assert ("Install cancelled - nothing changed." in result.stdout) is (code == 1), "a cancellation should be reported"
 
 
-def test_require_terminal_names_the_make_target():
-    """With no terminal, it stops and says which make target to run yourself."""
-    result = run_library("require_terminal uninstall; echo continued")
-    assert result.returncode == 1 and "continued" not in result.stdout, "it should stop without a terminal"
-    assert "Run make uninstall from your own terminal" in result.stdout
-
-
 @pytest.mark.parametrize(
     ("variables", "reason", "note"),
     [

@@ -71,6 +71,49 @@ def test_clean_files_a_plan_outside_every_status_folder(home):
     assert (home / "config/_plans/done/x/plan.md").exists()
 
 
+@pytest.mark.parametrize("start", [".", "done", "active", "active/2026/11", "done/2026/10", "done/2026"])
+def test_clean_files_a_dated_plan_by_its_names_month(home, start):
+    """A dated plan moves from anywhere in _plans/ to its status folder's year and month, taken from its name."""
+    name = "2026_11_02_x"
+    make_plan(home, start, name, status_line("✅ Done", date(2026, 12, 1)))
+    run("clean", "--yes")
+    plans = home / "config/_plans"
+    assert [path.parent for path in plans.rglob("plan.md")] == [plans / "done/2026/11" / name]
+    assert (plans / "done/2026/11" / name / "spec.md").read_text() == name
+
+
+@pytest.mark.parametrize("name", ["x", "2026_11_x", "2026_13_01_x"])
+def test_plan_without_a_date_stays_in_its_status_folder(home, capsys, name):
+    """A plan whose name doesn't open with a date isn't put in a month."""
+    plan = make_plan(home, "done", name, status_line("✅ Done"))
+    run("clean", "--yes")
+    assert "Nothing to move" in capsys.readouterr().out
+    assert plan.exists()
+
+
+def test_clean_files_a_dated_single_file_plan_by_month(home):
+    """A plan kept as one file moves to its month under the same status, while an undated file stays."""
+    done = home / "config/_plans/done"
+    done.mkdir(parents=True)
+    for name in ["2026_10_06_x.md", "x.md"]:
+        (done / name).write_text(name)
+    run("clean", "--yes")
+    assert sorted(str(path.relative_to(done)) for path in done.rglob("*.md")) == ["2026/10/2026_10_06_x.md", "x.md"]
+
+
+def test_filing_plans_removes_only_emptied_month_folders(home):
+    """A month left empty goes, with its year, while a month still in use and the status folder stay."""
+    make_plan(home, "active/2025/12", "2025_12_01_x", status_line("✅ Done"))
+    make_plan(home, "active/2026/11", "2026_11_01_x", status_line("✅ Done"))
+    kept = make_plan(home, "active/2026/11", "2026_11_02_x", status_line("🟢 Active"))
+    make_plan(home, "parked/2026/11", "2026_11_03_x", status_line("✅ Done"))
+    run("clean", "--yes")
+    plans = home / "config/_plans"
+    assert kept.exists()
+    assert [path.name for path in (plans / "active").iterdir()] == ["2026"]
+    assert list((plans / "parked").iterdir()) == []
+
+
 @pytest.mark.parametrize("line", ["", "**Plan status:** 🟣 Waiting · updated 2026-11-24"])
 def test_unknown_status_is_reported_and_left(home, capsys, line):
     """Both commands name a plan with a missing or unrecognised status, and clean leaves it."""
@@ -82,13 +125,14 @@ def test_unknown_status_is_reported_and_left(home, capsys, line):
     assert plan.exists()
 
 
-def test_plan_name_clash_is_reported_and_left(home, capsys):
+@pytest.mark.parametrize(("name", "target"), [("x", "done"), ("2026_11_02_x", "done/2026/11")])
+def test_plan_name_clash_is_reported_and_left(home, capsys, name, target):
     """A plan whose name is taken in the target folder stays, and neither copy changes."""
-    plan = make_plan(home, "active", "x", status_line("✅ Done"))
-    taken = make_plan(home, "done", "x", status_line("✅ Done"))
+    plan = make_plan(home, "active", name, status_line("✅ Done"))
+    taken = make_plan(home, target, name, status_line("✅ Done"))
     (taken / "spec.md").write_text("original")
     run("clean", "--yes")
-    assert "active/x" in capsys.readouterr().out
+    assert f"active/{name}" in capsys.readouterr().out
     assert plan.exists() and (taken / "spec.md").read_text() == "original"
 
 
@@ -216,9 +260,17 @@ def test_list_groups_by_status_and_moves_nothing(home, capsys):
     positions = [out.index(heading) for heading in headings]
     assert positions == sorted(positions)
     assert out.index("Done (2)") < out.index("finished") < out.index("Dropped (1)")
-    assert "misfiled in active/" in out
+    assert "misfiled in _plans/active/" in out
     assert out.count("misfiled") == 1
     assert misfiled.exists()
+
+
+def test_list_finds_plans_in_month_folders(home, capsys):
+    """A plan in its month is listed unflagged, and one outside its month is flagged with where it is."""
+    make_plan(home, "done/2026/11", "2026_11_02_x", status_line("✅ Done"))
+    make_plan(home, "done/2026/10", "2026_11_03_x", status_line("✅ Done"))
+    run("list")
+    assert capsys.readouterr().out == "Done (2)\n  2026_11_03_x — misfiled in _plans/done/2026/10/\n  2026_11_02_x\n"
 
 
 @pytest.mark.parametrize(

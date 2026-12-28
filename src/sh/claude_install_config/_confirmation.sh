@@ -76,7 +76,7 @@ confirm_install() {
     echo
     echo "It also updates settings.json, backing up anything it changes to $(dirname "${BACKUP_DIR}")."
     if [[ "${PREFERENCES}" == 1 ]]; then
-        echo "It then files saved plans by their status, and archives drafts and plan mode's own plans unchanged for 14 days."
+        echo "It then files saved plans by their status and month, and archives drafts and plan mode's own plans unchanged for 14 days."
     fi
     [[ "${ASSUME_YES}" == 1 ]] && return 0
     echo

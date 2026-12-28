@@ -1,9 +1,10 @@
-"""List saved plans by status, file them into the folder their status line names, and archive old drafts.
+"""List saved plans by status, file them by status and month, and archive old drafts.
 
-Saved plans live in <Claude config>/_plans/, one folder each, and plan mode's own scratch plans in
-<Claude config>/plans/, where <Claude config> is $CLAUDE_CONFIG_DIR, or ~/.claude when unset. Drafts live in
-<Claude config>/_drafts/. No file is deleted or overwritten: anything that can't be moved safely is reported and left
-in place.
+Saved plans live in <Claude config>/_plans/<status>/YYYY/MM/, one folder each. The status comes from the plan's status
+line, and the month from the date its folder name starts with; a plan with no date sits straight in its status folder.
+Plan mode's own scratch plans live in <Claude config>/plans/, and drafts in <Claude config>/_drafts/, where
+<Claude config> is $CLAUDE_CONFIG_DIR, or ~/.claude when unset. No file is deleted or overwritten: anything that can't
+be moved safely is reported and left in place.
 
 Usage: claude_manage_plans.py list | clean [--yes]
 """
@@ -20,6 +21,8 @@ STATUS_LINE = re.compile(r"^\*\*Plan status:\*\*(.*)$", re.MULTILINE | re.IGNORE
 # The emoji before the status word is optional
 STATUS_WORD = re.compile(rf"\s*(?:[^\w\s]+\s*)?({'|'.join(STATUSES)})\b")
 UPDATED = re.compile(r"\bupdated (\d{4}-\d{2}-\d{2})\b")
+DATED_NAME = re.compile(r"(\d{4})_(0[1-9]|1[0-2])_\d{2}_")
+YEAR_OR_MONTH_FOLDER = re.compile(r"\d{4}(/\d{2})?")
 
 
 def config_dir():
@@ -60,13 +63,28 @@ def days_since_changed(path, today):
     return (today - date.fromtimestamp(path.stat().st_mtime)).days
 
 
+def status_folders():
+    """Return the folder for each status."""
+    return [saved_plans_dir() / status.lower() for status in STATUSES]
+
+
 def saved_plans():
-    """Return each saved plan's folder, whether in a status folder or straight in _plans/."""
-    root = saved_plans_dir()
-    status_folders = [root / status.lower() for status in STATUSES]
-    loose = [plan.parent for plan in root.glob("*/plan.md") if plan.parent not in status_folders]
-    filed = [path for folder in status_folders for path in folder.glob("*") if path.is_dir()]
+    """Return each saved plan's folder, whether in a status folder, one of its months or straight in _plans/."""
+    loose = [plan.parent for plan in saved_plans_dir().glob("*/plan.md") if plan.parent not in status_folders()]
+    filed = [
+        path
+        for folder in status_folders()
+        for pattern in ("*", "[0-9][0-9][0-9][0-9]/*", "[0-9][0-9][0-9][0-9]/[0-9][0-9]/*")
+        for path in folder.glob(pattern)
+        if path.is_dir() and not YEAR_OR_MONTH_FOLDER.fullmatch(path.relative_to(folder).as_posix())
+    ]
     return sorted(filed + loose)
+
+
+def filed_path(plan, status):
+    """Return where a plan belongs: its status folder, then the year and month if its name has a date."""
+    dated = DATED_NAME.match(plan.name)
+    return (saved_plans_dir() / status.lower()).joinpath(*(dated.groups() if dated else ()), plan.name)
 
 
 def read_plan(folder, today):
@@ -93,6 +111,13 @@ def label(path):
     return str(path)
 
 
+def single_file_moves():
+    """Return the moves that put older plans, each a single file, in their month under the status folder they're in."""
+    files = sorted(path for folder in status_folders() for path in folder.glob("*.md") if path.is_file())
+    moves = [(path, filed_path(path, path.parent.name)) for path in files]
+    return [(source, target) for source, target in moves if source != target]
+
+
 def find_moves(today):
     """Return the (source, target) moves to make, and a line for each plan or draft to leave in place."""
     wanted, left = [], []
@@ -100,8 +125,9 @@ def find_moves(today):
         status, _ = read_plan(folder, today)
         if status is None:
             left.append(f"{label(folder)}: missing or unrecognised status")
-        elif folder.parent != saved_plans_dir() / status.lower():
-            wanted.append((folder, saved_plans_dir() / status.lower() / folder.name))
+        elif folder != filed_path(folder, status):
+            wanted.append((folder, filed_path(folder, status)))
+    wanted.extend(single_file_moves())
     for path in sorted(scratch_plans_dir().glob("*.md")):
         if path.is_file() and days_since_changed(path, today) >= MAX_AGE_DAYS:
             wanted.append((path, scratch_plans_dir() / "archive" / path.name))
@@ -127,8 +153,8 @@ def list_plans(today):
             unknown.append(label(folder))
             continue
         flags = []
-        if folder.parent != saved_plans_dir() / status.lower():
-            flags.append(f"misfiled in {folder.parent.name}/")
+        if folder != filed_path(folder, status):
+            flags.append(f"misfiled in {folder.parent.relative_to(config_dir())}/")
         if status == "Active" and days >= MAX_AGE_DAYS:
             flags.append(f"not updated for {days} days")
         groups[status].append(f"{folder.name}{' — ' if flags else ''}{', '.join(flags)}")
@@ -138,8 +164,9 @@ def list_plans(today):
 
 
 def remove_emptied_folders(folder):
-    """Remove a drafts subfolder that a move left empty, and each parent it empties in turn."""
-    while drafts_dir() in folder.parents and not any(folder.iterdir()):
+    """Remove a drafts, year or month folder that a move left empty, and each parent it empties in turn."""
+    roots = [drafts_dir(), *status_folders()]
+    while any(root in folder.parents for root in roots) and not any(folder.iterdir()):
         folder.rmdir()
         folder = folder.parent
 

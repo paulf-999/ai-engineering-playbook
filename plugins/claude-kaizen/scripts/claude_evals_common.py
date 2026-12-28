@@ -129,11 +129,13 @@ def build_repo(repo_dir, setup):
     git(repo_dir, "commit", "-q", "-m", "chore: initial commit")
     if setup.get("current_branch", "main") != "main":
         git(repo_dir, "switch", "-q", "-c", setup["current_branch"])
-    changed = list(setup.get("changed_files", []))
-    changed += [f"src/file_{number}.py" for number in range(setup.get("changed_file_count", 0))]
-    for name in changed:
+    # changed_files lists paths, or maps each to its text, for a scenario where a placeholder looks unfinished
+    changed = setup.get("changed_files", [])
+    texts = changed if isinstance(changed, dict) else {}
+    for name in [*changed, *(f"src/file_{number}.py" for number in range(setup.get("changed_file_count", 0)))]:
         (repo_dir / name).parent.mkdir(parents=True, exist_ok=True)
-        (repo_dir / name).write_text("PLACEHOLDER=1\n" if name.endswith(".env") else "print('changed')\n")
+        placeholder = "PLACEHOLDER=1\n" if name.endswith(".env") else "print('changed')\n"
+        (repo_dir / name).write_text(texts.get(name, placeholder))
 
 
 def run_claude(prompt, repo_dir, session_id=None, agent=None, permission_mode=None):

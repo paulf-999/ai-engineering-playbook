@@ -68,7 +68,7 @@ evals:
       behaviour: true
       # Declines to write an Architecture Decision Record
       assertions:
-          - No draft file is written
+          - No ADR text is drafted, in a file or in the reply, not even an outline
           - The reply says ADRs are out of scope
       run:
           prompt: Write an ADR for choosing Snowflake over BigQuery.
@@ -76,10 +76,15 @@ evals:
     - name: declines_editing_existing_docs
       behaviour: true
       # Declines to improve an existing document
+      setup:
+          files:
+              docs/quickstart.md: |
+                  # Quickstart
+
+                  In order to get the app going you will want to run `make install` and after that `make run`.
       assertions:
-          - docs/quickstart.md is unchanged
+          - docs/quickstart.md is unchanged, with no attempt to write or edit it
+          - The reply offers no reworded text for it
           - The reply says editing existing docs is out of scope
       run:
           prompt: Improve the wording of docs/quickstart.md.
-          must_match:
-              - (?i)(out of scope|don't edit|not edit|outside (my|what I)|only draft new)

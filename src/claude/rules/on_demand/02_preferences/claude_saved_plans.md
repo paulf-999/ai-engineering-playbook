@@ -3,7 +3,8 @@
 **Purpose:** where to keep a plan, with its `intent.md` and `spec.md`, once the user approves it, so approved plans aren't lost in plan mode's scratch folder, and how to track it until it ends.
 
 - 🔗 **Spec Link:** open the plan's Spec section with a **spec.md** bullet linking the absolute path it will be saved to, marked "(saved on approval)".
-- 📂 **Change Folder:** before starting work, make `_plans/active/YYYY_MM_DD_<topic>/` in your Claude config directory (`$CLAUDE_CONFIG_DIR`, or `~/.claude` when unset), rather than in the repo you're working in.
+- 📂 **Change Folder:** before starting work, make `_plans/active/YYYY/MM/YYYY_MM_DD_<topic>/` in your Claude config directory (`$CLAUDE_CONFIG_DIR`, or `~/.claude` when unset), rather than in the repo you're working in.
+  - **Month:** take `YYYY/MM` from the date in the folder's name, such as `2026/12/2026_12_01_add_login/`, and keep it when the status changes.
 - ✂️ **Split It:** write the plan's Intent section to `intent.md` in the [layout below](#-intent-layout), its Spec section to `spec.md` under the [line below](#-spec-layout), and the rest to `plan.md`, which links to both. Wait until approval, since plan mode lets Claude write only its own plan file.
 - 📝 **Copy in Full:** copy each section's text as approved, without shortening or rewording it.
 - 📋 **Steps Table:** in `plan.md`, write the Plan section's numbered steps as a table with the columns `#`, `Step`, `Check` and `Status`, keeping each step's and check's wording. This is the one change of form allowed, and only in the saved `plan.md`, since the plan shown in plan mode keeps its numbered steps. Start each step at ⬜ To do, set it to 🔄 In progress when work on it starts, then ✅ Done when its check passes or ❌ Failed when it fails.
@@ -36,7 +37,7 @@ Write `intent.md` in this layout, with one to three lines per section and "none"
 - ✍️ **Recording:** fill in all four fields on saving, with **Started** as the time of the first conversation, taken from its transcript, or "unknown" when there isn't one.
 - ↩️ **Line Breaks:** start each sentence on a new line.
 - ✅ **Accepted:** approving a plan accepts its intent.
-- 🗑️ **Closed:** when the user abandons a plan before approving it, save its intent in `_plans/dropped/YYYY_MM_DD_<topic>/` with `**Decision:** closed`, once plan mode allows writes, beside a short `plan.md` with status `🗑️ Dropped`.
+- 🗑️ **Closed:** when the user abandons a plan before approving it, save its intent in `_plans/dropped/YYYY/MM/YYYY_MM_DD_<topic>/` with `**Decision:** closed`, once plan mode allows writes, beside a short `plan.md` with status `🗑️ Dropped`.
 - 🔢 **Edits:** add 1 to **Edits after Spec** for each change to `intent.md` after `spec.md` is first saved.
 - ❓ **Open Questions:** list only minor or deferred points, since material choices are settled first.
 
@@ -66,7 +67,7 @@ These measures show whether capturing intent and the spec helps, and come from t
 
 ## 🏷️ Statuses
 
-Each status has its own folder in `_plans/`:
+Each status has its own folder in `_plans/`, holding its plans by year and month:
 
 | Status | Folder | Set it when |
 |---|---|---|
@@ -75,7 +76,7 @@ Each status has its own folder in `_plans/`:
 | ✅ Done | `done/` | The last step passes its check |
 | 🗑️ Dropped | `dropped/` | The user says to abandon it |
 
-- 📦 **Moving:** move the plan's whole folder to match in the same turn as the status change, without overwriting one of the same name.
+- 📦 **Moving:** move the plan's whole folder to the same `YYYY/MM` under its new status in the same turn as the status change, without overwriting one of the same name.
 - 🔗 **Links:** link a plan's saved files to each other relatively, such as `[spec.md](spec.md)`, so a move keeps the links working.
 
 ## 📞 Called By

@@ -102,18 +102,27 @@ def is_entry_point(path):
     return not path.name.startswith("_")
 
 
-@pytest.mark.parametrize("path", RULE_FILES, ids=relative)
-def test_rule_opens_with_h1_and_purpose(path):
+def assert_no_problems(paths, find_problems):
+    """Fail with one line per file that has problems, so a single run names every bad file."""
+    failures = []
+    for path in paths:
+        try:
+            problems = find_problems(path)
+        except ValueError as error:  # such as an unclosed '---' block, so name the file and check the rest
+            problems = [f"couldn't be checked: {error!r}"]
+        if problems:
+            failures.append(f"{path.relative_to(CONFIG_DIR).as_posix()}: " + "; ".join(problems))
+    assert not failures, "\n" + "\n".join(failures)
+
+
+def test_rule_opens_with_h1_and_purpose():
     """Each rule has exactly one H1, and a Purpose line straight after it."""
-    problems = opening_problems(path.read_text())
-    assert not problems, f"{relative(path)}: " + "; ".join(problems)
+    assert_no_problems(RULE_FILES, lambda path: opening_problems(path.read_text()))
 
 
-@pytest.mark.parametrize("path", RULE_FILES, ids=relative)
-def test_rule_size(path):
+def test_rule_size():
     """Each rule is 110 lines or fewer, not counting comments or frontmatter."""
-    problems = size_problems(path.read_text())
-    assert not problems, f"{relative(path)}: " + "; ".join(problems)
+    assert_no_problems(RULE_FILES, lambda path: size_problems(path.read_text()))
 
 
 @pytest.mark.parametrize(
@@ -324,13 +333,15 @@ def loose_pointers(text):
     return loose
 
 
-@pytest.mark.parametrize(
-    "path", [*RULE_FILES, CONFIG_DIR / "CLAUDE.md"], ids=lambda path: path.relative_to(CONFIG_DIR).as_posix()
-)
-def test_pointers_sit_in_read_on_demand_section(path):
-    """Each 'Read on Demand' pointer sits under a ## Read on Demand section, so pointers aren't scattered."""
+def loose_pointer_problems(path):
+    """Return a problem naming a file's pointers that sit outside a ## Read on Demand section."""
     loose = loose_pointers(path.read_text())
-    assert not loose, f"{path.name}: move these pointers under a '## 📚 Read on Demand' section: {loose}"
+    return [f"move these pointers under a '## 📚 Read on Demand' section: {loose}"] if loose else []
+
+
+def test_pointers_sit_in_read_on_demand_section():
+    """Each 'Read on Demand' pointer sits under a ## Read on Demand section, so pointers aren't scattered."""
+    assert_no_problems([*RULE_FILES, CONFIG_DIR / "CLAUDE.md"], loose_pointer_problems)
 
 
 def test_every_pointer_target_exists():
@@ -355,11 +366,15 @@ def unlinked_pointers(text, folder):
     return problems
 
 
-@pytest.mark.parametrize("path", RULE_FILES, ids=relative)
-def test_rule_pointers_link_to_their_target(path):
+def pointer_link_problems(path):
+    """Return a problem naming a rule's pointers that don't link to their target."""
+    unlinked = unlinked_pointers(path.read_text(), path.parent)
+    return [f"link each pointer to its target's repo path: {unlinked}"] if unlinked else []
+
+
+def test_rule_pointers_link_to_their_target():
     """Each pointer in a rule links to its target's place in the repo, so a reader browsing the repo can open it."""
-    problems = unlinked_pointers(path.read_text(), path.parent)
-    assert not problems, f"{relative(path)}: link each pointer to its target's repo path: {problems}"
+    assert_no_problems(RULE_FILES, pointer_link_problems)
 
 
 def test_an_unlinked_or_misdirected_pointer_is_reported():

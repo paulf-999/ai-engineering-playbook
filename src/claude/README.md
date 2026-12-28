@@ -33,7 +33,7 @@ The few words this config uses that you might not know are in the getting-starte
 
 Each rule is a standard, a team convention or a preference, which decides whether it installs.
 
-- 🧭 **Sorting:** the [rule kinds guide](../../docs/guides/authoring_guide/_rule_classification.md) sets out each kind, where it lives, when it installs and how a rule is sorted.
+- 🧭 **Sorting:** the [rule kinds guide](../../docs/guides/claude/authoring_guide/_rule_classification.md) sets out each kind, where it lives, when it installs and how a rule is sorted.
 
 ## 👤 Preferences
 
@@ -70,7 +70,7 @@ Change the config by PR here, then reinstall.
 <summary>Conventions, shape, need and checks</summary>
 
 - 🤝 **Team Conventions:** change a `_team_conventions` file by PR here, then reinstall, since `make install` overwrites the installed copy.
-- 📐 **Shape:** the [authoring guide](../../docs/guides/authoring_guide.md) covers writing a rule, skill or agent.
+- 📐 **Shape:** the [authoring guide](../../docs/guides/claude/authoring_guide.md) covers writing a rule, skill or agent.
 - ⚖️ **Need:** the [evaluation criteria](../../docs/target_architecture/design_principles/02_evaluation_criteria.md) decide if a component earns its context cost.
 - ✅ **Checks:** `make test` checks rule structure, and pre-commit keeps always-on context within budget.
 

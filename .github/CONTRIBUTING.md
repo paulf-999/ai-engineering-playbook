@@ -55,4 +55,4 @@ A release tags `main` once merged PRs are worth installing together.
 
 ## 🛠️ Authoring Rules, Skills and Agents
 
-- 📖 **Guide:** follow the [authoring guide](../docs/guides/authoring_guide.md) to build a new rule, skill or agent for `src/claude/`.
+- 📖 **Guide:** follow the [authoring guide](../docs/guides/claude/authoring_guide.md) to build a new rule, skill or agent for `src/claude/`.

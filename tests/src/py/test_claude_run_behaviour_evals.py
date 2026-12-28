@@ -53,3 +53,16 @@ def test_main_runs_only_the_scenario_named_by_case(monkeypatch, capsys):
     assert result.value.code == 0, "a passing scenario should exit 0"
     output = capsys.readouterr().out
     assert "PASS  b" in output and "PASS  a" not in output, f"expected only scenario b to run: {output}"
+
+
+def test_main_keeps_scenario_names_out_of_the_scratch_folders(monkeypatch):
+    """Claude sees its folder's path, so each scenario gets its own folder whose name doesn't hint at the answer."""
+    folders = []
+    monkeypatch.delenv("CASE", raising=False)
+    monkeypatch.setattr(runner.shutil, "which", lambda _: "claude")
+    monkeypatch.setattr(runner, "load_scenarios", lambda _: [{"name": "marks_it_built"}, {"name": "stops"}])
+    monkeypatch.setattr(runner, "run_scenario", lambda _, repo_dir: folders.append(str(repo_dir)) or ([], None))
+    with pytest.raises(SystemExit):
+        runner.main()
+    assert len(set(folders)) == 2, f"expected a folder per scenario: {folders}"
+    assert not any(name in folder for folder in folders for name in ("marks_it_built", "stops")), folders

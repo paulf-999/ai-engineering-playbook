@@ -30,7 +30,7 @@ How many of the 23 recurring reviews and test files in this audit got each verdi
 
 ## 🧪 Tests
 
-Each test file is judged against the [keep or delete criteria](../../tests/README.md#-which-tests-to-keep). The count is the number of sessions where one of its tests failed, and a count of 0 is no reason to drop a test that guards a core promise.
+Each test file is judged against the [keep or delete criteria](../../tests/README.md#️-which-tests-to-keep). The count is the number of sessions where one of its tests failed, and a count of 0 is no reason to drop a test that guards a core promise.
 
 | # | Test file | What it protects | Tests | Sessions failed | Verdict |
 |---|---|---|---|---|---|

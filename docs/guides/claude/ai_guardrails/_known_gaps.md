@@ -6,12 +6,12 @@ What no guardrail here stops, each confirmed in the settings or by a test:
 
 | Gap | What gets through | What's still covered |
 |---|---|---|
-| 🐍 **Scripts Reading `.env`** | A script file or heredoc that opens `.env`, or a command naming another version, such as `source .env.local` | `cat .env`, `source .env`, and Python, Node or `bash -c` commands naming `.env` are blocked |
+| 🐍 **Scripts Reading `.env`** | A script file or heredoc that opens `.env`, or a command naming another version, such as `source .env.local`. So does a Python, Node or `bash -c` command naming a secret file with only a `Read` rule, such as `.pypirc` | `cat .env`, `source .env`, and Python, Node or `bash -c` commands naming `.env` are blocked |
 | 🚦 **Most CI Checks Don't Block** | A PR can merge while other checks fail | `protect_main` requires the tests, lint, the PR file limit and the secret scan |
 | 🔓 **PRs Loosening Their Own Checks** | A PR can switch off a test or lint check and still pass, since CI uses the PR's own settings | The PR file limit and the secret scan, which run from `main`'s copy |
 | 🙋 **No Human Approval** | A PR can merge without a person reading it | Nothing, as `protect_main` requires no approving review |
 | 📨 **Sending without Approval** | Claude can send a message without asking first | Only instructions tell it to ask |
-| 🗑️ **Unusual Deletes** | Rarer spellings of `rm -rf`, such as `rm -rdf`, any behind another command, such as `sudo` or `/bin/rm`, and any script that deletes | The deny rules block the common spellings |
+| 🗑️ **Unusual Deletes** | Rarer spellings of `rm -rf`, such as `rm -irf`, any behind another command, such as `sudo` or `/bin/rm`, and any script that deletes | The deny rules block the common spellings |
 | 🔎 **Secrets of an Unknown Shape** | Passwords made of everyday words, and random values whose name doesn't suggest a secret | gitleaks scans each commit and PR for other secrets |
 | 🕰️ **Secrets in Old Commits** | A secret already on `main` that only a newer gitleaks version or rule would recognise | CI scanned all of `main`'s history on 2026-12-29, and each new PR's commits are scanned |
 | 🔗 **Passwords in Connection URLs** | A password containing brackets, braces, quotes or an unencoded `/` | gitleaks catches others, even everyday words |

@@ -13,7 +13,7 @@ These 4 have a change still open, and the other 4 (rows 8, 18, 26 and 36) are un
 
 | # | Guardrail | Why | Suggested change |
 |---|---|---|---|
-| 1 | 🔑 Deny rules | Some ordinary forced deletes get through, such as `rm -rdf` and `rm -vr -f`, and so do some secret files, such as `.npmrc` | Add rules for those spellings and files |
+| 1 | 🔑 Deny rules | SSH keys with unusual names can still be read, and `rm -rf` still runs behind another command, such as `/bin/rm` | Add a rule for everything in `~/.ssh` |
 | 4 | ✅ Done checks hook | A failure hidden by a pipe, such as `make test \| tail`, or a mere mention of a check, counts as a pass, and edits in another worktree are missed | Match only commands that ran, reject piped ones, and follow edits into worktrees |
 | 3 | 🔍 Plan review hook | It trusts the decisions Claude lists as agreed, so one you never made can pass | Give the reviewer your actual answers, so it can check them |
 | 19 | 🙈 Prompt log masking | It misses secrets in plain prose, passwords given as `--password <value>` or `pwd=<value>`, and some key formats, such as GitLab's | Add patterns for `--password`, `pwd` and the missing key formats |

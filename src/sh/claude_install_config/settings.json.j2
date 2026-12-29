@@ -88,6 +88,11 @@ The hooks and deny rules make install merges into settings.json, filled in by sr
 {% for flags in ["-Rvf", "-vRf", "-vfr", "-vfR", "-fvr", "-fvR", "* -rf", "* -fr", "* -Rf", "* -fR", "* -r* -f", "* -f* -r", "* -R* -f", "* -f* -R", "* --recursive* --force", "* --force* --recursive"] %}
       "Bash(rm {{ flags }}*)",
 {% endfor %}
+{% for r in ["r", "R"] %}
+{% for flags in ["-" ~ r ~ "df", "-d" ~ r ~ "f", "-df" ~ r, "-fd" ~ r, "-v" ~ r ~ "* -f", "-" ~ r ~ "* -vf", "-vf* -" ~ r, "-f* -v" ~ r] %}
+      "Bash(rm {{ flags }}*)",
+{% endfor %}
+{% endfor %}
 {% for program in ["source *", ". *"] %}
 {% for ending in ["", " *", "'*", '"*'] %}
       {{ ("Bash(" ~ program ~ ".env" ~ ending ~ ")") | tojson }},
@@ -115,7 +120,14 @@ The hooks and deny rules make install merges into settings.json, filled in by sr
       "Read(//**/.aws/credentials)",
       "Read(//**/.netrc)",
       "Read(//**/.git-credentials)",
+      "Read(//**/*.p12)",
+      "Read(//**/*.pfx)",
+      "Read(//**/.pypirc)",
+      "Read(//**/.kube/config)",
+      "Read(~/.npmrc)",
+      "Read(//**/.env)",
       "Read(.env)",
+      "Read(*.env)",
       "Read(.env.*)",
       "Read(!.env.example)"
     ]

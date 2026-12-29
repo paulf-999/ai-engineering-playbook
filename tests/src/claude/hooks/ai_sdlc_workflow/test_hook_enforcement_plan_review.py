@@ -259,3 +259,16 @@ def test_the_hook_prompt_and_the_workflow_rule_state_the_same_bullet_limits(tmp_
     for limit in ("100 characters", "bullet's children", "5 bullets"):
         assert limit in rule, f"the workflow rule's Bullet Limits should state {limit}"
         assert limit in criterion, f"the hook's writing_style criterion should check {limit}"
+
+
+def test_the_hook_prompt_and_the_saving_rule_both_ask_for_files_that_stand_alone(tmp_path):
+    """The reviewer takes 3 points, enough to block, for each breach of the saving rule's Stands Alone bullets."""
+    stub = _make_stub(tmp_path)
+    stub(LONG_PLAN, {"scores": ALL_TENS, "findings": []})
+    criterion = stub.prompt.read_text().split("- stands alone:")[-1].split("Judge the plan text alone.")[0]
+    criterion = " ".join(criterion.split())
+    rule = SAVING_RULE.read_text().split("**Stands Alone:**")[1].split("\n- ")[0]
+    assert "3 points" in criterion, "one breach should take a theme below the pass mark of 8"
+    for bullet in ("Read Separately", "Name, Then Count", "Success Answers Problem"):
+        assert f"**{bullet}:**" in rule, f"the saving rule should have a {bullet} bullet"
+        assert bullet.lower() in criterion, f"the hook's prompt should check {bullet}"

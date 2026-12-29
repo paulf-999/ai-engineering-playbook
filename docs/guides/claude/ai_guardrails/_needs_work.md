@@ -13,8 +13,8 @@ These 3 have a change still open, and the other 5 (rows 3, 8, 18, 26 and 36) are
 
 | # | Guardrail | Why | Suggested change |
 |---|---|---|---|
-| 1 | 🔑 Deny rules | `rm -rf` still runs behind another command, such as `/bin/rm`. If `jq` is missing or `settings.json` is invalid, the install leaves these rules out, but its warning names only the hooks | Name the deny rules in that warning |
-| 4 | ✅ Done checks hook | Edits by subagents (helper Claudes) are missed, and a failure hidden by a later command, such as `make test; git status`, counts as a pass | Two weeks after `make install` adds the advice to join checks with `&&`, recount how often Claude hides a result this way, then decide whether to reject it |
+| 1 | 🔑 Deny rules | `rm -rf` still runs behind another command, such as `/bin/rm` or `sudo` | Add rules for `rm -rf` behind `/bin/rm` and `sudo` |
+| 4 | ✅ Done checks hook | Edits by subagents (helper Claudes) are missed, and a failure hidden by a later command, such as `make test; git status`, counts as a pass | On 2027-01-12, two weeks after the advice to join checks with `&&` was installed, recount how often Claude hides a result this way, then decide whether to reject it |
 | 19 | 🙈 Prompt log masking | It misses secrets in plain prose, values after `:=`, `=>` or names such as `DB_PASS`, `curl -u` passwords, a `pwd=` password starting with `/`, and some key formats, such as Hugging Face's | Add patterns for those separators, names and key formats |
 
 ## 🤝 Kept by Choice

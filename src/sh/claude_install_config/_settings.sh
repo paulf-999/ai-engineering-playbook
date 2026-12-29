@@ -59,11 +59,11 @@ register_settings() {
 read_settings() {
     SETTINGS_JSON="{}"
     if ! command -v jq > /dev/null; then
-        log_message "${WARNING}" "jq isn't installed, so the config's hooks weren't added to ${SETTINGS}."
+        log_message "${WARNING}" "jq isn't installed, so the config's hooks and deny rules weren't added to ${SETTINGS}."
         return 1
     fi
     if file_exists "${SETTINGS}" && ! SETTINGS_JSON="$(jq '.' "${SETTINGS}" 2> /dev/null)"; then
-        log_message "${WARNING}" "${SETTINGS} isn't valid JSON, so the config's hooks weren't added."
+        log_message "${WARNING}" "${SETTINGS} isn't valid JSON, so the config's hooks and deny rules weren't added."
         return 1
     fi
 }
@@ -76,7 +76,7 @@ merge_hooks() {
         | select(. as $event | try ($settings.hooks[$event] // [] | type != "array") catch true)) // empty' \
         <<< "${SETTINGS_JSON}")"
     if [[ -n "${event}" ]]; then
-        log_message "${WARNING}" "${SETTINGS} has a hooks.${event} that isn't a list, so the hooks weren't added."
+        log_message "${WARNING}" "${SETTINGS} has a hooks.${event} that isn't a list, so the config's hooks and deny rules weren't added."
         return 1
     fi
     if ! SETTINGS_JSON="$(jq --argjson rendered "${RENDERED_SETTINGS}" "${JQ_STRIP}"'
@@ -86,7 +86,7 @@ merge_hooks() {
             | (($old | strip(command_text as $c | any($suffixes[]; . as $s | $c | endswith($s)))) + $entries) as $new
             | if $new == $old then . else .hooks[$event] = $new end
         )' <<< "${SETTINGS_JSON}")"; then
-        log_message "${WARNING}" "The config's hooks couldn't be merged into ${SETTINGS}, so they weren't added."
+        log_message "${WARNING}" "The config's hooks couldn't be merged into ${SETTINGS}, so its hooks and deny rules weren't added."
         return 1
     fi
 }
@@ -119,7 +119,7 @@ merge_deny_rules() {
         | ($previous + $current) as $ours
         | ($old | map(select(. as $rule | $ours | index($rule) | not)) + $current) as $new
         | if $new == $old then . else .permissions.deny = $new end' <<< "${SETTINGS_JSON}" 2> /dev/null)"; then
-        log_message "${WARNING}" "${SETTINGS} has a permissions.deny that isn't a list, so the settings weren't added."
+        log_message "${WARNING}" "${SETTINGS} has a permissions.deny that isn't a list, so the config's hooks and deny rules weren't added."
         return 1
     fi
 }

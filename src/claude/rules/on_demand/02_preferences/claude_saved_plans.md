@@ -8,9 +8,9 @@
 - ✂️ **Split It:** write the plan's Intent section to `intent.md` in the [layout below](#-intent-layout), its Spec section to `spec.md` under the [line below](#-spec-layout), and the rest to `plan.md`, which links to both. Wait until approval, since plan mode lets Claude write only its own plan file.
 - 📝 **Copy in Full:** copy each section's text as approved, without shortening or rewording it.
 - 📋 **Steps Table:** in `plan.md`, write the Plan section's numbered steps as a table with the columns `#`, `Step`, `Check` and `Status`, keeping each step's and check's wording. This is the one change of form allowed, and only in the saved `plan.md`, since the plan shown in plan mode keeps its numbered steps. Start each step at ⬜ To do, set it to 🔄 In progress when work on it starts, then ✅ Done when its check passes or ❌ Failed when it fails.
-- ✏️ **Writing Style:** follow [`claude_writing_style.md`](../../always_on/02_preferences/claude_writing_style.md) in all three files.
-- 🧩 **Stands Alone:** write every section, from the first draft of the plan, for a reader with no context, assuming no knowledge.
-  - **Terms:** name things in full, and explain each term, acronym, tool or file the first time it appears.
+- ✏️ **Writing Style:** follow [`claude_writing_style.md`](../../always_on/02_preferences/claude_writing_style.md) in every section of all three files, from the plan's first draft, since saving copies its text unchanged.
+- 🧩 **Stands Alone:** write each section for a reader with no context, assuming no knowledge.
+  - **Terms:** explain acronyms, tools and files as well as new terms, using a child bullet where the 100-character limit leaves no room.
   - **References:** say what any issue, PR or earlier decision was about, rather than only citing it.
 - ↩️ **Header Fields:** put each field under the H1, such as **Started**, on its own line, ending each line that another field directly follows with `\`, so they stay apart once rendered.
 - 🎫 **Source Line:** put `**Source:** <full link, or "none">` under the H1 of all three files, linking the issue, ticket or PR the work came from, or "none" if it began in conversation.

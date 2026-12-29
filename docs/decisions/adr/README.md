@@ -7,7 +7,7 @@
 
 ## 📄 ADR Template
 
-- 📄 **Template:** start each new ADR from [`adr_template.md`](adr_template.md), following the steps under How to Add One below.
+📄 **Template:** start each new ADR from [`adr_template.md`](adr_template.md), following the steps under How to Add One below.
 
 ## ❓ What Is an ADR?
 

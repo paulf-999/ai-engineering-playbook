@@ -42,6 +42,8 @@ Every guardrail has one of four strengths:
 | 10 | 🌿 Git rule, [always loaded](../../../../src/claude/rules/always_on/01_standards/behaviour.md) and [on demand](../../../../src/claude/rules/on_demand/01_standards/git.md) | Stacked PRs, mixed-up changes and lost branches | Read in 144 of the 334 sessions that ran git, before four key lines loaded in every session | Advisory | 4 | Should | ✅ Keep |
 | 11 | 🔁 [Loop](../../../../src/claude/rules/on_demand/01_standards/conduct/claude_loops_and_batches.md) and [turn](../../../../src/claude/rules/on_demand/01_standards/claude_config/claude_turn_limits.md) limits, with a [test](../../../../tests/src/test_claude_run_limits.py) | Unattended runs that loop or overspend | Loop rule read in 17 sessions, turn rule in 7. The test fails when a scripted run has no limit | Enforced | 5 | Should | ✅ Keep |
 | 12 | 🗝️ [Permission rule](../../../../src/claude/rules/on_demand/01_standards/claude_config/permission_recommendations.md) | Permissions wider than a task needs | Read in 13 sessions | Advisory | 4 | Could | ✅ Keep |
+| 43 | ✂️ [Minimum code instruction](../../../../src/claude/CLAUDE.md) | Code, options and abstractions nobody asked for | Loads in every session, but its effect isn't tracked | Advisory | 4 | Should | ✅ Keep |
+| 44 | 🧰 [Proportionality rule](../../../../src/claude/rules/on_demand/01_standards/conduct/proportionality_test.md) | Heavy fixes for small problems | Read in 4 sessions since 2026-12-03. In tests, Claude avoided a needless script in 20 of 20 runs with it, and 13 of 20 without | Advisory | 5 | Should | ✅ Keep |
 
 The [long turn hook](../../../../src/claude/hooks/session/hook_notification_long_turn.sh) isn't rated, since its pop-up only tells you that a turn is running long and limits nothing.
 
@@ -82,7 +84,7 @@ Pre-commit hooks run on each commit, though `--no-verify` skips them. CI is the 
 | 36 | 🎈 [Over-engineering](../../../../src/sh/git/git_validate_pr_growth.sh) | Rewrites that add over twice the lines they remove | Failed on 3 branches, and passed 1 of them once it gave a reason | Reported | 3 | Could | 🔧 Revise |
 | 37 | 🚶 [Open PRs](../../../../src/sh/git/git_validate_open_prs.sh) | An author opening PRs faster than they're reviewed | Failed on 5 branches | Reported | 5 | Could | ✅ Keep |
 | 38 | 🔖 [Skill versions](../../../../src/sh/git/git_validate_skill_versions.sh) | Skill changes with no version bump | Failed on 4 branches | Reported | 6 | Could | ✅ Keep |
-| 39 | 🚥 [Risk level](../../../../src/sh/git/git_validate_risk_level.sh) | PRs that state no risk level | Failed on 3 branches | Reported | 5 | Could | ✅ Keep |
+| 39 | 🚥 [Risk level](../../../../src/sh/git/git_validate_risk_level.sh) | PRs that state no risk level, or high-risk ones with no decision record or reason for skipping it | Failed on 3 branches | Reported | 5 | Could | ✅ Keep |
 | 40 | 🩺 [pip-audit](../../../../.github/workflows/pip_audit.yml), weekly | Known vulnerabilities in dependencies | Never | Reported | 6 | Should | ✅ Keep |
 | 41 | 👤 [Code owners](../../../../.github/CODEOWNERS) | High-risk changes going unnoticed | Not tracked | Reported | 2 | Won't | 🔒 Keep (protected) |
 | 42 | 🤖 [AI PR standards](../../../../.github/ai_pr_standards.md) and review status | Unneeded AI additions and unreviewed findings | Not tracked | Reported | 3 | Could | ✅ Keep |
@@ -91,9 +93,10 @@ The [Agent Skills spec check](../../../../.pre-commit-config.yaml), which blocks
 
 ## 🧪 How These Were Scored
 
-- 🤖 **Scorers:** three Claude Sonnet readers, not people, rated every row on 2026-12-23, each in its own copy of `main` at `3a5a251` plus this page's tables.
+- 🤖 **Scorers:** three Claude Sonnet readers, not people, rated every row but 43 and 44 on 2026-12-23, each in its own copy of `main` at `3a5a251` plus this page's tables.
 - 🙈 **Cold:** they had no session context, and their copies left out the earlier verdicts and the protected files list.
 - 🧮 **Median:** each rating is the middle of the three, with MoSCoW and verdicts ordered from best to worst as the key lists them.
 - 🔁 **Second Run:** the first run was discarded, because some of the evidence it was given was out of date.
 - 🔄 **Re-Rated Rows:** three new cold Sonnet readers re-rated rows 1, 6, 22 and 35 the same day, on `58a1e06` plus the `rm -rf` rules and required lint check. An earlier run was discarded, because its readers could see the old ratings.
 - 🛠️ **Rows Re-Rated after Changes:** three new cold Sonnet readers re-rated rows 1, 3, 4, 7, 10, 11, 16, 20, 25 and 36 on 2026-12-29, on `28fc6fb` with every old rating removed. Three more re-rated row 19 the same way, once its masking changed.
+- 🆕 **Added Rows:** three new cold Sonnet readers rated rows 43 and 44 on 2026-12-29, on `71517c9` plus those rows, with every old rating removed. All three gave the same ratings.

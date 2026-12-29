@@ -40,7 +40,7 @@ Every guardrail has one of four strengths:
 | Strength | What it does | Example |
 |---|---|---|
 | 🧱 **Enforced** | Blocks the action | GitHub rejects direct pushes to `main` |
-| 🔔 **Reminder** | Blocks at first, then lets it through | A plan the second Claude scores too low is sent back up to twice, then shown to you |
+| 🔔 **Reminder** | Blocks at first, then lets it through | A long plan that a second Claude scores too low is sent back up to twice, then shown to you |
 | 📣 **Reported** | Flags the problem without blocking | A PR of over 200 lines fails a check, but can still merge |
 | 📖 **Advisory** | Tells Claude what to do, with nothing to stop it | A rule asks Claude to get your go-ahead before a big change |
 

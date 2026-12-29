@@ -53,6 +53,9 @@ def test_writes_only_the_target_dates_prompts(config_dir, tmp_path):
         "github" + "_pat_" + "b" * 30,
         "xo" + "xb-" + "1234-abcd",
         "sk" + "-ant-" + "c" * 24,
+        "sk" + "-proj-" + "d" * 24,
+        "AI" + "za" + "e" * 35,
+        "sk" + "_live_" + "f" * 16,
         "-----BEGIN " + "RSA PRIVATE" + " KEY-----\nMIIEabc\n-----END " + "RSA PRIVATE" + " KEY-----",
     ],
 )
@@ -65,6 +68,28 @@ def test_masks_known_secret_formats(secret):
 def test_masks_a_password_value_but_keeps_its_key(key):
     """A password-like value is masked, and its key name kept, including env-style names."""
     assert capture.mask_secrets(f"{key} = " + "hunter2hunter2") == f"{key} = [REDACTED]"
+
+
+@pytest.mark.parametrize(
+    ("text", "masked"),
+    [
+        ('{"api_key": "' + "g" * 12 + '", "user": "ann"}', '{"api_key": [REDACTED], "user": "ann"}'),
+        ("{'api_key': '" + "h" * 12 + "'}", "{'api_key': [REDACTED]}"),
+        ('{"password": "' + 'two words"}', '{"password": [REDACTED]}'),
+        ('{"password":"' + 'esc\\"aped-quote"}', '{"password":[REDACTED]}'),
+        ("PASSWORD=" + "hunter2hunter2", "PASSWORD=[REDACTED]"),
+    ],
+    ids=["json", "single_quoted", "with_a_space", "with_an_escaped_quote", "upper_case_key"],
+)
+def test_masks_a_whole_quoted_value(text, masked):
+    """A quoted secret, as in pasted JSON, is masked up to its closing quote, leaving the fields after it."""
+    assert capture.mask_secrets(text) == masked
+
+
+def test_keeps_a_hyphenated_name():
+    """A long hyphenated name that only contains sk- isn't mistaken for a key."""
+    text = "see task-runner-configuration-file-for-the-vm"
+    assert capture.mask_secrets(text) == text
 
 
 def test_keeps_an_existing_report_unless_forced(config_dir, tmp_path):

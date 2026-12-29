@@ -7,7 +7,8 @@ set -euo pipefail  # Fail fast, including on unset variables and errors anywhere
 #        Exits 0 when the comment is clean, or posted, 1 when it holds a likely secret, and 2 on any other failure
 
 # known key shapes, then key=value, JSON and single-quoted secrets of 8 or more characters, matched in any letter case
-SECRET_SHAPES='AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{22,}|xox[abprs]-[A-Za-z0-9-]+|(^|[^[:alnum:]_-])sk-(ant-|proj-)?[A-Za-z0-9_-]{20,}|AIza[0-9A-Za-z_-]{35}|(^|[^[:alnum:]_])[rs]k_live_[0-9A-Za-z]{16,}|(password|secret|token|api[_-]?key)[^[:alnum:][:space:]]?[[:space:]]*[:=][[:space:]]*[^[:space:]]{8,}'
+# a key can follow an escaped newline or tab, such as \n in pasted JSON, but not another letter, as in task-runner
+SECRET_SHAPES='AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{22,}|xox[abprs]-[A-Za-z0-9-]+|(^|[^[:alnum:]_-]|\\[nrt])sk-(ant-|proj-)?[A-Za-z0-9_-]{20,}|AIza[0-9A-Za-z_-]{35}|(^|[^[:alnum:]_]|\\[nrt])[rs]k_live_[0-9A-Za-z]{16,}|(password|secret|token|api[_-]?key)[^[:alnum:][:space:]]?[[:space:]]*[:=][[:space:]]*[^[:space:]]{8,}'
 
 # Say what went wrong and exit 2
 fail() { echo "$1" >&2; exit 2; }

@@ -24,6 +24,8 @@ SECRETS = {
     "openai": "key is sk" + "-proj-" + "c" * 24,
     "google": "AI" + "za" + "d" * 35,
     "stripe": "sk" + "_live_" + "e" * 16,
+    "after_escaped_newline": r"log\n" + "sk" + "-ant-" + "b" * 24,
+    "stripe_after_escaped_tab": r"log\t" + "sk" + "_live_" + "e" * 16,
     "key_value": "password = " + "hunter2hunter2",
     "json_pair": '{"api_key": "' + "f" * 12 + '"}',
     "single_quoted_pair": "{'api_key': '" + "h" * 12 + "'}",

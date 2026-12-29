@@ -4,12 +4,16 @@
 
 What no guardrail here stops, each confirmed in the settings or by a test:
 
-- 🐍 **Scripts Reading `.env`:** a Python script or `source .env` still reads the file, although `cat .env` is blocked.
-- 🚦 **Most CI Checks Don't Block:** `protect_main` requires only the tests, lint and the PR file limit, so a PR can merge while others fail.
-- 🔓 **PRs Loosening Their Own Checks:** CI runs the tests and lint, including the secret scan, from the PR's own copy of their settings, so a PR can switch one off and still pass.
-- 🙋 **No Human Approval:** `protect_main` requires no approving review, so a PR can merge without a person reading it.
-- 📨 **Sending and Deleting:** approval before sending rests on instructions, and the deny rules miss rarer spellings of `rm -rf`, such as `rm -Rvf`, and any script that deletes.
-- 🔎 **Secrets of an Unknown Shape:** gitleaks, which scans each commit and PR, misses passwords made of everyday words, unless they're in a connection URL, and random values whose name doesn't suggest a secret. In a connection URL, it misses a password containing brackets, braces, quotes or an unencoded `/`.
-- 🧬 **Unsafe Database Queries:** Ruff misses a Python query built from input with `.join()`, and nothing checks shell or SQL files for one, where only the code security rule's advice applies.
+| Gap | What gets through | What's still covered |
+|---|---|---|
+| 🐍 **Scripts Reading `.env`** | A Python script or `source .env` still reads the file | `cat .env` is blocked |
+| 🚦 **Most CI Checks Don't Block** | A PR can merge while other checks fail | `protect_main` requires the tests, lint and the PR file limit |
+| 🔓 **PRs Loosening Their Own Checks** | A PR can switch off a test or lint check, including the secret scan, and still pass, since CI uses the PR's own settings | The PR file limit, which runs from `main`'s copy |
+| 🙋 **No Human Approval** | A PR can merge without a person reading it | Nothing, as `protect_main` requires no approving review |
+| 📨 **Sending without Approval** | Claude can send a message without asking first | Only instructions tell it to ask |
+| 🗑️ **Unusual Deletes** | Rarer spellings of `rm -rf`, such as `rm -Rvf`, and any script that deletes | The deny rules block the common spellings |
+| 🔎 **Secrets of an Unknown Shape** | Passwords made of everyday words, and random values whose name doesn't suggest a secret | gitleaks scans each commit and PR for other secrets |
+| 🔗 **Passwords in Connection URLs** | A password containing brackets, braces, quotes or an unencoded `/` | gitleaks catches others, even everyday words |
+| 🧬 **Unsafe Database Queries** | A Python query built from input with `.join()`, and any in shell or SQL files | Ruff checks Python for other forms, and the code security rule advises on all three |
 
 The weak guardrails behind some of these, with suggested fixes, are in [Guardrails That Need Work](_needs_work.md).

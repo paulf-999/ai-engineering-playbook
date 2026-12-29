@@ -146,21 +146,11 @@ jobs:
                   persist-credentials: false
                   fetch-depth: 0  # main's history, so the scan can tell which commits are the PR's own
             # Fetching stores the PR's commits without checking them out, so main's files stay in place
-            # A step of its own, so a failed fetch fails the check, since gitleaks passes when the commits are missing
             - name: Fetch the PR's commits
               env:
                   HEAD_SHA: ${{ github.event.pull_request.head.sha }}
               run: git fetch --no-tags origin "${HEAD_SHA}"
-            # The same version as the commit hook, and Go checks the download against its public checksum log
-            - name: Install gitleaks
-              run: |
-                  version="$(grep -A1 'repo: https://github.com/gitleaks/gitleaks' .pre-commit-config.yaml | grep -oE 'v[0-9.]+$')"
-                  GOBIN="${RUNNER_TEMP}" go install "github.com/zricethezav/gitleaks/v8@${version}"
-            # gitleaks reads main's .gitleaks.toml and .gitleaksignore, and skips gitleaks:allow comments, which a PR could add
-            # --diff-merges adds changes made inside merge commits
             - name: Scan the PR's commits for secrets
               env:
                   HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-              run: >-
-                  "${RUNNER_TEMP}/gitleaks" git --redact --verbose --ignore-gitleaks-allow
-                  --log-opts="HEAD..${HEAD_SHA} --diff-merges=first-parent"
+              run: src/sh/git/git_validate_secret_scan.sh "${HEAD_SHA}"

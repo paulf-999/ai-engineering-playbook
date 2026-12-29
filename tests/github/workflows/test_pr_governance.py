@@ -63,8 +63,11 @@ def test_no_run_line_interpolates_an_expression():
     assert not interpolated, f"these run: lines interpolate an expression, so pass it through env: {interpolated}"
 
 
-def test_a_pr_cannot_excuse_its_own_secrets():
-    """The secret scan reads only the PR's commits, and ignores gitleaks:allow comments, which a PR could add."""
-    scan = WORKFLOW["jobs"]["secrets"]["steps"][-1]["run"]
-    assert "--ignore-gitleaks-allow" in scan, "a PR could hide a secret with a gitleaks:allow comment"
-    assert "HEAD..${HEAD_SHA}" in scan, "the scan no longer covers the PR's commits"
+def test_the_secret_scan_reads_the_pr_only_as_data():
+    """The scan job has main's full history, and fetches the PR's commits without checking them out."""
+    checkout, *others = WORKFLOW["jobs"]["secrets"]["steps"]
+    assert checkout["with"].get("fetch-depth") == 0, "without main's history, the scan can't tell which commits are new"
+    assert [step["run"] for step in others] == [
+        'git fetch --no-tags origin "${HEAD_SHA}"',
+        'src/sh/git/git_validate_secret_scan.sh "${HEAD_SHA}"',
+    ], "the job should only fetch the PR's commits, then run main's script on them"

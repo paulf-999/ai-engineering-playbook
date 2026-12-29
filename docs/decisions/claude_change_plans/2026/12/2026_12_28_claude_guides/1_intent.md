@@ -9,7 +9,7 @@
 
 ## Problem
 
-Guides on maintaining the Claude setup are mixed in with general repo setup guides.
+Three guides for maintaining the Claude setup sit in `docs/guides/` among general repo setup guides: the AI guardrails page, the authoring guide and the config-by-topic list.
 
 ## Proposed Outcome
 
@@ -17,11 +17,11 @@ A maintainer finds every Claude guide in one folder.
 
 ## Success
 
-No old path is left, every link works, and all checks pass.
+All three guides are in `docs/guides/claude/`, no file links to their old locations, and the repo's tests and checks pass.
 
 ## Constraints
 
-Wording stays the same; only paths change, bar the index's new links.
+Wording stays the same; only paths change, bar the new links in the guides index, `docs/guides/README.md`.
 
 ## Open Questions
 

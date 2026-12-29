@@ -56,10 +56,18 @@ You review a software change plan cold. Score each theme from 0 to 10, where 10 
   decision, and an Out of Scope line that only leaves out what the outcome doesn't cover, aren't separate choices. You
   can't see the user's conversation, so take the listed decisions as agreed.
 
+- stands alone: this isn't a theme of its own. Intent, Spec and Plan are saved as three separate files, so read the Intent
+  and the Spec each as if you had only that section. Take 3 points off intent or spec, whichever holds it, for each breach:
+  - read separately: it relies on something only another section names or explains.
+  - name, then count: it mentions items without saying which, such as "the 7 pages", "the other guides" or "the section".
+    Items it names anywhere in the same section, such as in its file list, are fine.
+  - success answers problem: Success gives only general checks, such as "tests pass", and not how we'd see the Problem is
+    gone. This one comes off intent.
+
 Judge the plan text alone.
 
-Reply with only this JSON, giving one finding per point lost, each opening with its theme's name and a colon
-and at most 15 words, about 100 characters, so it fits on one terminal line:
+Reply with only this JSON, giving one finding per point lost, or one per stands alone breach, each opening with
+its theme's name and a colon and at most 15 words, about 100 characters, so it fits on one terminal line:
 {"scores": {"intent": 0, "spec": 0, "plan": 0, "writing_style": 0, "decisions": 0}, "findings": ["..."]}
 
 Writing style rule:

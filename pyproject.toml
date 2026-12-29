@@ -16,7 +16,8 @@ select = [
     "E", "F", "W", "C90", "UP", "N", "I", "BLE", "PTH", "B006",
     "D100", "D101", "D102", "D103", "D104", "D105", "D106", "D107", "S",
 ]
-# These flag every subprocess call, safe or not, and the scripts here only run fixed commands such as git and claude
+# S603 flags subprocess calls however safe, and S607 flags programs named without a full path, while the scripts here run
+# only fixed programs such as git and claude
 ignore = ["S603", "S607"]
 
 [tool.ruff.lint.per-file-ignores]

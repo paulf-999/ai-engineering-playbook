@@ -14,7 +14,7 @@ These 3 have a change still open, and the other 5 (rows 3, 8, 18, 26 and 36) are
 | # | Guardrail | Why | Suggested change |
 |---|---|---|---|
 | 1 | 🔑 Deny rules | SSH keys with unusual names can still be read, and `rm -rf` still runs behind another command, such as `/bin/rm` | Add a rule for everything in `~/.ssh` |
-| 4 | ✅ Done checks hook | Edits in another worktree are missed, and a failure hidden by a later command, such as `make test; git status`, counts as a pass | Follow edits into worktrees, and count a check only if nothing after it can hide its result |
+| 4 | ✅ Done checks hook | Edits by subagents (helper Claudes) are missed, and a failure hidden by a later command, such as `make test; git status`, counts as a pass | Two weeks after `make install` adds the advice to join checks with `&&`, recount how often Claude hides a result this way, then decide whether to reject it |
 | 19 | 🙈 Prompt log masking | It misses secrets in plain prose, passwords given as `--password <value>` or `pwd=<value>`, and some key formats, such as GitLab's | Add patterns for `--password`, `pwd` and the missing key formats |
 
 ## 🤝 Kept by Choice

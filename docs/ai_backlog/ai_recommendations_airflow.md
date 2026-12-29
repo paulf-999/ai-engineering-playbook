@@ -12,7 +12,7 @@ Airflow calls each pipeline a DAG. The [backlog page](README.md) sets the priori
 
 - 🏷️ **Status:** Idea, with high value and high effort.
 - ❓ **Problem:** Task logs can be hard to reach, especially when a task runs in a container, such as dbt through `DockerOperator`.
-- 💡 **Recommendation:** Write task logs to Snowflake alongside DAG run details. This isn't AI, but AIR-02 needs it.
+- 💡 **Recommendation:** Store task logs centrally, linked to DAG run details, in Snowflake or through remote logging. This isn't AI, but AIR-02 needs it.
 - 👣 **First Step:** Compare storing logs in Snowflake with Airflow's built-in remote logging, then prove log capture for one dbt DAG in non-prod. It depends on nothing else.
 - ✅ **Done When:** Every failed task's log can be queried, with secrets removed.
 

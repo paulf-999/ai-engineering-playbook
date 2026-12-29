@@ -4,7 +4,7 @@
 
 | # | Guardrail | What it stops | Evidence it fired | Strength | Score | MoSCoW | Verdict |
 |---|---|---|---|---|---|---|---|
-| 1 | 🔑 [Deny rules](../../../../../src/sh/claude_install_config/settings.json.j2) | Claude reading `.env`, key or credential files, or running `rm -rf` | In tests, blocked 10 such files and 21 spellings of `rm -rf`, but not a Python script reading `.env` | Enforced | 5 | Must | 📉 Not Doing Enough |
+| 1 | 🔑 [Deny rules](../../../../../src/sh/claude_install_config/settings.json.j2) | Claude reading `.env`, key or credential files, or running `rm -rf` | In live tests, refused 103 commands that named such files or force-deleted, but it can't stop a script file that opens `.env` | Enforced | 5 | Must | 📉 Not Doing Enough |
 | 2 | 📋 [Plan sections hook](../../../../../src/claude/hooks/ai_sdlc_workflow/hook_enforcement_plan_sections.sh) | Long plans with no Intent or Spec | 49 sessions | Enforced | 7 | Should | ✅ Keep |
 | 3 | 🔍 [Plan review hook](../../../../../src/claude/hooks/ai_sdlc_workflow/hook_enforcement_plan_review.sh) | Unclear plans, or ones hiding a decision | Blocked 131 of 200 reviews at its old bar of 10 out of 10. It now blocks below 8, or below 10 for decisions | Reminder | 5 | Could | 🔧 Revise |
 | 4 | ✅ [Done checks hook](../../../../../src/claude/hooks/ai_sdlc_workflow/hook_enforcement_done_checks.sh) | Finishing without running the repo's checks | 20 sessions, before it also covered committed work, new files and failed checks | Reminder | 5 | Should | 🔧 Revise |

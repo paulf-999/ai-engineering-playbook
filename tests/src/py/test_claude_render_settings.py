@@ -115,11 +115,27 @@ def is_denied(command):
         "node --env-file=.env app.js",
         """node -e "fs.readFileSync('.env')\"""",
         "bash -c 'source .env && env'",
+        "bash -lc 'source .env'",
+        "node app.js dotenv_config_path=.env",
         "bash -c 'set -a; source .env; env'",
         r'python3 -c "open(\".env\")"',
         """python3 -c "open('/home/me/.ssh/id_rsa')\"""",
         """node -e "fs.readFileSync('server.key')\"""",
         "sh -c 'cat server.pem'",
+        "rm -rf build",
+        "rm -fr build",
+        "rm -Rf build",
+        "rm -fR build",
+        "rm -rvf build",
+        "rm -vrf build",
+        "rm -r -f build",
+        "rm -R -f build",
+        "rm -f -r build",
+        "rm -f -R build",
+        "rm --recursive --force build",
+        "rm --force --recursive build",
+        "rm build --recursive --force",
+        "rm -v -R -f build",
         "rm -Rvf build",
         "rm -fvr build",
         "rm build -rf",
@@ -127,8 +143,28 @@ def is_denied(command):
     ],
 )
 def test_the_deny_rules_match(command):
-    """A command that names .env or a key file, or an unusual spelling of a forced recursive delete, is refused."""
+    """A command that names .env or a key file, or any common spelling of a forced recursive delete, is refused."""
     assert is_denied(command)
+
+
+def test_the_read_rules_end_with_the_example_file():
+    """Every secret file has a Read rule, and the .env.example exception, which narrows earlier rules, comes last."""
+    rules = renderer.render("/hooks", all_hooks=False)["permissions"]["deny"]
+    assert [rule for rule in rules if rule.startswith("Read(")] == [
+        "Read(//**/id_rsa)",
+        "Read(//**/id_ecdsa)",
+        "Read(//**/id_ed25519)",
+        "Read(//**/*.pem)",
+        "Read(//**/*.key)",
+        "Read(//**/credentials.json)",
+        "Read(//**/.aws/credentials)",
+        "Read(//**/.netrc)",
+        "Read(//**/.git-credentials)",
+        "Read(.env)",
+        "Read(.env.*)",
+        "Read(!.env.example)",
+    ]
+    assert rules[-1] == "Read(!.env.example)"
 
 
 @pytest.mark.parametrize(

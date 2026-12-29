@@ -1,6 +1,6 @@
 # 🌿 Git
 
-**Purpose:** how Claude uses git safely, in any repo, beyond the git lines in [`behaviour.md`](../../rules/always_on/01_standards/behaviour.md).
+**Purpose:** how Claude uses git safely, in any repo, beyond the git lines in [`behaviour.md`](../../always_on/01_standards/behaviour.md).
 
 ## 📝 Commits
 

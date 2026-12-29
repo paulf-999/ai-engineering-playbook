@@ -97,13 +97,29 @@ def test_an_earlier_comment_is_updated(run_script):
     """With a comment id, that comment is updated rather than a new one posted."""
     result, log = run_script("Looks good.", *POST, "99")
     assert result.returncode == 0, result.stderr
-    assert log.read_text().startswith("api -X PATCH repos/org/repo/issues/comments/99 ")
+    assert log.read_text().startswith("api -X PATCH repos/org/repo/issues/comments/99 -F body=@- ")
+    assert log.with_name("gh.log.body").read_text() == "**Claude review — PR #1**\n\nLooks good.\n"
+
+
+def test_a_grep_that_fails_posts_nothing(run_script, tmp_path):
+    """When grep itself errors, the script exits 2, so an unread comment is never taken as clean."""
+    grep = tmp_path / "bin/grep"
+    grep.write_text("#!/bin/bash\nexit 2\n")
+    grep.chmod(0o755)
+    result, log = run_script("Looks good.", *POST)
+    assert result.returncode == 2 and not log.exists(), "a failed grep should exit 2 and post nothing"
 
 
 @pytest.mark.parametrize(
     ("text", "command"),
-    [(None, POST), ("Fine.", ("post", "org/repo", "7; ls", "FILE")), ("Fine.", ("post", "org/repo", "7"))],
-    ids=["missing_file", "bad_number", "no_file_argument"],
+    [
+        (None, POST),
+        ("Fine.", ("post", "org/repo", "7; ls", "FILE")),
+        ("Fine.", (*POST, "9; ls")),
+        ("Fine.", ("post", "org/repo", "7")),
+        ("Fine.", ("post", "org/repo", "7", os.devnull)),
+    ],
+    ids=["missing_file", "bad_number", "bad_comment_id", "no_file_argument", "empty_file"],
 )
 def test_a_check_that_cannot_run_posts_nothing(text, command, run_script):
     """A missing file or a bad argument exits 2, so it's never read as a clean comment."""

@@ -28,7 +28,8 @@ fail() {
 # Exit 1 naming the line numbers in the text $1 that hold a likely secret, never the text itself
 stop_on_secret() {
     local matches status=0
-    matches="$(grep -inE -e "${SECRET_SHAPES}" <<< "$1")" || status=$?
+    # a pipe, since bash exits 1 when it can't create the temporary file behind <<<, which would read as no match
+    matches="$(printf '%s\n' "$1" | grep -inE -e "${SECRET_SHAPES}")" || status=$?
     # grep exits 1 when nothing matches, and higher when it couldn't run
     [[ "${status}" -eq 1 ]] && return 0
     [[ "${status}" -eq 0 ]] || fail "The secret check couldn't run, so nothing was posted."

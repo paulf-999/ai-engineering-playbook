@@ -7,7 +7,7 @@ Start with the first folder, the one most readers want:
 | Folder | What It Holds | Example |
 |---|---|---|
 | 🏗️ [`target_architecture/`](target_architecture/) | How the Claude Code instructions are set up and why, with the research behind them | [Design principles](target_architecture/design_principles.md) |
-| 📜 [`decisions/`](decisions/) | What was decided and why: [architecture decision records](decisions/adr/README.md) for lasting rules, and [change plans](decisions/claude_change_plans/README.md) for each planned change | [The PR size cap](decisions/adr/log/0001_pr_size_cap.md) |
+| 📜 [`decisions/`](decisions/) | What was decided and why: [architecture decision records](decisions/adr/README.md) for lasting rules, and [change plans](decisions/claude_change_plans/README.md) for changes agreed before they were built | [The PR size cap](decisions/adr/log/0001_pr_size_cap.md) |
 | 👥 [`guides/`](guides/) | How-to guides for contributors | [Git branching strategy](guides/git_branching_strategy.md) |
 | 🗄️ [`other/`](other/) | Background most readers won't need, such as test runs of Claude with and without the rules | [Measured runs](other/rules_evidence/rules_measured.md) |
 

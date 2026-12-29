@@ -12,7 +12,7 @@ If the working tree is clean, check `git log main..HEAD`:
 
 - **Plan PR:** carry on, since its files come from the saved plan, as Two PRs below says.
 - **No Commits Ahead:** stop, since there is nothing to ship.
-- **Commits Ahead on a `feature/` or `hotfix/` Branch:** ship them, so the plan drops the checkout, add and commit steps and the commit message comes from those commits. A shared plan keeps the add and commit steps, for its three files only.
+- **Commits Ahead on a `feature/` or `hotfix/` Branch:** ship them, so the plan drops the checkout, add and commit steps and the commit message comes from those commits. A build PR keeps the add and commit steps, for its merged plan files only.
 
 If `git status` shows unmerged paths (conflict markers from a merge or rebase), stop and tell the user to resolve them by hand, since merge conflicts are out of scope.
 
@@ -45,23 +45,22 @@ If `git status` shows unmerged paths (conflict markers from a merge or rebase), 
 
 **Saved Plan:** if your config saves plans, find each active plan whose `plan.md` has a `**Branch:**` line naming this PR's branch.
 
-- **One Match:** show it on the closing summary's `Saved plan:` line, and give the writer its `intent.md` and `spec.md`, with private links replaced as Private Links below says, as background for the summary and why, keeping home folder paths and private details out of the body.
+- **One Match:** show it on the closing summary's `Saved plan:` line, and give the writer its `intent.md` and `spec.md`, with private links replaced as Private Links below says, as background for the summary and why, keeping secrets, home folder paths and private details out of the body.
 - **Several:** list them on the Phase 2 `Saved plan:` line and ask which one, before briefing the writer.
 - **In the Body:** never paste a plan's text, add a section for it, or say there isn't one, unless the template has a section for it.
 
-**Shared Plan:** if one saved plan matches, or the user picks one from several, and the repo has a `docs/decisions/claude_change_plans/` folder, which is how a repo opts in, commit the plan with the change:
+**Shared Plan:** commit a saved plan only in a Plan PR, as Two PRs below says, and only in a repo with a `docs/decisions/claude_change_plans/` folder, which is how a repo opts in. For any other saved plan, copy, stage and link no plan files. In a Plan PR:
 
 - **Copy:** draft the saved `intent.md`, `spec.md` and `plan.md` as `1_intent.md`, `2_spec.md` and `3_plan.md` in a new `mktemp -d` folder, with links between them updated to match, and leave the saved plan itself unchanged. Phase 2 writes them to `docs/decisions/claude_change_plans/YYYY/MM/<saved plan's folder name>/`, less any private ticket number as Private Links below says, updating any already there, with the year and month from the date in that name, such as `2026/12/2026_12_01_add_login/`.
 - **Clean First:** take home folder paths, people's names and other private details out of the drafts, since git history keeps whatever is committed.
 - **Source Line:** keep each file's `**Source:**` line, with any private link replaced as Private Links below says.
-- **Check for Secrets:** run the Secret Check in [`git-review-pr`](../../git-review-pr/references/_implementation.md#-secret-check) on each draft before it enters the repo, and on a match or an error leave all three out, then wait as Phase 2 says.
-- **Stage:** add the three files by name. If the work is already committed, commit them on their own, as `docs(change-plans): record the plan for <topic>`.
+- **Check for Secrets:** run the Secret Check in [`git-review-pr`](../../git-review-pr/references/_implementation.md#-secret-check) on each draft before it enters the repo, and on a match or an error leave all three out, then wait as Phase 2 says. In a plan PR that leaves nothing to ship, so show no commands, only what to fix in the saved plan.
+- **Stage:** add the three files by name.
 - **Link:** add one bullet to the body's Additional Details, **Plan:** with links to the three files, and nothing else from them.
-- **No Folder:** without `docs/decisions/claude_change_plans/`, copy nothing and add no link.
 
 **Two PRs:** some plans merge in one PR and are built in another. In a repo with a `docs/decisions/claude_change_plans/` folder, check for both before following Saved Plan or Shared Plan, even if your config saves no plans, since a teammate can build from a merged one:
 
-- **Plan PR:** the matching saved plan has a `**PRs:** two, plan first` line, and `main` doesn't hold its change folder yet. Follow Shared Plan, except:
+- **Plan PR:** the matching saved plan, or the one the user picks from several, has a `**PRs:** two, plan first` line, and `main` doesn't hold its change folder yet. Follow Shared Plan, except:
   - **Only the Plan:** stage the three files alone, and name any other changed file in the closing summary. If the branch already has other commits, stop and tell the user.
   - **Status:** in the draft `3_plan.md`, write `**Plan Status:** ⏳ Approved, not built · updated <date>`, and set `**Branch:**` to the build's branch, which is this one without `plan_`, such as `feature/add_login` for `feature/plan_add_login`.
   - **Wording:** commit as `docs(change-plans): agree the plan for <topic>`, and have the body say the build follows in a later PR, by this PR's author unless the user names someone else.

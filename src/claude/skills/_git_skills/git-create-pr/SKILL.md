@@ -23,7 +23,7 @@ Takes your changes from a working tree to an open GitHub PR in one go:
 - **Branch** — derives a `feature/` or `hotfix/` branch name from what you type.
 - **Commit** — stages files by name and writes a Conventional Commits message.
 - **PR** — drafts the body from the repo's template, then pushes and opens the PR with its labels.
-- **Plan First** — for a saved plan marked for two PRs, ships the plan alone, then marks it built in the PR that builds it.
+- **Plan First** — commits a saved plan only if it's marked for two PRs, shipping it alone, then marking it built in the PR that builds it.
 - **Stops** — shows the full plan and waits for your `y` only if you ask to see it first or something needs your decision, such as a likely secret file.
 
 ## 💡 Example Usage

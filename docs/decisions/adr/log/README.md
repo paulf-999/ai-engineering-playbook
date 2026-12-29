@@ -13,5 +13,6 @@
 | [0007: PR size cap lets anyone add the exemption label](0007_pr_size_cap_open_label.md) | accepted | medium-risk | 2026-12-12 |
 | [0008: Change plans are committed and linked](0008_shared_change_plans.md) | superseded by 0009 | medium-risk | 2026-12-27 |
 | [0009: Claude change plans are grouped by month](0009_claude_change_plans.md) | superseded by 0010 | high-risk | 2026-12-28 |
-| [0010: ADRs and change plans share a decisions folder](0010_decisions_folder.md) | accepted | high-risk | 2026-12-28 |
-| [0011: Some plans merge before the build](0011_plan_first_prs.md) | accepted | medium-risk | 2026-12-28 |
+| [0010: ADRs and change plans share a decisions folder](0010_decisions_folder.md) | superseded by 0012 | high-risk | 2026-12-28 |
+| [0011: Some plans merge before the build](0011_plan_first_prs.md) | superseded by 0012 | medium-risk | 2026-12-28 |
+| [0012: Only plan-first changes commit a plan](0012_selective_change_plans.md) | accepted | medium-risk | 2026-12-29 |

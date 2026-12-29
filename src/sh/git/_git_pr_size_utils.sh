@@ -22,7 +22,7 @@ has_oversized_label() {
 
 # Check whether the file path in $1 is generated, such as a lock file or minified or vendored code, or is one of the
 # three plan files git-create-pr copies into docs/decisions/claude_change_plans/YYYY/MM/<change>/
-# (docs/decisions/adr/log/0010_decisions_folder.md)
+# (docs/decisions/adr/log/0012_selective_change_plans.md)
 is_generated_file() {
     local FILE_PATH="${1}"
     case "${FILE_PATH##*/}" in

@@ -12,7 +12,8 @@ The hooks and deny rules make install merges into settings.json, filled in by sr
   Read rule only, so such a command can still open a key there with an unusual name. The rules can't see inside a script
   file or a heredoc, so code there can still open them.
   "//**/" matches a file anywhere on disk, and a bare filename at any depth under the current folder. A "!" rule only
-  carves out of earlier bare-filename rules, so keep .env bare, and the "!" rule after it:
+  carves out of earlier bare-filename rules, so keep .env bare, and the "!" rule after it.
+  Name each .env version to block outside that folder, since "//**/.env.*" would block .env.example too:
   https://code.claude.com/docs/en/permissions.md
 - Command rules match text, where "*" is anything, so each .env rule fixes what follows the name, which leaves
   .env.example and os.environ alone. Node's rules also fix what comes before it, to leave process.env alone.
@@ -128,6 +129,9 @@ The hooks and deny rules make install merges into settings.json, filled in by sr
       "Read(~/.npmrc)",
       "Read(~/.ssh/**)",
       "Read(//**/*.env)",
+{% for name in [".env.local", ".env.*.local", ".env.dev", ".env.development", ".env.prod", ".env.production", ".env.staging", ".env.test"] %}
+      "Read(//**/{{ name }})",
+{% endfor %}
       "Read(.env)",
       "Read(.env.*)",
       "Read(!.env.example)"

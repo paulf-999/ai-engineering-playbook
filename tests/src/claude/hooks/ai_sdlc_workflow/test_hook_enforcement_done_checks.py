@@ -130,7 +130,7 @@ def test_changes_this_session_didnt_make_are_left_alone(tmp_path, repo):
 def test_checks_run_after_the_last_edit_are_not_asked_for_again(tmp_path, repo, order, expected):
     """A CLAUDE.md command run after the session's last edit allows the stop, but one run before an edit doesn't."""
     (repo / "app.py").write_text("print('changed')\n")
-    calls = [repo / "app.py", "make test 2>&1 | tail -1"]
+    calls = [repo / "app.py", "make test"]
     if order == "check_then_edit":
         calls.reverse()
     result = run_hook(tmp_path, repo, transcript=write_transcript(tmp_path, *calls))
@@ -225,6 +225,34 @@ def test_a_failed_or_skipped_check_is_blocked_once_until_all_pass(tmp_path, repo
     result = run_hook(tmp_path, repo, transcript=transcript)
     assert result.returncode == expected, f"{runs} with {failed} failing should exit {expected}:\n{result.stderr}"
     assert run_hook(tmp_path, repo, transcript=transcript).returncode == 0, "it should be blocked only once"
+
+
+@pytest.mark.parametrize(
+    ("command", "expected"),
+    [
+        ("make test 2>&1 | tail -1", BLOCKED),
+        ("(make test; git status) |& tail -1", BLOCKED),
+        ("make test | tail -1; echo 'set -o pipefail'", BLOCKED),
+        ("set -o pipefail; make test 2>&1 | tail -1 && git status", 0),
+        ("set -euo pipefail\nmake test | tail -1", 0),
+        ("git status | head -1; make test", 0),
+        ("make test || exit 1", 0),
+        ('grep "make test" README.md', BLOCKED),
+        ("grep -rn make test .", BLOCKED),
+        ("git commit -m 'fix it; make test passes'", BLOCKED),
+        ("cat > notes.md <<'EOF'\nmake test\nEOF", BLOCKED),
+        ("make test-unit", BLOCKED),
+        ("cat > notes.md <<'EOF'\nit's done\nEOF\nmake test", 0),
+        ("cd sub && CI=1 make test", 0),
+        ("timeout -k 5 60 /usr/bin/make test", 0),
+    ],
+)
+def test_a_check_counts_only_if_it_ran_and_no_pipe_can_hide_its_failure(tmp_path, repo, command, expected):
+    """A check piped without pipefail, or only named in a search, message or file, still sends Claude back."""
+    (repo / "app.py").write_text("print('changed')\n")
+    result = run_hook(tmp_path, repo, transcript=write_transcript(tmp_path, repo / "app.py", command))
+    assert result.returncode == expected, f"{command} should exit {expected}:\n{result.stderr}"
+    assert expected == 0 or "set -o pipefail" in result.stderr, "the reason should say how to pipe a check"
 
 
 def test_work_already_checked_is_not_asked_about_after_an_edit_elsewhere(tmp_path, repo):

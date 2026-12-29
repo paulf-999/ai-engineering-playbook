@@ -20,11 +20,21 @@ STATE_DIR="${TMPDIR:-/tmp}/claude_done_checks"
 # jq helpers: whether a call is an edit tool's, and whether a Bash call's command names a file, by its full path or its path
 # from the repo's root, so app.py isn't found in lib/app.py or app.py.bak
 # a script, wildcard or path from another folder that never spells the file out goes unseen
+# bare is a command without its heredoc bodies, quoted text and comments, which may only mention a check
+# ran is whether it runs a check, which must start a command, after any path, variables or wrapper such as timeout 60
+# trusted is whether no later pipe can hide the check failing
 # shellcheck disable=SC2016  # the $ names are jq's
 JQ_HELPERS='
     def edit_tool: .name | test("^(Edit|MultiEdit|Write|NotebookEdit)$");
     def names($file): .name == "Bash" and (.input.command // "" | split($root) | join("")
-        | contains($file) and test("(^|[^\\w./-])(\\./)?" + ($file | gsub("(?<c>[^\\w/])"; "\\\(.c)")) + "($|[^\\w.-])"));'
+        | contains($file) and test("(^|[^\\w./-])(\\./)?" + ($file | gsub("(?<c>[^\\w/])"; "\\\(.c)")) + "($|[^\\w.-])"));
+    def bare: gsub("<<-?\\s*[\"\u0027]?(?<end>\\w+)[\"\u0027]?(?<rest>[^\n]*)\n([^\n]*\n)*?\\s*\\k<end>(?=\n|$)"; .rest)
+        | gsub("\"(\\\\[\\s\\S]|[^\"\\\\])*\"|\u0027[^\u0027]*\u0027|(?<![^\\s;])#[^\n]*"; "");
+    def check_at($check): "(?:^|[;&|({\n]|\\b(?:do|then|else)\\s)\\s*(?:\\w+=\\S*\\s+)*"
+        + "(?:[\\w/]*(?:caffeinate|env|nice|time|timeout)(?:\\s+[-\\d]\\S*)*\\s+)*(?:[^\\s;&|]*/)?" + ($check | bare | gsub("(?<c>[^\\w ])"; "\\\(.c)")) + "(?![\\w-])";
+    def ran($check): test(check_at($check));
+    def trusted($check): test("(^|[;&({\n])\\s*set\\s+-[^;&|\n]*pipefail")
+        or (test(check_at($check) + "(?:[^|]|\\|\\|)*\\|(?!\\|)") | not);'
 
 #=======================================================================
 # Functions
@@ -79,8 +89,9 @@ modified_times() {
 # A Bash call counts as an edit here when it names a file that last changed while the call ran, so committing a checked
 # file, or a later git pull that rewrites it, doesn't count
 # An edit is missed when it follows the check in the same call, or when something else has since rewritten the file
-# It goes by the call's exit code, so a failure hidden by a pipe, such as `make test | tail`, still counts as passed, and
-# so does a call that only mentions the command, such as a grep for it
+# It goes by the call's exit code, so a check with a pipe after it counts only if the call sets pipefail
+# A failure hidden by a later command, such as in `make test; git status`, still counts as passed, and set -e doesn't help,
+# since zsh ignores it in the && chain Claude Code runs each command in
 # A background run doesn't count, since its call succeeds before the command has finished
 checks_passed_since_last_edit() {
     local root="${1}" transcript="${2}" commands
@@ -104,7 +115,8 @@ checks_passed_since_last_edit() {
         | [$calls[] | select(.key > $last_edit and .key >= $last_shell_edit) | .value
             | select(.name == "Bash" and .input.run_in_background != true)] as $runs
         | [$commands | split("\n")[] as $command
-            | [$runs[] | select(.input.command // "" | contains($command))] | last | . != null and .failed != true]
+            | [$runs[] | .bare = (.input.command // "" | bare) | select(.bare | ran($command))]
+            | last | . != null and .failed != true and (.bare | trusted($command))]
         | all' "${transcript}" > /dev/null 2>&1
 }
 
@@ -142,5 +154,6 @@ checks_passed_since_last_edit "${ROOT}" "${TRANSCRIPT}" "${CHANGES}" && exit 0
 
 echo "You changed files this session, and the checks haven't all passed since your last edit." \
     "Before finishing, run every check this repo's CLAUDE.md says defines done, such as its test command," \
-    "and report what they showed. If none apply, say so." >&2
+    "and report what they showed. If you pipe a check, start the command with 'set -o pipefail' and join checks with" \
+    "'&&', since a check whose failure a pipe can hide doesn't count. If none apply, say so." >&2
 exit "${BLOCK}"

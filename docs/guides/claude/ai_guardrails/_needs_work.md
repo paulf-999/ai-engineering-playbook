@@ -1,6 +1,6 @@
 # 🔧 Guardrails That Need Work
 
-**Purpose:** which guardrails are too weak or need changing, and a suggested fix for each. It's part of [AI Guardrails](../ai_guardrails.md).
+**Purpose:** which guardrails are too weak or need changing, with a suggested fix or the reason it was turned down. It's part of [AI Guardrails](../ai_guardrails.md).
 
 Of the 42 guardrails, rated on 2026-12-23 and 10 of them again on 2026-12-29 after changes, 31 are worth keeping, 2 stay only because they're [protected](../../../../maintenance/protected_files.md), and 9 need work:
 
@@ -9,7 +9,7 @@ Of the 42 guardrails, rated on 2026-12-23 and 10 of them again on 2026-12-29 aft
 
 ## 🛠️ Suggested Changes
 
-These 5 are ordered by how much the repo needs each one (its MoSCoW rating, explained in the [key](_all_guardrails.md#-key)). Each change is a suggestion, not a decision, and each number is the guardrail's row in the [full ratings](_all_guardrails.md).
+These 5 have a change still open, and the other 4 (rows 1, 8, 18 and 26) are under [Kept by Choice](#-kept-by-choice). They're ordered by how much the repo needs each one (its MoSCoW rating, explained in the [key](_all_guardrails.md#-key)). Each change is a suggestion, not a decision, and each number is the guardrail's row in the [full ratings](_all_guardrails.md).
 
 | # | Guardrail | Why | Suggested change |
 |---|---|---|---|

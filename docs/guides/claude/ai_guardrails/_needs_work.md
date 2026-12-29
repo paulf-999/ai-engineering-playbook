@@ -9,14 +9,13 @@ Of the 44 guardrails, rated on 2026-12-23 or, for 2 added later and 11 that chan
 
 ## 🛠️ Suggested Changes
 
-These 4 have a change still open, and the other 4 (rows 1, 8, 18 and 26) are under [Kept by Choice](#-kept-by-choice). They're ordered by how much the repo needs each one (its MoSCoW rating, explained in the [key](_all_guardrails.md#-key)). Each change is a suggestion, not a decision, and each number is the guardrail's row in the [full ratings](_all_guardrails.md).
+These 3 have a change still open, and the other 5 (rows 1, 8, 18, 26 and 36) are under [Kept by Choice](#-kept-by-choice). They're ordered by how much the repo needs each one (its MoSCoW rating, explained in the [key](_all_guardrails.md#-key)). Each change is a suggestion, not a decision, and each number is the guardrail's row in the [full ratings](_all_guardrails.md).
 
 | # | Guardrail | Why | Suggested change |
 |---|---|---|---|
 | 4 | ✅ Done checks hook | It misses edits made by shell commands, and one passing check is enough | Count those edits, and expect every check `CLAUDE.md` names |
 | 19 | 🙈 Prompt log masking | It misses passwords in connection URLs, bearer tokens and secrets in plain prose | Add patterns for connection URLs and bearer tokens |
 | 3 | 🔍 Plan review hook | It can send a plan back over writing style alone | Block only on the plan's substance, and show style findings |
-| 36 | 🎈 Over-engineering | It ignores new files, and any reason passes it | Cover new files too, or accept it as a prompt for reviewers |
 
 ## 🤝 Kept by Choice
 
@@ -28,4 +27,5 @@ The maintainer decided on 2026-12-29 to leave these as they are, so don't sugges
 | 8 | 🚦 Behaviour rule | Ask before any tool that sends or publishes | The extra prompts would be disruptive |
 | 18 | 📬 Confluence and Jira approval | Ask before the tools that create pages and tickets | The extra prompts would be disruptive |
 | 26 | 🏷️ Commit message | Restore the PR title check | It was removed in [#604](https://github.com/paulf-999/ai-engineering-playbook/pull/604) as too obtrusive |
+| 36 | 🎈 Over-engineering | Cover new files too | It's a prompt for reviewers, and the [200-line PR limit](../../../../src/sh/git/git_validate_num_line_changes.sh) already counts new files |
 | 41 | 👤 Code owners | Remove the file until there's a second maintainer | The repo is meant for use at work too, so the file is now protected |

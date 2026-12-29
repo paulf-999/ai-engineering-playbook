@@ -45,7 +45,7 @@ Write `intent.md` in this layout, with one to three lines per section and "none"
 **Decision:** accepted\
 **Edits after Spec:** 0
 
-> 🎯 **Intent:** This file explains WHY a change is needed, and how we'll know it worked.
+> 🎯 **Intent:** This file is written before any work starts. It explains the problem a change should solve and how we'll know it worked, so you can judge whether the change is worth making before reading how it's done.
 
 ## Problem
 ## Proposed Outcome

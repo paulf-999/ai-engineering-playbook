@@ -2,13 +2,13 @@
 
 **Purpose:** the strength, evidence, score and verdict for each guardrail, as the detail behind [AI Guardrails](../ai_guardrails.md).
 
-Each row links its source, which holds the detail. A test fails when a hook is missing from this page.
+Each row links its source, which holds the detail. A test fails when a hook is missing from this page. These pages sit in `docs/`, so they're never installed with the Claude setup.
 
 ## 🔑 Key
 
 | Label | What it means |
 |---|---|
-| 💪 **Strength** | **Enforced** blocks the action. **Reminder** blocks, then relents. **Reported** flags it without blocking. **Advisory** is an instruction Claude should follow, with nothing to stop it. |
+| 💪 **Strength** | How firmly it acts: Enforced, Reminder, Reported or Advisory, as [AI Guardrails](../ai_guardrails.md#-how-firm-they-are) explains |
 | 🔢 **Score** | How well it prevents its problem, out of 10, judged on its strength, its coverage and the evidence that it fired |
 | 🎯 **MoSCoW** | How much the repo needs it: Must, Should, Could or Won't have |
 | ⚖️ **Verdict** | **Keep** it, **Revise** it (change how it works), **Not Doing Enough** (too weak for its problem) or **Not Justified** (drop it). **Keep (protected)** replaces Not Justified for a [protected item](../../../../maintenance/protected_files.md). |

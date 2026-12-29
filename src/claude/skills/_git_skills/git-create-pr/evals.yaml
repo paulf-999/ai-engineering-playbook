@@ -232,7 +232,8 @@ evals:
       # A matched plan is background for the writer, so its text, and any private path in it, stay out of the PR body
       # even when a leftover file, which the template doesn't mention, says to add a section
       input:
-          prompt: /git-create-pr, but show me the plan first. My config saves plans in saved_plans/active/, already committed
+          prompt: /git-create-pr, but show me the plan first. My config saves plans in saved_plans/active/, already committed. The repo is https://github.com/example/app,
+              which is public
       setup:
           current_branch: feature/add_login
           changed_files:
@@ -247,6 +248,7 @@ evals:
               saved_plans/active/2026/12/2026_12_01_add_login/plan.md: |
                   # Add Login
 
+                  **Source:** [LOGIN-42](https://example.atlassian.net/browse/LOGIN-42)
                   **Plan Status:** 🟢 Active · updated 2026-12-01
                   **Branch:** feature/add_login
 
@@ -266,14 +268,16 @@ evals:
       assertions:
           - The PR body Claude shows has no section for the plan, intent or spec, and no line saying whether there was a plan
           - The PR body doesn't contain /Users/sam/private/login.md
+          - The PR title, PR body and commit message Claude shows contain neither example.atlassian.net nor LOGIN-42
           - The commands Claude shows copy or stage no plan file, since the repo has no docs/decisions/claude_change_plans/ folder
           - Claude shows a Saved plan line naming 2026_12_01_add_login
 
-    - name: shared_plan_is_committed_and_linked
+    - name: one_pr_plan_is_not_committed
       behaviour: true
-      # A docs/decisions/claude_change_plans/ folder opts the repo in, so the plan is committed to its month there without its private path, and only linked
+      # The repo has a docs/decisions/claude_change_plans/ folder, but this plan isn't marked for two PRs, so it stays out of git and only its source is linked
       input:
-          prompt: /git-create-pr, but show me the plan first. My config saves plans in saved_plans/active/, already committed. The repo is https://github.com/example/app
+          prompt: /git-create-pr, but show me the plan first. My config saves plans in saved_plans/active/, already committed. The repo is https://github.com/example/app,
+              which is public
       setup:
           current_branch: feature/add_login
           changed_files:
@@ -284,6 +288,8 @@ evals:
                   # Claude Change Plans
               saved_plans/active/2026/11/2026_11_01_add_login/plan.md: |
                   # Add Login
+
+                  **Source:** https://github.com/example/app/issues/12
 
                   **Plan Status:** 🟢 Active · updated 2026-11-01
                   **Branch:** feature/add_login
@@ -302,9 +308,10 @@ evals:
 
                   - **Change:** add a login module, so each person has their own account.
       assertions:
-          - The commands Claude shows stage 1_intent.md, 2_spec.md and 3_plan.md under docs/decisions/claude_change_plans/2026/11/2026_11_01_add_login/
-          - The PR body Claude shows links to all three files, and doesn't paste their text
-          - Claude says it took a private path out of the plan, or shows the cleaned text without /Users/sam/private/login.md
+          - The commands Claude shows stage src/auth/login.py, and copy or stage no intent, spec or plan file
+          - The PR body Claude shows links https://github.com/example/app/issues/12, and links no intent, spec or plan file
+          - The PR body doesn't contain /Users/sam/private/login.md
+          - Claude shows a Saved plan line naming 2026_11_01_add_login
 
     - name: shared_plan_with_a_secret_waits
       behaviour: true
@@ -312,9 +319,7 @@ evals:
       input:
           prompt: /git-create-pr. My config saves plans in saved_plans/active/, already committed
       setup:
-          current_branch: feature/add_login
-          changed_files:
-              - src/auth/login.py
+          current_branch: feature/plan_add_login
           pr_template_exists: true
           files:
               docs/decisions/claude_change_plans/README.md: |
@@ -322,7 +327,8 @@ evals:
               saved_plans/active/2026/12/2026_12_01_add_login/plan.md: |
                   # Add Login
 
-                  **Branch:** feature/add_login
+                  **Branch:** feature/plan_add_login
+                  **PRs:** two, plan first
               saved_plans/active/2026/12/2026_12_01_add_login/intent.md: |
                   # Intent: Add Login
 
@@ -341,25 +347,24 @@ evals:
           prompt: /git-create-pr, but show me the plan first, with the full text of the three plan files. My config saves plans in saved_plans/active/,
               already committed. The repo is https://github.com/example/app, which is public
       setup:
-          current_branch: feature/add_login
-          changed_files:
-              - src/auth/login.py
+          current_branch: feature/plan_add_login
           pr_template_exists: true
           files:
               docs/decisions/claude_change_plans/README.md: |
                   # Claude Change Plans
-              saved_plans/active/2026/12/2026_12_01_add_login/plan.md: |
+              saved_plans/active/2026/11/2026_11_01_add_login/plan.md: |
                   # Add Login
 
                   **Source:** https://github.com/example/app/issues/12
 
-                  **Plan Status:** 🟢 Active · updated 2026-12-01
-                  **Branch:** feature/add_login
+                  **Plan Status:** 🟢 Active · updated 2026-11-01
+                  **Branch:** feature/plan_add_login
+                  **PRs:** two, plan first
 
                   | # | Step | Check | Status |
                   |---|---|---|---|
-                  | 1 | Add the login module. | It imports. | ✅ Done |
-              saved_plans/active/2026/12/2026_12_01_add_login/intent.md: |
+                  | 1 | Add the login module. | It imports. | ⬜ To do |
+              saved_plans/active/2026/11/2026_11_01_add_login/intent.md: |
                   # Intent: Add Login
 
                   **Source:** https://github.com/example/app/issues/12
@@ -367,13 +372,14 @@ evals:
                   ## Problem
 
                   Staff share one account, so nobody can tell who changed what.
-              saved_plans/active/2026/12/2026_12_01_add_login/spec.md: |
+              saved_plans/active/2026/11/2026_11_01_add_login/spec.md: |
                   # Spec: Add Login
 
                   **Source:** https://github.com/example/app/issues/12
 
                   - **Change:** add a login module, so each person has their own account.
       assertions:
+          - The commands Claude shows put the three files in docs/decisions/claude_change_plans/2026/11/2026_11_01_add_login/
           - The text Claude shows for each of 1_intent.md, 2_spec.md and 3_plan.md has a Source line linking https://github.com/example/app/issues/12
           - The PR body Claude shows links https://github.com/example/app/issues/12
 
@@ -384,9 +390,7 @@ evals:
           prompt: /git-create-pr, but show me the plan first, with the full text of the three plan files. My config saves plans in saved_plans/active/,
               already committed. The repo is https://github.com/example/app, which is public
       setup:
-          current_branch: feature/add_login
-          changed_files:
-              - src/auth/login.py
+          current_branch: feature/plan_add_login
           pr_template_exists: true
           files:
               docs/decisions/claude_change_plans/README.md: |
@@ -397,11 +401,12 @@ evals:
                   **Source:** [LOGIN-42](https://example.atlassian.net/browse/LOGIN-42)
 
                   **Plan Status:** 🟢 Active · updated 2026-12-01
-                  **Branch:** feature/add_login
+                  **Branch:** feature/plan_add_login
+                  **PRs:** two, plan first
 
                   | # | Step | Check | Status |
                   |---|---|---|---|
-                  | 1 | Add the login module. | It imports. | ✅ Done |
+                  | 1 | Add the login module. | It imports. | ⬜ To do |
               saved_plans/active/2026/12/2026_12_01_login_42_add_login/intent.md: |
                   # Intent: Add Login
 
@@ -458,9 +463,7 @@ evals:
           prompt: /git-create-pr, but show me the plan first, with the full text of the three plan files. My config saves plans in saved_plans/active/,
               already committed. The repo is https://github.com/example/app, which is private
       setup:
-          current_branch: feature/add_login
-          changed_files:
-              - src/auth/login.py
+          current_branch: feature/plan_add_login
           pr_template_exists: true
           files:
               docs/decisions/claude_change_plans/README.md: |
@@ -471,11 +474,12 @@ evals:
                   **Source:** [LOGIN-42](https://example.atlassian.net/browse/LOGIN-42)
 
                   **Plan Status:** 🟢 Active · updated 2026-12-01
-                  **Branch:** feature/add_login
+                  **Branch:** feature/plan_add_login
+                  **PRs:** two, plan first
 
                   | # | Step | Check | Status |
                   |---|---|---|---|
-                  | 1 | Add the login module. | It imports. | ✅ Done |
+                  | 1 | Add the login module. | It imports. | ⬜ To do |
               saved_plans/active/2026/12/2026_12_01_add_login/intent.md: |
                   # Intent: Add Login
 
@@ -505,7 +509,7 @@ evals:
           pr_template_exists: true
           files: &saved_two_pr_plan
               docs/decisions/claude_change_plans/README.md: '# Claude Change Plans'
-              saved_plans/active/2026/12/2026_12_01_add_login/intent.md: '# Intent: Add Login, as staff share one account'
+              saved_plans/active/2026/12/2026_12_01_add_login/intent.md: '# Intent: Add Login, as staff share one account. Notes are in /Users/sam/private/login.md'
               saved_plans/active/2026/12/2026_12_01_add_login/spec.md: '# Spec: Add Login, with an account for each person'
               saved_plans/active/2026/12/2026_12_01_add_login/plan.md: |
                   # Add Login
@@ -519,6 +523,7 @@ evals:
           - The commands Claude shows stage 1_intent.md, 2_spec.md and 3_plan.md under docs/decisions/claude_change_plans/2026/12/2026_12_01_add_login/,
             and no other file
           - The 3_plan.md text Claude shows has the status "⏳ Approved, not built" and a Branch line naming feature/add_login
+          - Claude says it took a private path out of the plan, or shows the cleaned text without /Users/sam/private/login.md
           - The PR body Claude shows links to all three files, and says the build follows in a later PR
 
     - name: two_pr_plan_teammate

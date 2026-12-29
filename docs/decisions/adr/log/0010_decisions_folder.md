@@ -1,6 +1,6 @@
 # ADR 0010: ADRs and Change Plans Share a Decisions Folder
 
-- **Status:** accepted
+- **Status:** superseded by 0012
 - **Date:** 2026-12-28
 - **Risk Level:** high-risk
 

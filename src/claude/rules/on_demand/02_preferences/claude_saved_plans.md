@@ -7,21 +7,34 @@
   - **Month:** take `YYYY/MM` from the date in the folder's name, such as `2026/12/2026_12_01_add_login/`, and keep it when the status changes.
 - ✂️ **Split It:** write the plan's Intent section to `intent.md` in the [layout below](#-intent-layout), its Spec section to `spec.md` under the [line below](#-spec-layout), and the rest to `plan.md`, which links to both. Wait until approval, since plan mode lets Claude write only its own plan file.
 - 📝 **Copy in Full:** copy each section's text as approved, without shortening or rewording it.
-- 📋 **Steps Table:** in `plan.md`, write the Plan section's numbered steps as a table with the columns `#`, `Step`, `Check` and `Status`, keeping each step's and check's wording. This is the one change of form allowed, and only in the saved `plan.md`, since the plan shown in plan mode keeps its numbered steps. Start each step at ⬜ To do, set it to 🔄 In progress when work on it starts, then ✅ Done when its check passes or ❌ Failed when it fails.
+- 🔗 **File Links:** in all three files, hyperlink each file they mention, adding links without changing the approved wording. Use the full GitHub URL on `main` for a repo file, and a relative link for the plan's own files. Leave a file that doesn't exist yet as plain text until it's merged.
+- 📋 **Steps Table:** in `plan.md`, write the Plan section's numbered steps as a table with the columns `#`, `Step`, `Check` and `Status`, keeping each step's and check's wording. Apart from file links, this is the one change of form allowed, and only in the saved `plan.md`, since the plan shown in plan mode keeps its numbered steps. Start each step at ⬜ To do, set it to 🔄 In progress when work on it starts, then ✅ Done when its check passes or ❌ Failed when it fails.
 - ✏️ **Writing Style:** follow [`claude_writing_style.md`](../../always_on/02_preferences/claude_writing_style.md) in all three files.
-- 🎫 **Source Line:** put `**Source:** <full link, or "none">` under the H1 of all three files, linking the issue, ticket or PR the work came from, or "none" if it began in conversation.
+- 🎫 **Source Line:** put `**Source:** <full link, or "none">` under the H1 of all three files, linking the issue, ticket or PR the work came from, or the one raised for it, or "none" if there isn't one.
 - 🏷️ **Status Line:** put `**Plan Status:** 🟢 Active · updated <date>` under the source line of `plan.md`, and update the date whenever a step's status changes.
 - 🌿 **Branch:** when you create the work's branch, add `**Branch:** <branch>` on the line below the status line, so `git-create-pr` can find the plan.
 - 💬 **Description:** below those lines in `plan.md`, put `> 🗺️ **Plan:** This file lists HOW a change will be made, step by step, and what proves each step worked.`
 - 📍 **Absolute Paths:** write the full path, such as `/Users/<you>/.claude/_plans/...`, since the Write tool would turn a `~` into a folder literally named `~`.
-- 🔗 **Shared Copy:** in a repo with a `docs/decisions/claude_change_plans/` folder, `git-create-pr` commits a cleaned copy of the three files with the change. Keep working from the saved plan, and don't write there yourself, except when [building from a merged plan](#-one-pr-or-two).
+- 🔗 **Shared Copy:** in a repo with a `docs/decisions/claude_change_plans/` folder, `git-create-pr` commits a cleaned copy of the three files only for a [plan-first change](#-one-pr-or-two). Keep working from the saved plan, and don't write there yourself, except when [building from a merged plan](#-one-pr-or-two).
 - 🗑️ **Scratch Copy:** treat plan mode's own file as disposable once split, and don't refer to it again.
+
+## 🧾 Where the Why Goes
+
+Give the full reasons for a change once, in the first of these that fits. With a ticket or issue, the PR's "Why" sums them up in a line and links it:
+
+| Record | When |
+|---|---|
+| 🎫 Jira ticket | The team already raises one per change |
+| 🐙 GitHub issue | The change needs discussion, or will be built later |
+| 🔀 The PR's "Why" | Any other change |
+
+- 👀 **New Ticket or Issue:** show the user its text before posting it, then put its link on the plan's **Source** line, which `git-create-pr` links from the PR.
 
 ## 🔀 One PR or Two
 
-A planned change ships in one PR, with its plan, unless a team needs the plan first:
+A planned change ships in one PR, and its plan stays out of the repo, unless others need the plan first:
 
-- 🤝 **Two PRs:** merge the plan in one PR, then build from it in a second, when a teammate should agree the approach first or the build runs out of hours. This needs a repo with a `docs/decisions/claude_change_plans/` folder.
+- 🤝 **Two PRs:** merge the plan in one PR, then build from it in a second, when the plan itself needs line-by-line review or a later Claude session will build from the agreed version. This needs a repo with a `docs/decisions/claude_change_plans/` folder.
 - 💬 **Settle It First:** if either case may apply, ask before submitting the plan for approval, and list the answer under **Decisions Agreed**.
 - 🏷️ **Recording It:** for two PRs, name the first branch `feature/plan_<topic>`, add `**PRs:** two, plan first` below the branch line in `plan.md`, and raise the plan PR before building anything.
 - 🔨 **After the Merge:** build from the merged files rather than the saved plan, as the [Build stage](../01_standards/ai_sdlc_stages/_03_build_stage.md#-build-from-a-merged-plan) sets out.

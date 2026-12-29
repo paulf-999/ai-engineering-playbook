@@ -80,12 +80,28 @@ def test_masks_a_password_value_but_keeps_its_key(key):
         ('{"password":"' + 'esc\\"aped-quote"}', '{"password":[REDACTED]}'),
         ("PASSWORD=" + "hunter2hunter2", "PASSWORD=[REDACTED]"),
         ("PASSWORD='" + "abcdefgh'\\''tail'", "PASSWORD=[REDACTED]"),
+        ("\"host=db password='" + "correct horse battery'\"", '"host=db password=[REDACTED]"'),
+        ("Is password='" + "correct horse battery'? Yes", "Is password=[REDACTED]? Yes"),
+        ('PASSWORD="' + 'abc"-longer tail', "PASSWORD=[REDACTED]"),
+        ('"{\\"password\\": \\"' + 'correct horse\\"}"', '"{\\"password\\": [REDACTED]'),
         ('{"token":"abc","user":"ann"}', '{"token":"abc","user":"ann"}'),
     ],
-    ids=["json", "single_quoted", "with_a_space", "with_an_escaped_quote", "upper_case_key", "shell_quoted", "short"],
+    ids=[
+        "json",
+        "single_quoted",
+        "with_a_space",
+        "with_an_escaped_quote",
+        "upper_case_key",
+        "shell_quoted",
+        "nested_quotes",
+        "before_a_question_mark",
+        "text_after_the_quote",
+        "escaped_json",
+        "short",
+    ],
 )
 def test_masks_a_whole_quoted_value(text, masked):
-    """A quoted secret is masked up to its closing quote, leaving the fields after it, and a short value is kept."""
+    """A quoted secret is masked to its closing quote, or the line's end if that's unclear, and a short one is kept."""
     assert capture.mask_secrets(text) == masked
 
 

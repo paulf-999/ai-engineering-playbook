@@ -31,13 +31,15 @@ SECRET_PATTERNS = [
     re.compile(r"AIza[0-9A-Za-z_-]{35}"),
     re.compile(r"(?<!\w)[rs]k_live_[0-9A-Za-z]{16,}"),
 ]
+# What can follow a closing quote: perhaps an outer quote, then a space, the end, or punctuation that ends a value
+VALUE_END = r"""(?=["']?(?:[\s,;)\]}>&|`]|[.:?!]?(?:\s|$)))"""
 # Keeps the key name, including env-style ones such as DB_PASSWORD and quoted ones in JSON, and masks only a value of 8
-# or more characters: a quoted one up to its closing quote, and any other up to the next space
-# A quote closes a value only when no letter, digit, quote or backslash follows, so 'one'\''value' is masked whole
+# or more characters: a quoted one up to its closing quote, or the rest of the line when it's unclear where that is, as
+# in 'one'\''value' or escaped JSON, and any other up to the next space
 KEY_VALUE_SECRET = re.compile(
-    r"""(?i)\b(\w*(?:password|secret|token|api[_-]?key)\w*)(["']?\s*[:=]\s*)"""
-    r"""(?:"(?:[^"\\]|\\.){8,}"(?![\w"'\\])|'(?:[^'\\]|\\.){8,}'(?![\w"'\\])"""
-    r"""|(?!(?:"[^"]{0,7}"|'[^']{0,7}')(?![\w"'\\]))\S{8,})"""
+    r"""(?i)\b(\w*(?:password|secret|token|api[_-]?key)\w*)(\\*["']?\s*[:=]\s*)"""
+    rf"""(?:"(?:[^"\\]|\\.){{8,}}"{VALUE_END}|'(?:[^'\\]|\\.){{8,}}'{VALUE_END}"""
+    rf"""|(?!(?:"[^"]{{0,7}}"|'[^']{{0,7}}'){VALUE_END})(?:["'\\].{{7,}}|\S{{8,}}))"""
 )
 REDACTED = "[REDACTED]"
 

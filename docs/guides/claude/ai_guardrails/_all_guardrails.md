@@ -44,7 +44,7 @@ The [long turn hook](../../../../src/claude/hooks/session/hook_notification_long
 | 16 | 🔒 [Review secret check](../../../../src/claude/skills/_git_skills/git-review-pr/scripts/git_review_pr_post.sh) | Posting a secret in a PR comment | On 2026-12-29, posted 8 reviews and refused 1, a false alarm over sample text | Enforced | 6 | Should | ✅ Keep |
 | 17 | 🙋 [Review approval](../../../../src/claude/skills/_git_skills/git-review-pr/SKILL.md) | Posting unseen reviews, or obeying text in a PR | Not tracked | Advisory | 6 | Must | ✅ Keep |
 | 18 | 📬 [Confluence](../../../../src/claude/skills/_atlassian_skills/confluence-create-page/SKILL.md) and [Jira](../../../../src/claude/skills/_atlassian_skills/jira-create-issue/SKILL.md) approval | Pages or tickets created before you see them | Not tracked | Advisory | 5 | Should | 📉 Not Doing Enough |
-| 19 | 🙈 [Prompt log masking](../../../../src/claude/skills/_claude_skills/claude-capture-session-prompts/scripts/capture_session_prompts.py) | Secrets written to a prompt report | Not tracked, though tests cover it | Enforced | 6 | Should | 🔧 Revise |
+| 19 | 🙈 [Prompt log masking](../../../../src/claude/skills/_claude_skills/claude-capture-session-prompts/scripts/capture_session_prompts.py) | Secrets written to a prompt report | Not tracked, though tests cover it | Enforced | 5 | Should | 🔧 Revise |
 | 20 | 🌙 [Nightly kaizen limits](../../../../src/sh/claude_run_kaizen_nightly.sh) | An unattended run editing other files, leaking a secret or merging | In live tests, refused edits outside the rules and reads outside its folders | Enforced | 8 | Must | ✅ Keep |
 
 ## 🔀 Before Merge
@@ -85,4 +85,4 @@ The [Agent Skills spec check](../../../../.pre-commit-config.yaml), which blocks
 - 🧮 **Median:** each rating is the middle of the three, with MoSCoW and verdicts ordered from best to worst as the key lists them.
 - 🔁 **Second Run:** the first run was discarded, because some of the evidence it was given was out of date.
 - 🔄 **Re-Rated Rows:** three new cold Sonnet readers re-rated rows 1, 6, 22 and 35 the same day, on `58a1e06` plus the `rm -rf` rules and required lint check. An earlier run was discarded, because its readers could see the old ratings.
-- 🛠️ **Rows Re-Rated after Changes:** three new cold Sonnet readers re-rated rows 1, 3, 4, 7, 10, 11, 16, 20, 25 and 36 on 2026-12-29, on `28fc6fb` with every old rating removed.
+- 🛠️ **Rows Re-Rated after Changes:** three new cold Sonnet readers re-rated rows 1, 3, 4, 7, 10, 11, 16, 20, 25 and 36 on 2026-12-29, on `28fc6fb` with every old rating removed. Three more re-rated row 19 the same way, once its masking changed.

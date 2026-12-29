@@ -20,12 +20,17 @@ from pathlib import Path
 
 # Credential formats masked before any prompt text reaches the report
 SECRET_PATTERNS = [
-    re.compile(r"AKIA[0-9A-Z]{16}"),
+    re.compile(r"A[KS]IA[0-9A-Z]{16}"),
     # a whole pasted key, header to footer, or to the end of the prompt when the footer is missing
     re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----.*?(?:-----END [A-Z ]*PRIVATE KEY-----|$)", re.S),
     re.compile(r"gh[pousr]_[A-Za-z0-9]{36}"),
     re.compile(r"github_pat_[A-Za-z0-9_]{22,}"),
-    re.compile(r"xox[abprs]-[A-Za-z0-9-]+"),
+    re.compile(r"glpat-[\w-]{20,}(?:\.\w+)*"),
+    re.compile(r"npm_[A-Za-z0-9]{36}"),
+    re.compile(r"pypi-AgE[\w-]{50,}"),
+    re.compile(r"(?:xox[abprs]|xapp-\d)-[A-Za-z0-9-]+"),
+    # a JWT: a header and a payload, which both start as encoded JSON, then a signature
+    re.compile(r"eyJ[\w-]{10,}\.eyJ[\w-]{10,}\.[\w-]*"),
     # not straight after a letter, digit, _ or -, so a word such as task-runner isn't masked, unless that letter ends an
     # escaped newline or tab, as in pasted JSON
     re.compile(r"(?:(?<![\w-])|(?<=\\[nrt]))sk-[A-Za-z0-9_-]{20,}"),
@@ -42,8 +47,12 @@ VALUE_END = r"""(?=["']?(?:[\s,;)\]}>&|`]|[.:?!]?(?:\s|$)))"""
 # Keeps the key name, including env-style ones such as DB_PASSWORD and quoted ones in JSON, and masks only a value of 8
 # or more characters: a quoted one up to its closing quote, or the rest of the line when it's unclear where that is, as
 # in 'one'\''value' or escaped JSON, and any other up to the next space, but not a URL password that's already masked
+# The key can also be a flag with a space after it, such as --password, unless another flag comes next
+# PWD is often the working folder, so its value is kept when it starts like a path, such as /, ~/ or $HOME/
+KEY_NAME = r"(?:password|passwd|pwd|secret|token|api[_-]?key)"
 KEY_VALUE_SECRET = re.compile(
-    r"""(?i)\b(\w*(?:password|secret|token|api[_-]?key)\w*)(\\*["']?\s*[:=]\s*)(?!\[REDACTED\]@)"""
+    rf"""(?i)(\b(?!(?:OLD)?PWD["']?\s*[:=]\s*["']?(?:~?/|\$(?:[({{]|\w+/)))\w*{KEY_NAME}\w*\\*["']?\s*[:=]\s*"""
+    rf"""|(?<![\w-])--?[\w-]*{KEY_NAME}\s+(?!-))(?!\[REDACTED\]@)"""
     rf"""(?:"(?:[^"\\]|\\.){{8,}}"{VALUE_END}|'(?:[^'\\]|\\.){{8,}}'{VALUE_END}"""
     rf"""|(?!(?:"[^"]{{0,7}}"|'[^']{{0,7}}'){VALUE_END})(?:["'\\].{{7,}}|\S{{8,}}))"""
 )
@@ -80,9 +89,9 @@ def mask_secrets(text: str) -> str:
     """Replace each known credential format, URL password, bearer token and password-like value with a marker."""
     for pattern in SECRET_PATTERNS:
         text = pattern.sub(REDACTED, text)
-    for pattern in (URL_PASSWORD, BEARER_TOKEN):
+    for pattern in (URL_PASSWORD, BEARER_TOKEN, KEY_VALUE_SECRET):
         text = pattern.sub(rf"\1{REDACTED}", text)
-    return KEY_VALUE_SECRET.sub(rf"\1\2{REDACTED}", text)
+    return text
 
 
 def table_cell(text: str) -> str:

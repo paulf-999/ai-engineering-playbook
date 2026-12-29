@@ -322,6 +322,8 @@ def test_a_one_word_name_on_the_done_means_line_is_skipped(tmp_path, repo):
         ("repo", ["edit", "(cd {worktree} && git status); make test"], BLOCKED),
         ("repo", ["edit", "N=1; cd $(git rev-parse --show-toplevel) && make test"], BLOCKED),
         ("repo", ["cd {worktree} && sed -i s/hi/bye/ app.py"], BLOCKED),
+        ("worktree", ["cd ~/unclear && sed -i s/hi/bye/ app.py"], BLOCKED),
+        ("repo", ["cd ~/unclear && sed -i s/hi/bye/ app.py", "ls {worktree}"], 0),
         ("repo", ["sed -i s/hi/bye/ app.py", "ls {worktree}"], 0),
     ],
 )

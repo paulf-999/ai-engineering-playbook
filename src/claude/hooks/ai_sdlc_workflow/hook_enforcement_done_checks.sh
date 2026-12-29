@@ -18,7 +18,7 @@ BLOCK=2
 # one fingerprint file per session and worktree, so each session is nudged only when its changes there move on
 STATE_DIR="${TMPDIR:-/tmp}/claude_done_checks"
 # jq helpers: whether a call is an edit tool's, and whether a Bash call's command names a file, by its full path or its path
-# from the repo's root if it ran there, so app.py isn't found in lib/app.py or app.py.bak
+# from the repo's root if it ran there, or started there and its cd is unclear, so app.py isn't found in lib/app.py or app.py.bak
 # folder is where a command's text so far has moved to with cd, or null if that can't be followed
 # in_root is whether $root, of all the worktrees in $roots, is a path's nearest, leaving out removed ones in the main folder
 # a script, wildcard or path from another folder that never spells the file out goes unseen
@@ -38,7 +38,7 @@ JQ_HELPERS='
     def escaped: gsub("(?<c>[^\\w/])"; "\\\(.c)");
     def names($file): .cwd as $cwd | .input.command // "" | contains($file) and (. as $text | any(
         match("(?:^|[^\\w./-])(" + ($root | escaped) + "/)?(?:\\./)?" + ($file | escaped) + "(?:$|[^\\w.-])"; "g");
-        .captures[0].string != null or ($text[:.offset] | folder($cwd)) == $root));
+        .captures[0].string != null or ($text[:.offset] | folder($cwd) // $cwd) == $root));
     def bare: gsub("<<-?\\s*[\"\u0027]?(?<end>\\w+)[\"\u0027]?(?<rest>[^\n]*)\n([^\n]*\n)*?\\s*\\k<end>(?=\n|$)"; .rest)
         | gsub("\"(\\\\[\\s\\S]|[^\"\\\\])*\"|\u0027[^\u0027]*\u0027|(?<![^\\s;])#[^\n]*"; "");
     def check_at($check): "(?:^|[;&|({\n]|\\b(?:do|then|else)\\s)\\s*(?:\\w+=\\S*\\s+)*"

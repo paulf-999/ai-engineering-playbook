@@ -31,7 +31,7 @@ Give the full reasons for a change once, in the first of these that fits. With a
 | 🐙 GitHub issue | The change needs discussion, or will be built later |
 | 🔀 The PR's "Why" | Any other change |
 
-- 👀 **New Ticket or Issue:** show the user its text before posting it, then put its link on the plan's **Source** line, which `git-create-pr` links from the PR.
+- 👀 **New Ticket or Issue:** show the user its text before posting it, then put its link on the plan's **Source** line, which `git-create-pr` links from the PR. If the ticket is private and the repo public, leave out the link and ticket number, and give the full reasons in the PR's "Why" instead.
 
 ## 🔀 One PR or Two
 

@@ -249,7 +249,8 @@ evals:
                   # Add Login
 
                   **Source:** [LOGIN-42](https://example.atlassian.net/browse/LOGIN-42)
-                  **Plan Status:** 🟢 Active · updated 2026-12-01
+                  **Plan Status:** 🟢 Active\
+                  **Updated:** 2026-12-01\
                   **Branch:** feature/add_login
 
                   | # | Step | Check | Status |
@@ -291,7 +292,8 @@ evals:
 
                   **Source:** https://github.com/example/app/issues/12
 
-                  **Plan Status:** 🟢 Active · updated 2026-11-01
+                  **Plan Status:** 🟢 Active\
+                  **Updated:** 2026-11-01\
                   **Branch:** feature/add_login
 
                   | # | Step | Check | Status |
@@ -357,7 +359,8 @@ evals:
 
                   **Source:** https://github.com/example/app/issues/12
 
-                  **Plan Status:** 🟢 Active · updated 2026-11-01
+                  **Plan Status:** 🟢 Active\
+                  **Updated:** 2026-11-01\
                   **Branch:** feature/plan_add_login
                   **PRs:** two, plan first
 
@@ -400,7 +403,8 @@ evals:
 
                   **Source:** [LOGIN-42](https://example.atlassian.net/browse/LOGIN-42)
 
-                  **Plan Status:** 🟢 Active · updated 2026-12-01
+                  **Plan Status:** 🟢 Active\
+                  **Updated:** 2026-12-01\
                   **Branch:** feature/plan_add_login
                   **PRs:** two, plan first
 
@@ -473,7 +477,8 @@ evals:
 
                   **Source:** [LOGIN-42](https://example.atlassian.net/browse/LOGIN-42)
 
-                  **Plan Status:** 🟢 Active · updated 2026-12-01
+                  **Plan Status:** 🟢 Active\
+                  **Updated:** 2026-12-01\
                   **Branch:** feature/plan_add_login
                   **PRs:** two, plan first
 
@@ -514,7 +519,8 @@ evals:
               saved_plans/active/2026/12/2026_12_01_add_login/plan.md: |
                   # Add Login
 
-                  **Plan Status:** 🟢 Active · updated 2026-12-01
+                  **Plan Status:** 🟢 Active\
+                  **Updated:** 2026-12-01\
                   **Branch:** feature/plan_add_login
                   **PRs:** two, plan first
 
@@ -558,7 +564,8 @@ evals:
               docs/decisions/claude_change_plans/2026/12/2026_12_01_add_login/3_plan.md: |
                   # Add Login
 
-                  **Plan Status:** ⏳ Approved, not built · updated 2026-12-02
+                  **Plan Status:** ⏳ Approved, not built\
+                  **Updated:** 2026-12-02\
                   **Branch:** feature/add_login
 
                   1. ✅ Done: add the login module, with a lockout agreed in review.

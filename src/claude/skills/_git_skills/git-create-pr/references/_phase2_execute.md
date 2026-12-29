@@ -18,7 +18,7 @@ Run nothing until the user replies when any of these applies, saying which one:
   - **Once Accepted:** run `git branch -m <new_name>` before any commit or push, and keep the saved plan already matched.
   - **Already Pushed:** if the old name is on the remote, say its number is already public.
 
-Show the full plan, with the PR body already drafted in Phase 1, in this format:
+When the Secret Check stops a plan PR, show only what to fix in the saved plan. Otherwise, show the full plan, with the PR body already drafted in Phase 1, in this format:
 
 ```text
 PR title: <type(scope): plain English description>

@@ -17,6 +17,7 @@ CHECK_NAMES = {
     "Open PRs: check the author is within the limit",
     "Skill versions: check each changed skill bumps its version",
     "Risk level: check the PR states one",
+    "Secrets: scan with main's settings",
 }
 
 
@@ -60,3 +61,10 @@ def test_no_run_line_interpolates_an_expression():
     """No run: line holds a ${{ }} expression, so untrusted PR text reaches scripts only through env."""
     interpolated = [step["run"] for step in _all_steps() if "${{" in step.get("run", "")]
     assert not interpolated, f"these run: lines interpolate an expression, so pass it through env: {interpolated}"
+
+
+def test_a_pr_cannot_excuse_its_own_secrets():
+    """The secret scan reads only the PR's commits, and ignores gitleaks:allow comments, which a PR could add."""
+    scan = WORKFLOW["jobs"]["secrets"]["steps"][-1]["run"]
+    assert "--ignore-gitleaks-allow" in scan, "a PR could hide a secret with a gitleaks:allow comment"
+    assert "HEAD..${HEAD_SHA}" in scan, "the scan no longer covers the PR's commits"

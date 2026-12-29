@@ -41,6 +41,7 @@ session_start_commit() {
 
 # Print the files in the repo at $1 that differ from the commit in $3, committed or not, plus new untracked ones, keeping
 # only those the transcript at $2 shows this session editing or naming in a Bash command, as paths from the repo's root
+# A command that only reads a file still names it, since the transcript can't tell reading from editing
 # With no readable transcript it prints them all, so the hook falls back to firing on any change
 session_changes() {
     local root="${1}" transcript="${2}" start="${3}" changed
@@ -74,8 +75,10 @@ modified_times() {
 # Succeed when the transcript at $2 shows that every command the CLAUDE.md in the repo at $1 names in backticks on its Done
 # means line, such as `make test`, ran in a Bash call after this session's last edit to the files listed in $3, and that the
 # latest run of each didn't fail, so passed checks aren't asked for again
-# A Bash call counts as an edit when it names a file that last changed while the call ran, so committing a checked file, or
-# a later git pull that rewrites it, doesn't count
+# A one-word name, such as `pytest`, is skipped, since it may be a file's
+# A Bash call counts as an edit here when it names a file that last changed while the call ran, so committing a checked
+# file, or a later git pull that rewrites it, doesn't count
+# An edit is missed when it follows the check in the same call, or when something else has since rewritten the file
 # It goes by the call's exit code, so a failure hidden by a pipe, such as `make test | tail`, still counts as passed, and
 # so does a call that only mentions the command, such as a grep for it
 # A background run doesn't count, since its call succeeds before the command has finished
@@ -83,7 +86,7 @@ checks_passed_since_last_edit() {
     local root="${1}" transcript="${2}" commands
     [[ -r "${transcript}" ]] || return 1
     # shellcheck disable=SC2016  # the backticks are literal, matching CLAUDE.md's inline code
-    commands="$(cat "${root}/CLAUDE.md" "${root}/.claude/CLAUDE.md" 2> /dev/null | grep -i 'done means' | grep -o '`[^`]* [^`]*`' | tr -d '`' || true)"
+    commands="$(cat "${root}/CLAUDE.md" "${root}/.claude/CLAUDE.md" 2> /dev/null | grep -i 'done means' | grep -o '`[^`]*`' | tr -d '`' | grep ' ' || true)"
     [[ -n "${commands}" ]] || return 1
     jq -ne --arg root "${root}/" --arg commands "${commands}" --argjson modified "$(modified_times "${root}" "${3}")" \
         "${JQ_HELPERS}"'

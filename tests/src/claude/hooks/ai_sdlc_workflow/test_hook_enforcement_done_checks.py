@@ -147,6 +147,8 @@ def test_checks_run_after_the_last_edit_are_not_asked_for_again(tmp_path, repo, 
         (["make test", "sed -i s/hi/bye/ ./app.py"], 1, BLOCKED),
         (["sed -i s/hi/bye/ app.py", "make test", "git add app.py && git commit -m bye"], 0, 0),
         (["sed -i s/hi/bye/ app.py", "make test", "git add app.py", "git pull"], 3, 0),
+        (["make test", "cat app.py"], 3, 0),
+        (["cat app.py"], 3, BLOCKED),
         (["cat my_app.py lib/app.py app.py.bak"], 0, 0),
     ],
     ids=[
@@ -157,6 +159,8 @@ def test_checks_run_after_the_last_edit_are_not_asked_for_again(tmp_path, repo, 
         "after_the_check",
         "committed_after_the_check",
         "pulled_after_the_check",
+        "read_after_the_check",
+        "read_with_no_check",
         "another_file_named",
     ],
 )
@@ -238,6 +242,16 @@ def test_only_the_done_means_commands_count_as_checks(tmp_path, repo):
     calls = [repo / "CLAUDE.md", "make deps"]
     result = run_hook(tmp_path, repo, transcript=write_transcript(tmp_path, *calls))
     assert result.returncode == BLOCKED, f"running only make deps shouldn't allow the stop:\n{result.stderr}"
+
+
+def test_a_one_word_name_on_the_done_means_line_is_skipped(tmp_path, repo):
+    """A one-word name, which may be a file, isn't needed as a check, and the longer command after it still is."""
+    (repo / "CLAUDE.md").write_text("Done means `pytest` and `make lint` pass.\n")
+    transcript = write_transcript(tmp_path, repo / "CLAUDE.md", "make lint")
+    assert run_hook(tmp_path, repo, transcript=transcript).returncode == 0, "make lint is the only check it can ask for"
+    transcript = write_transcript(tmp_path, repo / "CLAUDE.md", "pytest")
+    result = run_hook(tmp_path, repo, session="s2", transcript=transcript)
+    assert result.returncode == BLOCKED, "make lint didn't run"
 
 
 def test_a_stop_while_the_hook_is_active_is_allowed(tmp_path, repo):

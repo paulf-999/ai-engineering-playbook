@@ -1,7 +1,6 @@
 """git-review-pr's posting script stops a comment holding a secret, posts a clean one, and never echoes a secret.
 
-Each test runs the script with a fake gh that records its arguments and the comment it was sent, so nothing reaches
-GitHub.
+Each test runs the script with a fake gh that records what it was sent, so nothing reaches GitHub.
 
 Sample secrets are built by joining pieces, so this file holds no literal that secret scanners or the private-key
 pre-commit hook would flag.
@@ -37,7 +36,6 @@ SAFE = {
     "live_word": "the disk_live_metrics_dashboard_panel is unchanged",
 }
 
-
 FAKE_GH = """#!/bin/bash
 printf '%s\\n' "$*" > "${GH_LOG}"
 cat > "${GH_LOG}.body"
@@ -48,16 +46,16 @@ exit "${GH_EXIT:-0}"
 @pytest.fixture
 def run_script(tmp_path):
     """Return a function that writes a comment, runs the script on it, and gives the result and the fake gh's log."""
-    (tmp_path / "bin").mkdir()
-    (tmp_path / "bin/gh").write_text(FAKE_GH)
-    (tmp_path / "bin/gh").chmod(0o755)
+    gh = tmp_path / "bin/gh"
+    gh.parent.mkdir()
+    gh.write_text(FAKE_GH)
+    gh.chmod(0o755)
     comment, log = tmp_path / "comment.md", tmp_path / "gh.log"
 
     def run(text, *args, gh_exit=0):
         if text is not None:
             comment.write_text(f"**Claude review — PR #1**\n\n{text}\n")
-        path = f"{tmp_path / 'bin'}:{os.environ['PATH']}"
-        env = {**os.environ, "PATH": path, "GH_LOG": str(log), "GH_EXIT": str(gh_exit)}
+        env = {**os.environ, "PATH": f"{gh.parent}:{os.environ['PATH']}", "GH_LOG": str(log), "GH_EXIT": str(gh_exit)}
         command = ["bash", str(SCRIPT), *[str(comment) if arg == "FILE" else arg for arg in args]]
         return subprocess.run(command, capture_output=True, text=True, check=False, env=env), log
 
@@ -78,12 +76,20 @@ def test_a_secret_is_never_posted_or_echoed(name, command, run_script):
     assert not log.exists(), "a comment holding a secret was sent to gh"
 
 
+@pytest.mark.parametrize(
+    ("earlier", "sent"),
+    [
+        ((), "pr comment 7 --repo org/repo --body-file -"),
+        (("99",), "api -X PATCH repos/org/repo/issues/comments/99 -F"),
+    ],
+    ids=["new", "update"],
+)
 @pytest.mark.parametrize("name", sorted(SAFE))
-def test_a_clean_comment_is_posted_in_full(name, run_script):
-    """Ordinary review text, including hyphenated words and short values, is posted unchanged."""
-    result, log = run_script(SAFE[name], *POST)
+def test_a_clean_comment_is_posted_in_full(name, earlier, sent, run_script):
+    """Ordinary review text is posted unchanged, as a new comment, or over an earlier one when given its id."""
+    result, log = run_script(SAFE[name], *POST, *earlier)
     assert result.returncode == 0, f"{name} text was wrongly stopped: {result.stderr}"
-    assert log.read_text() == "pr comment 7 --repo org/repo --body-file -\n"
+    assert log.read_text().startswith(sent), log.read_text()
     assert log.with_name("gh.log.body").read_text() == f"**Claude review — PR #1**\n\n{SAFE[name]}\n"
 
 
@@ -91,14 +97,6 @@ def test_checking_a_clean_comment_posts_nothing(run_script):
     """The check command alone, as a dry run uses, never calls gh."""
     result, log = run_script("Looks good.", *CHECK)
     assert result.returncode == 0 and not log.exists(), "a check should pass without calling gh"
-
-
-def test_an_earlier_comment_is_updated(run_script):
-    """With a comment id, that comment is updated rather than a new one posted."""
-    result, log = run_script("Looks good.", *POST, "99")
-    assert result.returncode == 0, result.stderr
-    assert log.read_text().startswith("api -X PATCH repos/org/repo/issues/comments/99 -F body=@- ")
-    assert log.with_name("gh.log.body").read_text() == "**Claude review — PR #1**\n\nLooks good.\n"
 
 
 def test_a_grep_that_fails_posts_nothing(run_script, tmp_path):

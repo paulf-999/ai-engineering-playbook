@@ -126,15 +126,11 @@ gh api "repos/<owner>/<repo>/issues/<number>/comments" --paginate \
   --jq '.[] | select(.user.login == "<login>" and (.body | startswith("<!-- claude-review-pr-<number> -->") or startswith("**Claude review — PR #<number>**"))) | .id'
 ```
 
-- **Only This Script:** post or update with the command below and never with `gh` directly, since it repeats the secret check on the text it sends. On exit `1` or `2`, nothing was posted, so stop as Phase 5 says.
+- **Only This Script:** post or update with `bash "<this skill's folder>/scripts/git_review_pr_post.sh" post "<owner>/<repo>" "<number>" "<draft file>" [<id>]`, never with `gh` directly, since it repeats the secret check on the text it sends. On exit `1` or `2`, nothing was posted, so stop as Phase 5 says.
 - **Earlier Review Found:** ask "Update your earlier review (u) or post a new one (n)?", and on `u` add the earlier comment's `<id>` as the last argument.
 - **No Earlier Review, or `n`:** leave the last argument out.
 - **Return:** the comment URL, which the script prints.
 - **Post Fails:** keep the draft file, show the `gh` error, set no status, and tell the user the comment wasn't posted.
-
-```bash
-bash "<this skill's folder>/scripts/git_review_pr_post.sh" post "<owner>/<repo>" "<number>" "<draft file>" [<id>]
-```
 
 ### 🚦 Set the Review Status
 

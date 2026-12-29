@@ -26,7 +26,7 @@
 
 ## Why
 
-[issue #691](https://github.com/paulf-999/ai-engineering-playbook/issues/691) asks for a better page, and its answer is currently buried.
+[Issue #691](https://github.com/paulf-999/ai-engineering-playbook/issues/691) asks for a better page, and its answer is currently buried.
 
 ## Out of Scope
 

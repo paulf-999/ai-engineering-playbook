@@ -14,9 +14,8 @@
 - ✏️ **Writing Style:** follow [`claude_writing_style.md`](../../always_on/02_preferences/claude_writing_style.md) in every section of all three files, from the plan's first draft, since saving copies its text unchanged.
 - 🧩 **Stands Alone:** write each section for a reader with no context, assuming no knowledge. Explain acronyms, tools and files as well as new terms, and say what any issue, PR or earlier decision was about. Use a child bullet where the 100-character limit leaves no room.
 - ↩️ **Header Fields:** put each field under the H1, such as **Started**, on its own line, ending each line that another field directly follows with `\`, so they stay apart once rendered.
-- 🎫 **Source Line:** put `**Source:** <full link, or "none">` under the H1 of all three files, linking the issue, ticket or PR the work came from, or the one raised for it, or "none" if there isn't one.
-- 💬 **Description:** under the source line of `plan.md`, put `> 🗺️ **plan.md:** This file lists HOW a change will be made, step by step, and what proves each step worked.`
-- 🏷️ **Status Line:** below that, put `**Plan Status:** 🟢 Active`, then `**Updated:** <date>` on the next line, and change the date whenever a step's status changes.
+- 🎫 **Source Line:** in all three files, link the issue, ticket or PR the work came from, or the one raised for it, or write "none" if there isn't one.
+- 🏷️ **Status Line:** in `plan.md`, change the **Updated** date whenever a step's status changes.
 - 🌿 **Branch:** when you create the work's branch, add `**Branch:** <branch>` on the line below the updated line, so `git-create-pr` can find the plan.
 - 📍 **Absolute Paths:** write the full path, such as `/Users/<you>/.claude/_plans/...`, since the Write tool would turn a `~` into a folder literally named `~`.
 - 🔗 **Shared Copy:** in a repo with a `docs/decisions/claude_change_plans/` folder, `git-create-pr` commits a cleaned copy of the three files only for a [plan-first change](#-one-pr-or-two). Keep working from the saved plan, and don't write there yourself, except when [building from a merged plan](#-one-pr-or-two).

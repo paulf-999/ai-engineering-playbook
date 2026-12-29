@@ -6,8 +6,10 @@ The hooks and deny rules make install merges into settings.json, filled in by sr
   CLAUDE_CONFIG_DIR.
 - all_hooks: false in a project install without HOOKS=1, which leaves out the hooks inside the ifs.
 - Every hook file under src/claude/hooks/ needs an entry here, or the install stops.
-- The deny rules block forced recursive deletes, though not every spelling, such as rm -Rf, and reads of .env files.
-  A bare filename matches at any depth, and a "!" rule carves out of earlier rules, so keep it after them:
+- The deny rules block the common spellings of a forced recursive delete, though not one behind another command, such as
+  sudo or /bin/rm, and reads of .env, private key and credential files, though not by a script that opens them itself.
+  "//**/" matches a file anywhere on disk, and a bare filename at any depth under the current folder. A "!" rule only
+  carves out of earlier bare-filename rules, so keep .env bare, and the "!" rule after it:
   https://code.claude.com/docs/en/permissions.md
 #}
 {
@@ -61,10 +63,29 @@ The hooks and deny rules make install merges into settings.json, filled in by sr
   },
   "permissions": {
     "deny": [
-      "Bash(rm -rf:*)",
-      "Bash(rm -fr:*)",
-      "Bash(rm -r -f:*)",
-      "Bash(rm -f -r:*)",
+      "Bash(rm -rf*)",
+      "Bash(rm -fr*)",
+      "Bash(rm -Rf*)",
+      "Bash(rm -fR*)",
+      "Bash(rm -rvf*)",
+      "Bash(rm -vrf*)",
+      "Bash(rm -r* -f*)",
+      "Bash(rm -R* -f*)",
+      "Bash(rm -f* -r*)",
+      "Bash(rm -f* -R*)",
+      "Bash(rm -r* --force*)",
+      "Bash(rm --recursive* -f*)",
+      "Bash(rm --recursive* --force*)",
+      "Bash(rm --force* --recursive*)",
+      "Read(//**/id_rsa)",
+      "Read(//**/id_ecdsa)",
+      "Read(//**/id_ed25519)",
+      "Read(//**/*.pem)",
+      "Read(//**/*.key)",
+      "Read(//**/credentials.json)",
+      "Read(//**/.aws/credentials)",
+      "Read(//**/.netrc)",
+      "Read(//**/.git-credentials)",
       "Read(.env)",
       "Read(.env.*)",
       "Read(!.env.example)"

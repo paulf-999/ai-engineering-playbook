@@ -13,7 +13,7 @@ These 3 have a change still open, and the other 5 (rows 1, 8, 18, 26 and 36) are
 
 | # | Guardrail | Why | Suggested change |
 |---|---|---|---|
-| 4 | ✅ Done checks hook | It misses edits made by shell commands, and one passing check is enough | Count those edits, and expect every check `CLAUDE.md` names |
+| 4 | ✅ Done checks hook | A failure hidden by a pipe, such as `make test \| tail`, or a mere mention of a check, counts as a pass, and edits in another worktree are missed | Match only commands that ran, reject piped ones, and follow edits into worktrees |
 | 3 | 🔍 Plan review hook | It trusts the decisions Claude lists as agreed, so one you never made can pass | Give the reviewer your actual answers, so it can check them |
 | 19 | 🙈 Prompt log masking | It misses secrets in plain prose, passwords given as `--password <value>` or `pwd=<value>`, and some key formats, such as GitLab's | Add patterns for `--password`, `pwd` and the missing key formats |
 

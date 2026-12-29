@@ -11,6 +11,8 @@ from _paths import REPO_ROOT
 HOOK = REPO_ROOT / "src" / "claude" / "hooks" / "ai_sdlc_workflow" / "hook_enforcement_done_checks.sh"
 # exit code 2 is how a Stop hook tells Claude Code to keep going and show stderr to Claude
 BLOCKED = 2
+# when the first call in a test's transcript starts, 2001-09-09T02:00:00Z, in seconds since 1970
+CALLS_START = 1000000800
 GIT_ENV = {
     "GIT_CONFIG_GLOBAL": os.devnull,
     "GIT_CONFIG_NOSYSTEM": "1",
@@ -45,7 +47,8 @@ def commit(repo, message, **env):
 def write_transcript(tmp_path, *calls, failed=(), started=None):
     """Write a session transcript of an Edit call per path and a Bash call per string or input, and return its path.
 
-    A Bash call listed in failed gets an error result, and started is the session's first timestamp.
+    A Bash call listed in failed gets an error result, and started is the session's first timestamp. Call number n runs
+    for 5 seconds from 10 * n seconds after CALLS_START.
     """
     path = tmp_path / "transcript.jsonl"
     lines = [{"type": "user", "message": {"content": "change the app"}}]
@@ -59,9 +62,10 @@ def write_transcript(tmp_path, *calls, failed=(), started=None):
         else:
             call = {"type": "tool_use", "name": "Edit", "input": {"file_path": str(call_for)}}
         call["id"] = f"call_{number}"
-        lines.append({"type": "assistant", "message": {"content": [call]}})
+        times = [f"2001-09-09T02:00:{10 * number + seconds:02}.500Z" for seconds in (0, 5)]
+        lines.append({"type": "assistant", "timestamp": times[0], "message": {"content": [call]}})
         outcome = {"type": "tool_result", "tool_use_id": call["id"], "is_error": call_for in failed}
-        lines.append({"type": "user", "message": {"content": [outcome]}})
+        lines.append({"type": "user", "timestamp": times[1], "message": {"content": [outcome]}})
     path.write_text("".join(json.dumps(line) + "\n" for line in lines))
     return path
 
@@ -133,6 +137,43 @@ def test_checks_run_after_the_last_edit_are_not_asked_for_again(tmp_path, repo, 
     assert result.returncode == expected, f"{order} should exit {expected}:\n{result.stderr}"
 
 
+@pytest.mark.parametrize(
+    ("calls", "edited_by", "expected"),
+    [
+        (["sed -i s/hi/bye/ app.py"], 0, BLOCKED),
+        (["sed -i s/hi/bye/ {repo}/app.py"], 0, BLOCKED),
+        (["sed -i s/hi/bye/ app.py", "make test"], 0, 0),
+        (["sed -i s/hi/bye/ app.py && make test"], 0, 0),
+        (["make test", "sed -i s/hi/bye/ ./app.py"], 1, BLOCKED),
+        (["sed -i s/hi/bye/ app.py", "make test", "git add app.py && git commit -m bye"], 0, 0),
+        (["sed -i s/hi/bye/ app.py", "make test", "git add app.py", "git pull"], 3, 0),
+        (["make test", "cat app.py"], 3, 0),
+        (["cat app.py"], 3, BLOCKED),
+        (["cat my_app.py lib/app.py app.py.bak"], 0, 0),
+    ],
+    ids=[
+        "no_check",
+        "absolute_path",
+        "then_checked",
+        "checked_in_the_same_call",
+        "after_the_check",
+        "committed_after_the_check",
+        "pulled_after_the_check",
+        "read_after_the_check",
+        "read_with_no_check",
+        "another_file_named",
+    ],
+)
+def test_a_file_a_shell_command_names_counts_as_edited(tmp_path, repo, calls, edited_by, expected):
+    """A changed file a Bash call names needs a check, and a new one only if the file changed during a later call."""
+    (repo / "app.py").write_text("print('bye')\n")
+    edited_at = CALLS_START + 10 * edited_by + 3
+    os.utime(repo / "app.py", (edited_at, edited_at))
+    transcript = write_transcript(tmp_path, *[call.format(repo=repo) for call in calls])
+    result = run_hook(tmp_path, repo, transcript=transcript)
+    assert result.returncode == expected, f"{calls} should exit {expected}:\n{result.stderr}"
+
+
 def test_work_committed_this_session_is_blocked_once(tmp_path, repo):
     """Work the session has committed still sends Claude back, once, but a commit from before it started doesn't."""
     git_dir = repo / ".git/logs/HEAD"
@@ -161,14 +202,24 @@ def test_a_new_file_is_blocked_once_even_when_later_committed(tmp_path, repo):
     [
         (["make test"], ["make test"], BLOCKED),
         (["make test", "pre-commit run --all-files"], ["make test"], BLOCKED),
-        (["make test", "make test -j1"], ["make test"], 0),
-        (["make test", "make test -j1"], ["make test -j1"], BLOCKED),
+        (["make test"], [], BLOCKED),
+        (["make test", "pre-commit run --all-files"], [], 0),
+        (["pre-commit run --all-files", "make test", "make test -j1"], ["make test"], 0),
+        (["pre-commit run --all-files", "make test", "make test -j1"], ["make test -j1"], BLOCKED),
         ([{"command": "make test", "run_in_background": True}], [], BLOCKED),
     ],
-    ids=["failed", "another_check_passed", "passed_on_a_rerun", "failed_on_a_rerun", "still_in_the_background"],
+    ids=[
+        "failed",
+        "another_check_passed",
+        "one_skipped",
+        "both_passed",
+        "passed_on_a_rerun",
+        "failed_on_a_rerun",
+        "still_in_the_background",
+    ],
 )
-def test_a_failed_check_is_blocked_once_until_it_passes(tmp_path, repo, runs, failed, expected):
-    """A check whose latest run failed sends Claude back once, even if another passed, but not once a rerun passes."""
+def test_a_failed_or_skipped_check_is_blocked_once_until_all_pass(tmp_path, repo, runs, failed, expected):
+    """Every check Done means names must pass on its latest run, or Claude is sent back once."""
     (repo / "CLAUDE.md").write_text("Done means `make test` and `pre-commit run --all-files` pass.\n")
     transcript = write_transcript(tmp_path, repo / "CLAUDE.md", *runs, failed=failed)
     result = run_hook(tmp_path, repo, transcript=transcript)
@@ -191,6 +242,16 @@ def test_only_the_done_means_commands_count_as_checks(tmp_path, repo):
     calls = [repo / "CLAUDE.md", "make deps"]
     result = run_hook(tmp_path, repo, transcript=write_transcript(tmp_path, *calls))
     assert result.returncode == BLOCKED, f"running only make deps shouldn't allow the stop:\n{result.stderr}"
+
+
+def test_a_one_word_name_on_the_done_means_line_is_skipped(tmp_path, repo):
+    """A one-word name, which may be a file, isn't needed as a check, and the longer command after it still is."""
+    (repo / "CLAUDE.md").write_text("Done means `pytest` and `make lint` pass.\n")
+    transcript = write_transcript(tmp_path, repo / "CLAUDE.md", "make lint")
+    assert run_hook(tmp_path, repo, transcript=transcript).returncode == 0, "make lint is the only check it can ask for"
+    transcript = write_transcript(tmp_path, repo / "CLAUDE.md", "pytest")
+    result = run_hook(tmp_path, repo, session="s2", transcript=transcript)
+    assert result.returncode == BLOCKED, "make lint didn't run"
 
 
 def test_a_stop_while_the_hook_is_active_is_allowed(tmp_path, repo):

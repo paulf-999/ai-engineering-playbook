@@ -2,8 +2,8 @@
 set -euo pipefail  # Fail fast, including on unset variables and errors anywhere in a pipeline.
 
 # Description: Stop hook that sends Claude back once to run the repo's done checks when files it edited this session,
-#              committed or not, have changed since the session started, unless a command CLAUDE.md names has already
-#              passed since its last edit
+#              committed or not, have changed since the session started, unless every command CLAUDE.md's Done means
+#              line names has already passed since its last edit
 #              It stays quiet in a repo with no CLAUDE.md, since only a CLAUDE.md says which checks define done
 # Usage: registered in settings.json by make install; Claude Code pipes the hook's JSON input to stdin
 
@@ -17,6 +17,14 @@ set -euo pipefail  # Fail fast, including on unset variables and errors anywhere
 BLOCK=2
 # one fingerprint file per session, so each session is nudged only when its changes move on
 STATE_DIR="${TMPDIR:-/tmp}/claude_done_checks"
+# jq helpers: whether a call is an edit tool's, and whether a Bash call's command names a file, by its full path or its path
+# from the repo's root, so app.py isn't found in lib/app.py or app.py.bak
+# a script, wildcard or path from another folder that never spells the file out goes unseen
+# shellcheck disable=SC2016  # the $ names are jq's
+JQ_HELPERS='
+    def edit_tool: .name | test("^(Edit|MultiEdit|Write|NotebookEdit)$");
+    def names($file): .name == "Bash" and (.input.command // "" | split($root) | join("")
+        | contains($file) and test("(^|[^\\w./-])(\\./)?" + ($file | gsub("(?<c>[^\\w/])"; "\\\(.c)")) + "($|[^\\w.-])"));'
 
 #=======================================================================
 # Functions
@@ -32,17 +40,18 @@ session_start_commit() {
 }
 
 # Print the files in the repo at $1 that differ from the commit in $3, committed or not, plus new untracked ones, keeping
-# only those the transcript at $2 shows this session editing, as paths from the repo's root
+# only those the transcript at $2 shows this session editing or naming in a Bash command, as paths from the repo's root
+# A command that only reads a file still names it, since the transcript can't tell reading from editing
 # With no readable transcript it prints them all, so the hook falls back to firing on any change
 session_changes() {
-    local root="${1}" transcript="${2}" start="${3}" changed edited
+    local root="${1}" transcript="${2}" start="${3}" changed
     changed="$(git -C "${root}" diff "${start}" --name-only; git -C "${root}" ls-files --others --exclude-standard)"
     [[ -r "${transcript}" ]] || { echo "${changed}"; return 0; }
-    edited="$(jq -r --arg root "${root}/" 'select(.type == "assistant") | .message.content[]? | select(.type == "tool_use")
-        | select(.name | test("^(Edit|MultiEdit|Write|NotebookEdit)$"))
-        | .input.file_path // .input.notebook_path // empty | ltrimstr($root)' "${transcript}" 2> /dev/null || true)"
-    [[ -n "${edited}" ]] || return 0
-    grep -Fx -f <(echo "${edited}") <<< "${changed}" || true
+    jq -nr --arg root "${root}/" --arg changed "${changed}" "${JQ_HELPERS}"'
+        [inputs | select(.type == "assistant") | .message.content[]? | select(.type == "tool_use")] as $calls
+        | [$calls[] | select(edit_tool) | .input.file_path // .input.notebook_path // empty | ltrimstr($root)] as $edited
+        | $changed | split("\n")[] | select(. != "") | . as $file
+        | select(any($edited[]; . == $file) or any($calls[]; names($file)))' "${transcript}" 2> /dev/null || true
 }
 
 # Print a fingerprint of the files listed in $2, from the repo at $1, by their content, so committing them changes nothing
@@ -53,9 +62,23 @@ fingerprint() {
     done <<< "${2}" | sort -u | git hash-object --stdin
 }
 
-# Succeed when the transcript at $2 shows a Bash call, after this session's last edit, that ran a command the CLAUDE.md in
-# the repo at $1 names in backticks on its Done means line, such as `make test`, and the latest run of each one it ran
-# didn't fail, so passed checks aren't asked for again
+# Print a JSON object of when each file listed in $2, from the repo at $1, last changed, in seconds since 1970, leaving out
+# deleted files
+modified_times() {
+    local root="${1}" file
+    while IFS= read -r file; do
+        jq -n --arg file "${file}" --argjson time "$(date -r "${root}/${file}" +%s 2> /dev/null || echo null)" \
+            '{($file): $time} | select($time != null)'
+    done <<< "${2}" | jq -s 'add // {}'
+}
+
+# Succeed when the transcript at $2 shows that every command the CLAUDE.md in the repo at $1 names in backticks on its Done
+# means line, such as `make test`, ran in a Bash call after this session's last edit to the files listed in $3, and that the
+# latest run of each didn't fail, so passed checks aren't asked for again
+# A one-word name, such as `pytest`, is skipped, since it may be a file's
+# A Bash call counts as an edit here when it names a file that last changed while the call ran, so committing a checked
+# file, or a later git pull that rewrites it, doesn't count
+# An edit is missed when it follows the check in the same call, or when something else has since rewritten the file
 # It goes by the call's exit code, so a failure hidden by a pipe, such as `make test | tail`, still counts as passed, and
 # so does a call that only mentions the command, such as a grep for it
 # A background run doesn't count, since its call succeeds before the command has finished
@@ -63,19 +86,26 @@ checks_passed_since_last_edit() {
     local root="${1}" transcript="${2}" commands
     [[ -r "${transcript}" ]] || return 1
     # shellcheck disable=SC2016  # the backticks are literal, matching CLAUDE.md's inline code
-    commands="$(cat "${root}/CLAUDE.md" "${root}/.claude/CLAUDE.md" 2> /dev/null | grep -i 'done means' | grep -o '`[^`]* [^`]*`' | tr -d '`' || true)"
+    commands="$(cat "${root}/CLAUDE.md" "${root}/.claude/CLAUDE.md" 2> /dev/null | grep -i 'done means' | grep -o '`[^`]*`' | tr -d '`' | grep ' ' || true)"
     [[ -n "${commands}" ]] || return 1
-    jq -ne --arg commands "${commands}" '[inputs] as $lines
-        | [$lines[] | select(.type == "user") | .message.content[]? | select(.type? == "tool_result" and .is_error == true)
-            | .tool_use_id] as $failed
-        | [$lines[] | select(.type == "assistant") | .message.content[]? | select(.type == "tool_use")] as $calls
-        | ([$calls | to_entries[] | select(.value.name | test("^(Edit|MultiEdit|Write|NotebookEdit)$")) | .key] | max // -1)
-            as $last_edit
-        | [$calls[$last_edit + 1:][] | select(.name == "Bash" and .input.run_in_background != true)] as $runs
+    jq -ne --arg root "${root}/" --arg commands "${commands}" --argjson modified "$(modified_times "${root}" "${3}")" \
+        "${JQ_HELPERS}"'
+        def seconds: sub("\\.[0-9]+Z$"; "Z") | fromdateiso8601;
+        [inputs] as $lines
+        | ([$lines[] | select(.type == "user") | .timestamp as $end | .message.content[]?
+            | select(.type? == "tool_result") | {key: .tool_use_id, value: {failed: (.is_error == true), $end}}]
+            | from_entries) as $results
+        | [$lines[] | select(.type == "assistant") | .timestamp as $start | .message.content[]?
+            | select(.type == "tool_use") | . + {$start} + $results[.id]] | to_entries as $calls
+        | ([$calls[] | select(.value | edit_tool) | .key] | max // -1) as $last_edit
+        | ([$calls[] | select(.value.start != null and .value.end != null) | .value as $call
+            | select(any($modified | to_entries[]; .key as $file | .value >= ($call.start | seconds)
+                and .value <= ($call.end | seconds) and ($call | names($file)))) | .key] | max // -1) as $last_shell_edit
+        | [$calls[] | select(.key > $last_edit and .key >= $last_shell_edit) | .value
+            | select(.name == "Bash" and .input.run_in_background != true)] as $runs
         | [$commands | split("\n")[] as $command
-            | [$runs[] | select(.input.command // "" | contains($command))] | last // empty
-            | .id as $id | any($failed[]; . == $id) | not]
-        | length > 0 and all' "${transcript}" > /dev/null 2>&1
+            | [$runs[] | select(.input.command // "" | contains($command))] | last | . != null and .failed != true]
+        | all' "${transcript}" > /dev/null 2>&1
 }
 
 #=======================================================================
@@ -108,9 +138,9 @@ STATE_FILE="${STATE_DIR}/${SESSION}"
 mkdir -p "${STATE_DIR}"
 printf '%s\n' "${FINGERPRINT}" > "${STATE_FILE}"
 # saved first, so changes whose checks passed aren't asked about again after a later edit elsewhere
-checks_passed_since_last_edit "${ROOT}" "${TRANSCRIPT}" && exit 0
+checks_passed_since_last_edit "${ROOT}" "${TRANSCRIPT}" "${CHANGES}" && exit 0
 
-echo "You changed files this session, and the checks haven't passed since your last edit." \
-    "Before finishing, run the checks this repo's CLAUDE.md says define done, such as its test command," \
+echo "You changed files this session, and the checks haven't all passed since your last edit." \
+    "Before finishing, run every check this repo's CLAUDE.md says defines done, such as its test command," \
     "and report what they showed. If none apply, say so." >&2
 exit "${BLOCK}"

@@ -37,6 +37,15 @@ def repo(tmp_path):
     return path
 
 
+@pytest.fixture
+def worktree(repo):
+    """Return a second worktree of repo, inside it as Claude Code makes them, with app.py changed."""
+    path = repo / ".claude" / "worktrees" / "other"
+    subprocess.run(["git", "worktree", "add", "-q", str(path)], cwd=repo, env={**os.environ, **GIT_ENV}, check=True)
+    (path / "app.py").write_text("print('changed')\n")
+    return path
+
+
 def commit(repo, message, **env):
     """Commit every change in repo, with any extra environment variables, such as git's dates."""
     env = {**os.environ, **GIT_ENV, **env}
@@ -44,7 +53,7 @@ def commit(repo, message, **env):
     subprocess.run(["git", "commit", "-q", "-m", message], cwd=repo, env=env, check=True)
 
 
-def write_transcript(tmp_path, *calls, failed=(), started=None):
+def write_transcript(tmp_path, *calls, failed=(), started=None, cwd=None):
     """Write a session transcript of an Edit call per path and a Bash call per string or input, and return its path.
 
     A Bash call listed in failed gets an error result, and started is the session's first timestamp. Call number n runs
@@ -63,7 +72,8 @@ def write_transcript(tmp_path, *calls, failed=(), started=None):
             call = {"type": "tool_use", "name": "Edit", "input": {"file_path": str(call_for)}}
         call["id"] = f"call_{number}"
         times = [f"2001-09-09T02:00:{10 * number + seconds:02}.500Z" for seconds in (0, 5)]
-        lines.append({"type": "assistant", "timestamp": times[0], "message": {"content": [call]}})
+        folder = str(cwd or tmp_path / "repo")
+        lines.append({"type": "assistant", "timestamp": times[0], "cwd": folder, "message": {"content": [call]}})
         outcome = {"type": "tool_result", "tool_use_id": call["id"], "is_error": call_for in failed}
         lines.append({"type": "user", "timestamp": times[1], "message": {"content": [outcome]}})
     path.write_text("".join(json.dumps(line) + "\n" for line in lines))
@@ -188,6 +198,18 @@ def test_work_committed_this_session_is_blocked_once(tmp_path, repo):
     assert run_hook(tmp_path, repo, transcript=transcript).returncode == 0, "the same work should be blocked only once"
 
 
+def test_work_pulled_from_the_remotes_main_is_not_asked_about(tmp_path, repo):
+    """A file the session read before pulling a merged change to it is left alone, but its own later commit isn't."""
+    (repo / "app.py").write_text("print('merged')\n")
+    commit(repo, "merged elsewhere")
+    subprocess.run(["git", "update-ref", "refs/remotes/origin/HEAD", "HEAD"], cwd=repo, check=True)
+    transcript = write_transcript(tmp_path, "cat app.py", started="2001-09-09T02:46:40Z")
+    assert run_hook(tmp_path, repo, transcript=transcript).returncode == 0, "the change came from the remote's main"
+    (repo / "app.py").write_text("print('changed')\n")
+    commit(repo, "change the app")
+    assert run_hook(tmp_path, repo, transcript=transcript).returncode == BLOCKED, "this commit isn't on the remote"
+
+
 def test_a_new_file_is_blocked_once_even_when_later_committed(tmp_path, repo):
     """An untracked file the session made sends Claude back, and committing it unchanged doesn't do so again."""
     (repo / "new.py").write_text("print('new')\n")
@@ -247,6 +269,7 @@ def test_a_failed_or_skipped_check_is_blocked_once_until_all_pass(tmp_path, repo
         ("make test-unit", BLOCKED),
         ("cat > notes.md <<'EOF'\nit's done\nEOF\nmake test", 0),
         ("cd sub && CI=1 make test", 0),
+        ("cd .claude/worktrees/removed && make test", BLOCKED),
         ("timeout -s KILL 60 /usr/bin/make test", 0),
         ("env CI=1 uv run make test", 0),
     ],
@@ -284,6 +307,43 @@ def test_a_one_word_name_on_the_done_means_line_is_skipped(tmp_path, repo):
     transcript = write_transcript(tmp_path, repo / "CLAUDE.md", "pytest")
     result = run_hook(tmp_path, repo, session="s2", transcript=transcript)
     assert result.returncode == BLOCKED, "make lint didn't run"
+
+
+@pytest.mark.parametrize(
+    ("folder", "calls", "expected"),
+    [
+        ("repo", ["edit"], BLOCKED),
+        ("repo", ["edit", "make test"], BLOCKED),
+        ("worktree", ["edit", "make test"], 0),
+        ("repo", ["edit", "cd {worktree} && make test"], 0),
+        ("repo", ["edit", "cd .claude/worktrees/other/lib/.. && make test"], 0),
+        ("repo", ["edit", 'R={repo}; W="$R/.claude/worktrees/other"\ncd "$W" && make test'], 0),
+        ("repo", ["edit", "cd {worktree} && cd {repo} && make test"], BLOCKED),
+        ("repo", ["edit", "(cd {worktree} && git status); make test"], BLOCKED),
+        ("repo", ["edit", "N=1; cd $(git rev-parse --show-toplevel) && make test"], BLOCKED),
+        ("repo", ["cd {worktree} && sed -i s/hi/bye/ app.py"], BLOCKED),
+        ("repo", ["sed -i s/hi/bye/ app.py", "ls {worktree}"], 0),
+    ],
+)
+def test_a_worktree_this_session_edited_needs_checks_run_in_it(tmp_path, repo, worktree, folder, calls, expected):
+    """From the main folder, an edit in a worktree is blocked, unless another session made it or checks ran there."""
+    places = {"repo": repo, "worktree": worktree}
+    calls = [worktree / "app.py" if call == "edit" else call.format(**places) for call in calls]
+    result = run_hook(tmp_path, repo, transcript=write_transcript(tmp_path, *calls, cwd=places[folder]))
+    assert result.returncode == expected, f"{calls} in {folder} should exit {expected}:\n{result.stderr}"
+    assert expected == 0 or f"{worktree}\n" in result.stderr, "the reason should name the worktree"
+
+
+def test_each_unchecked_worktree_is_named_once_per_change(tmp_path, repo, worktree):
+    """One message names every unchecked worktree, and a further change names only the worktree it's in."""
+    (repo / "app.py").write_text("print('changed')\n")
+    transcript = write_transcript(tmp_path, repo / "app.py", worktree / "app.py")
+    result = run_hook(tmp_path, repo, transcript=transcript)
+    assert f"{repo}\n" in result.stderr and f"{worktree}\n" in result.stderr, f"both need checks:\n{result.stderr}"
+    assert run_hook(tmp_path, repo, transcript=transcript).returncode == 0, "neither has changed since"
+    (repo / "app.py").write_text("print('changed again')\n")
+    result = run_hook(tmp_path, repo, transcript=transcript)
+    assert f"{repo}\n" in result.stderr and str(worktree) not in result.stderr, "only the main folder changed"
 
 
 def test_a_stop_while_the_hook_is_active_is_allowed(tmp_path, repo):

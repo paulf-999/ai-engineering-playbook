@@ -2,17 +2,18 @@
 
 **Purpose:** which guardrails are too weak or need changing, with a suggested fix or the reason it was turned down. It's part of [AI Guardrails](../ai_guardrails.md).
 
-Of the 44 guardrails, rated on 2026-12-23 or, for 2 added later and 11 that changed, on 2026-12-29, 34 are worth keeping, 2 stay only because they're [protected](../../../../maintenance/protected_files.md), and 8 need work:
+Of the 44 guardrails, rated on 2026-12-23 or, for 2 added later and 12 re-rated, on 2026-12-29, 34 are worth keeping, 2 stay only because they're [protected](../../../../maintenance/protected_files.md), and 8 need work:
 
-- 🔧 **Revise:** 5 need to change how they work.
-- 📉 **Not Doing Enough:** 3 are too weak for the problem they target.
+- 🔧 **Revise:** 6 need to change how they work.
+- 📉 **Not Doing Enough:** 2 are too weak for the problem they target.
 
 ## 🛠️ Suggested Changes
 
-These 3 have a change still open, and the other 5 (rows 1, 8, 18, 26 and 36) are under [Kept by Choice](#-kept-by-choice). They're ordered by how much the repo needs each one (its MoSCoW rating, explained in the [key](_all_guardrails.md#-key)). Each change is a suggestion, not a decision, and each number is the guardrail's row in the [full ratings](_all_guardrails.md).
+These 4 have a change still open, and the other 4 (rows 8, 18, 26 and 36) are under [Kept by Choice](#-kept-by-choice). They're ordered by how much the repo needs each one (its MoSCoW rating, explained in the [key](_all_guardrails.md#-key)). Each change is a suggestion, not a decision, and each number is the guardrail's row in the [full ratings](_all_guardrails.md).
 
 | # | Guardrail | Why | Suggested change |
 |---|---|---|---|
+| 1 | 🔑 Deny rules | Some ordinary forced deletes get through, such as `rm -rdf` and `rm -vr -f`, and so do some secret files, such as `.npmrc` | Add rules for those spellings and files |
 | 4 | ✅ Done checks hook | A failure hidden by a pipe, such as `make test \| tail`, or a mere mention of a check, counts as a pass, and edits in another worktree are missed | Match only commands that ran, reject piped ones, and follow edits into worktrees |
 | 3 | 🔍 Plan review hook | It trusts the decisions Claude lists as agreed, so one you never made can pass | Give the reviewer your actual answers, so it can check them |
 | 19 | 🙈 Prompt log masking | It misses secrets in plain prose, passwords given as `--password <value>` or `pwd=<value>`, and some key formats, such as GitLab's | Add patterns for `--password`, `pwd` and the missing key formats |
@@ -25,6 +26,7 @@ The maintainer decided on 2026-12-29 to leave these as they are, so don't sugges
 |---|---|---|---|
 | 1 | 🔑 Deny rules | Turn on Claude Code's sandbox, so scripts can't read `.env` | Not for now, since it can break `gh` and git over SSH on macOS |
 | 8 | 🚦 Behaviour rule | Ask before any tool that sends or publishes | The extra prompts would be disruptive |
+| 8 | 🚦 Behaviour rule | Block the 5th file edited with no go-ahead | It would have blocked none of the 39 past sessions that edited that many repo files with Claude's edit tools |
 | 18 | 📬 Confluence and Jira approval | Ask before the tools that create pages and tickets | The extra prompts would be disruptive |
 | 26 | 🏷️ Commit message | Restore the PR title check | It was removed in [#604](https://github.com/paulf-999/ai-engineering-playbook/pull/604) as too obtrusive |
 | 36 | 🎈 Over-engineering | Cover new files too | It's a prompt for reviewers, and the [200-line PR limit](../../../../src/sh/git/git_validate_num_line_changes.sh) already counts new files |

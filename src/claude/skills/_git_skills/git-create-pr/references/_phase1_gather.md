@@ -62,11 +62,11 @@ If `git status` shows unmerged paths (conflict markers from a merge or rebase), 
 
 - **Plan PR:** the matching saved plan, or the one the user picks from several, has a `**PRs:** two, plan first` line, and `main` doesn't hold its change folder yet. Follow Shared Plan, except:
   - **Only the Plan:** stage the three files alone, and name any other changed file in the closing summary. If the branch already has other commits, stop and tell the user.
-  - **Status:** in the draft `3_plan.md`, write `**Plan Status:** ⏳ Approved, not built · updated <date>\`, and set `**Branch:**` to the build's branch, which is this one without `plan_`, such as `feature/add_login` for `feature/plan_add_login`.
+  - **Status:** in the draft `3_plan.md`, write `**Plan Status:** ⏳ Approved, not built\` and `**Updated:** <date>\` on their own lines, and set `**Branch:**` to the build's branch, which is this one without `plan_`, such as `feature/add_login` for `feature/plan_add_login`.
   - **Wording:** commit as `docs(change-plans): agree the plan for <topic>`, and have the body say the build follows in a later PR, by this PR's author unless the user names someone else.
 - **Build PR:** `main` holds a plan marked `⏳ Approved, not built` whose `**Branch:**` line names this PR's branch, whose folder has the matching saved plan's name, or which the user names. Skip Saved Plan and Shared Plan, so a teammate's PR works the same way, and:
   - **Keep the Merged Plan:** never copy a saved plan over it, since review may have changed it.
-  - **Status:** in the merged `3_plan.md`, write `**Plan Status:** ✅ Built · updated <date>\`, unless steps are left for a later PR.
+  - **Status:** in the merged `3_plan.md`, write `**Plan Status:** ✅ Built\` and `**Updated:** <date>\` on their own lines, unless steps are left for a later PR.
   - **Stage:** add each merged plan file that changed, after Shared Plan's Clean First and Check for Secrets. If the work is already committed, commit them on their own, as `docs(change-plans): mark the plan for <topic> as built`.
   - **Body:** give the writer the merged `1_intent.md` and `2_spec.md` as background, and link all three files as Shared Plan's Link says.
 

@@ -5,7 +5,7 @@
 **Decision:** accepted\
 **Edits after Spec:** 0
 
-> 🎯 **Intent:** This file is written before any work starts. It explains the problem a change should solve and how we'll know it worked, so you can judge whether the change is worth making before reading how it's done.
+> 🎯 **intent.md:** Written before any work starts, this explains WHY a change is needed and how we'll know it worked.
 
 ## Problem
 
@@ -13,7 +13,7 @@
 
 ## Proposed Outcome
 
-You open one month at a time, as PR #706 does for shared plans.
+You open one month at a time, as [PR #706](https://github.com/paulf-999/ai-engineering-playbook/pull/706) does for shared plans.
 
 ## Success
 

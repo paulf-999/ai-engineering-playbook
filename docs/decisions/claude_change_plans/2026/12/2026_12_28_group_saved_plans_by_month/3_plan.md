@@ -1,9 +1,10 @@
 # Group Saved Plans by Year and Month
 
-**Plan Status:** 🟢 Active · updated 2026-12-28\
-**Branch:** feature/group_saved_plans_by_month
+> 🗺️ **plan.md:** This file lists HOW a change will be made, step by step, and what proves each step worked.
 
-> 🗺️ **Plan:** This file lists HOW a change will be made, step by step, and what proves each step worked.
+**Plan Status:** 🟢 Active\
+**Updated:** 2026-12-28\
+**Branch:** feature/group_saved_plans_by_month
 
 See [1_intent.md](1_intent.md) and [2_spec.md](2_spec.md).
 
@@ -18,7 +19,7 @@ See [1_intent.md](1_intent.md) and [2_spec.md](2_spec.md).
 - **Assumptions:**
   - The folder stays `_plans/`; `saved_plans/` appears only in the `git-create-pr` evals.
   - The folder name's date sets the month, so a status change keeps the same `YYYY/MM`.
-  - Work starts from `main` once PR #706 merges, since both change the same files.
+  - Work starts from `main` once [PR #706](https://github.com/paulf-999/ai-engineering-playbook/pull/706) merges, since both change the same files.
 
 ## 3. Plan
 

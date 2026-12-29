@@ -5,12 +5,12 @@
 **Decision:** accepted\
 **Edits after Spec:** 0
 
-> 🎯 **Intent:** This file is written before any work starts. It explains the problem a change should solve and how we'll know it worked, so you can judge whether the change is worth making before reading how it's done.
+> 🎯 **intent.md:** Written before any work starts, this explains WHY a change is needed and how we'll know it worked.
 
 ## Problem
 
-Plans stay in the author's own Claude folder.
-Reviewers can't see why a change was made, or check it against what was agreed.
+- Plans stay in the author's own Claude folder.
+- Reviewers can't see why a change was made, or check it against what was agreed.
 
 ## Proposed Outcome
 
@@ -18,14 +18,15 @@ Each planned change carries its intent, spec and plan in the repo, and its PR li
 
 ## Success
 
-A reviewer can reach the reasoning from the PR in one click.
-The PR template doesn't grow, and no private detail is committed.
+- A reviewer can reach the reasoning from the PR in one click.
+- The PR template doesn't grow, and no private detail is committed.
 
 ## Constraints
 
-ADR 0003 keeps the PR template lightweight.
-Repos that haven't opted in must see no change.
+- [ADR 0003](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/decisions/adr/log/0003_pr_template_lightweight.md) keeps the PR template lightweight.
+- Repos that haven't opted in must see no change.
 
 ## Open Questions
 
-Do the files help reviewers often enough to keep? Review this after five planned changes.
+- Do the files help reviewers often enough to keep?
+- Review this after five planned changes.

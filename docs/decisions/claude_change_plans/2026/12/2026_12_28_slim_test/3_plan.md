@@ -1,6 +1,9 @@
 # Plan: Slim the Test Suite
 
-**Plan Status:** ✅ Done · updated 2026-12-28\
+> 🗺️ **plan.md:** This file lists HOW a change will be made, step by step, and what proves each step worked.
+
+**Plan Status:** ✅ Done\
+**Updated:** 2026-12-28\
 **Branch:** feature/delete_agreed_tests
 
 See [1_intent.md](1_intent.md) and [2_spec.md](2_spec.md).
@@ -12,7 +15,7 @@ See [1_intent.md](1_intent.md) and [2_spec.md](2_spec.md).
   - Do everything: collapse the per-rule checks, merge overlapping tests and delete duplicates.
   - Delete the two plan message layout tests and the saved plans wording test.
   - Delete the hook log folder test file, which holds two tests.
-  - Delete four self-checks of simple helpers in `test_rules_structure.py`.
+  - Delete four self-checks of simple helpers in [`test_rules_structure.py`](https://github.com/paulf-999/ai-engineering-playbook/blob/main/tests/src/claude/test_rules_structure.py).
   - Split the work into a few more PRs, ordered from least to most risky.
 - **Assumptions:**
   - Each PR branches from `main` in its own worktree, once the one before it has merged.

@@ -5,7 +5,7 @@
 **Decision:** accepted\
 **Edits after Spec:** 0
 
-> 🎯 **Intent:** This file is written before any work starts. It explains the problem a change should solve and how we'll know it worked, so you can judge whether the change is worth making before reading how it's done.
+> 🎯 **intent.md:** Written before any work starts, this explains WHY a change is needed and how we'll know it worked.
 
 ## Problem
 
@@ -21,7 +21,7 @@ A reader finds the evidence, and what was decided, by folder name.
 
 ## Constraints
 
-Keep the caveats and weak results, and leave PR #610's branch untouched.
+Keep the caveats and weak results, and leave [PR #610](https://github.com/paulf-999/ai-engineering-playbook/pull/610)'s branch untouched.
 
 ## Open Questions
 

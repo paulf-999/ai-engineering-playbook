@@ -35,7 +35,7 @@ def make_plan(home, folder, name, status_line):
 
 def status_line(status, updated=TODAY):
     """Return a plan's status line."""
-    return f"**Plan Status:** {status} · updated {updated}"
+    return f"**Plan Status:** {status}\\\n**Updated:** {updated}"
 
 
 def make_scratch(config, name, age_days, folder="plans"):
@@ -282,6 +282,13 @@ def test_list_flags_active_plans_not_updated_for_14_days(home, capsys, status, a
     make_plan(home, folder, "x", status_line(status, TODAY - timedelta(days=age)))
     run("list")
     assert (f"not updated for {age} days" in capsys.readouterr().out) is flagged
+
+
+def test_list_reads_the_date_on_an_older_plans_status_line(home, capsys):
+    """An older plan, whose status line ends with its date, is still flagged as stale."""
+    make_plan(home, "active", "x", f"**Plan Status:** 🟢 Active · updated {TODAY - timedelta(days=14)}")
+    run("list")
+    assert "not updated for 14 days" in capsys.readouterr().out
 
 
 def test_list_dates_a_plan_without_a_date_by_its_file(home, capsys):

@@ -5,13 +5,13 @@
 **Decision:** accepted\
 **Edits after Spec:** 0
 
-> 🎯 **Intent:** This file is written before any work starts. It explains the problem a change should solve and how we'll know it worked, so you can judge whether the change is worth making before reading how it's done.
+> 🎯 **intent.md:** Written before any work starts, this explains WHY a change is needed and how we'll know it worked.
 
 ## Problem
 
-One `make test` starts 8 workers on 8 cores, which slows the machine and other sessions.
-In 30 days, 89 of 784 test commands overlapped one in another session.
-Leaving out question and plan prompts, 120 of 1,410 turns passed 5 minutes, and 36 passed 10.
+- One `make test` starts 8 workers on 8 cores, which slows the machine and other sessions.
+- In 30 days, 89 of 784 test commands overlapped one in another session.
+- Leaving out question and plan prompts, 120 of 1,410 turns passed 5 minutes, and 36 passed 10.
 
 ## Proposed Outcome
 

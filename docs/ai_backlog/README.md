@@ -1,16 +1,18 @@
-# AI recommendations backlog
+# 💡 AI Recommendations Backlog
 
-AI ideas worth recommending, grouped by technology. This parent page holds the priorities, conventions and decisions. Each child page holds the detail and current status of its own ideas.
+**Purpose:** AI ideas worth trying with common data tools, in priority order.
 
-## Technologies
+Each technology has its own page, which holds the detail and current status of its ideas. The problems they describe are general risks, not findings about a real system.
 
-| Technology | Page | How AI is mainly used |
-|---|---|---|
-| Snowflake | [ai_recommendations_snowflake.md](ai_recommendations_snowflake.md) | On the data, called from SQL |
-| dbt | [ai_recommendations_dbt.md](ai_recommendations_dbt.md) | To build and maintain the project |
-| Airflow | [ai_recommendations_airflow.md](ai_recommendations_airflow.md) | As a step in a pipeline, and to support operations |
+## 🧭 Technologies
 
-## Priority order
+| Technology | How AI Is Mainly Used |
+|---|---|
+| ❄️ [Snowflake](ai_recommendations_snowflake.md) | On the data, called from SQL |
+| 🧱 [dbt](ai_recommendations_dbt.md) | To build and maintain the project |
+| 🌬️ [Airflow](ai_recommendations_airflow.md) | As a step in a pipeline, and to support operations |
+
+## 🥇 Priority Order
 
 1. [DBT-01](ai_recommendations_dbt.md#dbt-01): Install the dbt agent skills
 2. [SNOW-01](ai_recommendations_snowflake.md#snow-01): Restrict AI functions to approved roles
@@ -22,15 +24,14 @@ AI ideas worth recommending, grouped by technology. This parent page holds the p
 8. [DBT-03](ai_recommendations_dbt.md#dbt-03): Trial the dbt MCP server
 9. [SNOW-03](ai_recommendations_snowflake.md#snow-03): Mask personal data in free text
 
-## Conventions
+## 📐 Conventions
 
-- **Value and effort:** Low, Medium or High. Current values are initial estimates.
-- **Status:** Idea, Approved, In trial, Adopted or Rejected. Recorded on the child page only.
-- **Approved ideas:** Raise a ticket and add its link to the idea's Status field.
-- **Rejected ideas:** Keep them, and record the reason under Decisions.
-- **New technology:** Copy the layout of an existing child page, then add it to the Technologies table.
+- ⚖️ **Value and Effort:** Low, Medium or High. Current values are initial estimates.
+- 🏷️ **Status:** Idea, Approved, In Trial, Adopted or Rejected, recorded only on the technology's page.
+- 🎫 **Approved Ideas:** raise a ticket and add its link to the idea's Status field.
+- 🚫 **Rejected Ideas:** keep them, and record the date, idea ID, decision and reason under Decisions.
+- 🆕 **New Technology:** copy the layout of an existing technology page, then add it to the Technologies table.
 
-## Decisions
+## 📜 Decisions
 
-| Date | ID | Decision | Reason |
-|---|---|---|---|
+None yet.

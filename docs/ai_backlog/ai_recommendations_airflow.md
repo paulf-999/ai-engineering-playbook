@@ -1,41 +1,37 @@
-# Airflow AI recommendations
+# 🌬️ Airflow AI Recommendations
 
-[Back to the backlog](README.md)
+**Purpose:** ideas for using AI with Airflow, a tool that schedules and runs data pipelines.
 
-**Last reviewed:** 2026-12-23
+**Last Reviewed:** 2026-12-23
+
+Airflow calls each pipeline a DAG. The [backlog page](README.md) sets the priority order and explains each status.
 
 <a id="air-01"></a>
-## AIR-01: Capture task logs centrally
 
-- **Status:** Idea
-- **Value:** High
-- **Effort:** High
-- **Problem:** Task logs are hard to reach, especially for dbt runs through DockerOperator.
-- **Recommendation:** Write task logs to Snowflake alongside the existing DAG run details. This isn't AI, but AIR-02 needs it.
-- **Depends on:** Nothing.
-- **First step:** Prove log capture for one dbt DAG in non-prod.
-- **Done when:** Every failed task's log can be queried, with secrets removed.
+## 📥 AIR-01: Capture Task Logs Centrally
+
+- 🏷️ **Status:** Idea, with high value and high effort.
+- ❓ **Problem:** Task logs can be hard to reach, especially when a task runs in a container, such as dbt through `DockerOperator`.
+- 💡 **Recommendation:** Write task logs to Snowflake alongside DAG run details. This isn't AI, but AIR-02 needs it.
+- 👣 **First Step:** Prove log capture for one dbt DAG in non-prod. It depends on nothing else.
+- ✅ **Done When:** Every failed task's log can be queried, with secrets removed.
 
 <a id="air-02"></a>
-## AIR-02: Add AI summaries to failure alerts
 
-- **Status:** Idea
-- **Value:** High
-- **Effort:** Medium
-- **Problem:** Triaging failures means reading long logs by hand.
-- **Recommendation:** Add a likely cause, category and suggested fix to each failure alert. Advice only, with no automatic fixes.
-- **Depends on:** AIR-01, and approval to send logs to a model.
-- **First step:** Run it over 20 past failures with known causes and score the answers.
-- **Done when:** Summaries are right often enough that the team relies on them for triage.
+## 🚨 AIR-02: Add AI Summaries to Failure Alerts
+
+- 🏷️ **Status:** Idea, with high value and medium effort.
+- ❓ **Problem:** Triaging a failure can mean reading long logs by hand.
+- 💡 **Recommendation:** Add a likely cause, category and suggested fix to each failure alert. This is advice only, with no automatic fixes.
+- 👣 **First Step:** Run it over 20 past failures with known causes and score the answers. It depends on AIR-01, and approval to send logs to a model.
+- ✅ **Done When:** Summaries are right often enough that the team relies on them for triage.
 
 <a id="air-03"></a>
-## AIR-03: Trial AI schema comparison
 
-- **Status:** Idea
-- **Value:** Medium
-- **Effort:** Medium
-- **Problem:** Schema changes in Airbyte sources break downstream models.
-- **Recommendation:** Trial `LLMSchemaCompareOperator` from the Airflow Common AI provider package.
-- **Depends on:** The provider package installed in non-prod Airflow.
-- **First step:** Compare it with a plain, non-AI schema check on one feed.
-- **Done when:** It catches changes that the plain check misses. Otherwise, reject it.
+## 🧬 AIR-03: Trial AI Schema Comparison
+
+- 🏷️ **Status:** Idea, with medium value and medium effort.
+- ❓ **Problem:** Schema changes in source data, such as feeds loaded by Airbyte, can break downstream models.
+- 💡 **Recommendation:** Trial `LLMSchemaCompareOperator` from the Airflow Common AI provider package.
+- 👣 **First Step:** Compare it with a plain, non-AI schema check on one feed. It depends on the provider package being installed in non-prod Airflow.
+- ✅ **Done When:** It catches changes that the plain check misses. Otherwise, reject it.

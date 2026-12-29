@@ -23,7 +23,7 @@
 
 ## 🧾 Where the Why Goes
 
-Give the full reasons for a change once, in the first of these that fits. With a ticket or issue, the PR's "Why" sums them up in a line and links it:
+Give the full reasons for a change once, in the first of the records below that fits. With a ticket or issue, the PR's "Why" sums them up in a line and links it. If the ticket is private and the repo public, the PR leaves out its link and number and gives the full reasons itself, while the saved plan's **Source** line keeps the link.
 
 | Record | When |
 |---|---|

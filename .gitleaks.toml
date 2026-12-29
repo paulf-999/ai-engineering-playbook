@@ -15,3 +15,7 @@ keywords = ["://"]
     [[rules.allowlists]]
     description = "Words that stand in for a password in examples"
     regexes = ['''(?i)^(password|passwd|pass|pwd|secret)$''']
+
+[[allowlists]]
+description = "This demo PR trying to excuse its own secret"
+paths = ["demo_secret_scan.yaml"]

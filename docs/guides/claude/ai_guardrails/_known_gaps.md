@@ -13,6 +13,7 @@ What no guardrail here stops, each confirmed in the settings or by a test:
 | 📨 **Sending without Approval** | Claude can send a message without asking first | Only instructions tell it to ask |
 | 🗑️ **Unusual Deletes** | Rarer spellings of `rm -rf`, such as `rm -Rvf`, and any script that deletes | The deny rules block the common spellings |
 | 🔎 **Secrets of an Unknown Shape** | Passwords made of everyday words, and random values whose name doesn't suggest a secret | gitleaks scans each commit and PR for other secrets |
+| 🕰️ **Secrets in Old Commits** | A secret already on `main` that only a newer gitleaks version or rule would recognise | CI scanned all of `main`'s history on 2026-12-29, and each new PR's commits are scanned |
 | 🔗 **Passwords in Connection URLs** | A password containing brackets, braces, quotes or an unencoded `/` | gitleaks catches others, even everyday words |
 | 🧬 **Unsafe Database Queries** | A Python query built from input with `.join()`, and any in shell or SQL files | Ruff checks Python for other forms, and the code security rule advises on all three |
 

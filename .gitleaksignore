@@ -1,4 +1,5 @@
-# False alarms for gitleaks to skip. CI scans every commit, so changing the flagged line later doesn't clear one
+# False alarms for gitleaks to skip. The PR check reads this file from main, so merge an entry in its own PR first. It
+# ignores gitleaks:allow comments, and scans every commit in a PR, so changing the flagged line later doesn't clear one
 # Add it as <file>:<rule ID>:<line>, without the commit ID gitleaks prints first, since a squash merge changes that ID
 
 # A made-up API key in the code-reviewer agent's evals

@@ -9,13 +9,12 @@ Of the 44 guardrails, rated on 2026-12-23 or, for 2 added later and 12 re-rated,
 
 ## 🛠️ Suggested Changes
 
-These 4 have a change still open, and the other 4 (rows 8, 18, 26 and 36) are under [Kept by Choice](#-kept-by-choice). They're ordered by how much the repo needs each one (its MoSCoW rating, explained in the [key](_all_guardrails.md#-key)). Each change is a suggestion, not a decision, and each number is the guardrail's row in the [full ratings](_all_guardrails.md).
+These 3 have a change still open, and the other 5 (rows 3, 8, 18, 26 and 36) are under [Kept by Choice](#-kept-by-choice). They're ordered by how much the repo needs each one (its MoSCoW rating, explained in the [key](_all_guardrails.md#-key)). Each change is a suggestion, not a decision, and each number is the guardrail's row in the [full ratings](_all_guardrails.md).
 
 | # | Guardrail | Why | Suggested change |
 |---|---|---|---|
 | 1 | 🔑 Deny rules | SSH keys with unusual names can still be read, and `rm -rf` still runs behind another command, such as `/bin/rm` | Add a rule for everything in `~/.ssh` |
 | 4 | ✅ Done checks hook | Edits in another worktree are missed, and a failure hidden by a later command, such as `make test; git status`, counts as a pass | Follow edits into worktrees, and count a check only if nothing after it can hide its result |
-| 3 | 🔍 Plan review hook | It trusts the decisions Claude lists as agreed, so one you never made can pass | Give the reviewer your actual answers, so it can check them |
 | 19 | 🙈 Prompt log masking | It misses secrets in plain prose, passwords given as `--password <value>` or `pwd=<value>`, and some key formats, such as GitLab's | Add patterns for `--password`, `pwd` and the missing key formats |
 
 ## 🤝 Kept by Choice
@@ -25,6 +24,7 @@ The maintainer decided on 2026-12-29 to leave these as they are, so don't sugges
 | # | Guardrail | Change turned down | Reason |
 |---|---|---|---|
 | 1 | 🔑 Deny rules | Turn on Claude Code's sandbox, so scripts can't read `.env` | Not for now, since it can break `gh` and git over SSH on macOS |
+| 3 | 🔍 Plan review hook | Check the decisions Claude lists as agreed against your actual answers | You see that list before approving a plan. In a check of 30 recent plans, a Claude reader found 3 of 118 listed decisions unsupported, all minor |
 | 8 | 🚦 Behaviour rule | Ask before any tool that sends or publishes | The extra prompts would be disruptive |
 | 8 | 🚦 Behaviour rule | Block the 5th file edited with no go-ahead | It would have blocked none of the 39 past sessions that edited that many repo files with Claude's edit tools |
 | 18 | 📬 Confluence and Jira approval | Ask before the tools that create pages and tickets | The extra prompts would be disruptive |

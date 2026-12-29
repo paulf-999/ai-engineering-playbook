@@ -25,7 +25,7 @@ Some guardrails block an action, while others only ask Claude not to do it:
 | Strength | What it does | Example |
 |---|---|---|
 | 🧱 **Enforced** | Blocks the action | GitHub refuses changes sent straight to `main` without a PR |
-| 🔔 **Reminder** | Blocks at first, then lets it through | Claude is sent back once if it changed files and then ran none of the repo's checks, such as its tests |
+| 🔔 **Reminder** | Blocks at first, then lets it through | Claude is sent back once if it changed files and the repo's checks, such as its tests, haven't passed since |
 | 📣 **Reported** | Flags the problem without blocking | A PR of over 200 lines gets a failed check, but this check, unlike the tests, doesn't block merging |
 | 📖 **Advisory** | Tells Claude what to do, with nothing to stop it | A rule asks Claude to show you a message, such as an email or a PR comment, before sending it |
 

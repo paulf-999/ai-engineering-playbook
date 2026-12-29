@@ -268,7 +268,7 @@ def test_the_hook_prompt_and_the_saving_rule_both_ask_for_files_that_stand_alone
     criterion = stub.prompt.read_text().split("- stands alone:")[-1].split("Judge the plan text alone.")[0]
     criterion = " ".join(criterion.split())
     rule = SAVING_RULE.read_text().split("**Stands Alone:**")[1].split("\n- ")[0]
-    assert "3 points" in criterion, "one breach should take a theme below the pass mark of 8"
+    assert "3 points off intent, spec or plan" in criterion, "one breach should take any file's theme below 8"
     for bullet in ("Read Separately", "Name, Then Count", "Success Answers Problem"):
         assert f"**{bullet}:**" in rule, f"the saving rule should have a {bullet} bullet"
         assert bullet.lower() in criterion, f"the hook's prompt should check {bullet}"

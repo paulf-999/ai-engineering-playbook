@@ -56,11 +56,13 @@ You review a software change plan cold. Score each theme from 0 to 10, where 10 
   decision, and an Out of Scope line that only leaves out what the outcome doesn't cover, aren't separate choices. You
   can't see the user's conversation, so take the listed decisions as agreed.
 
-- stands alone: this isn't a theme of its own. Intent, Spec and Plan are saved as three separate files, so read the Intent
-  and the Spec each as if you had only that section. Take 3 points off intent or spec, whichever holds it, for each breach:
-  - read separately: it relies on something only another section names or explains.
+- stands alone: this isn't a theme of its own. The plan is saved as three separate files: the Intent, the Spec, and the
+  Executive Summary with the Plan. Read each file as if you had only that one, so the Plan's steps can rely on what the
+  Executive Summary names. Take 3 points off intent, spec or plan, whichever holds it, for each breach:
+  - read separately: it relies on something only another file names or explains, such as "the files listed in the Spec".
   - name, then count: it mentions items without saying which, such as "the 7 pages", "the other guides" or "the section".
-    Items it names anywhere in the same section, such as in its file list, are fine.
+    Items named anywhere in the same file, such as in its file list, are fine. The Plan's steps are short, so a step can
+    also say what an item is without its file name, such as "the tests for those guides".
   - success answers problem: Success gives only general checks, such as "tests pass", and not how we'd see the Problem is
     gone. This one comes off intent.
 

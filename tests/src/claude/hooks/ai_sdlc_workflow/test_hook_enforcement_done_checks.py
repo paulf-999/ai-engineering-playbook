@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 import subprocess
 
 import pytest
@@ -34,16 +35,33 @@ def repo(tmp_path):
     return path
 
 
-def write_transcript(tmp_path, *calls):
-    """Write a session transcript of Edit calls, one per path, and Bash calls, one per string, and return its path."""
+def commit(repo, message, **env):
+    """Commit every change in repo, with any extra environment variables, such as git's dates."""
+    env = {**os.environ, **GIT_ENV, **env}
+    subprocess.run(["git", "add", "-A"], cwd=repo, env=env, check=True)
+    subprocess.run(["git", "commit", "-q", "-m", message], cwd=repo, env=env, check=True)
+
+
+def write_transcript(tmp_path, *calls, failed=(), started=None):
+    """Write a session transcript of an Edit call per path and a Bash call per string or input, and return its path.
+
+    A Bash call listed in failed gets an error result, and started is the session's first timestamp.
+    """
     path = tmp_path / "transcript.jsonl"
     lines = [{"type": "user", "message": {"content": "change the app"}}]
-    for call_for in calls:
+    if started:
+        lines[0]["timestamp"] = started
+    for number, call_for in enumerate(calls):
         if isinstance(call_for, str):
             call = {"type": "tool_use", "name": "Bash", "input": {"command": call_for}}
+        elif isinstance(call_for, dict):
+            call = {"type": "tool_use", "name": "Bash", "input": call_for}
         else:
             call = {"type": "tool_use", "name": "Edit", "input": {"file_path": str(call_for)}}
+        call["id"] = f"call_{number}"
         lines.append({"type": "assistant", "message": {"content": [call]}})
+        outcome = {"type": "tool_result", "tool_use_id": call["id"], "is_error": call_for in failed}
+        lines.append({"type": "user", "message": {"content": [outcome]}})
     path.write_text("".join(json.dumps(line) + "\n" for line in lines))
     return path
 
@@ -113,6 +131,58 @@ def test_checks_run_after_the_last_edit_are_not_asked_for_again(tmp_path, repo, 
         calls.reverse()
     result = run_hook(tmp_path, repo, transcript=write_transcript(tmp_path, *calls))
     assert result.returncode == expected, f"{order} should exit {expected}:\n{result.stderr}"
+
+
+def test_work_committed_this_session_is_blocked_once(tmp_path, repo):
+    """Work the session has committed still sends Claude back, once, but a commit from before it started doesn't."""
+    git_dir = repo / ".git/logs/HEAD"
+    # date the first commit's reflog entry an hour before the session, and leave the next one at the present
+    git_dir.write_text(re.sub(r"> \d+ ", "> 1000000000 ", git_dir.read_text()))
+    transcript = write_transcript(tmp_path, repo / "app.py", started="2001-09-09T02:46:40.123Z")
+    assert run_hook(tmp_path, repo, transcript=transcript).returncode == 0, "nothing has changed since the start"
+    (repo / "app.py").write_text("print('changed')\n")
+    commit(repo, "change the app")
+    result = run_hook(tmp_path, repo, transcript=transcript)
+    assert result.returncode == BLOCKED, f"committed work should be blocked:\n{result.stderr}"
+    assert run_hook(tmp_path, repo, transcript=transcript).returncode == 0, "the same work should be blocked only once"
+
+
+def test_a_new_file_is_blocked_once_even_when_later_committed(tmp_path, repo):
+    """An untracked file the session made sends Claude back, and committing it unchanged doesn't do so again."""
+    (repo / "new.py").write_text("print('new')\n")
+    transcript = write_transcript(tmp_path, repo / "new.py", started="2001-09-09T02:46:40Z")
+    assert run_hook(tmp_path, repo, transcript=transcript).returncode == BLOCKED, "a new file should be blocked"
+    commit(repo, "add a file")
+    assert run_hook(tmp_path, repo, transcript=transcript).returncode == 0, "committing it changes nothing to check"
+
+
+@pytest.mark.parametrize(
+    ("runs", "failed", "expected"),
+    [
+        (["make test"], ["make test"], BLOCKED),
+        (["make test", "pre-commit run --all-files"], ["make test"], BLOCKED),
+        (["make test", "make test -j1"], ["make test"], 0),
+        (["make test", "make test -j1"], ["make test -j1"], BLOCKED),
+        ([{"command": "make test", "run_in_background": True}], [], BLOCKED),
+    ],
+    ids=["failed", "another_check_passed", "passed_on_a_rerun", "failed_on_a_rerun", "still_in_the_background"],
+)
+def test_a_failed_check_is_blocked_once_until_it_passes(tmp_path, repo, runs, failed, expected):
+    """A check whose latest run failed sends Claude back once, even if another passed, but not once a rerun passes."""
+    (repo / "CLAUDE.md").write_text("Done means `make test` and `pre-commit run --all-files` pass.\n")
+    transcript = write_transcript(tmp_path, repo / "CLAUDE.md", *runs, failed=failed)
+    result = run_hook(tmp_path, repo, transcript=transcript)
+    assert result.returncode == expected, f"{runs} with {failed} failing should exit {expected}:\n{result.stderr}"
+    assert run_hook(tmp_path, repo, transcript=transcript).returncode == 0, "it should be blocked only once"
+
+
+def test_work_already_checked_is_not_asked_about_after_an_edit_elsewhere(tmp_path, repo):
+    """Once a stop has seen the checks pass, editing a file outside the repo doesn't send Claude back for them."""
+    (repo / "CLAUDE.md").write_text("Done means `make test` passes.\n")
+    calls = [repo / "CLAUDE.md", "make test"]
+    assert run_hook(tmp_path, repo, transcript=write_transcript(tmp_path, *calls)).returncode == 0
+    transcript = write_transcript(tmp_path, *calls, tmp_path / "note.md")
+    assert run_hook(tmp_path, repo, transcript=transcript).returncode == 0, "the repo's files haven't changed since"
 
 
 def test_only_the_done_means_commands_count_as_checks(tmp_path, repo):

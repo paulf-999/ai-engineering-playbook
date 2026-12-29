@@ -1,6 +1,6 @@
 # ADR 0011: Some Plans Merge Before the Build
 
-- **Status:** accepted
+- **Status:** superseded by 0012
 - **Date:** 2026-12-28
 - **Risk Level:** medium-risk
 

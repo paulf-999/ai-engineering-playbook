@@ -8,7 +8,7 @@
 2. Name the files that change, the order of work, the risks, and the proof each step worked.
 3. Challenge it: what could break, which step is riskiest, and which options were rejected and why?
 4. Refine it until a stranger to the conversation could build from the plan alone.
-5. Get the plan approved before editing, then keep it outside every repo.
+5. Get the plan approved before editing, then keep it outside every repo, unless it [merges first](#-build-from-a-merged-plan).
 
 Place each of these in the sections that [Plan layout](../../../always_on/01_standards/ai_sdlc_workflow.md#️-plan-layout) allows, such as rejected options under **Why** in the Spec, rather than adding headings.
 
@@ -16,7 +16,7 @@ Place each of these in the sections that [Plan layout](../../../always_on/01_sta
 
 ## 🤝 Build from a Merged Plan
 
-A plan can merge in its own PR before any code is written. Its `3_plan.md`, in `docs/decisions/claude_change_plans/`, then says `⏳ Approved, not built`:
+A plan that needs line-by-line review, or that a later session will build from, merges in its own PR before any code is written. Its `3_plan.md`, in `docs/decisions/claude_change_plans/`, then says `⏳ Approved, not built`:
 
 1. Check who owns the build: the plan PR's author, unless that PR names someone else. Ask before building another person's.
 2. Branch from an up-to-date `main`, using the name on the plan's `**Branch:**` line.

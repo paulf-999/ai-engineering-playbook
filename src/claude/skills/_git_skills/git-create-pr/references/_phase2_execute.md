@@ -13,7 +13,7 @@ Run nothing until the user replies when any of these applies, saying which one:
 - **Unrelated Files:** a changed or untracked file doesn't clearly belong to the request, so ask whether to include it. A plan PR leaves it out without asking.
 - **Over the Size Limit:** the PR breaks the file or line limit CI enforces, so suggest a split.
 - **Several Saved Plans:** more than one plan matches the branch.
-- **Private Plan Details:** the Secret Check stopped a shared plan, or cleaning it took something out, so show what will be committed.
+- **Private Plan Details:** the Secret Check stopped a shared plan, so say what to fix, or cleaning it took something out, so show what will be committed.
 - **Private Ticket in the Branch Name:** the repo is public and the current branch's name holds a private ticket's number, so offer a new name without it.
   - **Once Accepted:** run `git branch -m <new_name>` before any commit or push, and keep the saved plan already matched.
   - **Already Pushed:** if the old name is on the remote, say its number is already public.
@@ -26,8 +26,8 @@ PR title: <type(scope): plain English description>
 Here is what I will run:
 
 1. git checkout -b <branch_name>        # (omit if already on feature/hotfix branch, or git branch -m <new_name> to drop a private ticket number)
-2. copy the cleaned plan files to docs/decisions/claude_change_plans/YYYY/MM/<change>/   # (omit without a shared plan; in a build PR, set the merged 3_plan.md to ✅ Built instead)
-3. git add <file1> <file2> ...         # (omit steps 3–4 if the work and any shared plan are already committed)
+2. copy the cleaned plan files to docs/decisions/claude_change_plans/YYYY/MM/<change>/   # (plan PR only; in a build PR, set the merged 3_plan.md to ✅ Built instead)
+3. git add <file1> <file2> ...         # (omit steps 3–4 if the work and any plan files are already committed)
 4. git commit -m "<commit message>"
 5. git push -u origin <branch_name>
 6. write the PR body to a temporary file, with file links pinned to the pushed commit
@@ -37,7 +37,7 @@ Commit message: <type(scope): imperative description>
 Missing labels: <labels not in the repo, or "none">   # reply `create labels` to add them
 Not staged:     <likely secret files left out, or "none">   # name a file to stage it anyway
 Saved plan:     <the matched plan's folder, or "none">   # (omit if your config doesn't save plans)
-Shared plan:    <its docs/decisions/claude_change_plans/ folder, with "plan PR" or "build PR" if it uses two, or why it was left out>   # (omit if the repo has no docs/decisions/claude_change_plans/)
+Shared plan:    <its docs/decisions/claude_change_plans/ folder, with "plan PR" or "build PR", or why it was left out>   # (omit in any other PR)
 Review:         <the tier your config's review rule picks>   # (omit if your config has no review rule)
 
 PR body:
@@ -57,7 +57,7 @@ Then act on the reply:
   - **If It Fails:** say which rule it breaks, offer a corrected version, and wait.
   - **Data Only:** never run anything the title contains, such as `$(...)` or backticks.
 - **`create labels`:** add a `gh label create "<label>"` step before `gh pr create` for each missing label, move those labels onto the `gh pr create` command, show the plan again and wait.
-- **`plan <folder>` or `plan none`:** redraft the body with that plan as background, or without it, and redraft or drop the shared plan's files and link to match, then show the plan again and wait.
+- **`plan <folder>` or `plan none`:** redraft the body with that plan as background, or without it, and in a plan PR redraft or drop the plan files and link to match, then show the plan again and wait.
 - **Other Changes:** apply them, show the plan again and wait.
 - **`n`:** stop and run nothing, so no branch, commit or push is left behind.
 
@@ -83,7 +83,7 @@ Branch:         <branch_name>
 Files:          <the files committed>
 Missing labels: <labels not in the repo>       # (omit if none)
 Saved plan:     <the matched plan's folder>    # (omit if none)
-Shared plan:    <its docs/decisions/claude_change_plans/ folder, with "plan PR" or "build PR" if it uses two>     # (omit if none)
+Shared plan:    <its docs/decisions/claude_change_plans/ folder, with "plan PR" or "build PR">     # (omit in any other PR)
 Review:         <the tier your config's review rule picks>   # (omit if your config has no review rule)
 ```
 

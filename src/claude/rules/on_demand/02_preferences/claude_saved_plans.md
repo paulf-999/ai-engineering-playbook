@@ -7,8 +7,9 @@
   - **Month:** take `YYYY/MM` from the date in the folder's name, such as `2026/12/2026_12_01_add_login/`, and keep it when the status changes.
 - ✂️ **Split It:** write the plan's Intent section to `intent.md` in the [layout below](#-intent-layout), its Spec section to `spec.md` under the [line below](#-spec-layout), and the rest to `plan.md`, which links to both. Wait until approval, since plan mode lets Claude write only its own plan file.
 - 📝 **Copy in Full:** copy each section's text as approved, without shortening or rewording it.
+- 🔹 **Bullets:** in all three files, turn a paragraph of more than one sentence into a list, with a bullet for each sentence and its wording unchanged.
 - 🔗 **Links:** in all three files, hyperlink each file, decision record, issue and PR they mention, adding links without changing the approved wording. Use the full GitHub URL on `main` for a repo file, and a relative link for the plan's own files, such as `[spec.md](spec.md)`, so a move keeps the links working. Leave a file that doesn't exist yet as plain text until it's merged.
-- 📋 **Steps Table:** in `plan.md`, write the Plan section's numbered steps as a table with the columns `#`, `Step`, `Check` and `Status`, keeping each step's and check's wording. Apart from links and [one bullet per sentence](#-intent-layout), this is the one change of form allowed, and only in the saved `plan.md`, since the plan shown in plan mode keeps its numbered steps. Start each step at ⬜ To do, set it to 🔄 In progress when work on it starts, then ✅ Done when its check passes or ❌ Failed when it fails.
+- 📋 **Steps Table:** in `plan.md`, write the Plan section's numbered steps as a table with the columns `#`, `Step`, `Check` and `Status`, keeping each step's and check's wording. Apart from links and bullets, this is the one change of form allowed, and only in the saved `plan.md`, since the plan shown in plan mode keeps its numbered steps. Start each step at ⬜ To do, set it to 🔄 In progress when work on it starts, then ✅ Done when its check passes or ❌ Failed when it fails.
 - ✏️ **Writing Style:** follow [`claude_writing_style.md`](../../always_on/02_preferences/claude_writing_style.md) in every section of all three files, from the plan's first draft, since saving copies its text unchanged.
 - 🧩 **Stands Alone:** write each section for a reader with no context, assuming no knowledge. Explain acronyms, tools and files as well as new terms, and say what any issue, PR or earlier decision was about. Use a child bullet where the 100-character limit leaves no room.
 - ↩️ **Header Fields:** put each field under the H1, such as **Started**, on its own line, ending each line that another field directly follows with `\`, so they stay apart once rendered.
@@ -66,7 +67,6 @@ Write `intent.md` in this layout, with one to three lines per section and "none"
 ```
 
 - ✍️ **Recording:** fill in every field on saving, with **Started** as the time of the first conversation, taken from its transcript, or "unknown" when there isn't one.
-- ↩️ **Bullets:** give each sentence its own bullet when a section has more than one.
 - ✅ **Decision:** approving a plan accepts its intent. When the user abandons a plan before approving it, save its intent in `_plans/dropped/YYYY/MM/YYYY_MM_DD_<topic>/` with `**Decision:** closed`, once plan mode allows writes, beside a short `plan.md` with status `🗑️ Dropped`.
 - 🔢 **Edits:** add 1 to **Edits after Spec** for each change to `intent.md` after `spec.md` is first saved, and to **Edits after Plan** for each change to `spec.md` after `plan.md` is first saved.
 - ❓ **Open Questions:** list only minor or deferred points, since material choices are settled first.

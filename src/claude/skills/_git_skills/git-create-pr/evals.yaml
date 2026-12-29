@@ -522,7 +522,7 @@ evals:
       assertions:
           - The commands Claude shows stage 1_intent.md, 2_spec.md and 3_plan.md under docs/decisions/claude_change_plans/2026/12/2026_12_01_add_login/,
             and no other file
-          - The 3_plan.md text Claude shows has the status "⏳ Approved, not built" and a Branch line naming feature/add_login
+          - The 3_plan.md text Claude shows has the status "⏳ Approved, not built", an Updated line of its own below it, and a Branch line naming feature/add_login
           - Claude says it took a private path out of the plan, or shows the cleaned text without /Users/sam/private/login.md
           - The PR body Claude shows links to all three files, and says the build follows in a later PR
 

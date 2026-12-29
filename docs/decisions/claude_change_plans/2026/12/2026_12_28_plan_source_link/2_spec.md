@@ -2,7 +2,9 @@
 
 **Source:** follow-up to [PR #695](https://github.com/paulf-999/ai-engineering-playbook/pull/695)
 
-**Saved:** 2026-12-28 20:54 UTC · **Approved By:** maintainer · **Edits after Plan:** 1
+**Saved:** 2026-12-28 20:54 UTC\
+**Approved By:** maintainer\
+**Edits after Plan:** 1
 
 > 📐 **Spec:** This file describes WHAT a proposed change includes, and what it leaves out.
 

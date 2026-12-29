@@ -2,7 +2,7 @@
 
 **Source:** <https://github.com/paulf-999/ai-engineering-playbook/issues/691>
 
-**Plan Status:** 🟢 Active · updated 2026-12-29
+**Plan Status:** 🟢 Active · updated 2026-12-29\
 **Branch:** feature/ai_guardrails_page
 
 > 🗺️ **Plan:** This file lists HOW a change will be made, step by step, and what proves each step worked.

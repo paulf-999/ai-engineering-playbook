@@ -1,6 +1,8 @@
 # Spec: Limit Test Load and Warn about Long Claude Turns
 
-**Saved:** 2026-12-28 20:28 UTC · **Approved By:** maintainer · **Edits after Plan:** 1
+**Saved:** 2026-12-28 20:28 UTC\
+**Approved By:** maintainer\
+**Edits after Plan:** 1
 
 > 📐 **Spec:** This file describes WHAT a proposed change includes, and what it leaves out.
 

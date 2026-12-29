@@ -1,6 +1,6 @@
 # Share Change Plans
 
-**Plan Status:** 🟢 Active · updated 2026-12-28
+**Plan Status:** 🟢 Active · updated 2026-12-28\
 **Branch:** feature/share_change_plans
 
 > 🗺️ **Plan:** This file lists HOW a change will be made, step by step, and what proves each step worked.

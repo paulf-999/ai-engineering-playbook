@@ -1,6 +1,6 @@
 # Plan: Limit Test Load and Warn about Long Claude Turns
 
-**Plan Status:** 🟢 Active · updated 2026-12-28
+**Plan Status:** 🟢 Active · updated 2026-12-28\
 **Branch:** feature/long_turn_notification
 
 > 🗺️ **Plan:** This file lists HOW a change will be made, step by step, and what proves each step worked.

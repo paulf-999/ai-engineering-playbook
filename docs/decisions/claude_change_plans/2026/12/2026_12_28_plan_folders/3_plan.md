@@ -1,6 +1,6 @@
 # Rename Change Plans and Group Them by Month
 
-**Plan Status:** 🟢 Active · updated 2026-12-28
+**Plan Status:** 🟢 Active · updated 2026-12-28\
 **Branch:** feature/claude_change_plans
 
 > 🗺️ **Plan:** This file lists HOW a change will be made, step by step, and what proves each step worked.

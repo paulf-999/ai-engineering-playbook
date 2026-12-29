@@ -2,7 +2,7 @@
 
 **Source:** follow-up to [PR #695](https://github.com/paulf-999/ai-engineering-playbook/pull/695)
 
-**Plan Status:** 🟢 Active · updated 2026-12-28
+**Plan Status:** 🟢 Active · updated 2026-12-28\
 **Branch:** feature/plan_first_prs
 
 > 🗺️ **Plan:** This file lists HOW a change will be made, step by step, and what proves each step worked.

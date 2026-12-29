@@ -2,7 +2,7 @@
 
 **Source:** none
 
-**Plan Status:** 🟢 Active · updated 2026-12-28
+**Plan Status:** 🟢 Active · updated 2026-12-28\
 **Branch:** feature/fewer_needless_questions
 
 > 🗺️ **Plan:** This file lists HOW a change will be made, step by step, and what proves each step worked.

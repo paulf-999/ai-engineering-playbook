@@ -1,6 +1,8 @@
 # Spec: Rename Change Plans and Group Them by Month
 
-**Saved:** 2026-12-28 17:33 UTC · **Approved By:** maintainer · **Edits after Plan:** 0
+**Saved:** 2026-12-28 17:33 UTC\
+**Approved By:** maintainer\
+**Edits after Plan:** 0
 
 > 📐 **Spec:** This file describes WHAT a proposed change includes, and what it leaves out.
 

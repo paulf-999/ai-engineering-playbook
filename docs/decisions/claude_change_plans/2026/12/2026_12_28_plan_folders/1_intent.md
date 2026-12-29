@@ -1,8 +1,11 @@
 # Intent: Rename Change Plans and Group Them by Month
 
-**Started:** 2026-12-28 17:26 UTC · **Saved:** 2026-12-28 17:33 UTC · **Decision:** accepted · **Edits after Spec:** 0
+**Started:** 2026-12-28 17:26 UTC\
+**Saved:** 2026-12-28 17:33 UTC\
+**Decision:** accepted\
+**Edits after Spec:** 0
 
-> 🎯 **Intent:** This file explains WHY a change is needed, and how we'll know it worked.
+> 🎯 **Intent:** This file is written before any work starts. It explains the problem a change should solve and how we'll know it worked, so you can judge whether the change is worth making before reading how it's done.
 
 ## Problem
 

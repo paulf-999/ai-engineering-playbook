@@ -1,6 +1,6 @@
 # 🛡️ AI Guardrails
 
-**Purpose:** how this repo keeps AI-written code easy to review and maintain, and what still gets through.
+**Purpose:** how this repo keeps AI-written code easy to review and maintain.
 
 ## 🐢 The Problem
 
@@ -12,13 +12,13 @@ AI writes code faster than teams can review it:
 
 ## 🚦 How Risky Is the Change?
 
-The more harm a change could do, the more thought it needs. So each PR says what harm it would do if it broke after merge:
+The more harm a change could do, the more thought it needs. So each PR says what harm it would do if it broke after merge. An ADR is an architecture decision record.
 
 | Risk | When | Example | What the PR needs |
 |---|---|---|---|
 | 🟢 **Low** | Nobody else relies on it | A README typo fix | Nothing extra |
-| 🟡 **Medium** | Others rely on it, but a revert fully undoes the harm | A new column | To consider an architecture decision record (ADR) |
-| 🔴 **High** | A revert won't fully undo it, or it breaks others' work | A renamed column | An ADR, or a reason for not having one |
+| 🟡 **Medium** | Others rely on it, but a revert fixes it | A new column | To consider an ADR |
+| 🔴 **High** | Breaks others' work, or outlasts a revert | A renamed column | An ADR, or a reason for not having one |
 
 The [PR template](../../../.github/pull_request_template.md) holds the full definitions.
 
@@ -50,18 +50,13 @@ Habits agreed for every review:
 
 | Guardrail | Purpose | Prevents | The catch |
 |---|---|---|---|
-| 🙋 **[A named author](../../../.github/ai_pr_standards.md)** | Have a person, never an agent, answer for each PR | Changes nobody owns | Nothing checks it |
-| 📋 **[Testing shown in the PR](../../../.github/pull_request_template.md)** | Make testing visible | Untested code being merged | The author fills it in, so read it critically |
-
-## 🕳️ What Still Gets Through
-
-- 🙋 **Unread PRs:** a PR can merge without a person reading it.
-- 🚦 **Failed Checks:** a PR can merge while its 200-line, over-engineering or risk level check is failing.
+| 🙋 **[A named author](../../../.github/ai_pr_standards.md)** | Have a person own each PR | Changes nobody owns | Nothing checks it |
+| 📋 **[Testing shown in the PR](../../../.github/pull_request_template.md)** | Make testing visible | Untested code being merged | It's self-reported |
 
 ## 📚 Find Out More
 
 | Page | What it covers |
 |---|---|
-| 📋 [All guardrails](ai_guardrails/_all_guardrails.md) | Each rated guardrail and how well it works, including those against leaked secrets, deleted folders and unapproved plans |
+| 📋 [All guardrails](ai_guardrails/_all_guardrails.md) | Each guardrail's rating, including those for leaked secrets |
 | 🔧 [Guardrails that need work](ai_guardrails/_needs_work.md) | The ones rated as needing a change, with a suggestion for each |
 | 🕳️ [Known gaps](ai_guardrails/_known_gaps.md) | Everything the guardrails are known to miss, in detail |

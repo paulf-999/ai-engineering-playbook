@@ -7,7 +7,7 @@ The hooks and deny rules make install merges into settings.json, filled in by sr
 - all_hooks: false in a project install without HOOKS=1, which leaves out the hooks inside the ifs.
 - Every hook file under src/claude/hooks/ needs an entry here, or the install stops.
 - The deny rules block the common spellings of a forced recursive delete, though not one behind another command, such as
-  sudo or /bin/rm, and reads of .env, private key and credential files, though not by a script that opens them itself.
+  sudo or /bin/rm, and reads of .env and common key and credential files, though not by a script that opens them itself.
   "//**/" matches a file anywhere on disk, and a bare filename at any depth under the current folder. A "!" rule only
   carves out of earlier bare-filename rules, so keep .env bare, and the "!" rule after it:
   https://code.claude.com/docs/en/permissions.md
@@ -77,6 +77,11 @@ The hooks and deny rules make install merges into settings.json, filled in by sr
       "Bash(rm --recursive* -f*)",
       "Bash(rm --recursive* --force*)",
       "Bash(rm --force* --recursive*)",
+      "Bash(rm -f* --recursive*)",
+      "Bash(rm -R* --force*)",
+      "Bash(rm --force* -r*)",
+      "Bash(rm --force* -R*)",
+      "Bash(rm -v* -rf*)",
       "Read(//**/id_rsa)",
       "Read(//**/id_ecdsa)",
       "Read(//**/id_ed25519)",

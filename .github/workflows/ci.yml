@@ -27,6 +27,7 @@ jobs:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
               with:
                   persist-credentials: false
+                  fetch-depth: 0  # the secret scan below reads every commit, not just the latest
             - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
               with:
                   python-version: '3.13'
@@ -53,9 +54,9 @@ jobs:
               env:
                   SKIP: no-commit-to-branch,git_branch_name_validation,claude_report_context_cost
               run: pre-commit run --all-files --show-diff-on-failure
-            # The gitleaks hook above scans only staged changes, and nothing is staged in CI, so scan the checked-out commit
-            # That commit holds every file, because checkout fetches it alone, with no history
-            - name: Scan every file for secrets
+            # The gitleaks hook above scans only staged changes, and nothing is staged in CI, so scan the PR's commits
+            # and all history before them, which also finds a secret that a later commit removed
+            - name: Scan every commit for secrets
               run: pre-commit run gitleaks_all --hook-stage manual --verbose
 
     test:

@@ -1,3 +1,5 @@
-# False alarms in old commits, which gitleaks finds when it scans the full history locally
+# False alarms for gitleaks to skip. CI scans every commit, so changing the flagged line later doesn't clear one
+# Add it as <file>:<rule ID>:<line>, without the commit ID gitleaks prints first, since a squash merge changes that ID
+
 # A made-up API key in the code-reviewer agent's evals
 4c0e6e508b9a4a265c858743b0383492f4e66ecb:src/claude/agents/core/code-reviewer/evals.yaml:generic-api-key:103

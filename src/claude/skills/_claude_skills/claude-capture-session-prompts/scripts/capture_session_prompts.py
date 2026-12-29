@@ -26,16 +26,18 @@ SECRET_PATTERNS = [
     re.compile(r"gh[pousr]_[A-Za-z0-9]{36}"),
     re.compile(r"github_pat_[A-Za-z0-9_]{22,}"),
     re.compile(r"xox[abprs]-[A-Za-z0-9-]+"),
-    # not after a letter, so a word such as task-runner isn't masked
+    # not straight after a letter, digit, _ or -, so a word such as task-runner isn't masked
     re.compile(r"(?<![\w-])sk-[A-Za-z0-9_-]{20,}"),
     re.compile(r"AIza[0-9A-Za-z_-]{35}"),
     re.compile(r"(?<!\w)[rs]k_live_[0-9A-Za-z]{16,}"),
 ]
 # Keeps the key name, including env-style ones such as DB_PASSWORD and quoted ones in JSON, and masks only a value of 8
-# or more characters, up to its closing quote when it's quoted
+# or more characters: a quoted one up to its closing quote, and any other up to the next space
+# A quote closes a value only when no letter, digit, quote or backslash follows, so 'one'\''value' is masked whole
 KEY_VALUE_SECRET = re.compile(
     r"""(?i)\b(\w*(?:password|secret|token|api[_-]?key)\w*)(["']?\s*[:=]\s*)"""
-    r"""("(?:[^"\\]|\\.){8,}"|'(?:[^'\\]|\\.){8,}'|\S{8,})"""
+    r"""(?:"(?:[^"\\]|\\.){8,}"(?![\w"'\\])|'(?:[^'\\]|\\.){8,}'(?![\w"'\\])"""
+    r"""|(?!(?:"[^"]{0,7}"|'[^']{0,7}')(?![\w"'\\]))\S{8,})"""
 )
 REDACTED = "[REDACTED]"
 

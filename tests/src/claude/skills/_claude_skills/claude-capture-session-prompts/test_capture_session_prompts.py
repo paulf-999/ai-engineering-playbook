@@ -56,6 +56,7 @@ def test_writes_only_the_target_dates_prompts(config_dir, tmp_path):
         "sk" + "-proj-" + "d" * 24,
         "AI" + "za" + "e" * 35,
         "sk" + "_live_" + "f" * 16,
+        "rk" + "_live_" + "g" * 16,
         "-----BEGIN " + "RSA PRIVATE" + " KEY-----\nMIIEabc\n-----END " + "RSA PRIVATE" + " KEY-----",
     ],
 )
@@ -78,11 +79,13 @@ def test_masks_a_password_value_but_keeps_its_key(key):
         ('{"password": "' + 'two words"}', '{"password": [REDACTED]}'),
         ('{"password":"' + 'esc\\"aped-quote"}', '{"password":[REDACTED]}'),
         ("PASSWORD=" + "hunter2hunter2", "PASSWORD=[REDACTED]"),
+        ("PASSWORD='" + "abcdefgh'\\''tail'", "PASSWORD=[REDACTED]"),
+        ('{"token":"abc","user":"ann"}', '{"token":"abc","user":"ann"}'),
     ],
-    ids=["json", "single_quoted", "with_a_space", "with_an_escaped_quote", "upper_case_key"],
+    ids=["json", "single_quoted", "with_a_space", "with_an_escaped_quote", "upper_case_key", "shell_quoted", "short"],
 )
 def test_masks_a_whole_quoted_value(text, masked):
-    """A quoted secret, as in pasted JSON, is masked up to its closing quote, leaving the fields after it."""
+    """A quoted secret is masked up to its closing quote, leaving the fields after it, and a short value is kept."""
     assert capture.mask_secrets(text) == masked
 
 

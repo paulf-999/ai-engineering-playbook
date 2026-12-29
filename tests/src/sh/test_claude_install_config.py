@@ -321,7 +321,7 @@ def test_unmergeable_settings_are_left_alone(tmp_path, original):
 
     assert result.returncode == 0, f"install should still succeed:\n{result.stdout}{result.stderr}"
     assert (tmp_path / "settings.json").read_text() == original, "an unmergeable settings.json must be unchanged"
-    assert "hooks and deny rules weren't added" in result.stdout, "it should name everything it left out"
+    assert "hooks and deny rules weren't updated" in result.stdout, "it should name everything it left out"
 
 
 @pytest.mark.parametrize("cause", ["an unlisted hook", "no virtualenv"])
@@ -355,7 +355,7 @@ def test_without_jq_the_files_install_and_settings_are_left_alone(tmp_path):
 
     assert result.returncode == 0, f"install should still succeed:\n{result.stdout}{result.stderr}"
     assert "jq isn't installed" in result.stdout, "it should say why the settings weren't added"
-    assert "hooks and deny rules weren't added" in result.stdout, "it should name everything it left out"
+    assert "hooks and deny rules weren't updated" in result.stdout, "it should name everything it left out"
     assert (config / "CLAUDE.md").is_file(), "the files should still install"
     assert not (config / "settings.json").exists(), "no settings should be written"
 

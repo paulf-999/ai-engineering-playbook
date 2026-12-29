@@ -57,7 +57,7 @@ def test_merge_hooks_replaces_its_own_copy_and_keeps_hooks_beside_it(tmp_path):
 def test_merge_hooks_says_when_the_merge_itself_fails(tmp_path):
     """Entries jq can't merge leave the settings alone with a warning, rather than being skipped quietly."""
     result = run_library(tmp_path, rendered({"Stop": [{"hooks": "not a list"}]}) + "merge_hooks", {})
-    assert result.returncode == 1 and "hooks and deny rules weren't added" in result.stdout, (
+    assert result.returncode == 1 and "hooks and deny rules weren't updated" in result.stdout, (
         result.stdout + result.stderr
     )
 

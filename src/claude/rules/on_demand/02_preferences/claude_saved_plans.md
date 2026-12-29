@@ -5,11 +5,12 @@
 - 🔗 **Spec Link:** open the plan's Spec section with a **spec.md** bullet linking the absolute path it will be saved to, marked "(saved on approval)".
 - 📂 **Change Folder:** before starting work, make `_plans/active/YYYY/MM/YYYY_MM_DD_<topic>/` in your Claude config directory (`$CLAUDE_CONFIG_DIR`, or `~/.claude` when unset), rather than in the repo you're working in.
   - **Month:** take `YYYY/MM` from the date in the folder's name, such as `2026/12/2026_12_01_add_login/`, and keep it when the status changes.
-- ✂️ **Split It:** write the plan's Intent section to `intent.md` in the [layout below](#-intent-layout), its Spec section to `spec.md` under the [line below](#-spec-layout), and the rest to `plan.md`, which links to both. Wait until approval, since plan mode lets Claude write only its own plan file.
+- ✂️ **Split It:** write the plan's Intent section to `intent.md` in the [layout below](#-intent-layout), its Spec section to `spec.md` in the [Spec layout](claude_plan_file_layouts.md#-spec-layout), and the rest to `plan.md` in the [Plan layout](claude_plan_file_layouts.md#-plan-layout), which links to both. Wait until approval, since plan mode lets Claude write only its own plan file.
 - 📝 **Copy in Full:** copy each section's text as approved, without shortening or rewording it.
 - 🔹 **Bullets:** in all three files, turn a paragraph of more than one sentence into a list, with a bullet for each sentence and its wording unchanged.
 - 🔗 **Links:** in all three files, hyperlink each file, decision record, issue and PR they mention, adding links without changing the approved wording. Use the full GitHub URL on `main` for a repo file, and a relative link for the plan's own files, such as `[spec.md](spec.md)`, so a move keeps the links working. Leave a file that doesn't exist yet as plain text until it's merged.
-- 📋 **Steps Table:** in `plan.md`, write the Plan section's numbered steps as a table with the columns `#`, `Step`, `Check` and `Status`, keeping each step's and check's wording. Apart from links and bullets, this is the one change of form allowed, and only in the saved `plan.md`, since the plan shown in plan mode keeps its numbered steps. Start each step at ⬜ To do, set it to 🔄 In progress when work on it starts, then ✅ Done when its check passes or ❌ Failed when it fails.
+- 🔠 **Headings:** in `spec.md` and `plan.md`, turn each top-level bold bullet into the level 2 heading its layout gives, start its text with a capital, and move its child bullets up a level. Leave out the **spec.md** link bullet.
+- 📋 **Steps Table:** in `plan.md`, write the Plan section's numbered steps as a table with the columns `#`, `Step`, `Check` and `Status`, keeping each step's and check's wording. Apart from links and bullets, this table and the headings are the only changes of form allowed, and only in the saved files, since the plan shown in plan mode keeps its bold bullets and numbered steps. Start each step at ⬜ To do, set it to 🔄 In progress when work on it starts, then ✅ Done when its check passes or ❌ Failed when it fails.
 - ✏️ **Writing Style:** follow [`claude_writing_style.md`](../../always_on/02_preferences/claude_writing_style.md) in every section of all three files, from the plan's first draft, since saving copies its text unchanged.
 - 🧩 **Stands Alone:** write each section for a reader with no context, assuming no knowledge. Explain acronyms, tools and files as well as new terms, and say what any issue, PR or earlier decision was about. Use a child bullet where the 100-character limit leaves no room.
 - ↩️ **Header Fields:** put each field under the H1, such as **Started**, on its own line, ending each line that another field directly follows with `\`, so they stay apart once rendered.
@@ -71,20 +72,6 @@ Write `intent.md` in this layout, with one to three lines per section and "none"
 - 🔢 **Edits:** add 1 to **Edits after Spec** for each change to `intent.md` after `spec.md` is first saved, and to **Edits after Plan** for each change to `spec.md` after `plan.md` is first saved.
 - ❓ **Open Questions:** list only minor or deferred points, since material choices are settled first.
 
-## 📐 Spec Layout
-
-Put these lines under the H1 of `spec.md`, filling in every field on saving:
-
-```markdown
-**Source:** <full link, or "none">
-
-**Saved:** <UTC datetime>\
-**Approved By:** <role, such as maintainer, never a name>\
-**Edits after Plan:** 0
-
-> 📐 **spec.md:** This file describes WHAT a proposed change includes, and what it leaves out.
-```
-
 ## 📏 Measures
 
 These measures show whether capturing intent and the spec helps, and come from the fields above:
@@ -108,6 +95,10 @@ Each status has its own folder in `_plans/`, holding its plans by year and month
 | 🗑️ Dropped | `dropped/` | The user says to abandon it |
 
 - 📦 **Moving:** move the plan's whole folder to the same `YYYY/MM` under its new status in the same turn as the status change, without overwriting one of the same name.
+
+## 📚 Read on Demand
+
+[`_on_demand/02_preferences/claude_plan_file_layouts.md`](claude_plan_file_layouts.md), in your Claude config directory, before saving `spec.md` or `plan.md`.
 
 ## 📞 Called By
 

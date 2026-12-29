@@ -8,21 +8,25 @@
 
 See [1_intent.md](1_intent.md) and [2_spec.md](2_spec.md).
 
-## Executive Summary
+## Outcome
 
-- **Outcome:** the suite drops from 1,157 cases to about 530, and from 292 functions to about 268.
-- **Decisions Agreed:**
-  - Do everything: collapse the per-rule checks, merge overlapping tests and delete duplicates.
-  - Delete the two plan message layout tests and the saved plans wording test.
-  - Delete the hook log folder test file, which holds two tests.
-  - Delete four self-checks of simple helpers in [`test_rules_structure.py`](https://github.com/paulf-999/ai-engineering-playbook/blob/main/tests/src/claude/test_rules_structure.py).
-  - Split the work into a few more PRs, ordered from least to most risky.
-- **Assumptions:**
-  - Each PR branches from `main` in its own worktree, once the one before it has merged.
-  - Work stops after each PR for your go-ahead.
-  - The counts come from reading the code, so each step confirms its own.
+The suite drops from 1,157 cases to about 530, and from 292 functions to about 268.
 
-## 3. Plan
+## Decisions Agreed
+
+- Do everything: collapse the per-rule checks, merge overlapping tests and delete duplicates.
+- Delete the two plan message layout tests and the saved plans wording test.
+- Delete the hook log folder test file, which holds two tests.
+- Delete four self-checks of simple helpers in [`test_rules_structure.py`](https://github.com/paulf-999/ai-engineering-playbook/blob/main/tests/src/claude/test_rules_structure.py).
+- Split the work into a few more PRs, ordered from least to most risky.
+
+## Assumptions
+
+- Each PR branches from `main` in its own worktree, once the one before it has merged.
+- Work stops after each PR for your go-ahead.
+- The counts come from reading the code, so each step confirms its own.
+
+## Plan
 
 | # | Step | Check | Status |
 |---|---|---|---|

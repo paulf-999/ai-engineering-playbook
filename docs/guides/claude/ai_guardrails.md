@@ -20,9 +20,11 @@ The more harm a change could do, the more thought it needs. So each PR says what
 | 🟡 **Medium** | Others rely on it, but a revert fully undoes the harm | A new column | To consider an architecture decision record (ADR) |
 | 🔴 **High** | A revert won't fully undo it, or it breaks others' work | A renamed column | An ADR, or a reason for not having one |
 
+The [PR template](../../../.github/pull_request_template.md) holds the full definitions.
+
 ## 🛡️ The Guardrails
 
-There are three kinds, each shown with its two best examples. Of these six, only the 20-file limit can block a merge.
+There are three kinds, each shown with two examples. Of these six, only the 20-file limit can block a merge.
 
 ### 📁 Repo-Wide
 
@@ -40,7 +42,7 @@ Scripts that GitHub runs on every PR:
 | Guardrail | Purpose | Prevents | The catch |
 |---|---|---|---|
 | 📏 **PR size cap** | Keep each PR reviewable, at up to [200 changed lines](../../../src/sh/git/git_validate_num_line_changes.sh) and [20 files](../../../src/sh/git/git_validate_num_file_changes.sh) | Huge PRs being rubber-stamped | Anyone can skip it with the `oversized-pr` label |
-| 🧱 **[Over-engineering check](../../../src/sh/git/git_validate_pr_growth.sh)** | Flag a rewritten file that adds over twice the lines it removes | Bloated AI rewrites | Size is only a rough signal, and new files aren't checked |
+| 🧱 **[Over-engineering check](../../../src/sh/git/git_validate_pr_growth.sh)** | Flag a rewritten file that adds over twice the lines it removes | Bloated AI rewrites | Any stated reason passes it, size is only a rough signal, and new files aren't checked |
 
 ### 🤝 Process
 

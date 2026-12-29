@@ -82,16 +82,8 @@ repos:
     - repo: https://github.com/gitleaks/gitleaks
       rev: v8.30.1
       hooks:
-          - id: gitleaks  # scans staged changes only
+          - id: gitleaks  # scans staged changes only, so pr_governance.yml scans each PR's commits
             name: Security checks — any secrets in staged changes?
-          # CI runs this one, since nothing is staged there for the hook above to scan
-          - id: gitleaks
-            alias: gitleaks_all
-            name: Security checks — any secrets in this branch's history?
-            # HEAD leaves other branches out, and --diff-merges adds changes made inside merge commits
-            entry: gitleaks git --redact --verbose --log-opts='HEAD --diff-merges=first-parent'
-            stages: [manual]
-            always_run: true  # otherwise pre-commit skips it when no files are staged
     # Shell script validation hook - ensures shell scripts conform to shellcheck
     - repo: https://github.com/jumanjihouse/pre-commit-hooks
       rev: 3.0.0

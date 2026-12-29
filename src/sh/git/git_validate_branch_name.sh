@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail  # Fail fast, including on unset variables and errors anywhere in a pipeline.
 
-# Description: Verify the git branch name follows the naming standard: ^(feature|hotfix|release)/[a-z0-9_]+$
+# Description: Verify the git branch name follows the naming standard: ^(feature|hotfix)/[a-z0-9_]+$
 # Usage: src/sh/git/git_validate_branch_name.sh [git branch name]
 #        (defaults to the current local git branch name; run from the repo root)
 

@@ -18,6 +18,13 @@
 - 📣 **Early Progress:** give short updates on longer tasks.
 - 🛂 **Review before Sending:** show the user anything meant for an external system, such as a Jira ticket or an email, and send it only once they approve.
 
+## 🌿 Git
+
+- 📜 **Repo Conventions:** read the repo's `CONTRIBUTING.md` before creating a branch, and follow it and CI for branches, commits and PRs.
+- 🪜 **No Stacked PRs:** branch each PR from `main`, never from another open PR's branch, since a squash merge leaves the second behind.
+- 🔍 **Unfamiliar Changes:** if `git status` shows files you didn't touch, ask whose they are, since another session may be working there.
+- 🧹 **Clean Index:** run a plain `git reset`, which only unstages, before staging each commit, so no other files slip in.
+
 ## 📚 Read on Demand
 
 - [`_on_demand/01_standards/git.md`](../../on_demand/01_standards/git.md), in your Claude config directory, before any git command.

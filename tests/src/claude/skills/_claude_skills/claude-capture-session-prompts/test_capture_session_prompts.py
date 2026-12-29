@@ -95,6 +95,7 @@ def test_masks_a_password_value_but_keeps_its_key(key):
         ("login --password " + "hunter2hunter2 --user ann", "login --password [REDACTED] --user ann"),
         ("x --api-key '" + "two words here' -v", "x --api-key [REDACTED] -v"),
         ("x -db-token " + "abcdefgh1", "x -db-token [REDACTED]"),
+        ("Server=db;Pwd=" + "$uperSecret99", "Server=db;Pwd=[REDACTED]"),
     ],
     ids=[
         "json",
@@ -111,6 +112,7 @@ def test_masks_a_password_value_but_keeps_its_key(key):
         "flag",
         "quoted_flag",
         "one_dash_flag",
+        "pwd_starting_with_a_dollar",
     ],
 )
 def test_masks_a_whole_quoted_value(text, masked):

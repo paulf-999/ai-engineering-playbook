@@ -48,10 +48,10 @@ VALUE_END = r"""(?=["']?(?:[\s,;)\]}>&|`]|[.:?!]?(?:\s|$)))"""
 # or more characters: a quoted one up to its closing quote, or the rest of the line when it's unclear where that is, as
 # in 'one'\''value' or escaped JSON, and any other up to the next space, but not a URL password that's already masked
 # The key can also be a flag with a space after it, such as --password, unless another flag comes next
-# PWD is often the working folder, so its value is kept when it starts like a path
+# PWD is often the working folder, so its value is kept when it starts like a path, such as /, ~/ or $HOME/
 KEY_NAME = r"(?:password|passwd|pwd|secret|token|api[_-]?key)"
 KEY_VALUE_SECRET = re.compile(
-    rf"""(?i)(\b(?!(?:OLD)?PWD["']?\s*[:=]\s*["']?[/~$])\w*{KEY_NAME}\w*\\*["']?\s*[:=]\s*"""
+    rf"""(?i)(\b(?!(?:OLD)?PWD["']?\s*[:=]\s*["']?(?:~?/|\$(?:[({{]|\w+/)))\w*{KEY_NAME}\w*\\*["']?\s*[:=]\s*"""
     rf"""|(?<![\w-])--?[\w-]*{KEY_NAME}\s+(?!-))(?!\[REDACTED\]@)"""
     rf"""(?:"(?:[^"\\]|\\.){{8,}}"{VALUE_END}|'(?:[^'\\]|\\.){{8,}}'{VALUE_END}"""
     rf"""|(?!(?:"[^"]{{0,7}}"|'[^']{{0,7}}'){VALUE_END})(?:["'\\].{{7,}}|\S{{8,}}))"""

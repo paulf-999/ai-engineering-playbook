@@ -22,9 +22,11 @@ def shell_calls(text):
 
 
 def python_calls(text):
-    """Return the source of each function holding a list that starts a claude -p command."""
-    functions = [node for node in ast.walk(ast.parse(text)) if isinstance(node, ast.FunctionDef)]
-    sources = [ast.get_source_segment(text, function) for function in functions]
+    """Return the source of each function, or other top-level statement, that holds a claude -p command."""
+    tree = ast.parse(text)
+    functions = [node for node in ast.walk(tree) if isinstance(node, ast.FunctionDef | ast.AsyncFunctionDef)]
+    others = [node for node in tree.body if not isinstance(node, ast.FunctionDef | ast.AsyncFunctionDef | ast.ClassDef)]
+    sources = [ast.get_source_segment(text, node) for node in functions + others]
     return [source for source in sources if re.search(r"""["']claude["'],\s*["'](-p|--print)["']""", source)]
 
 

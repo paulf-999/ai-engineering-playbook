@@ -133,13 +133,14 @@ git -C "${REPO}" worktree add -q --detach "${SCRATCH}/repo" origin/main
 # the draft gets a copy of the notes, since --add-dir also allows edits, so a note can't rewrite the others
 cp -R "${MEMORY_DIR}" "${SCRATCH}/notes"
 
-# headless, with only these four tools and no connectors, so the draft can only read and edit files in the worktree and
-# read the notes: --tools removes the other tools, and --allowedTools approves these without a prompt
+# headless, with only these four tools and no connectors, so the draft can only read the worktree and the notes, and edit
+# rules: --allowedTools approves those edits, and any other edit or read needs a prompt no one is there to answer
+# the permission mode is set, since a user's own default, such as plan mode, could stop every edit or allow any
 # --add-dir needs its =, or it takes the prompt as a second folder
 # perl's alarm sets a wall-clock limit, since macOS has no timeout command, and a run it stops exits 142
 DRAFT="$(cd "${SCRATCH}/repo" && perl -e 'alarm shift; exec @ARGV' "${DRAFT_SECONDS}" \
-    claude -p --max-turns "${DRAFT_TURNS}" --tools "${DRAFT_TOOLS}" --allowedTools "${DRAFT_TOOLS}" --strict-mcp-config \
-    --add-dir="${SCRATCH}/notes" \
+    claude -p --max-turns "${DRAFT_TURNS}" --permission-mode default --tools "${DRAFT_TOOLS}" \
+    --allowedTools "Edit(/src/claude/rules/**)" --strict-mcp-config --add-dir="${SCRATCH}/notes" \
     "Follow the Unattended section of src/claude/skills/_claude_skills/claude-kaizen/SKILL.md. The feedback notes are in ${SCRATCH}/notes.")" \
     || { [[ "$?" -eq 142 ]] && finish timed_out; finish draft_failed; }
 CASE="$(draft_field CASE)"

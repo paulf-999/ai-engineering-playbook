@@ -26,10 +26,11 @@ SECRET_PATTERNS = [
     re.compile(r"gh[pousr]_[A-Za-z0-9]{36}"),
     re.compile(r"github_pat_[A-Za-z0-9_]{22,}"),
     re.compile(r"xox[abprs]-[A-Za-z0-9-]+"),
-    # not straight after a letter, digit, _ or -, so a word such as task-runner isn't masked
-    re.compile(r"(?<![\w-])sk-[A-Za-z0-9_-]{20,}"),
+    # not straight after a letter, digit, _ or -, so a word such as task-runner isn't masked, unless that letter ends an
+    # escaped newline or tab, as in pasted JSON
+    re.compile(r"(?:(?<![\w-])|(?<=\\[nrt]))sk-[A-Za-z0-9_-]{20,}"),
     re.compile(r"AIza[0-9A-Za-z_-]{35}"),
-    re.compile(r"(?<!\w)[rs]k_live_[0-9A-Za-z]{16,}"),
+    re.compile(r"(?:(?<!\w)|(?<=\\[nrt]))[rs]k_live_[0-9A-Za-z]{16,}"),
 ]
 # What can follow a closing quote: perhaps an outer quote, then a space, the end, or punctuation that ends a value
 VALUE_END = r"""(?=["']?(?:[\s,;)\]}>&|`]|[.:?!]?(?:\s|$)))"""

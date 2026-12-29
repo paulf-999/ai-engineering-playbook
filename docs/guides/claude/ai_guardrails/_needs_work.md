@@ -4,8 +4,8 @@
 
 Of the 44 guardrails, rated on 2026-12-23 or, for 2 added later and 11 that changed, on 2026-12-29, 33 are worth keeping, 2 stay only because they're [protected](../../../../maintenance/protected_files.md), and 9 need work:
 
-- 🔧 **Revise:** 5 need to change how they work.
-- 📉 **Not Doing Enough:** 4 are too weak for the problem they target.
+- 🔧 **Revise:** 6 need to change how they work.
+- 📉 **Not Doing Enough:** 3 are too weak for the problem they target.
 
 ## 🛠️ Suggested Changes
 
@@ -13,7 +13,7 @@ These 5 have a change still open, and the other 4 (rows 1, 8, 18 and 26) are und
 
 | # | Guardrail | Why | Suggested change |
 |---|---|---|---|
-| 7 | 🧱 Code security rule and Ruff | Ruff checks only Python, so other languages rely on advice | Scan every commit for secrets, with a tool such as gitleaks |
+| 7 | 🧱 Code security rule, Ruff and gitleaks | It misses passwords in connection URLs, and CI scans only a PR's final files, not its earlier commits | Add a gitleaks rule for connection URLs, and scan every commit in a PR |
 | 4 | ✅ Done checks hook | It misses edits made by shell commands, and one passing check is enough | Count those edits, and expect every check `CLAUDE.md` names |
 | 19 | 🙈 Prompt log masking | It misses passwords in connection URLs, bearer tokens and secrets in plain prose | Add patterns for connection URLs and bearer tokens |
 | 3 | 🔍 Plan review hook | It can send a plan back over writing style alone | Block only on the plan's substance, and show style findings |

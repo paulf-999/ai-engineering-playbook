@@ -17,6 +17,7 @@ CHECK_NAMES = {
     "Open PRs: check the author is within the limit",
     "Skill versions: check each changed skill bumps its version",
     "Risk level: check the PR states one",
+    "Secrets: scan with main's settings",
 }
 
 
@@ -60,3 +61,13 @@ def test_no_run_line_interpolates_an_expression():
     """No run: line holds a ${{ }} expression, so untrusted PR text reaches scripts only through env."""
     interpolated = [step["run"] for step in _all_steps() if "${{" in step.get("run", "")]
     assert not interpolated, f"these run: lines interpolate an expression, so pass it through env: {interpolated}"
+
+
+def test_the_secret_scan_reads_the_pr_only_as_data():
+    """The scan job has main's full history, and fetches the PR's commits without checking them out."""
+    checkout, *others = WORKFLOW["jobs"]["secrets"]["steps"]
+    assert checkout["with"].get("fetch-depth") == 0, "without main's history, the scan can't tell which commits are new"
+    assert [step["run"] for step in others] == [
+        'git fetch --no-tags origin "${HEAD_SHA}"',
+        'src/sh/git/git_validate_secret_scan.sh "${HEAD_SHA}"',
+    ], "the job should only fetch the PR's commits, then run main's script on them"

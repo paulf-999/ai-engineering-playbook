@@ -20,3 +20,4 @@
 | 🚥 [git/test_git_validate_risk_level.py](git/test_git_validate_risk_level.py) | The risk-level check, which needs exactly one allowed level ticked and skips Dependabot |
 | 🏷️ [git/test_git_validate_skill_versions.py](git/test_git_validate_skill_versions.py) | The skill version check, which fails a PR that changes a skill without bumping its contract version |
 | 🚦 [git/test_git_validate_open_prs.py](git/test_git_validate_open_prs.py) | The open PR check, which limits an author to six PRs ready for review and leaves out drafts and Dependabot |
+| 🔑 [git/test_git_validate_secret_scan.py](git/test_git_validate_secret_scan.py) | The secret scan of a PR's commits, which ignores the PR's own exceptions and fails when the commits are missing |

@@ -142,6 +142,7 @@ def is_denied(command):
         "rm -vr -f build",
         "rm -r -vf build",
         "rm -f -vR build",
+        "rm -vf -r build",
         "rm -fvr build",
         "rm build -rf",
         "rm -v -r -f build",
@@ -170,9 +171,8 @@ def test_the_read_rules_end_with_the_example_file():
         "Read(//**/.pypirc)",
         "Read(//**/.kube/config)",
         "Read(~/.npmrc)",
-        "Read(//**/.env)",
+        "Read(//**/*.env)",
         "Read(.env)",
-        "Read(*.env)",
         "Read(.env.*)",
         "Read(!.env.example)",
     ]

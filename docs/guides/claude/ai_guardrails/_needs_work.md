@@ -2,7 +2,7 @@
 
 **Purpose:** which guardrails are too weak or need changing, with a suggested fix or the reason it was turned down. It's part of [AI Guardrails](../ai_guardrails.md).
 
-Of the 42 guardrails, rated on 2026-12-23 and 11 of them again on 2026-12-29 after changes, 31 are worth keeping, 2 stay only because they're [protected](../../../../maintenance/protected_files.md), and 9 need work:
+Of the 44 guardrails, rated on 2026-12-23 or, for 2 added later and 11 that changed, on 2026-12-29, 33 are worth keeping, 2 stay only because they're [protected](../../../../maintenance/protected_files.md), and 9 need work:
 
 - 🔧 **Revise:** 5 need to change how they work.
 - 📉 **Not Doing Enough:** 4 are too weak for the problem they target.

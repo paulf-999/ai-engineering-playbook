@@ -1,39 +1,59 @@
 # 🛡️ AI Guardrails
 
-**Purpose:** what stops an AI assistant from doing harm in this repo, how firmly, and what still gets through.
+**Purpose:** what stops an AI assistant from over-complicating code or doing harm in this repo, how firmly, and what still gets through.
 
 ## 🧭 What They Are
 
-Claude Code is an AI assistant that edits files, runs commands and publishes changes, so it can also delete files or leak a password by mistake.
+Claude Code is an AI assistant that edits files, runs commands and publishes changes, so it can also delete files or leak a password by mistake. It can also write more code than a task needs, until nobody understands it well enough to maintain it.
 
-A guardrail is a check, setting or rule that stops, discourages or flags a mistake like that. None catches everything, so this repo layers several.
+A guardrail is a check, setting or rule that stops, discourages or flags problems like these. None catches everything, so this repo layers several.
 
 ## 🔝 The Main Guardrails
 
-These matter most. 🧱 **Enforced** blocks the action, 🔔 **Reminder** blocks it once or twice, then lets it through, and 📖 **Advisory** only asks Claude not to do it. Some need installing first, as listed below the table.
+These matter most. 🧱 **Enforced** blocks the action, 🔔 **Reminder** blocks it once or twice, then lets it through, 📣 **Reported** flags it without blocking, and 📖 **Advisory** only gives Claude an instruction. Some need installing first, as listed at the end of this section.
 
-| What it stops | The main guardrail | How firm |
-|---|---|---|
-| 🔑 **Leaking Secrets** | Claude can't open `.env` or key files directly, and GitHub rejects pushes containing known types of secret | 🧱 Enforced |
-| 🗑️ **Deleting Folders** | Common forms of `rm -rf` are blocked | 🧱 Enforced |
-| 🗺️ **Building the Wrong Thing** | Claude's plan for a change must say why and what will change, if it's 15 lines or more | 🧱 Enforced |
-| 🔍 **Unclear Plans** | A second Claude scores a plan that long, and sends a weak one back, before you see it | 🔔 Reminder |
-| ✅ **Calling Broken Work Done** | Claude is sent back once if the repo's checks, such as its tests, failed or didn't run after its last edit | 🔔 Reminder |
-| 🔀 **Breaking `main`** | Changes need a PR that passes tests and lint, with at most 20 files unless labelled `oversized-pr` | 🧱 Enforced |
-| 📨 **Sending Things You Haven't Seen** | A rule tells Claude to show you emails and PR comments first | 📖 Advisory |
-| 🌙 **Overreaching While Unattended** | A nightly job that drafts new rules can edit only rule files, and only opens draft PRs | 🧱 Enforced |
+### 🎈 Stopping Over-Engineering
+
+Four themes keep AI-written code small enough to understand and maintain, each shown with its best examples. Of these examples, only the 20-file limit blocks a merge:
+
+1. **Write Only What's Needed**
+   - [`CLAUDE.md`](../../../src/claude/CLAUDE.md) tells Claude to write the minimum code, with no unrequested options (📖 Advisory).
+   - [A check](../../../src/sh/git/git_validate_pr_growth.sh) fails if a PR rewrites a file and adds over twice the lines it removes, unless the PR says why (📣 Reported).
+2. **Match the Fix to the Problem**
+   - [A rule](../../../src/claude/rules/on_demand/01_standards/conduct/proportionality_test.md) has Claude weigh a new tool's cost, and try settings before code (📖 Advisory).
+   - [An AI review](../../../src/claude/skills/_git_skills/git-review-pr/SKILL.md), when you ask for one, flags anything the task didn't need (📣 Reported).
+3. **Keep Reviews Manageable**
+   - A PR of [over 20 files](../../../src/sh/git/git_validate_num_file_changes.sh) can't merge unless labelled `oversized-pr` (🧱 Enforced).
+   - [A check](../../../src/sh/git/git_validate_open_prs.sh) fails when an author has over six PRs ready for review (📣 Reported).
+4. **Make Risk and Decisions Visible**
+   - [A check](../../../src/sh/git/git_validate_risk_level.sh) fails if a PR states no risk level, or is high-risk and neither links a [decision record](../../decisions/adr/README.md) nor says why not (📣 Reported).
+
+### 🔒 Preventing Harm
+
+These stop Claude leaking, deleting or breaking things, or acting without you:
+
+| # | What it stops | The main guardrail | How firm |
+|---|---|---|---|
+| 5 | 🔑 **Leaking Secrets** | Claude can't open `.env` or key files directly, and GitHub rejects pushes containing known types of secret | 🧱 Enforced |
+| 6 | 🗑️ **Deleting Folders** | Common forms of `rm -rf` are blocked | 🧱 Enforced |
+| 7 | 🗺️ **Building the Wrong Thing** | Claude's plan for a change must say why and what will change, if it's 15 lines or more | 🧱 Enforced |
+| 8 | 🔍 **Unclear Plans** | A second Claude scores a plan that long, and sends a weak one back, before you see it | 🔔 Reminder |
+| 9 | ✅ **Calling Broken Work Done** | Claude is sent back once if the repo's checks, such as its tests, failed or didn't run after its last edit | 🔔 Reminder |
+| 10 | 🔀 **Breaking `main`** | Changes need a PR that passes tests and lint | 🧱 Enforced |
+| 11 | 📨 **Sending Things You Haven't Seen** | A rule tells Claude to show you emails and PR comments first | 📖 Advisory |
+| 12 | 🌙 **Overreaching While Unattended** | A nightly job that drafts new rules can edit only rule files, and only opens draft PRs | 🧱 Enforced |
 
 ### 📥 Which Ones Need Installing
 
 Some work only once you've [installed this setup](../getting_started.md), either for all your projects or for one repo:
 
 - ✅ **Nothing to Install:** GitHub's checks on pushes and PRs, and the nightly job's limits, which are built into its script.
-- 📦 **Either Install:** the blocked files and commands, both plan checks, and the rule about showing you messages first.
+- 📦 **Either Install:** `CLAUDE.md`, the AI review, the blocked files and commands, both plan checks, and the rules on heavy fixes and showing you messages first.
 - 🔁 **Calling Broken Work Done:** the check that sends Claude back is included when you install for all projects with `make install`. For one repo, add `HOOKS=1`, as in `make install PROJECT=<path to repo> HOOKS=1`.
 
 ## 🚦 How Firm They Are
 
-Every guardrail has one of four strengths, the three above plus **Reported**:
+Every guardrail has one of four strengths:
 
 | Strength | What it does | Example |
 |---|---|---|
@@ -46,6 +66,7 @@ Every guardrail has one of four strengths, the three above plus **Reported**:
 
 These are the main gaps, so don't rely on the guardrails alone:
 
+- 🎈 **Over-Engineering:** the check on bloated rewrites ignores new files, and a PR that fails it can still merge.
 - 🔑 **Passwords in Files:** a script Claude runs can still read a `.env` file.
 - 📨 **Sending Messages:** Claude is told to ask first, but nothing stops it sending.
 - 🗑️ **Deleting Folders:** rarer spellings of `rm -rf` still work, as does a script that deletes.
@@ -55,6 +76,6 @@ These are the main gaps, so don't rely on the guardrails alone:
 
 | Page | What it covers |
 |---|---|
-| 📋 [All guardrails](ai_guardrails/_all_guardrails.md) | Every guardrail, with what it stops, where it's set up and how well it works |
+| 📋 [All guardrails](ai_guardrails/_all_guardrails.md) | Each rated guardrail, with what it stops, where it's set up and how well it works |
 | 🔧 [Guardrails that need work](ai_guardrails/_needs_work.md) | The ones rated as needing a change, with a suggestion for each |
 | 🕳️ [Known gaps](ai_guardrails/_known_gaps.md) | Everything the guardrails are known to miss, in detail |

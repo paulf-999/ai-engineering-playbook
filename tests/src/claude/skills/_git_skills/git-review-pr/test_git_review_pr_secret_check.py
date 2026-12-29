@@ -76,17 +76,12 @@ def test_a_secret_is_never_posted_or_echoed(name, command, run_script):
     assert not log.exists(), "a comment holding a secret was sent to gh"
 
 
-@pytest.mark.parametrize(
-    ("earlier", "sent"),
-    [
-        ((), "pr comment 7 --repo org/repo --body-file -"),
-        (("99",), "api -X PATCH repos/org/repo/issues/comments/99 -F"),
-    ],
-    ids=["new", "update"],
-)
+@pytest.mark.parametrize("earlier", [(), ("99",)], ids=["new", "update"])
 @pytest.mark.parametrize("name", sorted(SAFE))
-def test_a_clean_comment_is_posted_in_full(name, earlier, sent, run_script):
+def test_a_clean_comment_is_posted_in_full(name, earlier, run_script):
     """Ordinary review text is posted unchanged, as a new comment, or over an earlier one when given its id."""
+    update = "api -X PATCH repos/org/repo/issues/comments/99 -F body=@- "
+    sent = update if earlier else "pr comment 7 --repo org/repo --body-file -"
     result, log = run_script(SAFE[name], *POST, *earlier)
     assert result.returncode == 0, f"{name} text was wrongly stopped: {result.stderr}"
     assert log.read_text().startswith(sent), log.read_text()

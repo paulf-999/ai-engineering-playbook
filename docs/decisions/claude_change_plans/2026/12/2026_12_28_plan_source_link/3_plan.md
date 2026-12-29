@@ -10,20 +10,24 @@
 
 See [1_intent.md](1_intent.md) and [2_spec.md](2_spec.md).
 
-## Executive Summary
+## Outcome
 
-- **Outcome:** each saved intent, spec and plan links to the issue or ticket it came from.
-- **Decisions Agreed:**
-  - Put a line labelled `**Source:**` in all three files, not only `intent.md`.
-  - Link Anthropic's AI-native SDLC article from `reference_material/`.
-  - Link the source issue or ticket in the PR body too.
-  - Write "private ticket" in place of a private link when the repo is public.
-  - Leave the seven plans already committed as they are, since they're dated records.
-- **Assumptions:**
-  - Work that began in conversation says "none".
-  - The article goes in the `reference_material/` README, as the summary page already links it.
+Each saved intent, spec and plan links to the issue or ticket it came from.
 
-## 3. Plan
+## Decisions Agreed
+
+- Put a line labelled `**Source:**` in all three files, not only `intent.md`.
+- Link Anthropic's AI-native SDLC article from `reference_material/`.
+- Link the source issue or ticket in the PR body too.
+- Write "private ticket" in place of a private link when the repo is public.
+- Leave the seven plans already committed as they are, since they're dated records.
+
+## Assumptions
+
+- Work that began in conversation says "none".
+- The article goes in the `reference_material/` README, as the summary page already links it.
+
+## Plan
 
 | # | Step | Check | Status |
 |---|---|---|---|

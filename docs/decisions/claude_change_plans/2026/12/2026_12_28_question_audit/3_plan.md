@@ -10,23 +10,27 @@
 
 See [1_intent.md](1_intent.md) and [2_spec.md](2_spec.md).
 
-## Executive Summary
+## Outcome
 
-- **Outcome:** a labelled sample showing which of Claude's questions you didn't need to be asked.
-- **Decisions Agreed:**
-  - Run a one-off audit of about 100 of December's 300 dialog questions.
-  - Propose a change for each needless kind covering 10 or more of the 100, with no cap.
-  - Reword existing rule bullets only, and add no new ones.
-  - Undo any approved rewording that its A/B test doesn't show to help.
-  - Skip the 20-question label check.
-  - Match the plan review hook's definition to the reworded rule.
-  - Leave the "settled by your own request" kind alone, though it passed the threshold.
-- **Assumptions:**
-  - A random sample is fair, though most questions come from this repo.
-  - Claude labels in this session, with no subagents.
-  - Matching on 16 of your 20 labels is close enough to trust the rest.
+A labelled sample showing which of Claude's questions you didn't need to be asked.
 
-## 3. Plan
+## Decisions Agreed
+
+- Run a one-off audit of about 100 of December's 300 dialog questions.
+- Propose a change for each needless kind covering 10 or more of the 100, with no cap.
+- Reword existing rule bullets only, and add no new ones.
+- Undo any approved rewording that its A/B test doesn't show to help.
+- Skip the 20-question label check.
+- Match the plan review hook's definition to the reworded rule.
+- Leave the "settled by your own request" kind alone, though it passed the threshold.
+
+## Assumptions
+
+- A random sample is fair, though most questions come from this repo.
+- Claude labels in this session, with no subagents.
+- Matching on 16 of your 20 labels is close enough to trust the rest.
+
+## Plan
 
 | # | Step | Check | Status |
 |---|---|---|---|

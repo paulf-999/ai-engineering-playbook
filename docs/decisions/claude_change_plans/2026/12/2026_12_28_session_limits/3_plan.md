@@ -8,20 +8,24 @@
 
 See [1_intent.md](1_intent.md) and [2_spec.md](2_spec.md).
 
-## Executive Summary
+## Outcome
 
-- **Outcome:** tests leave CPU for other sessions, and a pop-up flags any long-running Claude turn.
-- **Decisions Agreed:**
-  - Cap `make test` at 4 workers.
-  - Warn with a window that stays open until you click OK, on macOS and on Ubuntu on Windows.
-  - Warn at 10 minutes, restarting from zero after you answer a question or plan prompt.
-  - Install the hook for everyone, but in a project install only with `HOOKS=1`.
-  - Leave out a low CPU or memory warning, and timing of work the done checks hook triggers.
-- **Assumptions:**
-  - Ubuntu on Windows means WSL, the Windows Subsystem for Linux.
-  - The work ships as two pull requests (PRs), with the test cap first.
+Tests leave CPU for other sessions, and a pop-up flags any long-running Claude turn.
 
-## 3. Plan
+## Decisions Agreed
+
+- Cap `make test` at 4 workers.
+- Warn with a window that stays open until you click OK, on macOS and on Ubuntu on Windows.
+- Warn at 10 minutes, restarting from zero after you answer a question or plan prompt.
+- Install the hook for everyone, but in a project install only with `HOOKS=1`.
+- Leave out a low CPU or memory warning, and timing of work the done checks hook triggers.
+
+## Assumptions
+
+- Ubuntu on Windows means WSL, the Windows Subsystem for Linux.
+- The work ships as two pull requests (PRs), with the test cap first.
+
+## Plan
 
 | # | Step | Check | Status |
 |---|---|---|---|

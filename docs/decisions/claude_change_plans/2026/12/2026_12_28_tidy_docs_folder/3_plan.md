@@ -8,22 +8,26 @@
 
 See [1_intent.md](1_intent.md) and [2_spec.md](2_spec.md).
 
-## Executive Summary
+## Outcome
 
-- **Outcome:** `docs/` has clearer folders, a table as its index, and no unreviewed template.
-- **Decisions Agreed:**
-  - Rename `docs/examples/` to `docs/other/rules_evidence/`, somewhat out of the way, keeping the dbt before-and-after page.
-  - Merge its 8 measured pages into [`rules_measured.md`](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/other/rules_evidence/rules_measured.md), giving the shared method once.
-  - Move `adr/` and `claude_change_plans/` into `docs/decisions/`, recorded in a new [ADR 0010](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/decisions/adr/log/0010_decisions_folder.md).
-  - Make `git-create-pr` look for change plans only at the new path.
-  - Make the [`docs/README.md`](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/README.md) list a table, and delete `togaf_project_template.md` from `main`.
-- **Assumptions:**
-  - Three PRs, each branched from `main` after the one before merges.
-  - PRs 2 and 3 need the `oversized-pr` label, as each must land together.
-  - Both evidence pages sit directly in `rules_evidence/`, with no topic subfolders.
-  - In old ADRs and change plans, only links are fixed, plus [ADR 0009](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/decisions/adr/log/0009_claude_change_plans.md)'s Status.
+`docs/` has clearer folders, a table as its index, and no unreviewed template.
 
-## 3. Plan
+## Decisions Agreed
+
+- Rename `docs/examples/` to `docs/other/rules_evidence/`, somewhat out of the way, keeping the dbt before-and-after page.
+- Merge its 8 measured pages into [`rules_measured.md`](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/other/rules_evidence/rules_measured.md), giving the shared method once.
+- Move `adr/` and `claude_change_plans/` into `docs/decisions/`, recorded in a new [ADR 0010](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/decisions/adr/log/0010_decisions_folder.md).
+- Make `git-create-pr` look for change plans only at the new path.
+- Make the [`docs/README.md`](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/README.md) list a table, and delete `togaf_project_template.md` from `main`.
+
+## Assumptions
+
+- Three PRs, each branched from `main` after the one before merges.
+- PRs 2 and 3 need the `oversized-pr` label, as each must land together.
+- Both evidence pages sit directly in `rules_evidence/`, with no topic subfolders.
+- In old ADRs and change plans, only links are fixed, plus [ADR 0009](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/decisions/adr/log/0009_claude_change_plans.md)'s Status.
+
+## Plan
 
 | # | Step | Check | Status |
 |---|---|---|---|

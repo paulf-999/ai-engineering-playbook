@@ -6,7 +6,18 @@
 
 > 📐 **spec.md:** This file describes WHAT a proposed change includes, and what it leaves out.
 
-- **Change:** `git-create-pr` commits a cleaned copy of a saved plan's three files to `docs/change_plans/<change>/`, and links them from the PR.
-- **Files Changed:** the `git-create-pr` skill and its evals, the saved plans rule, the PR size checks, and the docs that describe them.
-- **Why:** reviewers see the reasoning beside the change, and it's kept in git history.
-- **Out of Scope:** changing the PR template, sharing plans from one-repo installs, and copying plans for past changes.
+## Change
+
+`git-create-pr` commits a cleaned copy of a saved plan's three files to `docs/change_plans/<change>/`, and links them from the PR.
+
+## Files Changed
+
+The `git-create-pr` skill and its evals, the saved plans rule, the PR size checks, and the docs that describe them.
+
+## Why
+
+Reviewers see the reasoning beside the change, and it's kept in git history.
+
+## Out of Scope
+
+Changing the PR template, sharing plans from one-repo installs, and copying plans for past changes.

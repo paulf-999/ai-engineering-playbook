@@ -10,21 +10,25 @@
 
 See [1_intent.md](1_intent.md) and [2_spec.md](2_spec.md).
 
-## Executive Summary
+## Outcome
 
-- **Outcome:** [`ai_guardrails.md`](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/guides/claude/ai_guardrails.md) opens with what needs work, and a child page holds the rest.
-- **Decisions Agreed:**
-  - Make the page easier to read, without changing any guardrail.
-  - Put the answer first, and move the three tables and scoring method to one child page.
-  - Keep the 2026-12-23 scores, and correct only facts that are out of date.
-  - Claude adds lint to the `protect_main` ruleset, so the page's claim becomes true.
-- **Assumptions:**
-  - The child page is [`docs/guides/claude/ai_guardrails/_all_guardrails.md`](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/guides/claude/ai_guardrails/_all_guardrails.md).
-  - The key moves with the tables, since only they use its labels.
-  - The existing test stays where it is, and checks the child page instead.
-  - If the move passes the 200-line PR limit, add the `oversized-pr` label and say why.
+[`ai_guardrails.md`](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/guides/claude/ai_guardrails.md) opens with what needs work, and a child page holds the rest.
 
-## 3. Plan
+## Decisions Agreed
+
+- Make the page easier to read, without changing any guardrail.
+- Put the answer first, and move the three tables and scoring method to one child page.
+- Keep the 2026-12-23 scores, and correct only facts that are out of date.
+- Claude adds lint to the `protect_main` ruleset, so the page's claim becomes true.
+
+## Assumptions
+
+- The child page is [`docs/guides/claude/ai_guardrails/_all_guardrails.md`](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/guides/claude/ai_guardrails/_all_guardrails.md).
+- The key moves with the tables, since only they use its labels.
+- The existing test stays where it is, and checks the child page instead.
+- If the move passes the 200-line PR limit, add the `oversized-pr` label and say why.
+
+## Plan
 
 | # | Step | Check | Status |
 |---|---|---|---|

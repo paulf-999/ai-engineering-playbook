@@ -8,19 +8,23 @@
 
 See [1_intent.md](1_intent.md) and [2_spec.md](2_spec.md).
 
-## Executive Summary
+## Outcome
 
-- **Outcome:** the guides for maintaining the Claude setup sit together in `docs/guides/claude/`.
-- **Decisions Agreed:**
-  - Move [`ai_guardrails.md`](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/guides/claude/ai_guardrails.md), [`authoring_guide.md`](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/guides/claude/authoring_guide.md), `authoring_guide/` and [`config_by_topic.md`](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/guides/claude/claude_config_by_topic.md).
-  - Ship it all as one PR, with the `oversized-pr` label if it goes over a cap.
-  - Keep [`getting_started.md`](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/guides/getting_started.md) at the top level of `docs/guides/`, as new users need it first.
-  - Give the new folder no README, so [`docs/guides/README.md`](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/guides/README.md) stays the only index.
-- **Assumptions:**
-  - The folder is named `claude/`.
-  - Dated records in `docs/decisions/` stay as they are; none links to these pages.
+The guides for maintaining the Claude setup sit together in `docs/guides/claude/`.
 
-## 3. Plan
+## Decisions Agreed
+
+- Move [`ai_guardrails.md`](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/guides/claude/ai_guardrails.md), [`authoring_guide.md`](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/guides/claude/authoring_guide.md), `authoring_guide/` and [`config_by_topic.md`](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/guides/claude/claude_config_by_topic.md).
+- Ship it all as one PR, with the `oversized-pr` label if it goes over a cap.
+- Keep [`getting_started.md`](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/guides/getting_started.md) at the top level of `docs/guides/`, as new users need it first.
+- Give the new folder no README, so [`docs/guides/README.md`](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/guides/README.md) stays the only index.
+
+## Assumptions
+
+- The folder is named `claude/`.
+- Dated records in `docs/decisions/` stay as they are; none links to these pages.
+
+## Plan
 
 | # | Step | Check | Status |
 |---|---|---|---|

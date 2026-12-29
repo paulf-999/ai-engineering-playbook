@@ -10,20 +10,24 @@
 
 See [1_intent.md](1_intent.md) and [2_spec.md](2_spec.md).
 
-## Executive Summary
+## Outcome
 
-- **Outcome:** a team can merge a change's plan in one PR, then build from it in a second.
-- **Decisions Agreed:**
-  - Make this the way forward, not a trial, covering the two-PR flow but no overnight scheduling.
-  - Use two PRs when a teammate should agree the approach first, or the build runs out of hours.
-  - Settle one PR or two before the plan is approved; all other changes keep one PR.
-  - Track each build in `3_plan.md`, owned by the plan PR's author by default.
-  - Once the plan PR merges, build from the version on `main`, not the author's private copy.
-- **Assumptions:**
-  - [ADR 0011](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/decisions/adr/log/0011_plan_first_prs.md) adds to [ADR 0010](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/decisions/adr/log/0010_decisions_folder.md) rather than replacing it, since the folder doesn't move.
-  - This change ships as one PR, since the two-PR flow doesn't exist until it merges.
+A team can merge a change's plan in one PR, then build from it in a second.
 
-## 3. Plan
+## Decisions Agreed
+
+- Make this the way forward, not a trial, covering the two-PR flow but no overnight scheduling.
+- Use two PRs when a teammate should agree the approach first, or the build runs out of hours.
+- Settle one PR or two before the plan is approved; all other changes keep one PR.
+- Track each build in `3_plan.md`, owned by the plan PR's author by default.
+- Once the plan PR merges, build from the version on `main`, not the author's private copy.
+
+## Assumptions
+
+- [ADR 0011](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/decisions/adr/log/0011_plan_first_prs.md) adds to [ADR 0010](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/decisions/adr/log/0010_decisions_folder.md) rather than replacing it, since the folder doesn't move.
+- This change ships as one PR, since the two-PR flow doesn't exist until it merges.
+
+## Plan
 
 | # | Step | Check | Status |
 |---|---|---|---|

@@ -8,20 +8,24 @@
 
 See [1_intent.md](1_intent.md) and [2_spec.md](2_spec.md).
 
-## Executive Summary
+## Outcome
 
-- **Outcome:** private plans sit in `_plans/<status>/YYYY/MM/YYYY_MM_DD_<topic>/`.
-- **Decisions Agreed:**
-  - Group plans by year and month in all four status folders.
-  - Move the 159 or so existing plans in those folders too.
-  - Keep a plan with no date in its name directly in its status folder.
-  - Claude merges the PR if its review is clean, every theme scores 8+ and CI is green.
-- **Assumptions:**
-  - The folder stays `_plans/`; `saved_plans/` appears only in the `git-create-pr` evals.
-  - The folder name's date sets the month, so a status change keeps the same `YYYY/MM`.
-  - Work starts from `main` once [PR #706](https://github.com/paulf-999/ai-engineering-playbook/pull/706) merges, since both change the same files.
+Private plans sit in `_plans/<status>/YYYY/MM/YYYY_MM_DD_<topic>/`.
 
-## 3. Plan
+## Decisions Agreed
+
+- Group plans by year and month in all four status folders.
+- Move the 159 or so existing plans in those folders too.
+- Keep a plan with no date in its name directly in its status folder.
+- Claude merges the PR if its review is clean, every theme scores 8+ and CI is green.
+
+## Assumptions
+
+- The folder stays `_plans/`; `saved_plans/` appears only in the `git-create-pr` evals.
+- The folder name's date sets the month, so a status change keeps the same `YYYY/MM`.
+- Work starts from `main` once [PR #706](https://github.com/paulf-999/ai-engineering-playbook/pull/706) merges, since both change the same files.
+
+## Plan
 
 | # | Step | Check | Status |
 |---|---|---|---|

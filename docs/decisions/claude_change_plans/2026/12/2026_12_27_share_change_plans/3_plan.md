@@ -8,11 +8,17 @@
 
 See [1_intent.md](1_intent.md) and [2_spec.md](2_spec.md).
 
-## Executive Summary
+## Outcome
 
-- **Outcome:** planned changes carry their reasoning into the repo and the PR.
-- **Decisions Agreed:** commit all three files in one folder per change, and link to them rather than paste them.
-- **Assumptions:** a `docs/change_plans/` folder is how a repo opts in, and the three files don't count towards the PR size limits.
+Planned changes carry their reasoning into the repo and the PR.
+
+## Decisions Agreed
+
+Commit all three files in one folder per change, and link to them rather than paste them.
+
+## Assumptions
+
+A `docs/change_plans/` folder is how a repo opts in, and the three files don't count towards the PR size limits.
 
 ## Plan
 

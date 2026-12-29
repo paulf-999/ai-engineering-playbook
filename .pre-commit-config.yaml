@@ -87,8 +87,9 @@ repos:
           # CI runs this one, since nothing is staged there for the hook above to scan
           - id: gitleaks
             alias: gitleaks_all
-            name: Security checks — any secrets in committed files?
-            entry: gitleaks git --redact --verbose
+            name: Security checks — any secrets in this branch's history?
+            # HEAD leaves other branches out, and --diff-merges adds changes made inside merge commits
+            entry: gitleaks git --redact --verbose --log-opts='HEAD --diff-merges=first-parent'
             stages: [manual]
             always_run: true  # otherwise pre-commit skips it when no files are staged
     # Shell script validation hook - ensures shell scripts conform to shellcheck

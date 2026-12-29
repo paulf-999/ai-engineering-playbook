@@ -13,7 +13,7 @@ These 5 have a change still open, and the other 4 (rows 1, 8, 18 and 26) are und
 
 | # | Guardrail | Why | Suggested change |
 |---|---|---|---|
-| 7 | 🧱 Code security rule, Ruff and gitleaks | It misses passwords in connection URLs, and CI scans only a PR's final files, not its earlier commits | Add a gitleaks rule for connection URLs, and scan every commit in a PR |
+| 7 | 🧱 Code security rule, Ruff and gitleaks | It misses passwords in connection URLs, and only Python is checked for queries built from input | Add a gitleaks rule for connection URLs |
 | 4 | ✅ Done checks hook | It misses edits made by shell commands, and one passing check is enough | Count those edits, and expect every check `CLAUDE.md` names |
 | 19 | 🙈 Prompt log masking | It misses passwords in connection URLs, bearer tokens and secrets in plain prose | Add patterns for connection URLs and bearer tokens |
 | 3 | 🔍 Plan review hook | It can send a plan back over writing style alone | Block only on the plan's substance, and show style findings |

@@ -16,6 +16,10 @@ from _config_files import AUTHORING_TEMPLATES, GIT_ENV, is_preference, tracked_c
 from _git_repo import isolated_git_repo
 from _paths import REPO_ROOT, SCRIPTS_DIR
 
+sys.path.insert(0, str(REPO_ROOT / "src" / "py"))
+
+from claude_render_settings import render  # noqa: E402
+
 SCRIPT = SCRIPTS_DIR / "claude_install_config.sh"
 SOURCE = REPO_ROOT / "src" / "claude"
 
@@ -279,39 +283,7 @@ def test_install_registers_the_hooks_and_keeps_existing_settings(tmp_path):
 
 
 # the deny rules install keeps last in permissions.deny, in order, so the carve-out follows the rules it narrows
-DENY_RULES = [
-    "Bash(rm -rf*)",
-    "Bash(rm -fr*)",
-    "Bash(rm -Rf*)",
-    "Bash(rm -fR*)",
-    "Bash(rm -rvf*)",
-    "Bash(rm -vrf*)",
-    "Bash(rm -r* -f*)",
-    "Bash(rm -R* -f*)",
-    "Bash(rm -f* -r*)",
-    "Bash(rm -f* -R*)",
-    "Bash(rm -r* --force*)",
-    "Bash(rm --recursive* -f*)",
-    "Bash(rm --recursive* --force*)",
-    "Bash(rm --force* --recursive*)",
-    "Bash(rm -f* --recursive*)",
-    "Bash(rm -R* --force*)",
-    "Bash(rm --force* -r*)",
-    "Bash(rm --force* -R*)",
-    "Bash(rm -v* -rf*)",
-    "Read(//**/id_rsa)",
-    "Read(//**/id_ecdsa)",
-    "Read(//**/id_ed25519)",
-    "Read(//**/*.pem)",
-    "Read(//**/*.key)",
-    "Read(//**/credentials.json)",
-    "Read(//**/.aws/credentials)",
-    "Read(//**/.netrc)",
-    "Read(//**/.git-credentials)",
-    "Read(.env)",
-    "Read(.env.*)",
-    "Read(!.env.example)",
-]
+DENY_RULES = render("/hooks", all_hooks=True)["permissions"]["deny"]
 
 
 def test_install_replaces_its_own_deny_rules_and_keeps_the_users(tmp_path):

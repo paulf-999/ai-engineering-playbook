@@ -10,8 +10,16 @@ addopts = "-n auto --maxprocesses=4 --durations=5"
 line-length = 120
 
 [tool.ruff.lint]
-# PEP 8, complexity, syntax upgrades, naming, import order, specific excepts, pathlib, mutable defaults, docstrings
+# PEP 8, complexity, syntax upgrades, naming, import order, specific excepts, pathlib, mutable defaults, docstrings,
+# and S, the security checks, such as hard-coded passwords, SQL built from strings and unsafe loading
 select = [
     "E", "F", "W", "C90", "UP", "N", "I", "BLE", "PTH", "B006",
-    "D100", "D101", "D102", "D103", "D104", "D105", "D106", "D107",
+    "D100", "D101", "D102", "D103", "D104", "D105", "D106", "D107", "S",
 ]
+# S603 flags subprocess calls however safe, and S607 flags programs named without a full path, while the scripts here run
+# only fixed programs such as git and claude
+ignore = ["S603", "S607"]
+
+[tool.ruff.lint.per-file-ignores]
+# pytest tests are written with assert
+"tests/**" = ["S101"]

@@ -56,7 +56,9 @@ fingerprint() {
 # Succeed when the transcript at $2 shows a Bash call, after this session's last edit, that ran a command the CLAUDE.md in
 # the repo at $1 names in backticks on its Done means line, such as `make test`, and the latest run of each one it ran
 # didn't fail, so passed checks aren't asked for again
-# It goes by the call's exit code, so a failure hidden by a pipe, such as `make test | tail`, still counts as passed
+# It goes by the call's exit code, so a failure hidden by a pipe, such as `make test | tail`, still counts as passed, and
+# so does a call that only mentions the command, such as a grep for it
+# A background run doesn't count, since its call succeeds before the command has finished
 checks_passed_since_last_edit() {
     local root="${1}" transcript="${2}" commands
     [[ -r "${transcript}" ]] || return 1
@@ -69,7 +71,7 @@ checks_passed_since_last_edit() {
         | [$lines[] | select(.type == "assistant") | .message.content[]? | select(.type == "tool_use")] as $calls
         | ([$calls | to_entries[] | select(.value.name | test("^(Edit|MultiEdit|Write|NotebookEdit)$")) | .key] | max // -1)
             as $last_edit
-        | [$calls[$last_edit + 1:][] | select(.name == "Bash")] as $runs
+        | [$calls[$last_edit + 1:][] | select(.name == "Bash" and .input.run_in_background != true)] as $runs
         | [$commands | split("\n")[] as $command
             | [$runs[] | select(.input.command // "" | contains($command))] | last // empty
             | .id as $id | any($failed[]; . == $id) | not]
@@ -100,12 +102,13 @@ START="$(session_start_commit "${ROOT}" "${TRANSCRIPT}")" || exit 0
 # changes another session made aren't this session's to check
 CHANGES="$(session_changes "${ROOT}" "${TRANSCRIPT}" "${START}")"
 [[ -n "${CHANGES}" ]] || exit 0
-checks_passed_since_last_edit "${ROOT}" "${TRANSCRIPT}" && exit 0
 FINGERPRINT="$(fingerprint "${ROOT}" "${CHANGES}")"
 STATE_FILE="${STATE_DIR}/${SESSION}"
 [[ "$(cat "${STATE_FILE}" 2> /dev/null || true)" == "${FINGERPRINT}" ]] && exit 0
 mkdir -p "${STATE_DIR}"
 printf '%s\n' "${FINGERPRINT}" > "${STATE_FILE}"
+# saved first, so changes whose checks passed aren't asked about again after a later edit elsewhere
+checks_passed_since_last_edit "${ROOT}" "${TRANSCRIPT}" && exit 0
 
 echo "You changed files this session, and the checks haven't passed since your last edit." \
     "Before finishing, run the checks this repo's CLAUDE.md says define done, such as its test command," \

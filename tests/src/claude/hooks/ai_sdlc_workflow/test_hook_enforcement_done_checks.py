@@ -43,7 +43,7 @@ def commit(repo, message, **env):
 
 
 def write_transcript(tmp_path, *calls, failed=(), started=None):
-    """Write a session transcript of Edit calls, one per path, and Bash calls, one per string, and return its path.
+    """Write a session transcript of an Edit call per path and a Bash call per string or input, and return its path.
 
     A Bash call listed in failed gets an error result, and started is the session's first timestamp.
     """
@@ -54,6 +54,8 @@ def write_transcript(tmp_path, *calls, failed=(), started=None):
     for number, call_for in enumerate(calls):
         if isinstance(call_for, str):
             call = {"type": "tool_use", "name": "Bash", "input": {"command": call_for}}
+        elif isinstance(call_for, dict):
+            call = {"type": "tool_use", "name": "Bash", "input": call_for}
         else:
             call = {"type": "tool_use", "name": "Edit", "input": {"file_path": str(call_for)}}
         call["id"] = f"call_{number}"
@@ -160,8 +162,10 @@ def test_a_new_file_is_blocked_once_even_when_later_committed(tmp_path, repo):
         (["make test"], ["make test"], BLOCKED),
         (["make test", "pre-commit run --all-files"], ["make test"], BLOCKED),
         (["make test", "make test -j1"], ["make test"], 0),
+        (["make test", "make test -j1"], ["make test -j1"], BLOCKED),
+        ([{"command": "make test", "run_in_background": True}], [], BLOCKED),
     ],
-    ids=["failed", "another_check_passed", "passed_on_a_rerun"],
+    ids=["failed", "another_check_passed", "passed_on_a_rerun", "failed_on_a_rerun", "still_in_the_background"],
 )
 def test_a_failed_check_is_blocked_once_until_it_passes(tmp_path, repo, runs, failed, expected):
     """A check whose latest run failed sends Claude back once, even if another passed, but not once a rerun passes."""
@@ -170,6 +174,15 @@ def test_a_failed_check_is_blocked_once_until_it_passes(tmp_path, repo, runs, fa
     result = run_hook(tmp_path, repo, transcript=transcript)
     assert result.returncode == expected, f"{runs} with {failed} failing should exit {expected}:\n{result.stderr}"
     assert run_hook(tmp_path, repo, transcript=transcript).returncode == 0, "it should be blocked only once"
+
+
+def test_work_already_checked_is_not_asked_about_after_an_edit_elsewhere(tmp_path, repo):
+    """Once a stop has seen the checks pass, editing a file outside the repo doesn't send Claude back for them."""
+    (repo / "CLAUDE.md").write_text("Done means `make test` passes.\n")
+    calls = [repo / "CLAUDE.md", "make test"]
+    assert run_hook(tmp_path, repo, transcript=write_transcript(tmp_path, *calls)).returncode == 0
+    transcript = write_transcript(tmp_path, *calls, tmp_path / "note.md")
+    assert run_hook(tmp_path, repo, transcript=transcript).returncode == 0, "the repo's files haven't changed since"
 
 
 def test_only_the_done_means_commands_count_as_checks(tmp_path, repo):

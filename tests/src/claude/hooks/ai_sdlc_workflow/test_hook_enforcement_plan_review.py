@@ -1,4 +1,4 @@
-"""Tests for the plan review hook, which blocks a long plan until a cold reviewer scores it 10/10, for two rounds."""
+"""Tests for the plan review hook, which blocks a long plan its cold reviewer scores too low, for two rounds."""
 
 import json
 import os
@@ -130,22 +130,31 @@ def test_a_plan_scored_10_on_every_theme_is_allowed(tmp_path):
     assert "British Spelling" in prompt, "the reviewer should see the writing style rule"
 
 
-def test_a_plan_scored_under_10_is_blocked_with_the_findings(tmp_path):
-    """Any theme under 10 denies the plan with the scores and findings, and tells the user the scores and round."""
+def test_a_plan_at_the_bar_passes_and_shows_its_findings(tmp_path):
+    """Scores of 8 with decisions at 10 allow the plan, and the approval dialog lists what the reviewer found."""
     stub = _make_stub(tmp_path)
-    verdict = {"scores": ALL_TENS | {"spec": 8}, "findings": ["Spec has no Out of Scope bullet."]}
+    scores = {theme: 8 for theme in ALL_TENS} | {"decisions": 10}
+    result = stub(LONG_PLAN, {"scores": scores, "findings": ["plan: step 3 has no check."]})
+    assert "passed" in dialog_message(result) and "plan 8/10" in dialog_message(result)
+    assert "- plan: step 3 has no check." in dialog_message(result), "the user should see the lower finding"
+
+
+def test_a_plan_scored_under_8_is_blocked_with_the_findings(tmp_path):
+    """Any theme under 8 denies the plan with the scores and findings, and tells the user the scores and round."""
+    stub = _make_stub(tmp_path)
+    verdict = {"scores": ALL_TENS | {"spec": 7}, "findings": ["Spec has no Out of Scope bullet."]}
     result = stub(LONG_PLAN, verdict)
-    assert "spec 8/10" in deny_reason(result), "the reason should give the scores"
+    assert "spec 7/10" in deny_reason(result), "the reason should give the scores"
     assert "Spec has no Out of Scope bullet." in deny_reason(result), "the reason should list the findings"
-    assert "spec 8/10" in user_message(result) and "round 1 of 2" in user_message(result)
+    assert "spec 7/10" in user_message(result) and "round 1 of 2" in user_message(result)
 
 
 def test_a_decisions_score_under_10_is_blocked_and_sent_to_the_user(tmp_path):
     """A decisions score under 10 denies the plan, and tells Claude to ask the user about those findings."""
     stub = _make_stub(tmp_path)
-    verdict = {"scores": ALL_TENS | {"decisions": 6}, "findings": ["decisions: the database choice isn't agreed."]}
+    verdict = {"scores": ALL_TENS | {"decisions": 9}, "findings": ["decisions: the database choice isn't agreed."]}
     result = stub(LONG_PLAN, verdict)
-    assert "decisions 6/10" in deny_reason(result), "the reason should give the score"
+    assert "decisions 9/10" in deny_reason(result), "the reason should give the score"
     assert "ask the user" in deny_reason(result).lower(), "the reason should send Claude to the user"
 
 
@@ -154,19 +163,19 @@ def test_findings_nested_in_the_scores_are_read_as_findings(tmp_path):
     stub = _make_stub(tmp_path)
     result = stub(LONG_PLAN, {"scores": ALL_TENS | {"findings": []}})
     assert not denied(result), f"an all-10 plan should be allowed:\n{result.stdout}"
-    result = stub(LONG_PLAN, {"scores": ALL_TENS | {"spec": 8, "findings": ["spec: no Out of Scope bullet."]}})
+    result = stub(LONG_PLAN, {"scores": ALL_TENS | {"spec": 7, "findings": ["spec: no Out of Scope bullet."]}})
     assert "\n- spec: no Out of Scope bullet." in deny_reason(result), "the findings should be listed"
 
 
 def test_the_third_submission_passes_with_the_findings_for_the_user(tmp_path):
     """After two blocks, the next submission passes with the findings for Claude and the user."""
     stub = _make_stub(tmp_path)
-    verdict = {"scores": ALL_TENS | {"plan": 9}, "findings": ["Step 3 has no check."]}
+    verdict = {"scores": ALL_TENS | {"plan": 7}, "findings": ["Step 3 has no check."]}
     assert all(denied(stub(LONG_PLAN, verdict)) for _ in range(2)), "the first two submissions should be denied"
     result = stub(LONG_PLAN, verdict)
     assert not denied(result), f"the third submission should pass:\n{result.stdout}"
     assert "Step 3 has no check." in context(result), "the findings should reach Claude"
-    assert "plan 9/10" in dialog_message(result) and "after 2 rounds" in dialog_message(result)
+    assert "plan 7/10" in dialog_message(result) and "after 2 rounds" in dialog_message(result)
     assert "Step 3 has no check." in dialog_message(result), "the findings should reach the user"
     assert denied(stub(LONG_PLAN, verdict, session="s2")), "another session gets its own rounds"
 
@@ -175,7 +184,7 @@ def test_the_third_submission_passes_with_the_findings_for_the_user(tmp_path):
 def test_the_next_plan_in_a_session_gets_its_own_two_rounds(tmp_path, ending):
     """Once a plan passes or is capped, the next plan in the session is denied twice before it goes through."""
     stub = _make_stub(tmp_path)
-    weak = {"scores": ALL_TENS | {"plan": 9}, "findings": ["Step 3 has no check."]}
+    weak = {"scores": ALL_TENS | {"plan": 7}, "findings": ["Step 3 has no check."]}
     clean = {"scores": ALL_TENS, "findings": []}
     first_plan = [weak, weak, clean if ending == "passed" else weak]
     assert [denied(stub(LONG_PLAN, verdict)) for verdict in first_plan] == [True, True, False]
@@ -214,7 +223,7 @@ def test_a_failed_review_lets_the_plan_through_with_a_note(tmp_path, raw, stub_e
 def test_each_review_outcome_is_logged_with_its_scores(tmp_path):
     """Each reviewed plan adds one line to plan_reviews.log in the memory folder, giving its outcome and scores."""
     stub = _make_stub(tmp_path)
-    weak = {"scores": ALL_TENS | {"plan": 9}, "findings": ["Step 3 has no check."]}
+    weak = {"scores": ALL_TENS | {"plan": 7}, "findings": ["Step 3 has no check."]}
     for verdict in (weak, weak, weak):
         stub(LONG_PLAN, verdict)
     stub(LONG_PLAN, {"scores": ALL_TENS, "findings": []}, session="s2")
@@ -222,7 +231,7 @@ def test_each_review_outcome_is_logged_with_its_scores(tmp_path):
     lines = stub.log.read_text().splitlines()
     outcomes = [line.split(" outcome=")[1].split()[0] for line in lines]
     assert outcomes == ["blocked", "blocked", "capped", "passed", "unreviewed"], f"unexpected log:\n{lines}"
-    assert "session=s1" in lines[0] and "plan=9" in lines[0], f"a line should give its session and scores:\n{lines[0]}"
+    assert "session=s1" in lines[0] and "plan=7" in lines[0], f"a line should give its session and scores:\n{lines[0]}"
 
 
 def test_the_hook_prompt_and_both_rules_name_the_five_intent_sections(tmp_path):

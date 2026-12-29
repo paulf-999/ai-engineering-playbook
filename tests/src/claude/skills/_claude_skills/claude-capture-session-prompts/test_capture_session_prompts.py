@@ -112,6 +112,49 @@ def test_masks_a_key_after_an_escaped_newline(key, escape):
     assert capture.mask_secrets(f"log{escape}{key}") == f"log{escape}[REDACTED]"
 
 
+@pytest.mark.parametrize(
+    ("text", "masked"),
+    [
+        ("connect to postgres://ann:" + "pw1@db:5432/app now", "connect to postgres://ann:[REDACTED]@db:5432/app now"),
+        ("redis://:" + "pw1@cache", "redis://:[REDACTED]@cache"),
+        ("mysql://ann:" + "p@ss:w#rd@db/app", "mysql://ann:[REDACTED]@db/app"),
+        ("smtp://ann@example.com:" + "pw1@mail:25", "smtp://ann@example.com:[REDACTED]@mail:25"),
+        ("mysql://ann:" + "p/w@db/app", "mysql://ann:[REDACTED]@db/app"),
+        ("-H 'Authorization: Bearer " + "a1B2." * 5 + "'", "-H 'Authorization: Bearer [REDACTED]'"),
+        ("log\\nBearer " + "x" * 20, "log\\nBearer [REDACTED]"),
+    ],
+    ids=[
+        "url",
+        "url_with_no_user",
+        "at_sign_in_password",
+        "email_as_user",
+        "slash_in_password",
+        "bearer_header",
+        "bearer_at_20_after_an_escaped_newline",
+    ],
+)
+def test_masks_a_url_password_or_bearer_token(text, masked):
+    """A connection URL's password, or a bearer token of 20 or more characters, is masked, and nothing else."""
+    assert capture.mask_secrets(text) == masked
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "open https://example.com:8080/docs and http://localhost:3000",
+        "see https://medium.com/@ann/post:1 or https://example.com/a:b@c",
+        "open http://localhost:3000/@ann and https://example.com:8080/a?to=ann@example.com",
+        "clone ssh://git@github.com/org/repo.git",
+        "see http://localhost:3000, then email ann@example.com",
+        "bearer authentication and bearer " + "x" * 19,
+    ],
+    ids=["ports", "at_sign_in_path", "port_and_at_sign", "user_only", "email_after_a_url", "bearer_under_20"],
+)
+def test_keeps_ordinary_urls_and_words_after_bearer(text):
+    """A URL with no password, and a word or short value after bearer, are kept as they are."""
+    assert capture.mask_secrets(text) == text
+
+
 def test_keeps_a_hyphenated_name():
     """A long hyphenated name that only contains sk- isn't mistaken for a key."""
     text = "see task-runner-configuration-file-for-the-vm"

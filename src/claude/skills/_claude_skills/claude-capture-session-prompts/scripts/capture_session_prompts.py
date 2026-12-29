@@ -32,6 +32,11 @@ SECRET_PATTERNS = [
     re.compile(r"AIza[0-9A-Za-z_-]{35}"),
     re.compile(r"(?:(?<!\w)|(?<=\\[nrt]))[rs]k_live_[0-9A-Za-z]{16,}"),
 ]
+# The password in scheme://user:password@host, up to the last @ before a space, since a password can hold an @ or a /
+# A colon followed by a port number, as in http://localhost:3000/@ann, doesn't start a password
+URL_PASSWORD = re.compile(r"""(://[^\s:/]*:)(?!\d{1,5}(?:[/?#,;"'`)\]}>]|\s|$))\S+(?=@)""")
+# 20 or more characters, so the next word in "bearer authentication" isn't masked
+BEARER_TOKEN = re.compile(r"(?i)(bearer\s+)[\w.~+/=-]{20,}")
 # What can follow a closing quote: perhaps an outer quote, then a space, the end, or punctuation that ends a value
 VALUE_END = r"""(?=["']?(?:[\s,;)\]}>&|`]|[.:?!]?(?:\s|$)))"""
 # Keeps the key name, including env-style ones such as DB_PASSWORD and quoted ones in JSON, and masks only a value of 8
@@ -72,9 +77,11 @@ def read_prompts(history_file: Path, target_date: date) -> list[dict]:
 
 
 def mask_secrets(text: str) -> str:
-    """Replace each known credential format, and each password-like value, with a redaction marker."""
+    """Replace each known credential format, URL password, bearer token and password-like value with a marker."""
     for pattern in SECRET_PATTERNS:
         text = pattern.sub(REDACTED, text)
+    for pattern in (URL_PASSWORD, BEARER_TOKEN):
+        text = pattern.sub(rf"\1{REDACTED}", text)
     return KEY_VALUE_SECRET.sub(rf"\1\2{REDACTED}", text)
 
 

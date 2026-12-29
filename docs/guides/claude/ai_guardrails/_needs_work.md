@@ -2,7 +2,7 @@
 
 **Purpose:** which guardrails are too weak or need changing, with a suggested fix or the reason it was turned down. It's part of [AI Guardrails](../ai_guardrails.md).
 
-Of the 42 guardrails, rated on 2026-12-23 and 10 of them again on 2026-12-29 after changes, 31 are worth keeping, 2 stay only because they're [protected](../../../../maintenance/protected_files.md), and 9 need work:
+Of the 42 guardrails, rated on 2026-12-23 and 11 of them again on 2026-12-29 after changes, 31 are worth keeping, 2 stay only because they're [protected](../../../../maintenance/protected_files.md), and 9 need work:
 
 - 🔧 **Revise:** 5 need to change how they work.
 - 📉 **Not Doing Enough:** 4 are too weak for the problem they target.
@@ -15,7 +15,7 @@ These 5 have a change still open, and the other 4 (rows 1, 8, 18 and 26) are und
 |---|---|---|---|
 | 7 | 🧱 Code security rule and Ruff | Ruff checks only Python, so other languages rely on advice | Scan every commit for secrets, with a tool such as gitleaks |
 | 4 | ✅ Done checks hook | It misses edits made by shell commands, and one passing check is enough | Count those edits, and expect every check `CLAUDE.md` names |
-| 19 | 🙈 Prompt log masking | It misses Google and Stripe keys, and quoted JSON secrets | Reuse the review secret check's patterns |
+| 19 | 🙈 Prompt log masking | It misses passwords in connection URLs, bearer tokens and secrets in plain prose | Add patterns for connection URLs and bearer tokens |
 | 3 | 🔍 Plan review hook | It can send a plan back over writing style alone | Block only on the plan's substance, and show style findings |
 | 36 | 🎈 Over-engineering | It ignores new files, and any reason passes it | Cover new files too, or accept it as a prompt for reviewers |
 

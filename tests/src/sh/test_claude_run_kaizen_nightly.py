@@ -176,11 +176,14 @@ def test_a_second_start_the_same_day_exits(tmp_path):
 
 
 def test_claude_gets_only_read_and_edit_tools(tmp_path):
-    """The draft runs with Read, Glob, Grep and Edit only, on a copy of the notes rather than the real folder."""
+    """The draft gets four tools, edits to rules only and no connectors, on a copy of the notes, not the real folder."""
     env = _make_env(tmp_path)
     _run(env)
     args = _stub_log(env, "claude_args").read_text()
-    assert "--allowedTools Read,Glob,Grep,Edit" in args and "/notes" in args
+    assert "--tools Read,Glob,Grep,Edit --allowedTools Edit(/src/claude/rules/**) " in args
+    assert "--strict-mcp-config" in args, "connectors should be dropped"
+    assert "--permission-mode default" in args, "a user's own default mode, such as plan, would stop every edit"
+    assert "/notes " in args and "--add-dir=" in args, "a space instead of = makes claude read the prompt as a folder"
     assert "--max-turns 30" in args, "the unattended draft should have a turn cap"
     assert env["KAIZEN_MEMORY_DIR"] not in args, "the draft mustn't get edit access to the real notes"
     assert "Unattended" in args, "the prompt should point at the skill's Unattended section"

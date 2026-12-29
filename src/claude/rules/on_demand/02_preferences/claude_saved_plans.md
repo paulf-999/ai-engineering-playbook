@@ -13,8 +13,8 @@
 - 📋 **Steps Table:** in `plan.md`, write the Plan section's numbered steps as a table with the columns `#`, `Step`, `Check` and `Status`, keeping each step's and check's wording. Apart from links and bullets, this table and the headings are the only changes of form allowed, and only in the saved files, since the plan shown in plan mode keeps its bold bullets and numbered steps. Start each step at ⬜ To do, set it to 🔄 In progress when work on it starts, then ✅ Done when its check passes or ❌ Failed when it fails.
 - ✏️ **Writing Style:** follow [`claude_writing_style.md`](../../always_on/02_preferences/claude_writing_style.md) in every section of all three files, from the plan's first draft, since saving copies its text unchanged.
 - 🧩 **Stands Alone:** write each section for a reader with no context, assuming no knowledge. Explain acronyms, tools and files as well as new terms, and say what any issue, PR or earlier decision was about. Use a child bullet where the 100-character limit leaves no room.
-  - **Read Separately:** name things again in each of the three files, since a reader may open only one.
-  - **Name, Then Count:** say which items you mean before "the 7 pages", "the other guides" or "the section".
+  - **Read Separately:** name things again in each of the three files, since a reader may open only one. The Plan's steps can rely on the Executive Summary, as both go in `plan.md`.
+  - **Name, Then Count:** say which items you mean before "the 7 pages", "the other guides" or "the section". A Plan step can say what an item is without its file name, such as "the tests for those guides".
   - **Success Answers Problem:** say how we'd see the Problem is gone, before any general check such as "tests pass".
 - ↩️ **Header Fields:** put each field under the H1, such as **Started**, on its own line, ending each line that another field directly follows with `\`, so they stay apart once rendered.
 - 🎫 **Source Line:** in all three files, link the issue, ticket or PR the work came from, or the one raised for it, or write "none" if there isn't one.

@@ -2,13 +2,13 @@
 
 **Saved:** 2026-12-28 20:34 UTC\
 **Approved By:** maintainer\
-**Edits after Plan:** 1
+**Edits after Plan:** 2
 
 > 📐 **spec.md:** This file describes WHAT a proposed change includes, and what it leaves out.
 
 ## Change
 
-- Move the AI guardrails page, the config-by-topic list, and the authoring guide with its 4 child pages (7 pages in all) into `docs/guides/claude/`.
+- Move the [AI guardrails page](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/guides/claude/ai_guardrails.md), the [config-by-topic list](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/guides/claude/claude_config_by_topic.md), and the [authoring guide](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/guides/claude/authoring_guide.md) with its 4 child pages (7 pages in all) into `docs/guides/claude/`.
 - Move the 2 tests that cover them, and fix every link to or from the moved pages.
 
 ## Files Changed

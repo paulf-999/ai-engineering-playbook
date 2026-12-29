@@ -2,12 +2,12 @@
 
 **Purpose:** the ratings for the checks a change meets between commit and merge, as part of [All Guardrails](../_all_guardrails.md). The [key](../_all_guardrails.md#-key) explains each column.
 
-Pre-commit hooks run on each commit, though `--no-verify` skips them. CI is the set of checks GitHub runs on each PR, and only rows 21 to 23, 32, 33 and 35 can block a merge or push there. Row 35 also runs [row 7](_while_claude_works.md)'s scans.
+Pre-commit hooks run on each commit, though `--no-verify` skips them. CI is the set of checks GitHub runs on each PR, and only rows 21 to 23, 32, 33 and 35, and row 7's secret scan, can block a merge or push there.
 
 | # | Guardrail | What it stops | Evidence it fired | Strength | Score | MoSCoW | Verdict |
 |---|---|---|---|---|---|---|---|
 | 21 | 🏰 `protect_main` ruleset: PRs only | Direct pushes, force-pushes and deletion of `main`, with no bypass | Not tracked | Enforced | 9 | Must | ✅ Keep |
-| 22 | 🚧 `protect_main` ruleset: required checks | Merging while the tests, lint or PR file limit fail | Not tracked | Enforced | 9 | Must | ✅ Keep |
+| 22 | 🚧 `protect_main` ruleset: required checks | Merging while the tests, lint, PR file limit or secret scan fail | Not tracked | Enforced | 9 | Must | ✅ Keep |
 | 23 | 🕵️ GitHub push protection | Pushing a known type of secret | Not tracked | Enforced | 8 | Must | ✅ Keep |
 | 24 | 🏠 [No commits to `main`](../../../../../.pre-commit-config.yaml) | Local commits on `main` | 26 sessions | Enforced | 7 | Could | ✅ Keep |
 | 25 | 🌱 [Branch name](../../../../../src/sh/git/git_validate_branch_name.sh) | Branches that break the naming rules | 47 sessions | Enforced | 8 | Could | ✅ Keep |

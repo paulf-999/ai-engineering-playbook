@@ -2,18 +2,17 @@
 
 **Purpose:** which guardrails are too weak or need changing, with a suggested fix or the reason it was turned down. It's part of [AI Guardrails](../ai_guardrails.md).
 
-Of the 44 guardrails, rated on 2026-12-23 or, for 2 added later and 11 that changed, on 2026-12-29, 33 are worth keeping, 2 stay only because they're [protected](../../../../maintenance/protected_files.md), and 9 need work:
+Of the 44 guardrails, rated on 2026-12-23 or, for 2 added later and 11 that changed, on 2026-12-29, 34 are worth keeping, 2 stay only because they're [protected](../../../../maintenance/protected_files.md), and 8 need work:
 
-- 🔧 **Revise:** 6 need to change how they work.
+- 🔧 **Revise:** 5 need to change how they work.
 - 📉 **Not Doing Enough:** 3 are too weak for the problem they target.
 
 ## 🛠️ Suggested Changes
 
-These 5 have a change still open, and the other 4 (rows 1, 8, 18 and 26) are under [Kept by Choice](#-kept-by-choice). They're ordered by how much the repo needs each one (its MoSCoW rating, explained in the [key](_all_guardrails.md#-key)). Each change is a suggestion, not a decision, and each number is the guardrail's row in the [full ratings](_all_guardrails.md).
+These 4 have a change still open, and the other 4 (rows 1, 8, 18 and 26) are under [Kept by Choice](#-kept-by-choice). They're ordered by how much the repo needs each one (its MoSCoW rating, explained in the [key](_all_guardrails.md#-key)). Each change is a suggestion, not a decision, and each number is the guardrail's row in the [full ratings](_all_guardrails.md).
 
 | # | Guardrail | Why | Suggested change |
 |---|---|---|---|
-| 7 | 🧱 Code security rule, Ruff and gitleaks | CI scans a PR with the PR's own copy of the scan settings, so a PR can loosen its own check | Scan with the copy on `main`, as [`pr_governance.yml`](../../../../.github/workflows/pr_governance.yml) does for its checks |
 | 4 | ✅ Done checks hook | It misses edits made by shell commands, and one passing check is enough | Count those edits, and expect every check `CLAUDE.md` names |
 | 19 | 🙈 Prompt log masking | It misses passwords in connection URLs, bearer tokens and secrets in plain prose | Add patterns for connection URLs and bearer tokens |
 | 3 | 🔍 Plan review hook | It can send a plan back over writing style alone | Block only on the plan's substance, and show style findings |

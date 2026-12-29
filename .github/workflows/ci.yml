@@ -54,8 +54,8 @@ jobs:
               env:
                   SKIP: no-commit-to-branch,git_branch_name_validation,claude_report_context_cost
               run: pre-commit run --all-files --show-diff-on-failure
-            # The gitleaks hook above scans only staged changes, and nothing is staged in CI, so scan every commit in the PR,
-            # which also finds a secret that a later commit removed
+            # The gitleaks hook above scans only staged changes, and nothing is staged in CI, so scan the PR's commits
+            # and all history before them, which also finds a secret that a later commit removed
             - name: Scan every commit for secrets
               run: pre-commit run gitleaks_all --hook-stage manual --verbose
 

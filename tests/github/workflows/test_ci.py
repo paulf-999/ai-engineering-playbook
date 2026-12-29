@@ -10,6 +10,9 @@ def test_lint_job_scans_every_commit_for_secrets():
     hooks = {hook.get("alias"): hook for repo in config["repos"] for hook in repo["hooks"]}
     assert "gitleaks_all" in hooks, "no pre-commit hook has the alias gitleaks_all"
     assert hooks["gitleaks_all"].get("always_run"), "pre-commit skips gitleaks_all in CI unless always_run is true"
+    assert "--log-opts='HEAD --diff-merges=first-parent'" in hooks["gitleaks_all"]["entry"], (
+        "gitleaks_all no longer scans the whole history, including changes made inside merge commits"
+    )
 
     workflow = yaml.safe_load((REPO_ROOT / ".github" / "workflows" / "ci.yml").read_text())
     steps = workflow["jobs"]["lint"]["steps"]

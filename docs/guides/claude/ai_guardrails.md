@@ -4,13 +4,13 @@
 
 ## 🧭 What They Are
 
-This repo is worked on with Claude Code, an AI assistant that can edit files, run commands and publish changes. That makes it quick, but it can also make mistakes, such as deleting files or sharing a password.
+A repo, short for repository, is a project's files and their history, and this one is stored on GitHub, a website for sharing code. It's worked on with Claude Code, an AI assistant that can edit files, run commands and publish changes. That makes it quick, but it can also make mistakes, such as deleting files or sharing a password.
 
 A guardrail is anything that stops, discourages or flags such a mistake. No single one catches everything, so the repo uses several, and a mistake missed by one can be caught by another.
 
 ## 🪜 Where They Act
 
-Guardrails apply at three points, from Claude's first edit to the change joining `main`, the repo's shared version:
+Guardrails apply mainly at three points, from Claude's first edit to the change joining `main`, the repo's shared version:
 
 | When | What guards it | Example |
 |---|---|---|
@@ -25,8 +25,8 @@ Some guardrails block an action, while others only ask Claude not to do it:
 | Strength | What it does | Example |
 |---|---|---|
 | 🧱 **Enforced** | Blocks the action | GitHub refuses changes sent straight to `main` without a PR |
-| 🔔 **Reminder** | Blocks at first, then lets it through | Claude is sent back once if it tries to finish without running the repo's tests and other checks |
-| 📣 **Reported** | Flags the problem without blocking | A PR of over 200 lines gets a failed check, but can still be merged |
+| 🔔 **Reminder** | Blocks at first, then lets it through | Claude is sent back once if it changed files and then ran none of the repo's checks, such as its tests |
+| 📣 **Reported** | Flags the problem without blocking | A PR of over 200 lines gets a failed check, but this check, unlike the tests, doesn't block merging |
 | 📖 **Advisory** | Tells Claude what to do, with nothing to stop it | A rule asks Claude to show you a message, such as an email or a PR comment, before sending it |
 
 ## 🕳️ What They Don't Stop
@@ -34,7 +34,7 @@ Some guardrails block an action, while others only ask Claude not to do it:
 These are the main gaps, so don't rely on the guardrails alone:
 
 - 🔑 **Passwords in Files:** Claude can't open a `.env` file directly, but a script it runs still can.
-- 📨 **Sending and Deleting:** only instructions stop Claude sending a message without asking, and some ways of deleting files aren't blocked.
+- 📨 **Sending and Deleting:** Claude is only instructed to ask before it sends a message, and only some commands that delete a whole folder at once are blocked.
 - 🙋 **Human Review:** a PR can be merged without a person reading it.
 
 ## 📚 Find Out More
@@ -42,5 +42,5 @@ These are the main gaps, so don't rely on the guardrails alone:
 | Page | What it covers |
 |---|---|
 | 📋 [All guardrails](ai_guardrails/_all_guardrails.md) | Every guardrail, with what it stops, where it's set up and how well it works |
-| 🔧 [Guardrails that need work](ai_guardrails/_needs_work.md) | The weak ones, with a suggested fix for each |
+| 🔧 [Guardrails that need work](ai_guardrails/_needs_work.md) | The ones rated as needing a change, with a suggestion for each |
 | 🕳️ [Known gaps](ai_guardrails/_known_gaps.md) | Everything the guardrails are known to miss, in detail |

@@ -139,8 +139,17 @@ def test_a_plan_at_the_bar_passes_and_shows_its_findings(tmp_path):
     assert "- plan: step 3 has no check." in dialog_message(result), "the user should see the lower finding"
 
 
+def test_a_plan_weak_only_on_writing_style_passes_and_shows_its_findings(tmp_path):
+    """A writing style score of 5 with every other theme at 10 allows the plan, and the dialog lists the findings."""
+    stub = _make_stub(tmp_path)
+    verdict = {"scores": ALL_TENS | {"writing_style": 5}, "findings": ["writing_style: the Change bullet is too long."]}
+    message = dialog_message(stub(LONG_PLAN, verdict))
+    assert "passed" in message and "writing_style 5/10" in message
+    assert "- writing_style: the Change bullet is too long." in message, "the user should see the style finding"
+
+
 def test_a_plan_scored_under_8_is_blocked_with_the_findings(tmp_path):
-    """Any theme under 8 denies the plan with the scores and findings, and tells the user the scores and round."""
+    """Any theme but writing style under 8 denies the plan with its findings, and tells the user the round."""
     stub = _make_stub(tmp_path)
     verdict = {"scores": ALL_TENS | {"spec": 7}, "findings": ["Spec has no Out of Scope bullet."]}
     result = stub(LONG_PLAN, verdict)

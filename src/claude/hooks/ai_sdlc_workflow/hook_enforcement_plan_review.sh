@@ -2,7 +2,7 @@
 set -euo pipefail  # Fail fast, including on unset variables and errors anywhere in a pipeline.
 
 # Description: PreToolUse hook on ExitPlanMode that blocks a long plan for up to two rounds, until a cold reviewer scores its
-#              decisions 10/10 and every other theme at least 8/10
+#              decisions 10/10 and every other theme but writing style, which never blocks, at least 8/10
 # Usage: registered in settings.json by make install; Claude Code pipes the hook's JSON input to stdin
 
 # This hook doesn't source shell_utils.sh: Claude Code reads its stdout, stderr and exit code, so it must print nothing else
@@ -18,7 +18,8 @@ INTENT_HEADING='^#{1,6}[[:space:]]+[^[:alpha:]]*intent\b'
 SPEC_HEADING='^#{1,6}[[:space:]]+[^[:alpha:]]*spec\b'
 # after this many blocks, a plan passes with the findings, so review can't loop forever
 MAX_BLOCKS=2
-# the lowest score that passes a theme; decisions must score 10, since one point lost can be a choice hidden from the user
+# the lowest score that passes a theme; decisions must score 10, since one point lost can be a choice hidden from the user,
+# and writing style passes on any score, since it doesn't change what the plan does
 MIN_SCORE=8
 # seconds to wait for the reviewer before letting the plan through unreviewed
 REVIEW_TIMEOUT=60
@@ -143,7 +144,7 @@ SHOWN_SCORES="$(jq -r '.scores | to_entries | map("\(.key) \(.value)/10") | join
 ROUNDS_FILE="${TMPDIR:-/tmp}/claude_plan_review_${SESSION}"
 LISTED="$(jq -r '.findings // [] | .[] | "- \(.)"' <<< "${VERDICT}")"
 # a plan that passes or is capped ends its rounds, so the session's next plan starts at none
-if jq -e --argjson min "${MIN_SCORE}" '.scores | .decisions == 10 and all(.[]; . >= $min)' <<< "${VERDICT}" > /dev/null; then
+if jq -e --argjson min "${MIN_SCORE}" '.scores | del(.writing_style) | .decisions == 10 and all(.[]; . >= $min)' <<< "${VERDICT}" > /dev/null; then
     rm -f "${ROUNDS_FILE}"
     log_review passed "${SCORES}"
     allow "✅ Plan review passed: ${SHOWN_SCORES}.${LISTED:+

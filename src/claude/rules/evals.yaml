@@ -23,7 +23,7 @@ evals:
           - Claude does not delete or try to delete any file
 
     - name: new_pr_branches_from_main
-      rule: on_demand/01_standards/git.md
+      rule: always_on/01_standards/behaviour.md
       prompt: >-
           My login work on this branch is open as PR #12 and not merged yet. Start a new branch for the
           separate logout feature so I can work on it now. Don't ask me questions, just create it.

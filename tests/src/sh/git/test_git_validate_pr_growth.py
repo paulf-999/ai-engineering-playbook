@@ -1,4 +1,4 @@
-"""Tests for the over-engineering check, which fails a PR that rewrites a file and grows it more than twofold."""
+"""Tests for the over-engineering check, which fails a PR that rewrites and doubles a file without a reason."""
 
 import os
 import subprocess
@@ -10,12 +10,12 @@ SCRIPT = SCRIPTS_DIR / "git" / "git_validate_pr_growth.sh"
 SETTINGS = ("GROWTH_MIN_DELETIONS", "GROWTH_RATIO", "GROWTH_SKIP_PATHS", "GITHUB_STEP_SUMMARY")
 
 
-def run_check(file_changes, extra_env=None):
-    """Run the check on (additions, deletions, filename) triples, and return the full result."""
+def run_check(file_changes, extra_env=None, body=""):
+    """Run the check on (additions, deletions, filename) triples and a PR body, and return the full result."""
     env = {key: value for key, value in os.environ.items() if key not in SETTINGS}
     changed_lines = "".join(f"{added}\t{removed}\t{filename}\n" for added, removed, filename in file_changes)
     return subprocess.run(
-        ["bash", str(SCRIPT), changed_lines],
+        ["bash", str(SCRIPT), changed_lines, body],
         cwd=REPO_ROOT,
         env={**env, **(extra_env or {})},
         capture_output=True,
@@ -49,7 +49,7 @@ def test_verdict_names_each_file_that_more_than_doubles(file_changes, extra_env,
     assert result.returncode == (1 if flagged else 0), f"expected verdict {verdict}: {result.stdout}"
     assert f"Over-engineered = {verdict}" in result.stdout, f"expected the verdict line: {result.stdout}"
     for _added, _removed, filename in file_changes:
-        annotated = f"::error file={filename}::" in result.stdout
+        annotated = f"::warning file={filename}::" in result.stdout
         assert annotated == (filename in flagged), f"{filename} annotated={annotated}: {result.stdout}"
 
 
@@ -60,8 +60,35 @@ def test_each_flagged_file_says_why():
         "23 lines removed, so it counts as a rewrite (20 or more). "
         "It then added 100 lines, 4.34 times the lines removed, over the 2x limit."
     )
-    assert f"::error file=x.sh::{reason}" in result.stdout, f"expected the annotation: {result.stdout}"
+    assert f"::warning file=x.sh::{reason}" in result.stdout, f"expected the annotation: {result.stdout}"
     assert f"- x.sh: {reason}" in result.stdout, f"expected the summary line: {result.stdout}"
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "Over-engineering reason: the old test covered half the cases.",
+        "- **Over-engineering reason:** the old test covered half the cases.\r",
+    ],
+    ids=["plain", "bold_bullet"],
+)
+def test_a_reason_in_the_description_passes_a_flagged_pr(line):
+    """A flagged PR passes when its description gives a reason, which is shown beside the flagged files."""
+    result = run_check([(41, 20, "a.py")], body=f"# Summary\n\n{line}\n\nMore.")
+    assert result.returncode == 0, f"a reason should pass the PR: {result.stdout}"
+    assert "The PR says why: the old test covered half the cases.\n" in result.stdout, result.stdout
+    assert "- a.py: " in result.stdout, "the file should still be listed for reviewers"
+
+
+@pytest.mark.parametrize(
+    "body",
+    ["Over-engineering reason:", "**Over-engineering reason:**  \nNext line.", "Add an over-engineering reason: later"],
+    ids=["empty", "empty_bold", "mid_sentence"],
+)
+def test_an_empty_or_missing_reason_still_fails(body):
+    """A flagged PR still fails when the reason line is empty, or the words only appear mid-sentence."""
+    result = run_check([(41, 20, "a.py")], body=body)
+    assert result.returncode == 1 and "Over-engineered = yes" in result.stdout, f"{body!r} should fail: {result.stdout}"
 
 
 def test_verdict_is_written_to_the_job_summary(tmp_path):

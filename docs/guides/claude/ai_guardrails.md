@@ -20,7 +20,7 @@ The ones that matter most, by what they stop Claude doing. The next section expl
 | 📨 **Sending Things You Haven't Seen** | A rule tells Claude to show you first | 📖 Advisory |
 | 🌙 **Overreaching While Unattended** | A nightly job that drafts new rules can edit only rule files, and only opens draft PRs | 🧱 Enforced |
 
-The blocked files and commands, plan checks and sending back apply only once you've [installed this setup](../getting_started.md) with `make install`. Installing it into a single repo leaves out the sending back unless you add `HOOKS=1`.
+The blocked files and commands, the plan checks and the check that sends Claude back apply only once you've [installed this setup](../getting_started.md) with `make install`. Installing it into a single repo leaves out that last check unless you add `HOOKS=1`.
 
 ## 🚦 How Firm They Are
 

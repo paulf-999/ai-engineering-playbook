@@ -28,6 +28,7 @@ These can be slimmed, but not removed or made opt-in.
 | Item | Why it's protected |
 |---|---|
 | The 2 git checks: [branch name](../src/sh/git/git_validate_branch_name.sh) and [PR size](../src/sh/git/git_validate_num_file_changes.sh) | The team already knows this git process |
+| [`CODEOWNERS`](../.github/CODEOWNERS) | It's kept for using this repo at work, though today it has one owner |
 | [`hook_enforcement_plan_sections.sh`](../src/claude/hooks/ai_sdlc_workflow/hook_enforcement_plan_sections.sh) | It stays on for every engineer, not opt-in |
 | [`hook_enforcement_plan_review.sh`](../src/claude/hooks/ai_sdlc_workflow/hook_enforcement_plan_review.sh) | It stays on for every engineer, not opt-in |
 | [`context_cost.md`](context_cost.md), with its script, test, pre-commit check and `make context_cost` | The per-file token table stays current |

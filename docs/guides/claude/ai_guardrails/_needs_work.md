@@ -1,31 +1,32 @@
 # 🔧 Guardrails That Need Work
 
-**Purpose:** which guardrails are too weak or need changing, and a suggested fix for each. It's part of [AI Guardrails](../ai_guardrails.md).
+**Purpose:** which guardrails are too weak or need changing, with a suggested fix or the reason it was turned down. It's part of [AI Guardrails](../ai_guardrails.md).
 
-Of the 42 guardrails rated on 2026-12-23, 26 are worth keeping, 1 stays only because it's [protected](../../../../maintenance/protected_files.md), and 15 need work:
+Of the 42 guardrails, rated on 2026-12-23 and 10 of them again on 2026-12-29 after changes, 31 are worth keeping, 2 stay only because they're [protected](../../../../maintenance/protected_files.md), and 9 need work:
 
-- 🔧 **Revise:** 9 need to change how they work.
-- 📉 **Not Doing Enough:** 5 are too weak for the problem they target.
-- ❌ **Not Justified:** 1 isn't worth having.
+- 🔧 **Revise:** 5 need to change how they work.
+- 📉 **Not Doing Enough:** 4 are too weak for the problem they target.
 
 ## 🛠️ Suggested Changes
 
-The guardrails with a verdict other than Keep, ordered by how much the repo needs each one (its MoSCoW rating, explained in the [key](_all_guardrails.md#-key)). Each change is a suggestion, not a decision, and each number is the guardrail's row in the [full ratings](_all_guardrails.md).
+These 5 have a change still open, and the other 4 (rows 1, 8, 18 and 26) are under [Kept by Choice](#-kept-by-choice). They're ordered by how much the repo needs each one (its MoSCoW rating, explained in the [key](_all_guardrails.md#-key)). Each change is a suggestion, not a decision, and each number is the guardrail's row in the [full ratings](_all_guardrails.md).
 
 | # | Guardrail | Why | Suggested change |
 |---|---|---|---|
-| 1 | 🔑 Deny rules | Scripts can still read `.env`, and some spellings of `rm -rf` still run | Turn on Claude Code's sandbox, and deny key and credential files too |
-| 8 | 🚦 Behaviour rule | Nothing stops a message being sent without approval | Make Claude Code ask before any tool that sends or publishes |
-| 16 | 🔒 Review secret check | It runs only if Claude remembers it | Check and post in one script, so posting can't skip the check |
-| 20 | 🌙 Nightly kaizen limits | `--allowedTools` approves tools but doesn't remove the others | Restrict the run with `--tools` as well |
-| 11 | 🔁 Loop and turn limits | Rarely read, and nothing enforces a cap | Test that scripted `claude -p` runs set a turn or time limit |
-| 3 | 🔍 Plan review hook | Only 10 of 200 reviews passed its 10 out of 10 bar | Block only below 8, or on an undisclosed decision |
-| 7 | 🧱 Code security rule | It's only advice, and Ruff's security checks are off | Turn on Ruff's `S` rules |
-| 10 | 🌿 Git rule | Read in under half of the sessions that ran git | Move its key lines to an always-on rule, or load it by hook |
-| 4 | ✅ Done checks hook | It misses committed work, new files and failed checks | Compare with the session's starting commit, and check results |
-| 18 | 📬 Confluence and Jira approval | Creating a page or ticket outside the skills skips approval | Make Claude Code ask before the Confluence and Jira create tools |
+| 7 | 🧱 Code security rule and Ruff | Ruff checks only Python, so other languages rely on advice | Scan every commit for secrets, with a tool such as gitleaks |
+| 4 | ✅ Done checks hook | It misses edits made by shell commands, and one passing check is enough | Count those edits, and expect every check `CLAUDE.md` names |
 | 19 | 🙈 Prompt log masking | It misses Google and Stripe keys, and quoted JSON secrets | Reuse the review secret check's patterns |
-| 36 | 🎈 Over-engineering | It asks for a reason in the PR but never reads one | Pass a PR that gives a reason |
-| 26 | 🏷️ Commit message | CI doesn't recheck messages, so `--no-verify` skips it | Decide whether to restore the PR title check removed in [#604](https://github.com/paulf-999/ai-engineering-playbook/pull/604) |
-| 25 | 🌱 Branch name | Its header and the git rule mention `release` branches, which it rejects | Make all three agree |
-| 41 | 👤 Code owners | The repo has one owner, and their review isn't required | Drop it until there's a second maintainer |
+| 3 | 🔍 Plan review hook | It can send a plan back over writing style alone | Block only on the plan's substance, and show style findings |
+| 36 | 🎈 Over-engineering | It ignores new files, and any reason passes it | Cover new files too, or accept it as a prompt for reviewers |
+
+## 🤝 Kept by Choice
+
+The maintainer decided on 2026-12-29 to leave these as they are, so don't suggest the change again without new evidence:
+
+| # | Guardrail | Change turned down | Reason |
+|---|---|---|---|
+| 1 | 🔑 Deny rules | Turn on Claude Code's sandbox, so scripts can't read `.env` | Not for now, since it can break `gh` and git over SSH on macOS |
+| 8 | 🚦 Behaviour rule | Ask before any tool that sends or publishes | The extra prompts would be disruptive |
+| 18 | 📬 Confluence and Jira approval | Ask before the tools that create pages and tickets | The extra prompts would be disruptive |
+| 26 | 🏷️ Commit message | Restore the PR title check | It was removed in [#604](https://github.com/paulf-999/ai-engineering-playbook/pull/604) as too obtrusive |
+| 41 | 👤 Code owners | Remove the file until there's a second maintainer | The repo is meant for use at work too, so the file is now protected |

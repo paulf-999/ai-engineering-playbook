@@ -18,7 +18,7 @@ def read_ratings():
 
 def test_pages_link_every_hook():
     """A hook missing from the ratings pages fails, naming each missing file."""
-    links = set(re.findall(r"\]\((?:\.\./)+src/claude/hooks/([^)#]+)", read_ratings()))
+    links = set(re.findall(r"\]\((?:\.\./){5}src/claude/hooks/([^)#]+)", read_ratings()))
     hooks = {path.relative_to(HOOKS_DIR).as_posix() for path in HOOKS_DIR.rglob("*.sh")}
     missing = sorted(hooks - links)
     assert not missing, f"add these to a page in {RATINGS_DIR.name}/: {missing}"

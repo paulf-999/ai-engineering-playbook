@@ -10,7 +10,7 @@ The ratings are on three pages, by when each guardrail acts:
 | 🧰 [Skills and Agents](_all_guardrails/_skills_and_agents.md) | Limits built into skills, agents and the nightly run | 13 to 20 |
 | 🔀 [Before Merge](_all_guardrails/_before_merge.md) | Commit hooks, CI checks and GitHub settings | 21 to 42 |
 
-Each row links its source, which holds the detail. A test fails when a hook is missing from these pages. They sit in `docs/`, so they're never installed with the Claude setup.
+Each rating row links its source, which holds the detail. A test fails when a hook is missing from these pages. They sit in `docs/`, so they're never installed with the Claude setup.
 
 ## 🔑 Key
 

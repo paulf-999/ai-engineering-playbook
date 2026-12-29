@@ -34,7 +34,7 @@ $ group these by theme and list what's still pending
 
 Looking back over one day's prompts to spot pending work for the next session.
 
-**Caveats:** masking matches known formats, passwords in connection URLs, bearer tokens of 20 or more characters and password-like values of 8 or more, so a short or unusual secret can still get through.
+**Caveats:** masking matches known formats, passwords in connection URLs, bearer tokens of 20 or more characters and password-like values of 8 or more, including after a flag such as `--password`, so a short or unusual secret, or one in plain prose, can still get through.
 
 - **No Categories:** the script records time, project and prompt only, so ask Claude to add themes or status afterwards.
 - **One Date:** run it once per date to cover several days.

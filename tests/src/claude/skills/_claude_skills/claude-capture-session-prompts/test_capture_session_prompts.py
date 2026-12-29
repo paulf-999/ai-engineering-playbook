@@ -49,6 +49,13 @@ def test_writes_only_the_target_dates_prompts(config_dir, tmp_path):
     "secret",
     [
         "AKIA" + "ABCDEFGHIJKLMNOP",
+        "AS" + "IA" + "ABCDEFGHIJKLMNOP",
+        "gl" + "pat-" + "h" * 20,
+        "gl" + "pat-" + "h" * 27 + ".01.abc123def",
+        "np" + "m_" + "i" * 36,
+        "py" + "pi-AgEIcHlwaS5vcmc" + "j" * 60,
+        "xa" + "pp-1-A0" + "K" * 20,
+        "ey" + "J" + "l" * 20 + ".ey" + "J" + "m" * 20 + "." + "n" * 30,
         "gh" + "p_" + "a" * 36,
         "github" + "_pat_" + "b" * 30,
         "xo" + "xb-" + "1234-abcd",
@@ -65,7 +72,7 @@ def test_masks_known_secret_formats(secret):
     assert capture.mask_secrets(f"use {secret} here") == "use [REDACTED] here", "a secret survived masking"
 
 
-@pytest.mark.parametrize("key", ["password", "DB_PASSWORD", "GITHUB_TOKEN"])
+@pytest.mark.parametrize("key", ["password", "DB_PASSWORD", "GITHUB_TOKEN", "pwd", "PGPASSWD"])
 def test_masks_a_password_value_but_keeps_its_key(key):
     """A password-like value is masked, and its key name kept, including env-style names."""
     assert capture.mask_secrets(f"{key} = " + "hunter2hunter2") == f"{key} = [REDACTED]"
@@ -85,6 +92,9 @@ def test_masks_a_password_value_but_keeps_its_key(key):
         ('PASSWORD="' + 'abc"-longer tail', "PASSWORD=[REDACTED]"),
         ('"{\\"password\\": \\"' + 'correct horse\\"}"', '"{\\"password\\": [REDACTED]'),
         ('{"token":"abc","user":"ann"}', '{"token":"abc","user":"ann"}'),
+        ("login --password " + "hunter2hunter2 --user ann", "login --password [REDACTED] --user ann"),
+        ("x --api-key '" + "two words here' -v", "x --api-key [REDACTED] -v"),
+        ("x -db-token " + "abcdefgh1", "x -db-token [REDACTED]"),
     ],
     ids=[
         "json",
@@ -98,6 +108,9 @@ def test_masks_a_password_value_but_keeps_its_key(key):
         "text_after_the_quote",
         "escaped_json",
         "short",
+        "flag",
+        "quoted_flag",
+        "one_dash_flag",
     ],
 )
 def test_masks_a_whole_quoted_value(text, masked):
@@ -151,11 +164,24 @@ def test_masks_a_url_password_or_bearer_token(text, masked):
         "clone ssh://git@github.com/org/repo.git",
         "see http://localhost:3000, then email ann@example.com",
         "bearer authentication and bearer " + "x" * 19,
+        "PWD=/Users/ann/project OLDPWD='~/some/folder' pwd: $HOME/project",
+        "run --password --interactive, or --max-tokens 100000000",
+        "an access-token authentication flow",
     ],
-    ids=["ports", "at_sign_in_path", "port_and_at_sign", "user_only", "email_after_a_url", "bearer_under_20"],
+    ids=[
+        "ports",
+        "at_sign_in_path",
+        "port_and_at_sign",
+        "user_only",
+        "email_after_a_url",
+        "bearer_under_20",
+        "working_folder",
+        "flag_with_no_value",
+        "hyphenated_word",
+    ],
 )
-def test_keeps_ordinary_urls_and_words_after_bearer(text):
-    """A URL with no password, and a word or short value after bearer, are kept as they are."""
+def test_keeps_ordinary_text(text):
+    """A URL with no password, a short value after bearer, a folder in PWD and a flag with no value are kept."""
     assert capture.mask_secrets(text) == text
 
 

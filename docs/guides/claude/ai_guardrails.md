@@ -14,7 +14,7 @@ Of the 42 guardrails rated on 2026-12-23, 26 are worth keeping, 1 stays only bec
 
 ## 🔧 Needs Work
 
-The guardrails with a verdict other than Keep, with the ones the repo needs most first. Each change is a suggestion, not a decision, and each number is the guardrail's row in the [full ratings](ai_guardrails/_all_guardrails.md).
+The guardrails with a verdict other than Keep, ordered by how much the repo needs each one (its MoSCoW rating). Each change is a suggestion, not a decision, and each number is the guardrail's row in the [full ratings](ai_guardrails/_all_guardrails.md).
 
 | # | Guardrail | Why | Suggested change |
 |---|---|---|---|

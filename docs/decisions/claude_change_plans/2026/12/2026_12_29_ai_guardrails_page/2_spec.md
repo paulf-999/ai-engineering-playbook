@@ -2,7 +2,7 @@
 
 **Source:** <https://github.com/paulf-999/ai-engineering-playbook/issues/691>
 
-**Saved:** 2026-12-29T10:28Z · **Approved By:** maintainer · **Edits after Plan:** 1
+**Saved:** 2026-12-29T10:28Z · **Approved By:** maintainer · **Edits after Plan:** 2
 
 > 📐 **Spec:** This file describes WHAT a proposed change includes, and what it leaves out.
 
@@ -13,7 +13,7 @@
   - Out-of-date fact 2: Claude makes lint required in `protect_main`, as the maintainer asked, so the text stays.
 - **Files Changed:** 6, plus the repo's copies of this plan's intent, spec and plan files:
   - `docs/guides/claude/ai_guardrails.md` and the new `ai_guardrails/_all_guardrails.md`.
-  - `tests/docs/guides/claude/test_ai_guardrails.py`, to read the child page.
+  - `tests/docs/guides/claude/test_ai_guardrails.py`, to read the child page and check the summary's counts.
   - `docs/guides/README.md`, to describe both pages.
   - `maintenance/README.md` and `governance_audit.md`, to link verdicts to the child page.
 - **Why:** issue #691 asks for a better page, and its answer is currently buried.

@@ -4,7 +4,7 @@
 
 **Last Reviewed:** 2026-12-23
 
-Snowflake's AI functions run a model on data from inside a SQL query. The [backlog page](README.md) sets the priority order and explains each status.
+Snowflake's AI functions run a model on data from inside a SQL query. The [backlog page](README.md) sets the priority order and lists the statuses an idea can have.
 
 <a id="snow-01"></a>
 
@@ -13,7 +13,7 @@ Snowflake's AI functions run a model on data from inside a SQL query. The [backl
 - 🏷️ **Status:** Idea, with high value and low effort.
 - ❓ **Problem:** By default, any role can run AI functions, which risks uncontrolled spend and data exposure.
 - 💡 **Recommendation:** Remove default access from the `PUBLIC` role and grant `USE AI FUNCTIONS` to named roles only.
-- 👣 **First Step:** Check current grants and the last 90 days of AI function usage. It depends on an audit of who uses AI functions today, so nothing breaks.
+- 👣 **First Step:** Audit current grants, and who has used AI functions in the last 90 days, so nothing breaks. It depends on nothing else.
 - ✅ **Done When:** Only approved roles can call AI functions, and spend is monitored.
 
 <a id="snow-02"></a>

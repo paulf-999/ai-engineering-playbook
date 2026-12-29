@@ -4,7 +4,7 @@
 
 **Last Reviewed:** 2026-12-23
 
-Here, AI mainly helps to write and maintain the dbt project. The [backlog page](README.md) sets the priority order and explains each status.
+Here, AI mainly helps to write and maintain the dbt project. The [backlog page](README.md) sets the priority order and lists the statuses an idea can have.
 
 <a id="dbt-01"></a>
 

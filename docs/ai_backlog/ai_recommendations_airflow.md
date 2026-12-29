@@ -4,7 +4,7 @@
 
 **Last Reviewed:** 2026-12-23
 
-Airflow calls each pipeline a DAG. The [backlog page](README.md) sets the priority order and explains each status.
+Airflow calls each pipeline a DAG. The [backlog page](README.md) sets the priority order and lists the statuses an idea can have.
 
 <a id="air-01"></a>
 

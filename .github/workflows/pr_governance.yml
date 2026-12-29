@@ -78,8 +78,11 @@ jobs:
                   GH_TOKEN: ${{ github.token }}
               run: gh api --paginate "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}/files" --jq '.[] | "\(.additions)\t\(.deletions)\t\(.filename)"' > "${RUNNER_TEMP}/changed_lines"
             # Another repo can tailor the check by setting GROWTH_MIN_DELETIONS, GROWTH_RATIO or GROWTH_SKIP_PATHS here
+            # The body is passed through env, not ${{ }} in the script, so a crafted PR body can't inject shell
             - name: Give the over-engineering verdict
-              run: src/sh/git/git_validate_pr_growth.sh "$(cat "${RUNNER_TEMP}/changed_lines")"
+              env:
+                  PR_BODY: ${{ github.event.pull_request.body }}
+              run: src/sh/git/git_validate_pr_growth.sh "$(cat "${RUNNER_TEMP}/changed_lines")" "${PR_BODY}"
 
     open_prs:
         name: 'Open PRs: check the author is within the limit'

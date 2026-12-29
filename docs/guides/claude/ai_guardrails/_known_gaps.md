@@ -6,7 +6,7 @@ What no guardrail here stops, each confirmed in the settings or by a test:
 
 | Gap | What gets through | What's still covered |
 |---|---|---|
-| 🐍 **Scripts Reading `.env`** | A script file or heredoc that opens `.env`, a command naming another version, such as `source .env.local`, or a read of `.env.local` outside the current folder. A Python, Node or `bash -c` command can also name a file that has only a `Read` rule, such as `.pypirc` or an SSH key with an unusual name | `cat .env`, `source .env`, and Python, Node or `bash -c` commands naming `.env` are blocked |
+| 🐍 **Scripts Reading `.env`** | A script file or heredoc that opens `.env`, a command naming another version, such as `source .env.local`, or a read of a less common version, such as `.env.qa`, outside the current folder. A Python, Node or `bash -c` command can also name a file that has only a `Read` rule, such as `.pypirc` or an SSH key with an unusual name | `cat .env`, `source .env`, and Python, Node or `bash -c` commands naming `.env` are blocked |
 | 🚦 **Most CI Checks Don't Block** | A PR can merge while other checks fail | `protect_main` requires the tests, lint, the PR file limit and the secret scan |
 | 🔓 **PRs Loosening Their Own Checks** | A PR can switch off a test or lint check and still pass, since CI uses the PR's own settings | The PR file limit and the secret scan, which run from `main`'s copy |
 | 🙋 **No Human Approval** | A PR can merge without a person reading it | Nothing, as `protect_main` requires no approving review |

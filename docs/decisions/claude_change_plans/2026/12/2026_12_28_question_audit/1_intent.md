@@ -7,7 +7,7 @@
 **Decision:** accepted\
 **Edits after Spec:** 1
 
-> 🎯 **Intent:** Written before any work starts, this explains WHY a change is needed and how we'll know it worked.
+> 🎯 **intent.md:** Written before any work starts, this explains WHY a change is needed and how we'll know it worked.
 
 ## Problem
 
@@ -22,8 +22,8 @@ Claude stops asking the kinds of question the audit shows are needless.
 
 ## Success
 
-The reworded rule beats the old wording in an A/B test (p < 0.01).
-The user skipped the planned check of 20 labels.
+- The reworded rule beats the old wording in an A/B test (p < 0.01).
+- The user skipped the planned check of 20 labels.
 
 ## Constraints
 

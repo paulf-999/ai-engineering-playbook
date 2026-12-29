@@ -5,7 +5,7 @@
 **Decision:** accepted\
 **Edits after Spec:** 0
 
-> 🎯 **Intent:** Written before any work starts, this explains WHY a change is needed and how we'll know it worked.
+> 🎯 **intent.md:** Written before any work starts, this explains WHY a change is needed and how we'll know it worked.
 
 ## Problem
 
@@ -21,7 +21,7 @@ A reader finds the evidence, and what was decided, by folder name.
 
 ## Constraints
 
-Keep the caveats and weak results, and leave PR #610's branch untouched.
+Keep the caveats and weak results, and leave [PR #610](https://github.com/paulf-999/ai-engineering-playbook/pull/610)'s branch untouched.
 
 ## Open Questions
 

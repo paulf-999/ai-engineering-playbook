@@ -20,7 +20,10 @@ MAX_AGE_DAYS = 14
 STATUS_LINE = re.compile(r"^\*\*Plan status:\*\*(.*)$", re.MULTILINE | re.IGNORECASE)
 # The emoji before the status word is optional
 STATUS_WORD = re.compile(rf"\s*(?:[^\w\s]+\s*)?({'|'.join(STATUSES)})\b")
-UPDATED = re.compile(r"\bupdated (\d{4}-\d{2}-\d{2})\b")
+# The date has its own line, or ends the status line in older plans
+UPDATED = re.compile(
+    r"^\*\*(?:Updated:\*\*|Plan status:\*\*.*\bupdated) (\d{4}-\d{2}-\d{2})\b", re.MULTILINE | re.IGNORECASE
+)
 DATED_NAME = re.compile(r"(\d{4})_(0[1-9]|1[0-2])_\d{2}_")
 YEAR_OR_MONTH_FOLDER = re.compile(r"\d{4}(/\d{2})?")
 
@@ -92,9 +95,9 @@ def read_plan(folder, today):
     plan = folder / "plan.md"
     if not plan.is_file():
         return None, 0
-    line = STATUS_LINE.search(plan.read_text(encoding="utf-8", errors="replace"))
-    text = line.group(1) if line else ""
-    status = STATUS_WORD.match(text)
+    text = plan.read_text(encoding="utf-8", errors="replace")
+    line = STATUS_LINE.search(text)
+    status = STATUS_WORD.match(line.group(1) if line else "")
     updated = UPDATED.search(text)
     try:
         days = (today - date.fromisoformat(updated.group(1))).days if updated else days_since_changed(plan, today)

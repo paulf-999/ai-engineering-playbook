@@ -7,7 +7,7 @@
 **Decision:** accepted\
 **Edits after Spec:** 0
 
-> 🎯 **Intent:** Written before any work starts, this explains WHY a change is needed and how we'll know it worked.
+> 🎯 **intent.md:** Written before any work starts, this explains WHY a change is needed and how we'll know it worked.
 
 ## Problem
 

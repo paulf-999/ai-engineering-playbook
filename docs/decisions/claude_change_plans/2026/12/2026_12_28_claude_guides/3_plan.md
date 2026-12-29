@@ -1,9 +1,10 @@
 # Plan: Group the Claude Guides in `docs/guides/claude/`
 
-**Plan Status:** 🟢 Active · updated 2026-12-28\
-**Branch:** feature/claude_guides_folder
+> 🗺️ **plan.md:** This file lists HOW a change will be made, step by step, and what proves each step worked.
 
-> 🗺️ **Plan:** This file lists HOW a change will be made, step by step, and what proves each step worked.
+**Plan Status:** 🟢 Active\
+**Updated:** 2026-12-28\
+**Branch:** feature/claude_guides_folder
 
 See [1_intent.md](1_intent.md) and [2_spec.md](2_spec.md).
 
@@ -11,10 +12,10 @@ See [1_intent.md](1_intent.md) and [2_spec.md](2_spec.md).
 
 - **Outcome:** the guides for maintaining the Claude setup sit together in `docs/guides/claude/`.
 - **Decisions Agreed:**
-  - Move `ai_guardrails.md`, `authoring_guide.md`, `authoring_guide/` and `config_by_topic.md`.
+  - Move [`ai_guardrails.md`](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/guides/claude/ai_guardrails.md), [`authoring_guide.md`](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/guides/claude/authoring_guide.md), `authoring_guide/` and [`config_by_topic.md`](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/guides/claude/claude_config_by_topic.md).
   - Ship it all as one PR, with the `oversized-pr` label if it goes over a cap.
-  - Keep `getting_started.md` at the top level of `docs/guides/`, as new users need it first.
-  - Give the new folder no README, so `docs/guides/README.md` stays the only index.
+  - Keep [`getting_started.md`](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/guides/getting_started.md) at the top level of `docs/guides/`, as new users need it first.
+  - Give the new folder no README, so [`docs/guides/README.md`](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/guides/README.md) stays the only index.
 - **Assumptions:**
   - The folder is named `claude/`.
   - Dated records in `docs/decisions/` stay as they are; none links to these pages.

@@ -2,10 +2,11 @@
 
 **Source:** follow-up to [PR #695](https://github.com/paulf-999/ai-engineering-playbook/pull/695)
 
-**Plan Status:** 🟢 Active · updated 2026-12-28\
-**Branch:** feature/plan_first_prs
+> 🗺️ **plan.md:** This file lists HOW a change will be made, step by step, and what proves each step worked.
 
-> 🗺️ **Plan:** This file lists HOW a change will be made, step by step, and what proves each step worked.
+**Plan Status:** 🟢 Active\
+**Updated:** 2026-12-28\
+**Branch:** feature/plan_first_prs
 
 See [1_intent.md](1_intent.md) and [2_spec.md](2_spec.md).
 
@@ -19,7 +20,7 @@ See [1_intent.md](1_intent.md) and [2_spec.md](2_spec.md).
   - Track each build in `3_plan.md`, owned by the plan PR's author by default.
   - Once the plan PR merges, build from the version on `main`, not the author's private copy.
 - **Assumptions:**
-  - ADR 0011 adds to ADR 0010 rather than replacing it, since the folder doesn't move.
+  - [ADR 0011](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/decisions/adr/log/0011_plan_first_prs.md) adds to [ADR 0010](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/decisions/adr/log/0010_decisions_folder.md) rather than replacing it, since the folder doesn't move.
   - This change ships as one PR, since the two-PR flow doesn't exist until it merges.
 
 ## 3. Plan
@@ -27,7 +28,7 @@ See [1_intent.md](1_intent.md) and [2_spec.md](2_spec.md).
 | # | Step | Check | Status |
 |---|---|---|---|
 | 1 | Add three evals: a plan PR, a build PR, and a teammate's build PR, which review added. | All fail against the current skill. | ✅ Done |
-| 2 | Update the skill and bump it to 1.11.0, since PRs #717 and #719 took 1.9.0 and 1.10.0. | The new and existing plan evals pass. | ✅ Done |
+| 2 | Update the skill and bump it to 1.11.0, since PRs [#717](https://github.com/paulf-999/ai-engineering-playbook/issues/717) and [#719](https://github.com/paulf-999/ai-engineering-playbook/issues/719) took 1.9.0 and 1.10.0. | The new and existing plan evals pass. | ✅ Done |
 | 3 | Update the two rules and the change plans README. | They agree on status wording and owner. | ✅ Done |
-| 4 | Add ADR 0011 and update the docs. | `make test` and `pre-commit run --all-files` pass. | ✅ Done |
+| 4 | Add [ADR 0011](https://github.com/paulf-999/ai-engineering-playbook/blob/main/docs/decisions/adr/log/0011_plan_first_prs.md) and update the docs. | `make test` and `pre-commit run --all-files` pass. | ✅ Done |
 | 5 | Raise the PR with its plan. | CI passes, and the diff matches the saved Spec. | 🔄 In progress |

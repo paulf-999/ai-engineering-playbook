@@ -1,0 +1,17 @@
+# Adds one rule to gitleaks' built-in ones, which miss passwords inside connection URLs
+title = "gitleaks config"
+
+[extend]
+useDefault = true  # keep the built-in rules, which a config file otherwise replaces
+
+[[rules]]
+id = "connection-url-password"
+description = "Password inside a connection URL, such as a database's"
+# scheme://user:password@host, leaving out placeholders in brackets or braces, such as <password> or ${DB_PASSWORD}
+regex = '''[A-Za-z][A-Za-z0-9+.-]*://[^\s:/@"'`]*:([^\s/@"'`<>{}\[\]]+)@'''
+secretGroup = 1
+keywords = ["://"]
+
+    [[rules.allowlists]]
+    description = "Words that stand in for a password in examples"
+    regexes = ['''(?i)^(password|passwd|pass|pwd|secret)$''']

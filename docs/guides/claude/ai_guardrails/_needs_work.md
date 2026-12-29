@@ -14,7 +14,7 @@ These 3 have a change still open, and the other 5 (rows 1, 8, 18, 26 and 36) are
 | # | Guardrail | Why | Suggested change |
 |---|---|---|---|
 | 4 | ✅ Done checks hook | It misses edits made by shell commands, and one passing check is enough | Count those edits, and expect every check `CLAUDE.md` names |
-| 3 | 🔍 Plan review hook | It can send a plan back over writing style alone | Block only on the plan's substance, and show style findings |
+| 3 | 🔍 Plan review hook | It trusts the decisions Claude lists as agreed, so one you never made can pass | Give the reviewer your actual answers, so it can check them |
 | 19 | 🙈 Prompt log masking | It misses secrets in plain prose, passwords given as `--password <value>` or `pwd=<value>`, and some key formats, such as GitLab's | Add patterns for `--password`, `pwd` and the missing key formats |
 
 ## 🤝 Kept by Choice

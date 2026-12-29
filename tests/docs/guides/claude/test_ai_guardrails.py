@@ -24,7 +24,6 @@ def test_summary_counts_match_the_ratings():
     guide = GUIDE.read_text()
     needs_work = {verdict: int(count) for verdict, count in re.findall(r"\*\*([^*]+):\*\* (\d+) ", guide)}
     assert needs_work == {verdict: n for verdict, n in ratings.items() if not verdict.startswith("Keep")}
-    totals = [
-        int(n) for n in re.search(r"Of the (\d+) .*, (\d+) are .*, (\d+) stays .* (\d+) need work", guide).groups()
-    ]
-    assert totals == [ratings.total(), ratings["Keep"], ratings["Keep (protected)"], sum(needs_work.values())]
+    totals = re.search(r"Of the (\d+) .*, (\d+) are .*, (\d+) stays .* (\d+) need work", guide).groups()
+    expected = [ratings.total(), ratings["Keep"], ratings["Keep (protected)"], sum(needs_work.values())]
+    assert [int(n) for n in totals] == expected

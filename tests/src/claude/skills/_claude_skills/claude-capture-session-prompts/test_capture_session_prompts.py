@@ -105,6 +105,13 @@ def test_masks_a_whole_quoted_value(text, masked):
     assert capture.mask_secrets(text) == masked
 
 
+@pytest.mark.parametrize("escape", ["\\n", "\\r", "\\t"])
+@pytest.mark.parametrize("key", ["sk" + "-ant-" + "c" * 24, "sk" + "_live_" + "f" * 16], ids=["sk", "stripe"])
+def test_masks_a_key_after_an_escaped_newline(key, escape):
+    """A key straight after an escaped newline or tab, as in pasted JSON, is masked."""
+    assert capture.mask_secrets(f"log{escape}{key}") == f"log{escape}[REDACTED]"
+
+
 def test_keeps_a_hyphenated_name():
     """A long hyphenated name that only contains sk- isn't mistaken for a key."""
     text = "see task-runner-configuration-file-for-the-vm"

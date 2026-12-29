@@ -23,7 +23,7 @@
 
 ## 🧾 Where the Why Goes
 
-Give the full reasons for a change once, in the first of these that fits. With a ticket or issue, the PR's "Why" sums them up in a line and links it:
+Give the full reasons for a change once, in the first of the records below that fits. With a ticket or issue, the PR's "Why" sums them up in a line and links it. If the ticket is private and the repo public, the PR leaves out its link and number and gives the full reasons itself, while the saved plan's **Source** line keeps the link.
 
 | Record | When |
 |---|---|
@@ -31,7 +31,7 @@ Give the full reasons for a change once, in the first of these that fits. With a
 | 🐙 GitHub issue | The change needs discussion, or will be built later |
 | 🔀 The PR's "Why" | Any other change |
 
-- 👀 **New Ticket or Issue:** show the user its text before posting it, then put its link on the plan's **Source** line, which `git-create-pr` links from the PR. If the ticket is private and the repo public, leave out the link and ticket number, and give the full reasons in the PR's "Why" instead.
+- 👀 **New Ticket or Issue:** show the user its text before posting it, then put its link on the plan's **Source** line, which `git-create-pr` links from the PR.
 
 ## 🔀 One PR or Two
 

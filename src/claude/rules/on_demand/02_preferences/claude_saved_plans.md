@@ -10,7 +10,7 @@
 - 🔗 **File Links:** in all three files, hyperlink each file they mention, adding links without changing the approved wording. Use the full GitHub URL on `main` for a repo file, and a relative link for the plan's own files. Leave a file that doesn't exist yet as plain text until it's merged.
 - 📋 **Steps Table:** in `plan.md`, write the Plan section's numbered steps as a table with the columns `#`, `Step`, `Check` and `Status`, keeping each step's and check's wording. Apart from file links, this is the one change of form allowed, and only in the saved `plan.md`, since the plan shown in plan mode keeps its numbered steps. Start each step at ⬜ To do, set it to 🔄 In progress when work on it starts, then ✅ Done when its check passes or ❌ Failed when it fails.
 - ✏️ **Writing Style:** follow [`claude_writing_style.md`](../../always_on/02_preferences/claude_writing_style.md) in all three files.
-- 🎫 **Source Line:** put `**Source:** <full link, or "none">` under the H1 of all three files, linking the issue, ticket or PR the work came from, or "none" if it began in conversation.
+- 🎫 **Source Line:** put `**Source:** <full link, or "none">` under the H1 of all three files, linking the issue, ticket or PR the work came from, or the one raised for it, or "none" if there isn't one.
 - 🏷️ **Status Line:** put `**Plan Status:** 🟢 Active · updated <date>` under the source line of `plan.md`, and update the date whenever a step's status changes.
 - 🌿 **Branch:** when you create the work's branch, add `**Branch:** <branch>` on the line below the status line, so `git-create-pr` can find the plan.
 - 💬 **Description:** below those lines in `plan.md`, put `> 🗺️ **Plan:** This file lists HOW a change will be made, step by step, and what proves each step worked.`
@@ -20,7 +20,7 @@
 
 ## 🧾 Where the Why Goes
 
-Record why a change is made once, in the first of these that fits:
+Give the full reasons for a change once, in the first of these that fits. With a ticket or issue, the PR's "Why" sums them up in a line and links it:
 
 | Record | When |
 |---|---|

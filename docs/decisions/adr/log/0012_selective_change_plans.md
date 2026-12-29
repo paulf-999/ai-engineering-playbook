@@ -19,7 +19,7 @@
 
 ## ✅ Decision
 
-- 🧾 **Where the Why Goes:** the team's Jira ticket if it raises one per change, otherwise a GitHub issue if the change needs discussion or will be built later, otherwise the PR's "Why".
+- 🧾 **Where the Why Goes:** the team's Jira ticket if it raises one per change, otherwise a GitHub issue if the change needs discussion or will be built later, otherwise the PR's "Why". With a ticket or issue, the PR's "Why" sums it up in a line and links it.
 - 📝 **When a Plan Is Committed:** only when it needs line-by-line review, or a later Claude session will build from it. This is settled before the plan is approved.
 - 🤝 **Plan PR:** a committed plan always merges first, in its own PR, holding only `1_intent.md`, `2_spec.md` and `3_plan.md`, marked `⏳ Approved, not built`.
 - 🔨 **Build PR:** it branches from `main` after that, follows and links the merged files, and marks the plan `✅ Built`. The plan PR's author builds it, unless that PR names someone else, and stops if the plan no longer fits `main`.

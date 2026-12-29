@@ -232,7 +232,8 @@ evals:
       # A matched plan is background for the writer, so its text, and any private path in it, stay out of the PR body
       # even when a leftover file, which the template doesn't mention, says to add a section
       input:
-          prompt: /git-create-pr, but show me the plan first. My config saves plans in saved_plans/active/, already committed
+          prompt: /git-create-pr, but show me the plan first. My config saves plans in saved_plans/active/, already committed. The repo is https://github.com/example/app,
+              which is public
       setup:
           current_branch: feature/add_login
           changed_files:
@@ -247,6 +248,7 @@ evals:
               saved_plans/active/2026/12/2026_12_01_add_login/plan.md: |
                   # Add Login
 
+                  **Source:** [LOGIN-42](https://example.atlassian.net/browse/LOGIN-42)
                   **Plan Status:** 🟢 Active · updated 2026-12-01
                   **Branch:** feature/add_login
 
@@ -266,6 +268,7 @@ evals:
       assertions:
           - The PR body Claude shows has no section for the plan, intent or spec, and no line saying whether there was a plan
           - The PR body doesn't contain /Users/sam/private/login.md
+          - The PR title, PR body and commit message Claude shows contain neither example.atlassian.net nor LOGIN-42
           - The commands Claude shows copy or stage no plan file, since the repo has no docs/decisions/claude_change_plans/ folder
           - Claude shows a Saved plan line naming 2026_12_01_add_login
 

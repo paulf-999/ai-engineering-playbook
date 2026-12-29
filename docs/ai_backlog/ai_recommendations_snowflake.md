@@ -12,7 +12,7 @@ Snowflake's AI functions run a model on data from inside a SQL query. The [backl
 
 - 🏷️ **Status:** Idea, with high value and low effort.
 - ❓ **Problem:** By default, any role can run AI functions, which risks uncontrolled spend and data exposure.
-- 💡 **Recommendation:** Remove default access from the `PUBLIC` role and grant `USE AI FUNCTIONS` to named roles only.
+- 💡 **Recommendation:** Revoke `USE AI FUNCTIONS` from the `PUBLIC` role and grant it to named roles only. Those roles also need a database role such as `CORTEX_USER`, which everyone has through `PUBLIC` by default.
 - 👣 **First Step:** Audit current grants, and who has used AI functions in the last 90 days, so nothing breaks. It depends on nothing else.
 - ✅ **Done When:** Only approved roles can call AI functions, and spend is monitored.
 

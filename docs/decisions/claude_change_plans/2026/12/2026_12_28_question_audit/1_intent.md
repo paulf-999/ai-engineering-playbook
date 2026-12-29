@@ -7,7 +7,7 @@
 **Decision:** accepted\
 **Edits after Spec:** 1
 
-> 🎯 **Intent:** This file is written before any work starts. It explains the problem a change should solve and how we'll know it worked, so you can judge whether the change is worth making before reading how it's done.
+> 🎯 **Intent:** Written before any work starts, this explains WHY a change is needed and how we'll know it worked.
 
 ## Problem
 

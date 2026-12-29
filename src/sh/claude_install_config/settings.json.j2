@@ -7,7 +7,7 @@ The hooks and deny rules make install merges into settings.json, filled in by sr
 - all_hooks: false in a project install without HOOKS=1, which leaves out the hooks inside the ifs.
 - Every hook file under src/claude/hooks/ needs an entry here, or the install stops.
 - The deny rules block the common spellings of a forced recursive delete, though not one behind another command, such as
-  sudo or /bin/rm, and reads of .env and common key and credential files, including by a source, python, node or sh -c
+  sudo or /bin/rm, and reads of .env, ~/.ssh and common key and credential files, including by a source, python, node or sh -c
   command that names one. They can't see inside a script file or a heredoc, so code there can still open them.
   "//**/" matches a file anywhere on disk, and a bare filename at any depth under the current folder. A "!" rule only
   carves out of earlier bare-filename rules, so keep .env bare, and the "!" rule after it:
@@ -124,6 +124,7 @@ The hooks and deny rules make install merges into settings.json, filled in by sr
       "Read(//**/.pypirc)",
       "Read(//**/.kube/config)",
       "Read(~/.npmrc)",
+      "Read(~/.ssh/**)",
       "Read(//**/*.env)",
       "Read(.env)",
       "Read(.env.*)",

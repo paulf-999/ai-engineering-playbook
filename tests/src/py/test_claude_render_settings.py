@@ -171,6 +171,7 @@ def test_the_read_rules_end_with_the_example_file():
         "Read(//**/.pypirc)",
         "Read(//**/.kube/config)",
         "Read(~/.npmrc)",
+        "Read(~/.ssh/**)",
         "Read(//**/*.env)",
         "Read(.env)",
         "Read(.env.*)",

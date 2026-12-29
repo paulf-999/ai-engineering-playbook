@@ -11,7 +11,7 @@ What no guardrail here stops, each confirmed in the settings or by a test:
 | 🔓 **PRs Loosening Their Own Checks** | A PR can switch off a test or lint check and still pass, since CI uses the PR's own settings | The PR file limit and the secret scan, which run from `main`'s copy |
 | 🙋 **No Human Approval** | A PR can merge without a person reading it | Nothing, as `protect_main` requires no approving review |
 | 📨 **Sending without Approval** | Claude can send a message without asking first | Only instructions tell it to ask |
-| 🗑️ **Unusual Deletes** | `rm -irf`, `grm -rf`, `rm -rf` inside `find -exec` or `bash -c`, and any script that deletes. In a live test on Claude Code 2.1.358, none was blocked outright, but each command needed approval | The deny rules block the common spellings, even behind `/bin/rm` or `sudo` |
+| 🗑️ **Unusual Deletes** | `rm -irf`, `grm -rf`, `rm -rf` inside `find -exec` or `bash -c`, and any script that deletes. In a live test, none was blocked outright, but each command tried needed approval, as the default permission mode asks first | The deny rules block the common spellings, even behind `/bin/rm` or `sudo`, as tested on Claude Code 2.1.358. Other versions may differ |
 | 🔎 **Secrets of an Unknown Shape** | Passwords made of everyday words, and random values whose name doesn't suggest a secret | gitleaks scans each commit and PR for other secrets |
 | 🕰️ **Secrets in Old Commits** | A secret already on `main` that only a newer gitleaks version or rule would recognise | CI scanned all of `main`'s history on 2026-12-29, and each new PR's commits are scanned |
 | 🔗 **Passwords in Connection URLs** | A password containing brackets, braces, quotes or an unencoded `/` | gitleaks catches others, even everyday words |

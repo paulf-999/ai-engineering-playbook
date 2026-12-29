@@ -1,6 +1,6 @@
 # Plan: Tidy the `docs/` Folder: Evidence, Decisions, Index and Template
 
-**Plan Status:** 🟢 Active · updated 2026-12-28
+**Plan Status:** 🟢 Active · updated 2026-12-28\
 **Branch:** feature/decisions_folder
 
 > 🗺️ **Plan:** This file lists HOW a change will be made, step by step, and what proves each step worked.

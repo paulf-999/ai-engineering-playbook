@@ -9,6 +9,10 @@
 - 📝 **Copy in Full:** copy each section's text as approved, without shortening or rewording it.
 - 📋 **Steps Table:** in `plan.md`, write the Plan section's numbered steps as a table with the columns `#`, `Step`, `Check` and `Status`, keeping each step's and check's wording. This is the one change of form allowed, and only in the saved `plan.md`, since the plan shown in plan mode keeps its numbered steps. Start each step at ⬜ To do, set it to 🔄 In progress when work on it starts, then ✅ Done when its check passes or ❌ Failed when it fails.
 - ✏️ **Writing Style:** follow [`claude_writing_style.md`](../../always_on/02_preferences/claude_writing_style.md) in all three files.
+- 🧩 **Stands Alone:** write every section, from the first draft of the plan, for a reader with no context, assuming no knowledge.
+  - **Terms:** name things in full, and explain each term, acronym, tool or file the first time it appears.
+  - **References:** say what any issue, PR or earlier decision was about, rather than only citing it.
+- ↩️ **Header Fields:** put each field under the H1, such as **Started**, on its own line, ending each line that another field directly follows with `\`, so they stay apart once rendered.
 - 🎫 **Source Line:** put `**Source:** <full link, or "none">` under the H1 of all three files, linking the issue, ticket or PR the work came from, or "none" if it began in conversation.
 - 🏷️ **Status Line:** put `**Plan Status:** 🟢 Active · updated <date>` under the source line of `plan.md`, and update the date whenever a step's status changes.
 - 🌿 **Branch:** when you create the work's branch, add `**Branch:** <branch>` on the line below the status line, so `git-create-pr` can find the plan.
@@ -36,7 +40,10 @@ Write `intent.md` in this layout, with one to three lines per section and "none"
 
 **Source:** <full link, or "none">
 
-**Started:** <UTC datetime> · **Saved:** <UTC datetime> · **Decision:** accepted · **Edits after Spec:** 0
+**Started:** <UTC datetime>\
+**Saved:** <UTC datetime>\
+**Decision:** accepted\
+**Edits after Spec:** 0
 
 > 🎯 **Intent:** This file explains WHY a change is needed, and how we'll know it worked.
 
@@ -61,7 +68,9 @@ Put these lines under the H1 of `spec.md`, filling in every field on saving:
 ```markdown
 **Source:** <full link, or "none">
 
-**Saved:** <UTC datetime> · **Approved By:** <role> · **Edits after Plan:** 0
+**Saved:** <UTC datetime>\
+**Approved By:** <role>\
+**Edits after Plan:** 0
 
 > 📐 **Spec:** This file describes WHAT a proposed change includes, and what it leaves out.
 ```

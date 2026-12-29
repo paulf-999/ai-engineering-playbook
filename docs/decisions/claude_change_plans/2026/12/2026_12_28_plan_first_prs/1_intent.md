@@ -2,7 +2,10 @@
 
 **Source:** follow-up to [PR #695](https://github.com/paulf-999/ai-engineering-playbook/pull/695)
 
-**Started:** 2026-12-28 20:43 UTC · **Saved:** 2026-12-28 21:07 UTC · **Decision:** accepted · **Edits after Spec:** 0
+**Started:** 2026-12-28 20:43 UTC\
+**Saved:** 2026-12-28 21:07 UTC\
+**Decision:** accepted\
+**Edits after Spec:** 0
 
 > 🎯 **Intent:** This file explains WHY a change is needed, and how we'll know it worked.
 

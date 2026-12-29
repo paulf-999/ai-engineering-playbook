@@ -1,6 +1,8 @@
 # Spec: Share Change Plans
 
-**Saved:** 2026-12-27 · **Approved By:** maintainer · **Edits after Plan:** 0
+**Saved:** 2026-12-27\
+**Approved By:** maintainer\
+**Edits after Plan:** 0
 
 > 📐 **Spec:** This file describes WHAT a proposed change includes, and what it leaves out.
 

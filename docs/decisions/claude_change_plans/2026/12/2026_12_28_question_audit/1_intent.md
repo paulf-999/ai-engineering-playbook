@@ -2,7 +2,10 @@
 
 **Source:** none
 
-**Started:** 2026-12-28T22:59Z · **Saved:** 2026-12-28T23:09Z · **Decision:** accepted · **Edits after Spec:** 1
+**Started:** 2026-12-28T22:59Z\
+**Saved:** 2026-12-28T23:09Z\
+**Decision:** accepted\
+**Edits after Spec:** 1
 
 > 🎯 **Intent:** This file explains WHY a change is needed, and how we'll know it worked.
 

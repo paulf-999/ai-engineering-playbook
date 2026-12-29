@@ -1,6 +1,9 @@
 # Intent: Group Saved Plans by Year and Month
 
-**Started:** 2026-12-28 17:43 UTC · **Saved:** 2026-12-28 17:46 UTC · **Decision:** accepted · **Edits after Spec:** 0
+**Started:** 2026-12-28 17:43 UTC\
+**Saved:** 2026-12-28 17:46 UTC\
+**Decision:** accepted\
+**Edits after Spec:** 0
 
 > 🎯 **Intent:** This file explains WHY a change is needed, and how we'll know it worked.
 

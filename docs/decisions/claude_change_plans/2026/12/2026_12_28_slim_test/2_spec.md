@@ -1,6 +1,8 @@
 # Spec: Slim the Test Suite
 
-**Saved:** 2026-12-28T16:13Z · **Approved By:** maintainer · **Edits after Plan:** 1
+**Saved:** 2026-12-28T16:13Z\
+**Approved By:** maintainer\
+**Edits after Plan:** 1
 
 > 📐 **Spec:** This file describes WHAT a proposed change includes, and what it leaves out.
 

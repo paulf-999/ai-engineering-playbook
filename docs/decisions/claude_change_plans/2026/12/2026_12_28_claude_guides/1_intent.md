@@ -1,6 +1,9 @@
 # Intent: Group the Claude Guides in `docs/guides/claude/`
 
-**Started:** 2026-12-28 20:30 UTC · **Saved:** 2026-12-28 20:34 UTC · **Decision:** accepted · **Edits after Spec:** 0
+**Started:** 2026-12-28 20:30 UTC\
+**Saved:** 2026-12-28 20:34 UTC\
+**Decision:** accepted\
+**Edits after Spec:** 0
 
 > 🎯 **Intent:** This file explains WHY a change is needed, and how we'll know it worked.
 

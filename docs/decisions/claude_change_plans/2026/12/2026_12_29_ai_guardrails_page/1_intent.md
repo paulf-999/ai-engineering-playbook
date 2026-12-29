@@ -2,7 +2,10 @@
 
 **Source:** <https://github.com/paulf-999/ai-engineering-playbook/issues/691>
 
-**Started:** 2026-12-29T10:22Z · **Saved:** 2026-12-29T10:28Z · **Decision:** accepted · **Edits after Spec:** 0
+**Started:** 2026-12-29T10:22Z\
+**Saved:** 2026-12-29T10:28Z\
+**Decision:** accepted\
+**Edits after Spec:** 0
 
 > 🎯 **Intent:** This file explains WHY a change is needed, and how we'll know it worked.
 

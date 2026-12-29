@@ -69,8 +69,10 @@ def test_each_flagged_file_says_why():
     [
         "Over-engineering reason: the old test covered half the cases.",
         "- **Over-engineering reason:** the old test covered half the cases.\r",
+        "**Over-engineering reason**: the old test covered half the cases.",
+        "**Over-engineering reason:**\nOver-engineering reason: the old test covered half the cases.",
     ],
-    ids=["plain", "bold_bullet"],
+    ids=["plain", "bold_bullet", "colon_outside_bold", "after_an_empty_one"],
 )
 def test_a_reason_in_the_description_passes_a_flagged_pr(line):
     """A flagged PR passes when its description gives a reason, which is shown beside the flagged files."""

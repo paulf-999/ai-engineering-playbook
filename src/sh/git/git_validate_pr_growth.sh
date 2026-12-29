@@ -87,8 +87,8 @@ find_grown_files() {
 # nothing when there's no such line or no reason after it
 growth_reason() {
     # grep exits 1 when nothing matches, so don't let set -e stop the script
-    grep -iE '^[[:space:]]*([-*][[:space:]]+)?(\*\*)?over-engineering reason:(\*\*)?[[:space:]]*[^[:space:]]' <<< "${PR_BODY}" \
-        | head -1 | sed -E 's/^[^:]*:(\*\*)?[[:space:]]*//' | tr -d '\r' || true
+    grep -iE '^[[:space:]]*([-*][[:space:]]+)?(\*\*)?over-engineering reason(\*\*)?:' <<< "${PR_BODY}" \
+        | sed -E 's/^[^:]*:(\*\*)?[[:space:]]*//' | tr -d '\r' | grep -m1 '[^[:space:]]' || true
 }
 
 # Print the verdict and add it to the job summary, setting VERDICT_CODE to 1 for yes and 0 for no

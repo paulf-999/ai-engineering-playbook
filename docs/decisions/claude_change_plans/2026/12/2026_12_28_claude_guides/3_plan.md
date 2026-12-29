@@ -30,6 +30,6 @@ The guides for maintaining the Claude setup sit together in `docs/guides/claude/
 |---|---|---|---|
 | 1 | Branch from up-to-date `main`, then move and update the 2 tests, which cover the AI guardrails page and the config-by-topic list. | They fail, page missing. | ✅ Done |
 | 2 | `git mv` the AI guardrails page, the config-by-topic list, and the authoring guide with its 4 child pages (7 pages in all), and fix their outgoing links. | Both tests pass. | ✅ Done |
-| 3 | Update the 10 files that point at the moved pages' old paths, which are the 3 READMEs, 4 docs and 3 Claude files listed in [2_spec.md](2_spec.md). | `git grep` finds no old path. | ✅ Done |
+| 3 | Update the 10 files that point at the moved pages' old paths, which are the READMEs in `docs/guides/`, `maintenance/` and `src/claude/`, the docs `CONTRIBUTING.md`, `rules_measured.md`, `governance_audit.md` and `_repo_review.md`, and the Claude files `guiding_principles.md`, `AGENT.md.template` and `rule.md.template`. | `git grep` finds no old path. | ✅ Done |
 | 4 | Run every check. | `make test`, `pre-commit run --all-files` and a relative-link scan pass. | ✅ Done |
 | 5 | Open the PR. | CI passes, and `gh pr view` shows any needed label and a note to rerun `make install`, since installed files link to the authoring guide's old location. | 🔄 In progress |

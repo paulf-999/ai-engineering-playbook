@@ -3,7 +3,7 @@
 **Started:** 2026-12-28 20:30 UTC\
 **Saved:** 2026-12-28 20:34 UTC\
 **Decision:** accepted\
-**Edits after Spec:** 0
+**Edits after Spec:** 1
 
 > 🎯 **intent.md:** Written before any work starts, this explains WHY a change is needed and how we'll know it worked.
 

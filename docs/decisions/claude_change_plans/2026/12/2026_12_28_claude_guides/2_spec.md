@@ -2,7 +2,7 @@
 
 **Saved:** 2026-12-28 20:34 UTC\
 **Approved By:** maintainer\
-**Edits after Plan:** 0
+**Edits after Plan:** 1
 
 > 📐 **spec.md:** This file describes WHAT a proposed change includes, and what it leaves out.
 

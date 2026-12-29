@@ -5,22 +5,28 @@ from collections import Counter
 
 from _paths import REPO_ROOT
 
-PAGE = REPO_ROOT / "docs" / "guides" / "claude" / "ai_guardrails" / "_all_guardrails.md"
-NEEDS_WORK = PAGE.with_name("_needs_work.md")
+GUARDRAILS_DIR = REPO_ROOT / "docs" / "guides" / "claude" / "ai_guardrails"
+RATINGS_DIR = GUARDRAILS_DIR / "_all_guardrails"
+NEEDS_WORK = GUARDRAILS_DIR / "_needs_work.md"
 HOOKS_DIR = REPO_ROOT / "src" / "claude" / "hooks"
 
 
-def test_page_links_every_hook():
-    """A hook missing from the page fails, naming each missing file."""
-    links = set(re.findall(r"\]\(\.\./\.\./\.\./\.\./src/claude/hooks/([^)#]+)", PAGE.read_text()))
+def read_ratings():
+    """Return the text of every ratings page, joined together."""
+    return "\n".join(path.read_text() for path in sorted(RATINGS_DIR.glob("*.md")))
+
+
+def test_pages_link_every_hook():
+    """A hook missing from the ratings pages fails, naming each missing file."""
+    links = set(re.findall(r"\]\((?:\.\./)+src/claude/hooks/([^)#]+)", read_ratings()))
     hooks = {path.relative_to(HOOKS_DIR).as_posix() for path in HOOKS_DIR.rglob("*.sh")}
     missing = sorted(hooks - links)
-    assert not missing, f"add these to {PAGE.name}: {missing}"
+    assert not missing, f"add these to a page in {RATINGS_DIR.name}/: {missing}"
 
 
 def test_summary_counts_match_the_ratings():
-    """A verdict changed on the ratings page fails until the needs-work page's summary is updated."""
-    ratings = Counter(re.findall(r"^\| \d+ \|.*\| \S+ ([^|]+) \|$", PAGE.read_text(), re.MULTILINE))
+    """A verdict changed on a ratings page fails until the needs-work page's summary is updated."""
+    ratings = Counter(re.findall(r"^\| \d+ \|.*\| \S+ ([^|]+) \|$", read_ratings(), re.MULTILINE))
     summary = NEEDS_WORK.read_text()
     needs_work = {verdict: int(count) for verdict, count in re.findall(r"\*\*([^*]+):\*\* (\d+) ", summary)}
     expected_work = {verdict: n for verdict, n in ratings.items() if not verdict.startswith("Keep")}

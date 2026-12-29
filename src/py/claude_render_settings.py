@@ -52,7 +52,7 @@ def render(hooks_dir, all_hooks):
         loader=FileSystemLoader(TEMPLATE.parent),
         undefined=StrictUndefined,
         # the output is JSON, so each value is escaped for JSON below rather than for HTML
-        autoescape=False,
+        autoescape=False,  # noqa: S701
     )
     escaped_dir = json.dumps(hooks_dir, ensure_ascii=False)[1:-1]
     return json.loads(environment.get_template(TEMPLATE.name).render(hooks_dir=escaped_dir, all_hooks=all_hooks))

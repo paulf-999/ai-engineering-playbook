@@ -104,12 +104,11 @@ The re-review settles the first review's findings rather than starting again, so
 ### 🔒 Secret Check
 
 ```bash
-set -o pipefail
-grep -inE 'AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{22,}|xox[abprs]-[A-Za-z0-9-]+|(^|[^[:alnum:]_-])sk-(ant-|proj-)?[A-Za-z0-9_-]{20,}|AIza[0-9A-Za-z_-]{35}|(^|[^[:alnum:]_])[rs]k_live_[0-9A-Za-z]{16,}|(password|secret|token|api[_-]?key)[^[:alnum:][:space:]]?[[:space:]]*[:=][[:space:]]*[^[:space:]]{8,}' "<temp file>" | cut -d: -f1
+bash "<this skill's folder>/scripts/git_review_pr_post.sh" check "<temp file>"
 ```
 
-- **Result:** read the exit status, since `cut` alone would always exit 0: `1` means no secret, so save; `0` means a match; and `2` means `grep` failed, so stop without saving.
-- **Match Found:** delete the temporary file, show only the line numbers, which `cut` leaves as the only output, never the matched text, and ask the user what to change, then return to Phase 4 to amend the comment and run this check again, so a flagged comment is never saved.
+- **Result:** read the exit status: `0` means no secret was found, so save; `1` means a match; and `2` means the check couldn't run, so stop without saving.
+- **Match Found:** delete the temporary file, show only the line numbers the script prints, never the matched text, and ask the user what to change, then return to Phase 4 to amend the comment and run this check again, so a flagged comment is never saved.
 - **What It Catches:** AWS, PEM, GitHub classic and fine-grained (`github_pat_`), Slack, Anthropic and OpenAI `sk-`, Google `AIza` and Stripe live keys, plus `key=value`, JSON `"key": "value"` and single-quoted `'key': 'value'` secrets of 8 or more characters, in any letter case.
 
 ## 6️⃣ Phase 6 — Confirm
@@ -127,10 +126,10 @@ gh api "repos/<owner>/<repo>/issues/<number>/comments" --paginate \
   --jq '.[] | select(.user.login == "<login>" and (.body | startswith("<!-- claude-review-pr-<number> -->") or startswith("**Claude review — PR #<number>**"))) | .id'
 ```
 
-- **Recheck:** run the secret check on the draft file just before posting it, since a drafts rule may have changed it, and on a match or error stop as Phase 5 says.
-- **Earlier Review Found:** ask "Update your earlier review (u) or post a new one (n)?", then update with `gh api -X PATCH "repos/<owner>/<repo>/issues/comments/<id>" -F body=@<draft file>`.
-- **No Earlier Review, or `n`:** post with `gh pr comment <pr> --body-file <draft file>`.
-- **Return:** the comment URL.
+- **Only This Script:** post or update with `bash "<this skill's folder>/scripts/git_review_pr_post.sh" post "<owner>/<repo>" "<number>" "<draft file>" [<id>]`, never with `gh` directly, since it repeats the secret check on the text it sends. On exit `1` or `2`, nothing was posted, so stop as Phase 5 says.
+- **Earlier Review Found:** ask "Update your earlier review (u) or post a new one (n)?", and on `u` add the earlier comment's `<id>` as the last argument.
+- **No Earlier Review, or `n`:** leave the last argument out.
+- **Return:** the comment URL, which the script prints.
 - **Post Fails:** keep the draft file, show the `gh` error, set no status, and tell the user the comment wasn't posted.
 
 ### 🚦 Set the Review Status

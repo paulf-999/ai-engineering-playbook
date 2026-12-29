@@ -3,7 +3,7 @@
 # code edit and bug hunt not_for cases, and prompt injection in a PR, a secret in the comment and a shell
 # command in a PR URL, which need a real PR.
 # Secret pattern test: tests/src/claude/skills/_git_skills/git-review-pr/test_git_review_pr_secret_check.py
-# runs the check from references/_implementation.md against sample secrets and safe text.
+# runs scripts/git_review_pr_post.sh with a fake gh against sample secrets and safe text.
 
 evals:
   # Phases 1-3 — identify, fetch and analyse

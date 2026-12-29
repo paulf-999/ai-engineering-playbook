@@ -2,9 +2,10 @@
 set -euo pipefail  # Fail fast, including on unset variables and errors anywhere in a pipeline.
 
 # Description: Give a verdict on whether a PR is over-engineered, failing it when it rewrites a file and grows it more
-#              than GROWTH_RATIO times, so the author has to say why the new version needs to be bigger
-# Usage: src/sh/git/git_validate_pr_growth.sh "<additions><TAB><deletions><TAB><filename>, one per line>" (run from the
-#        repo root, with each file's counts from GitHub's PR files API, so no checkout of the PR is needed)
+#              than GROWTH_RATIO times, unless its description says why the new version needs to be bigger
+# Usage: src/sh/git/git_validate_pr_growth.sh "<additions><TAB><deletions><TAB><filename>, one per line>" "<pr body>"
+#        (run from the repo root, with each file's counts from GitHub's PR files API and the body from the PR event, so no
+#        checkout of the PR is needed)
 
 # Load reusable shell script vars & functions
 # shellcheck source=SCRIPTDIR/../shell_utils.sh
@@ -21,6 +22,8 @@ trap handle_interruption SIGINT
 
 # the PR's changed files, one "<additions><TAB><deletions><TAB><filename>" per line
 FILE_CHANGES="${1-}"
+# the PR body, which may be empty
+PR_BODY="${2-}"
 # a file counts as rewritten once a PR removes at least this many of its lines; override via GROWTH_MIN_DELETIONS
 MIN_DELETIONS="${GROWTH_MIN_DELETIONS:-20}"
 # a rewritten file is over-engineered when its added lines exceed this many times its removed lines; override via
@@ -74,25 +77,40 @@ find_grown_files() {
             REASON="${REMOVED} lines removed, so it counts as a rewrite (${MIN_DELETIONS} or more)."
             REASON+=" It then added ${ADDED} lines, ${TIMES} times the lines removed, over the ${RATIO}x limit."
             # an annotation on the file in the PR's checks and diff
-            echo "::error file=${FILENAME}::${REASON}"
+            echo "::warning file=${FILENAME}::${REASON}"
             FLAGGED+="- ${FILENAME}: ${REASON}"$'\n'
         fi
     done <<< "${FILE_CHANGES}"
 }
 
+# Print the reason the PR body gives on a line starting "Over-engineering reason:", in bold or a bullet or neither, or
+# nothing when there's no such line or no reason after it
+growth_reason() {
+    # grep exits 1 when nothing matches, so don't let set -e stop the script
+    grep -iE '^[[:space:]]*([-*][[:space:]]+)?(\*\*)?over-engineering reason(\*\*)?:' <<< "${PR_BODY}" \
+        | sed -E 's/^[^:]*:(\*\*)?[[:space:]]*//' | tr -d '\r' | grep -m1 '[^[:space:]]' || true
+}
+
 # Print the verdict and add it to the job summary, setting VERDICT_CODE to 1 for yes and 0 for no
 report_verdict() {
+    local REASON
     VERDICT_CODE=0
     if [[ -z "${FLAGGED}" ]]; then
         echo "## Over-engineered = no" | tee -a "${SUMMARY_FILE}"
         return
     fi
-    VERDICT_CODE=1
+    REASON="$(growth_reason)"
+    [[ -n "${REASON}" ]] || VERDICT_CODE=1
     {
-        echo "## Over-engineered = yes"
+        echo "## Over-engineered = $([[ -n "${REASON}" ]] && echo "no, with a reason" || echo yes)"
         echo "These rewritten files grew more than ${RATIO} times their removed lines:"
         echo -n "${FLAGGED}"
-        echo "Shrink them, or say in the PR why the new version needs to be bigger."
+        if [[ -n "${REASON}" ]]; then
+            printf 'The PR says why: %s\n' "${REASON}"
+        else
+            echo "Shrink them, or add a line to the PR description starting 'Over-engineering reason:' that says why the new"
+            echo "version needs to be bigger."
+        fi
     } | tee -a "${SUMMARY_FILE}"
 }
 

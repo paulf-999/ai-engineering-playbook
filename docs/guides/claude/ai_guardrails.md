@@ -1,56 +1,62 @@
 # 🛡️ AI Guardrails
 
-**Purpose:** what keeps AI-written code in this repo simple and easy to review, how firmly, and what still gets through.
+**Purpose:** how this repo keeps AI-written code easy to review and maintain, and what still gets through.
 
-## 🧭 What They Are
+## 🐢 The Problem
 
-Claude Code is an AI assistant that edits files, runs commands and publishes changes. It can write more code than a task needs, until nobody understands it well enough to maintain it.
+AI writes code faster than teams can review it:
 
-A guardrail is a check, setting or rule that stops, discourages or flags problems like that. None catches everything, so this repo layers several.
+- 📬 **PRs Pile Up:** a PR takes seconds to generate, but far longer to review.
+- 👍 **Blind Approvals Creep In:** a quick "LGTM" lets issues reach `main` unnoticed.
+- 🧟 **Nobody Understands the Code:** one-off code for nice-to-have features is hard to review, then hard to support.
 
-## 🔝 The Main Guardrails
+## 🚦 How Risky Is the Change?
 
-They fall into three themes. 🧱 **Enforced** blocks the action, 📣 **Reported** flags it without blocking, and 📖 **Advisory** only gives Claude an instruction. Of those below, only the 20-file limit blocks a merge.
+The more harm a change could do, the more thought it needs. So each PR says what harm it would do if it broke after merge:
 
-### 🎈 Stopping Over-Engineering
+| Risk | When | Example | What the PR needs |
+|---|---|---|---|
+| 🟢 **Low** | Nobody else relies on it | A README typo fix | Nothing extra |
+| 🟡 **Medium** | Others rely on it, but a revert fully undoes the harm | A new column | To consider an architecture decision record (ADR) |
+| 🔴 **High** | A revert won't fully undo it, or it breaks others' work | A renamed column | An ADR, or a reason for not having one |
 
-- ✂️ **Write the Minimum:** [`CLAUDE.md`](../../../src/claude/CLAUDE.md) tells Claude to write only the code a task needs, with no unrequested options (📖 Advisory).
-- 🧰 **Match the Fix to the Problem:** [a rule](../../../src/claude/rules/on_demand/01_standards/conduct/proportionality_test.md) has Claude weigh a new tool's cost, and try settings before code (📖 Advisory).
-- 🎈 **Flag Bloated Rewrites:** [a check](../../../src/sh/git/git_validate_pr_growth.sh) fails if a PR rewrites a file and adds over twice the lines it removes, unless the PR says why (📣 Reported).
-- 🧹 **Flag Unneeded Additions:** [an AI review](../../../src/claude/skills/_git_skills/git-review-pr/SKILL.md), when you ask for one, points out anything the task didn't need (📣 Reported).
+The [PR template](../../../.github/pull_request_template.md) holds the full definitions.
 
-### 🔀 On Every PR
+## 🛡️ The Guardrails
 
-- 🚥 **Record the Risk:** [a check](../../../src/sh/git/git_validate_risk_level.sh) fails if the PR doesn't state one risk level (📣 Reported).
-- 📏 **Keep PRs Small:** a check fails at [over 200 changed lines](../../../src/sh/git/git_validate_num_line_changes.sh) (📣 Reported), and [over 20 files](../../../src/sh/git/git_validate_num_file_changes.sh) blocks the merge (🧱 Enforced).
-  - **Exception:** the `oversized-pr` label lets a one-off bulk change through.
+There are three kinds, each shown with two examples. Of these six, only the 20-file limit can block a merge.
 
-### 🗂️ Across the Repo
+### 📁 Repo-Wide
 
-- 📚 **Record Decisions:** [architecture decision records (ADRs)](../../decisions/adr/README.md) sit beside the code, each with a risk level. A check fails a high-risk PR that neither links one nor says why not (📣 Reported).
-- 👤 **Flag High-Risk Paths:** [`CODEOWNERS`](../../../.github/CODEOWNERS) names who owns them, though their approval isn't required (📣 Reported).
-- 🚧 **Limit What's in Flight:** [a check](../../../src/sh/git/git_validate_open_prs.sh) fails when an author has over six PRs ready for review (📣 Reported).
+Rules that live in the repo itself:
 
-`CLAUDE.md`, the rule and the AI review work only once you've [installed this setup](../getting_started.md). The rest run on GitHub, with nothing to install.
+| Guardrail | Purpose | Prevents | The catch |
+|---|---|---|---|
+| 📝 **[PR template](../../../.github/pull_request_template.md)** | Give every review the same context | PRs that skip their testing or risk | Only the risk level is checked |
+| 📜 **[ADRs with a risk level](../../decisions/adr/README.md)** | Keep a record of why | Decisions lost once the PR closes | More writing for each decision |
 
-## 🚦 How Firm They Are
+### ⚙️ CI Checks
 
-Every guardrail has one of four strengths:
+Scripts that GitHub runs on every PR:
 
-| Strength | What it does | Example |
-|---|---|---|
-| 🧱 **Enforced** | Blocks the action | GitHub rejects direct pushes to `main` |
-| 🔔 **Reminder** | Blocks at first, then lets it through | A long plan that a second Claude scores too low is sent back up to twice, then shown to you |
-| 📣 **Reported** | Flags the problem without blocking | A PR of over 200 lines fails a check, but can still merge |
-| 📖 **Advisory** | Tells Claude what to do, with nothing to stop it | A rule asks Claude to get your go-ahead before a big change |
+| Guardrail | Purpose | Prevents | The catch |
+|---|---|---|---|
+| 📏 **PR size cap** | Keep each PR reviewable, at up to [200 changed lines](../../../src/sh/git/git_validate_num_line_changes.sh) and [20 files](../../../src/sh/git/git_validate_num_file_changes.sh) | Huge PRs being rubber-stamped | Anyone can skip it with the `oversized-pr` label |
+| 🧱 **[Over-engineering check](../../../src/sh/git/git_validate_pr_growth.sh)** | Flag a rewritten file that adds over twice the lines it removes | Bloated AI rewrites | Any stated reason passes it, size is only a rough signal, and new files aren't checked |
 
-## 🕳️ What They Don't Stop
+### 🤝 Process
 
-These are the main gaps, so don't rely on the guardrails alone:
+Habits agreed for every review:
 
-- 🎈 **Over-Engineering:** the check on bloated rewrites ignores new files.
-- 🚦 **Failed Checks:** a PR can merge while the checks marked 📣 Reported are failing.
-- 🙋 **Human Review:** a PR can be merged without a person reading it.
+| Guardrail | Purpose | Prevents | The catch |
+|---|---|---|---|
+| 🙋 **[A named author](../../../.github/ai_pr_standards.md)** | Have a person, never an agent, answer for each PR | Changes nobody owns | Nothing checks it |
+| 📋 **[Testing shown in the PR](../../../.github/pull_request_template.md)** | Make testing visible | Untested code being merged | The author fills it in, so read it critically |
+
+## 🕳️ What Still Gets Through
+
+- 🙋 **Unread PRs:** a PR can merge without a person reading it.
+- 🚦 **Failed Checks:** a PR can merge while its 200-line, over-engineering or risk level check is failing.
 
 ## 📚 Find Out More
 

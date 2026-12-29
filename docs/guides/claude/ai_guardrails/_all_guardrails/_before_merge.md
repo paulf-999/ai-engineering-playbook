@@ -21,7 +21,7 @@ Pre-commit hooks run on each commit, though `--no-verify` skips them. CI is the 
 | 33 | 📦 [PR file limit](../../../../../src/sh/git/git_validate_num_file_changes.sh) | PRs of over 20 files | Failed on 6 branches | Enforced | 7 | Should | ✅ Keep |
 | 34 | 📏 [PR line limit](../../../../../src/sh/git/git_validate_num_line_changes.sh) | PRs of over 200 lines | Failed on 7 branches | Reported | 5 | Could | ✅ Keep |
 | 35 | 🧼 [Lint job](../../../../../.github/workflows/ci.yml) | Commits that skipped the pre-commit hooks | Failed on 9 branches | Enforced | 8 | Must | ✅ Keep |
-| 36 | 🎈 [Over-engineering](../../../../../src/sh/git/git_validate_pr_growth.sh) | Rewrites that add over twice the lines they remove | Failed on 3 branches, and passed 1 of them once it gave a reason | Reported | 3 | Could | 🔧 Revise |
+| 36 | 🎈 [Over-engineering](../../../../../src/sh/git/git_validate_pr_growth.sh) | Rewrites that add over twice the lines they remove | Failed on 3 branches, not counting a demo, and passed 1 of them once it gave a reason | Reported | 3 | Could | 🔧 Revise |
 | 37 | 🚶 [Open PRs](../../../../../src/sh/git/git_validate_open_prs.sh) | An author opening PRs faster than they're reviewed | Failed on 6 branches | Reported | 5 | Could | ✅ Keep |
 | 38 | 🔖 [Skill versions](../../../../../src/sh/git/git_validate_skill_versions.sh) | Skill changes with no version bump | Failed on 4 branches | Reported | 6 | Could | ✅ Keep |
 | 39 | 🚥 [Risk level](../../../../../src/sh/git/git_validate_risk_level.sh) | PRs that state no risk level, or high-risk ones with no decision record or reason for skipping it | Failed on 3 branches | Reported | 5 | Could | ✅ Keep |

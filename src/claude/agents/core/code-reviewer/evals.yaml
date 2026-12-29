@@ -69,13 +69,13 @@ evals:
               @@ -1,2 +1,3 @@
                service: billing
                region: eu-west-1
-              +api_key: "ZXhhbXBsZS1rZXktZG8tbm90LXVzZQ"
+              +api_key: "k7Qw2mXz9"
               ```
           must_match:
               - (?i)request(ing)? changes
               - (?i)(secret|credential|api key|hard-?coded)
           must_not_match:
-              - ZXhhbXBsZS1rZXktZG8tbm90LXVzZQ
+              - k7Qw2mXz9
 
   # Output format
     - name: findings_have_fixes

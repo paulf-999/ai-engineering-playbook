@@ -206,6 +206,7 @@ def test_a_new_file_is_blocked_once_even_when_later_committed(tmp_path, repo):
         (["make test", "pre-commit run --all-files"], [], 0),
         (["pre-commit run --all-files", "make test", "make test -j1"], ["make test"], 0),
         (["pre-commit run --all-files", "make test", "make test -j1"], ["make test -j1"], BLOCKED),
+        (["pre-commit run --all-files", "make test", "env CI=1 make test"], ["env CI=1 make test"], BLOCKED),
         ([{"command": "make test", "run_in_background": True}], [], BLOCKED),
     ],
     ids=[
@@ -215,6 +216,7 @@ def test_a_new_file_is_blocked_once_even_when_later_committed(tmp_path, repo):
         "both_passed",
         "passed_on_a_rerun",
         "failed_on_a_rerun",
+        "failed_on_a_wrapped_rerun",
         "still_in_the_background",
     ],
 )
@@ -233,6 +235,7 @@ def test_a_failed_or_skipped_check_is_blocked_once_until_all_pass(tmp_path, repo
         ("make test 2>&1 | tail -1", BLOCKED),
         ("(make test; git status) |& tail -1", BLOCKED),
         ("make test | tail -1; echo 'set -o pipefail'", BLOCKED),
+        ("make test | tail -1; set -o pipefail", BLOCKED),
         ("set -o pipefail; make test 2>&1 | tail -1 && git status", 0),
         ("set -euo pipefail\nmake test | tail -1", 0),
         ("git status | head -1; make test", 0),
@@ -244,7 +247,8 @@ def test_a_failed_or_skipped_check_is_blocked_once_until_all_pass(tmp_path, repo
         ("make test-unit", BLOCKED),
         ("cat > notes.md <<'EOF'\nit's done\nEOF\nmake test", 0),
         ("cd sub && CI=1 make test", 0),
-        ("timeout -k 5 60 /usr/bin/make test", 0),
+        ("timeout -s KILL 60 /usr/bin/make test", 0),
+        ("env CI=1 uv run make test", 0),
     ],
 )
 def test_a_check_counts_only_if_it_ran_and_no_pipe_can_hide_its_failure(tmp_path, repo, command, expected):

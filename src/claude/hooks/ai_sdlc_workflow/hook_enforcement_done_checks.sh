@@ -22,7 +22,7 @@ STATE_DIR="${TMPDIR:-/tmp}/claude_done_checks"
 # a script, wildcard or path from another folder that never spells the file out goes unseen
 # bare is a command without its heredoc bodies, quoted text and comments, which may only mention a check
 # ran is whether it runs a check, which must start a command, after any path, variables or wrapper such as timeout 60
-# trusted is whether no later pipe can hide the check failing
+# trusted is whether no later pipe can hide the check failing, as pipefail was set first or there's no such pipe
 # shellcheck disable=SC2016  # the $ names are jq's
 JQ_HELPERS='
     def edit_tool: .name | test("^(Edit|MultiEdit|Write|NotebookEdit)$");
@@ -31,9 +31,10 @@ JQ_HELPERS='
     def bare: gsub("<<-?\\s*[\"\u0027]?(?<end>\\w+)[\"\u0027]?(?<rest>[^\n]*)\n([^\n]*\n)*?\\s*\\k<end>(?=\n|$)"; .rest)
         | gsub("\"(\\\\[\\s\\S]|[^\"\\\\])*\"|\u0027[^\u0027]*\u0027|(?<![^\\s;])#[^\n]*"; "");
     def check_at($check): "(?:^|[;&|({\n]|\\b(?:do|then|else)\\s)\\s*(?:\\w+=\\S*\\s+)*"
-        + "(?:[\\w/]*(?:caffeinate|env|nice|time|timeout)(?:\\s+[-\\d]\\S*)*\\s+)*(?:[^\\s;&|]*/)?" + ($check | bare | gsub("(?<c>[^\\w ])"; "\\\(.c)")) + "(?![\\w-])";
+        + "(?:[\\w/]*(?:caffeinate|env|nice|time|timeout|(?:uv|poetry)\\s+run)(?:\\s+(?:[-\\d]\\S*|[A-Z]+|\\w+=\\S*))*\\s+)*"
+        + "(?:[^\\s;&|]*/)?" + ($check | bare | gsub("(?<c>[^\\w ])"; "\\\(.c)")) + "(?![\\w-])";
     def ran($check): test(check_at($check));
-    def trusted($check): test("(^|[;&({\n])\\s*set\\s+-[^;&|\n]*pipefail")
+    def trusted($check): test("(^|[;&({\n])\\s*set\\s+-[^;&|\n]*pipefail[\\s\\S]*" + check_at($check))
         or (test(check_at($check) + "(?:[^|]|\\|\\|)*\\|(?!\\|)") | not);'
 
 #=======================================================================

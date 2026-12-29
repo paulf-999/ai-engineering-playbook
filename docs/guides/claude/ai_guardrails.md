@@ -14,7 +14,7 @@ These matter most. 🧱 **Enforced** blocks the action, 🔔 **Reminder** blocks
 
 ### 🎈 Stopping Over-Engineering
 
-These keep AI-written code small enough to understand and maintain. Only the 20-file limit in row 5 blocks a merge, while the rest flag a problem or advise:
+These keep AI-written code small enough to understand and maintain. Of these nine, only the 20-file limit in row 5 blocks a merge, while the rest flag a problem or advise:
 
 | # | What it stops | The main guardrail | How firm |
 |---|---|---|---|
@@ -25,7 +25,7 @@ These keep AI-written code small enough to understand and maintain. Only the 20-
 | 5 | 📏 **PRs Too Big to Review** | [Over 200 changed lines](../../../src/sh/git/git_validate_num_line_changes.sh) fails a check, and [over 20 files](../../../src/sh/git/git_validate_num_file_changes.sh) blocks the merge, unless labelled `oversized-pr` | 📣 Reported, then 🧱 Enforced |
 | 6 | 🚧 **Too Many PRs at Once** | [A check](../../../src/sh/git/git_validate_open_prs.sh) fails when an author has over six PRs ready for review | 📣 Reported |
 | 7 | 🚥 **Unstated Risk** | [A check](../../../src/sh/git/git_validate_risk_level.sh) fails if the PR doesn't state one risk level | 📣 Reported |
-| 8 | 📚 **Forgotten Decisions** | [The PR template](../../../.github/pull_request_template.md) asks if the change needs an [architecture decision record (ADR)](../../decisions/adr/README.md) | 📖 Advisory |
+| 8 | 📚 **Forgotten Decisions** | [The PR template](../../../.github/pull_request_template.md) asks about an [architecture decision record (ADR)](../../decisions/adr/README.md), and [a check](../../../src/sh/git/git_validate_risk_level.sh) fails high-risk PRs that neither link one nor say why not | 📣 Reported |
 | 9 | 👤 **Unnoticed High-Risk Changes** | [`CODEOWNERS`](../../../.github/CODEOWNERS) shows who owns high-risk files, but their approval isn't required | 📣 Reported |
 
 ### 🔒 Preventing Harm
@@ -76,6 +76,6 @@ These are the main gaps, so don't rely on the guardrails alone:
 
 | Page | What it covers |
 |---|---|
-| 📋 [All guardrails](ai_guardrails/_all_guardrails.md) | Every guardrail, with what it stops, where it's set up and how well it works |
+| 📋 [All guardrails](ai_guardrails/_all_guardrails.md) | Each rated guardrail, with what it stops, where it's set up and how well it works |
 | 🔧 [Guardrails that need work](ai_guardrails/_needs_work.md) | The ones rated as needing a change, with a suggestion for each |
 | 🕳️ [Known gaps](ai_guardrails/_known_gaps.md) | Everything the guardrails are known to miss, in detail |

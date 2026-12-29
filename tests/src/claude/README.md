@@ -4,7 +4,7 @@
 
 | Test | What it checks |
 |---|---|
-| ✅ [hooks/ai_sdlc_workflow/test_hook_enforcement_done_checks.py](hooks/ai_sdlc_workflow/test_hook_enforcement_done_checks.py) | The done checks hook stops Claude once after it changes files, by edit tool or shell command, until every check the repo names has passed |
+| ✅ [hooks/ai_sdlc_workflow/test_hook_enforcement_done_checks.py](hooks/ai_sdlc_workflow/test_hook_enforcement_done_checks.py) | The done checks hook stops Claude once after it changes files, by edit tool or shell command, until every check the repo names has passed in each worktree it changed |
 | 🗂️ [hooks/ai_sdlc_workflow/test_hook_enforcement_plan_sections.py](hooks/ai_sdlc_workflow/test_hook_enforcement_plan_sections.py) | The plan sections hook blocks a plan that has no Intent or Spec heading |
 | 🔍 [hooks/ai_sdlc_workflow/test_hook_enforcement_plan_review.py](hooks/ai_sdlc_workflow/test_hook_enforcement_plan_review.py) | The plan review hook blocks a long plan scored under 8/10 on a theme other than writing style, or under 10/10 on decisions, passes it with the findings after 2 blocks, gives the next plan its own 2, lets a plan through when the reviewer fails, and tells the user and logs each outcome |
 | 🌳 [hooks/git/test_hook_enforcement_worktree_edits.py](hooks/git/test_hook_enforcement_worktree_edits.py) | The worktree edits hook blocks a session's first edit in a repo's main folder once, and never one in a worktree |

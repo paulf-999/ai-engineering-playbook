@@ -6,8 +6,8 @@ The ratings are on two pages, by where each guardrail acts:
 
 | Page | What it rates | Guardrails |
 |---|---|---|
-| 💻 [While Claude Works](_all_guardrails/_while_claude_works.md) | Deny rules, hooks and rules that act during a session | 14 (rows 1 to 14) |
-| 🧰 [Skills and Agents](_all_guardrails/_skills_and_agents.md) | Limits built into skills, agents and the nightly run | 8 (rows 15 to 22) |
+| 💻 [While Claude Works](_all_guardrails/_while_claude_works.md) | Deny rules, hooks and rules that act during a session | 14 |
+| 🧰 [Skills and Agents](_all_guardrails/_skills_and_agents.md) | Limits built into skills, agents and the nightly run | 8 |
 
 Commit, CI and GitHub checks aren't rated. The [design guards](../../../target_architecture/architecture/_budget_and_guards.md#️-design-guards) describe the main ones, and [`.pre-commit-config.yaml`](../../../../.pre-commit-config.yaml) lists the commit hooks.
 

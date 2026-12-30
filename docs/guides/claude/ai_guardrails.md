@@ -57,6 +57,8 @@ Habits agreed for every review:
 
 | Page | What it covers |
 |---|---|
-| 📋 [All guardrails](ai_guardrails/_all_guardrails.md) | The ratings for guardrails on Claude's sessions, skills and agents, including those for leaked secrets |
+| 🌍 [Common practice guardrails](ai_guardrails/_all_guardrails/_common_practice_guardrails.md) | How AI-written code here is tested, secure, reviewed and planned, using guardrails most teams would have |
+| 🏠 [Bespoke guardrails](ai_guardrails/_all_guardrails/_bespoke_guardrails.md) | The guardrails specific to this repo, ranked by theme |
+| 📋 [All guardrails](ai_guardrails/_all_guardrails.md) | What the ratings mean and how they were scored |
 | 🚧 [Design guards](../../target_architecture/architecture/_budget_and_guards.md#️-design-guards) | The CI checks on each PR, and the GitHub settings that protect `main` |
 | 🕳️ [Known gaps](ai_guardrails/_known_gaps.md) | Everything the guardrails are known to miss, and the changes to them that were turned down |

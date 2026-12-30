@@ -2,25 +2,20 @@
 
 **Purpose:** where to find each guardrail's rating, what the ratings mean and how they were scored, as the detail behind [AI Guardrails](../ai_guardrails.md).
 
-The ratings are on four pages, by the problem each guardrail prevents:
+The guardrails are on two pages, common practice first:
 
-| Page | What its guardrails prevent | Guardrails |
+| Page | What it covers | Guardrails |
 |---|---|---|
-| 🎯 [Keeping Work in Scope](_all_guardrails/_keeping_work_in_scope.md) | Code, fixes, agents and unattended runs going beyond the job they were given | 6 |
-| 🗺️ [Planning and Checks](_all_guardrails/_planning_and_checks.md) | Work starting without your go-ahead, or finishing unchecked | 5 |
-| 🌿 [Git and Publishing](_all_guardrails/_git_and_publishing.md) | Sessions overwriting each other's changes, and anything published wrongly or before you approve it | 5 |
-| 🔐 [Secrets and Safety](_all_guardrails/_secrets_and_safety.md) | Leaked secrets, injected instructions, destructive commands and unsafe access | 6 |
+| 🌍 [Common Practice](_all_guardrails/_common_practice_guardrails.md) | Guardrails most teams would have, starting with how AI-written code here is tested, secure, reviewed and planned | 16 |
+| 🏠 [Bespoke](_all_guardrails/_bespoke_guardrails.md) | Guardrails specific to this repo, such as limits on PR size and checks on Claude's plans | 19 |
 
-Each page has up to two tables:
-
-- 🌍 **Common Practice:** guardrails many teams use, even if adapted here. Claude judged which these are, without a survey.
-- 🏠 **This Repo's Own:** guardrails specific to this repo, left out where a page has none.
+Each page opens with its main guardrails, ranked by theme and then by MoSCoW, and lists the rest below. Claude judged which are common practice, without a survey.
 
 Session counts were taken between 2026-12-23 and 2026-12-29, so they're a snapshot.
 
-Commit, CI and GitHub checks aren't rated. The [design guards](../../../target_architecture/architecture/_budget_and_guards.md#️-design-guards) describe the main ones, and [`.pre-commit-config.yaml`](../../../../.pre-commit-config.yaml) lists the commit hooks.
+Rows showing "–" have no score or verdict, and "Not counted" as their evidence, because those go stale for checks that run on GitHub. AI code review is unscored too. The [design guards](../../../target_architecture/architecture/_budget_and_guards.md#️-design-guards) describe those checks, and [`.pre-commit-config.yaml`](../../../../.pre-commit-config.yaml) lists the commit hooks, which aren't all shown here.
 
-Each rating row links its source, which holds the detail. A test fails when a hook is missing from these pages. They sit in `docs/`, so they're never installed with the Claude setup.
+Each row links its source or the design guards, which hold the detail. A test fails when a hook is missing from these pages. They sit in `docs/`, so they're never installed with the Claude setup.
 
 ## 🔑 Key
 
@@ -44,7 +39,8 @@ Every guardrail has one of four strengths:
 
 ## 🧪 How These Were Scored
 
-- 🤖 **Scorers:** three Claude Sonnet readers, not people, rate each guardrail, so treat the scores as a guide.
+- 🤖 **Scorers:** three Claude Sonnet readers, not people, rate each scored guardrail, so treat the scores as a guide.
 - 🙈 **Cold:** they get no session context and can't see earlier ratings.
 - 🧮 **Median:** each rating is the middle of the three, with MoSCoW and verdicts ordered from best to worst as the key lists them.
+- 🙋 **Maintainer's Ratings:** the maintainer set the MoSCoW rating for the secret scan, AI code review and rule size. Other unscored rows keep the readers' last MoSCoW rating.
 - 🔄 **Re-Rating:** three new readers re-rate a row when its guardrail changes in a way that could move its score.

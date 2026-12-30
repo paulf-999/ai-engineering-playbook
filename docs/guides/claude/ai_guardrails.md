@@ -23,7 +23,7 @@ Every repo where AI writes code should have these 7 guardrails. They use standar
 | 🗺️ **Planned** | Agree a plan before coding | With plan mode on, Claude can't edit files until you approve its plan |
 | 🗝️ **Limited** | Block risky files and commands<br>Give Claude security instructions | Claude is blocked from the usual ways of opening password files, and told not to obey instructions planted in web pages |
 
-The [Common Practice page](ai_guardrails/_all_guardrails/_common_practice_guardrails.md) explains each one, and 3 more to add when you need them. To use this repo's versions, follow the [getting-started guide](../getting_started.md).
+The [Common Practice page](ai_guardrails/_all_guardrails/_common_practice_guardrails.md) explains each one, and 3 more to add when you need them. The [getting-started guide](../getting_started.md) installs this repo's Claude skills, instructions and blocked commands. You set up the GitHub settings, CI/CD jobs and file owners yourself.
 
 ## 🏠 Then Add Bespoke Guardrails
 

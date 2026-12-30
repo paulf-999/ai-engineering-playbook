@@ -8,6 +8,9 @@ These rules cover markdown docs, while chat replies follow [`claude_output_forma
 
 - 🥇 **Answer First:** open with the answer, and put detail lower down or on a child page.
 - 🔗 **File Links:** link each file a page names, the first time it appears.
+- 🖼️ **Mock-Up First:** before restructuring a page, show its headings, table columns and two sample rows, and wait for a yes before editing.
+- 🗣️ **Plain Names:** say what an internal thing does the first time you name it, such as "the done checks hook, which makes Claude run the tests before finishing", but don't explain basics such as "repo".
+- 🏷️ **Proposals:** call a rule or feature current only if it's on `main`, and label anything else a proposal.
 
 ## 😀 Emojis
 
@@ -19,6 +22,8 @@ These rules cover markdown docs, while chat replies follow [`claude_output_forma
 - 5️⃣ **Five at most:** keep a bulleted list to 5 top-level items, though numbered steps can run longer.
 - 📋 **Lead-In:** open a list with a sentence saying what the items are, unless the heading already says so.
 - 🧮 **Tables:** use one when two or more items share the same fields, and keep each cell to one point in 25 words or fewer.
+- 📐 **Slim Tables:** use as few columns as the reader needs, and say what a blank cell means.
+- 📊 **Summary First:** when asked for a table, give a short summary one, then offer the full listing.
 
 ## 📞 Called By
 

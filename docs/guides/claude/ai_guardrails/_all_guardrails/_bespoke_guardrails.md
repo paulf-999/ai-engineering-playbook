@@ -1,59 +1,53 @@
 # 🏠 Bespoke Guardrails
 
-**Purpose:** the extra checks and instructions this repo adds to keep AI-written code easy to review and Claude under control, as part of [All Guardrails](../_all_guardrails.md).
-
-Themes closest to the code come first, so a Must can rank low, and the most needed guardrails lead each theme. Every table uses the same terms:
-
-- 🧩 **Under Each Name:** the file or setting behind the guardrail. A rule is text Claude is asked to follow, a skill is a step-by-step guide for one job, an agent is a helper Claude with limited tools, a hook is a script that runs as Claude works, and a check is a test GitHub runs.
-- 💪 **Strength:** Enforced blocks the problem, Reminder sends Claude back up to 3 times and then lets it carry on, Reported flags it on a PR that can still merge, and Advisory is an instruction Claude could miss.
-- 🎯 **MoSCoW:** how much this repo needs it, as a Must, Should, Could or Won't have (it's in place, but this repo doesn't need it yet).
+**Purpose:** what this repo adds to the [common practice guardrails](_common_practice_guardrails.md), using its own scripts and instructions. The most needed come first in each theme. Claude can miss a guardrail that's only instructions or a skill, and [Known Gaps](../_known_gaps.md) lists what else gets through.
 
 ## 📬 Reviewable PRs
 
-| Rank | Guardrail | What it stops | Strength | MoSCoW |
-|---|---|---|---|---|
-| 1 | 📦 **20-file limit on each PR**<br>[`git_validate_num_file_changes`](../../../../../src/sh/git/git_validate_num_file_changes.sh) check | PRs that touch too many files to review properly | Enforced | Should |
-| 2 | ✅ **Claude is sent back if the tests haven't passed**<br>[`hook_enforcement_done_checks`](../../../../../src/claude/hooks/ai_sdlc_workflow/hook_enforcement_done_checks.sh) hook | Claude saying work is done when the tests failed or never ran | Reminder | Should |
-| 3 | 👓 **AI reviewer that can't edit code**<br>[`code-reviewer`](../../../../../src/claude/agents/core/code-reviewer/AGENT.md) agent | The reviewer changing the code it's judging | Enforced | Should |
-| 4 | 📏 **Warning on PRs over 200 lines**<br>[`git_validate_num_line_changes`](../../../../../src/sh/git/git_validate_num_line_changes.sh) check | PRs with too many changes to review properly | Reported | Could |
-| 5 | 🚥 **Risk level on each PR**<br>[`git_validate_risk_level`](../../../../../src/sh/git/git_validate_risk_level.sh) check | Authors not saying how much harm their change could do | Reported | Could |
-| 6 | 🚶 **Warning over 6 open PRs per person**<br>[`git_validate_open_prs`](../../../../../src/sh/git/git_validate_open_prs.sh) check | PRs being opened faster than they can be reviewed | Reported | Could |
+| Guardrail | Implemented with | Why it matters |
+|---|---|---|
+| 📦 **Block PRs of over 20 files** | [`git_validate_num_file_changes.sh`](../../../../../src/sh/git/git_validate_num_file_changes.sh) | Nobody reads a huge PR properly |
+| ✅ **Remind Claude to run the tests before it finishes** | [`hook_enforcement_done_checks.sh`](../../../../../src/claude/hooks/ai_sdlc_workflow/hook_enforcement_done_checks.sh) hook | Claude can say it's done when the tests never ran |
+| 👓 **Use a reviewer that can't edit code** | [`code-reviewer`](../../../../../src/claude/agents/core/code-reviewer/AGENT.md) agent | A reviewer shouldn't change what it's judging |
+| 📏 **Warn on PRs of over 200 lines** | [`git_validate_num_line_changes.sh`](../../../../../src/sh/git/git_validate_num_line_changes.sh) | Small PRs get a real review, and long ones get skimmed |
+| 🚥 **Ask authors to rate each PR's risk** | [`git_validate_risk_level.sh`](../../../../../src/sh/git/git_validate_risk_level.sh) | Reviewers know where to look hardest |
+| 🚶 **Warn when someone has over 6 PRs ready for review** | [`git_validate_open_prs.sh`](../../../../../src/sh/git/git_validate_open_prs.sh) | AI opens PRs faster than people can review them |
 
 ## 🗺️ Clear Plans and Right-Sized Code
 
-| Rank | Guardrail | What it stops | Strength | MoSCoW |
-|---|---|---|---|---|
-| 7 | 🚦 **Go-ahead before big changes**<br>[`behaviour`](../../../../../src/claude/rules/always_on/01_standards/behaviour.md) rule | Claude changing many files, or sending messages, without asking | Advisory | Must |
-| 8 | 📋 **Plans must say why and what**<br>[`hook_enforcement_plan_sections`](../../../../../src/claude/hooks/ai_sdlc_workflow/hook_enforcement_plan_sections.sh) hook | Plans of 15 lines or more that leave out the reason or the scope | Enforced | Should |
-| 9 | 🔍 **A second AI checks plans of 15 lines or more**<br>[`hook_enforcement_plan_review`](../../../../../src/claude/hooks/ai_sdlc_workflow/hook_enforcement_plan_review.sh) hook | Unclear plans, or ones claiming you agreed to something you didn't | Reminder | Should |
-| 10 | 🧰 **Fixes that match the size of the problem**<br>[`proportionality_test`](../../../../../src/claude/rules/on_demand/01_standards/conduct/proportionality_test.md) rule | Building a new tool to solve a small problem | Advisory | Should |
-| 11 | 🎈 **Bloated rewrite check**<br>[`git_validate_pr_growth`](../../../../../src/sh/git/git_validate_pr_growth.sh) check | Rewrites that add over twice the lines they remove, unless the PR says why | Reported | Could |
+| Guardrail | Implemented with | Why it matters |
+|---|---|---|
+| 🚦 **Make Claude ask before big changes** | [`behaviour.md`](../../../../../src/claude/rules/always_on/01_standards/behaviour.md) instructions | You steer the change before it spreads across files |
+| 📋 **Send back long plans with no why or what** | [`hook_enforcement_plan_sections.sh`](../../../../../src/claude/hooks/ai_sdlc_workflow/hook_enforcement_plan_sections.sh) hook | You can't judge a plan that hides its reason or scope |
+| 🔍 **Have a second AI check long plans** | [`hook_enforcement_plan_review.sh`](../../../../../src/claude/hooks/ai_sdlc_workflow/hook_enforcement_plan_review.sh) hook | A plan can claim you agreed to something you didn't |
+| 🧰 **Match the fix to the size of the problem** | [`proportionality_test.md`](../../../../../src/claude/rules/on_demand/01_standards/conduct/proportionality_test.md) instructions | AI makes it easy to build a tool nobody needed |
+| 🎈 **Warn when a rewrite makes code much longer** | [`git_validate_pr_growth.sh`](../../../../../src/sh/git/git_validate_pr_growth.sh) | A rewrite should rarely double the code |
 
 ## 🪶 Lean Claude Setup
 
-| Rank | Guardrail | What it stops | Strength | MoSCoW |
-|---|---|---|---|---|
-| 12 | 💰 **Cap on Claude's standing instructions**<br>[`claude_validate_always_on_budget`](../../../../../src/sh/claude_validate_always_on_budget.sh) check | So much text loading into every session that Claude misses some of it | Enforced | Should |
-| 13 | 📐 **110-line limit on each rule file**<br>[`test_rules_structure`](../../../../../tests/src/claude/test_rules_structure.py) check | Instruction files too long to follow reliably | Enforced | Should |
-| 14 | 🔖 **Version number on each skill**<br>[`git_validate_skill_versions`](../../../../../src/sh/git/git_validate_skill_versions.sh) check | Unnoticed changes to skills | Reported | Could |
+| Guardrail | Implemented with | Why it matters |
+|---|---|---|
+| 💰 **Cap Claude's standing instructions** | [`claude_validate_always_on_budget.sh`](../../../../../src/sh/claude_validate_always_on_budget.sh) | The more Claude is told, the more it misses |
+| 📐 **Keep each rule file to 110 lines** | [`test_rules_structure.py`](../../../../../tests/src/claude/test_rules_structure.py) | Long instructions are harder to follow reliably |
+| 🔖 **Warn when a skill changes but its version doesn't** | [`git_validate_skill_versions.sh`](../../../../../src/sh/git/git_validate_skill_versions.sh) | A small edit to a skill can change how Claude works |
 
 ## 🌙 Safe Automation
 
-| Rank | Guardrail | What it stops | Strength | MoSCoW |
-|---|---|---|---|---|
-| 15 | 🌙 **Limits on the nightly run that updates Claude's rules**<br>[`claude_run_kaizen_nightly`](../../../../../src/sh/claude_run_kaizen_nightly.sh) script | Claude editing other files, leaking a secret or merging its own changes, while nobody is watching | Enforced | Must |
-| 16 | 🌳 **Separate folder for each session**<br>[`hook_enforcement_worktree_edits`](../../../../../src/claude/hooks/git/hook_enforcement_worktree_edits.sh) hook | Two Claude sessions overwriting each other's work | Reminder | Should |
-| 17 | 🔀 **Safe steps for opening a PR**<br>[`git-create-pr`](../../../../../src/claude/skills/_git_skills/git-create-pr/SKILL.md) skill | Claude committing to `main`, overwriting history or including password files | Advisory | Should |
-| 18 | 🌿 **Safe Git habits**<br>[`git`](../../../../../src/claude/rules/on_demand/01_standards/git.md) rule | Lost branches, and unrelated changes getting mixed together | Advisory | Should |
-| 19 | 🔁 **Limits on unattended runs**<br>[`test_claude_run_limits`](../../../../../tests/src/test_claude_run_limits.py) check, plus rules on [loops](../../../../../src/claude/rules/on_demand/01_standards/conduct/claude_loops_and_batches.md) and [turns](../../../../../src/claude/rules/on_demand/01_standards/claude_config/claude_turn_limits.md) | Scripts that start Claude with no limit on turns or time, so it could loop or overspend | Enforced | Should |
-| 20 | 🎟️ **Fewest permissions needed**<br>[`permission_recommendations`](../../../../../src/claude/rules/on_demand/01_standards/claude_config/permission_recommendations.md) rule | Claude being allowed to do more than a task needs | Advisory | Could |
+| Guardrail | Implemented with | Why it matters |
+|---|---|---|
+| 🌙 **Limit the unattended run that improves Claude's instructions** | [`claude_run_kaizen_nightly.sh`](../../../../../src/sh/claude_run_kaizen_nightly.sh) | Nobody is watching, so it can only propose a change |
+| 🌳 **Warn Claude before it edits the repo's main folder** | [`hook_enforcement_worktree_edits.sh`](../../../../../src/claude/hooks/git/hook_enforcement_worktree_edits.sh) hook | Two sessions can overwrite each other's work |
+| 🔀 **Open PRs in safe steps** | [`git-create-pr`](../../../../../src/claude/skills/_git_skills/git-create-pr/SKILL.md) skill | Claude could commit a password file, or commit straight to `main` |
+| 🌿 **Give Claude safe Git habits** | [`git.md`](../../../../../src/claude/rules/on_demand/01_standards/git.md) instructions | A careless delete can lose a whole branch |
+| 🔁 **Limit scripts that start Claude** | [`test_claude_run_limits.py`](../../../../../tests/src/test_claude_run_limits.py), plus instructions on [loops](../../../../../src/claude/rules/on_demand/01_standards/conduct/claude_loops_and_batches.md) and [turn limits](../../../../../src/claude/rules/on_demand/01_standards/claude_config/claude_turn_limits.md) | An unattended loop can run up a large bill |
+| 🎟️ **Suggest only safe permissions** | [`permission_recommendations.md`](../../../../../src/claude/rules/on_demand/01_standards/claude_config/permission_recommendations.md) instructions | Each permission is one less chance to stop a mistake |
 
 ## 📣 Safe Publishing
 
-| Rank | Guardrail | What it stops | Strength | MoSCoW |
-|---|---|---|---|---|
-| 21 | 🙋 **Approval before posting a PR review**<br>[`git-review-pr`](../../../../../src/claude/skills/_git_skills/git-review-pr/SKILL.md) skill | Claude posting a review you haven't seen, or obeying instructions hidden in a PR | Advisory | Must |
-| 22 | 📬 **Approval before creating pages or tickets**<br>[`confluence-create-page`](../../../../../src/claude/skills/_atlassian_skills/confluence-create-page/SKILL.md) and [`jira-create-issue`](../../../../../src/claude/skills/_atlassian_skills/jira-create-issue/SKILL.md) skills | Confluence pages and Jira tickets being created before you've seen them | Advisory | Should |
-| 23 | 🔒 **Secret check on PR reviews**<br>[`git_review_pr_post`](../../../../../src/claude/skills/_git_skills/git-review-pr/scripts/git_review_pr_post.sh) script | Passwords and API keys being posted in a review | Enforced | Should |
-| 24 | 🙈 **Secrets masked in prompt reports**<br>[`capture_session_prompts`](../../../../../src/claude/skills/_claude_skills/claude-capture-session-prompts/scripts/capture_session_prompts.py) script | Passwords being saved in a report of what you typed to Claude | Enforced | Should |
-| 25 | ✍️ **AI writer that can't publish**<br>[`technical-writer`](../../../../../src/claude/agents/core/technical-writer/AGENT.md) agent | The AI that drafts PRs and pages publishing them itself | Enforced | Could |
+| Guardrail | Implemented with | Why it matters |
+|---|---|---|
+| 🙋 **Approve each PR review before it posts** | [`git-review-pr`](../../../../../src/claude/skills/_git_skills/git-review-pr/SKILL.md) skill | It goes out under your name |
+| 📬 **Approve pages and tickets before they're created** | [`confluence-create-page`](../../../../../src/claude/skills/_atlassian_skills/confluence-create-page/SKILL.md) and [`jira-create-issue`](../../../../../src/claude/skills/_atlassian_skills/jira-create-issue/SKILL.md) skills | Colleagues act on what they read there |
+| 🔒 **Check PR reviews for secrets** | [`git_review_pr_post.sh`](../../../../../src/claude/skills/_git_skills/git-review-pr/scripts/git_review_pr_post.sh) | A review can quote a password straight from the code |
+| 🙈 **Hide secrets in reports of your prompts** | [`capture_session_prompts.py`](../../../../../src/claude/skills/_claude_skills/claude-capture-session-prompts/scripts/capture_session_prompts.py) | People paste passwords into prompts |
+| ✍️ **Use a writer that can't publish** | [`technical-writer`](../../../../../src/claude/agents/core/technical-writer/AGENT.md) agent | Writing a draft shouldn't include sending it |

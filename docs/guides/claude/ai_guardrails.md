@@ -13,17 +13,18 @@ AI writes code faster than teams can review it, and it can do more than write co
 
 ## 🌍 Start with the Minimum
 
-Every repo where AI writes code should have these 7 guardrails. They use standard tools and built-in features, so any team can set them up. The examples use Claude Code:
+Every repo where AI writes code should have these 6 guardrails. They use standard tools and built-in features, so any team can set them up. The examples use Claude Code:
 
-| Area | Guardrails | What they do |
-|---|---|---|
-| 🧪 **Tested** | Block merging until checks pass | GitHub won't merge a PR until its tests pass |
-| 👓 **Reviewed** | Get an AI review of each PR | Claude looks for bugs and security problems before you approve |
-| 🔐 **Secure** | Scan each PR for secrets<br>Scan code for security mistakes | Automatic checks catch passwords and unsafe code |
-| 🗺️ **Planned** | Agree a plan before coding | With plan mode on, Claude can't edit files until you approve its plan |
-| 🗝️ **Limited** | Block risky files and commands<br>Give Claude security instructions | Claude is blocked from the usual ways of opening password files, and told not to obey instructions planted in web pages |
+| Guardrail | Why it matters |
+|---|---|
+| 🗺️ **Agree the plan before the code** | A wrong idea is cheaper to fix in a plan than in code |
+| 🚧 **Block merging until tests pass** | AI code can look right and still be broken |
+| 🤖 **Have a second AI review each PR** | The AI that wrote the code shouldn't be its only judge |
+| 🔐 **Scan each PR for secrets and unsafe code** | A quick read misses a leaked password or unsafe query |
+| ⛔ **Block risky deletes and password reads** | One bad command can delete files or expose a login |
+| 🕵️ **Treat web pages as untrusted** | A page can hide instructions meant for Claude |
 
-The [Common Practice page](ai_guardrails/_all_guardrails/_common_practice_guardrails.md) explains each one, and 3 more to add when you need them. The [getting-started guide](../getting_started.md) installs this repo's Claude skills, instructions and blocked commands. You set up the GitHub settings, CI/CD jobs and file owners yourself.
+The [Common Practice page](ai_guardrails/_all_guardrails/_common_practice_guardrails.md) shows how each one is implemented, and 3 more to add when you need them. The [getting-started guide](../getting_started.md) installs this repo's Claude skills, instructions and blocked commands. You set up the GitHub settings, CI/CD jobs and file owners yourself.
 
 ## 🏠 Then Add Bespoke Guardrails
 

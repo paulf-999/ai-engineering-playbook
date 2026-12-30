@@ -1,6 +1,8 @@
 # 🕳️ Known Gaps
 
-**Purpose:** what this repo's guardrails don't stop, in detail. It's part of [AI Guardrails](../ai_guardrails.md).
+**Purpose:** what this repo's guardrails don't stop, and the changes to them the maintainer has turned down. It's part of [AI Guardrails](../ai_guardrails.md).
+
+## 🕳️ What Gets Through
 
 What no guardrail here stops, each confirmed in the settings or by a test:
 
@@ -19,4 +21,17 @@ What no guardrail here stops, each confirmed in the settings or by a test:
 | 🔗 **Passwords in Connection URLs** | A password containing brackets, braces, quotes or an unencoded `/` | gitleaks catches others, even everyday words |
 | 🧬 **Unsafe Database Queries** | A Python query built from input with `.join()`, and any in shell or SQL files | Ruff checks Python for other forms, and the code security rule advises on all three |
 
-The weaker guardrails behind some of these, and why each was accepted, are in [Weaker Guardrails](_needs_work.md).
+## 🤝 Changes Turned Down
+
+The maintainer decided on 2026-12-29 or 30 to leave these guardrails as they are, so don't suggest the change again without new evidence. The last 3 rows are checks with no [rating](_all_guardrails.md).
+
+| Guardrail | Change turned down | Reason |
+|---|---|---|
+| 🔑 Deny rules | Turn on Claude Code's sandbox, so scripts can't read `.env` | Not for now, since it can break `gh` and git over SSH on macOS |
+| ✅ Done checks hook | Count edits by subagents (helper Claudes) | Subagents used edit tools on this repo in only 2 of 476 past sessions, and the hook would have missed files in 1. Their shell edits weren't counted |
+| 🚦 Behaviour rule | Ask before any tool that sends or publishes | The extra prompts would be disruptive |
+| 🚦 Behaviour rule | Block the 5th file edited with no go-ahead | It would have blocked none of the 39 past sessions that edited that many repo files with Claude's edit tools |
+| 📬 Confluence and Jira approval | Ask before the tools that create pages and tickets | The extra prompts would be disruptive |
+| 🏷️ Commit message | Restore the PR title check | It was removed in [#604](https://github.com/paulf-999/ai-engineering-playbook/pull/604) on 2026-11-27 as too obtrusive, and all 180 commits on `main` from then to [#794](https://github.com/paulf-999/ai-engineering-playbook/pull/794) still fit the format |
+| 🎈 Over-engineering | Cover new files too | It's a prompt for reviewers, and the [200-line PR limit](../../../../src/sh/git/git_validate_num_line_changes.sh) already counts new files |
+| 👤 Code owners | Remove the file until there's a second maintainer | The repo is meant for use at work too, so the file is now [protected](../../../../maintenance/protected_files.md) |

@@ -2,18 +2,11 @@
 
 **Purpose:** which guardrails got a weak rating, and why each was accepted as it is. It's part of [AI Guardrails](../ai_guardrails.md).
 
-Nothing here is waiting to be done. The maintainer has looked at each weak rating and accepted the guardrail as it is.
-
-## ⚖️ How They Were Rated
-
-Three Claude readers gave these verdicts, and the maintainer's decisions don't change them. Of the 22 guardrails, rated between 2026-12-23 and 2026-12-30, 17 are worth keeping as they are, and the readers said 5 need work:
-
-- 🔧 **Revise:** 2 are worth having, but the readers would change how they work: the plan review hook and done checks hook.
-- 📉 **Not Doing Enough:** 3 can't fully prevent their problem. Scripts can get past the deny rules, while the behaviour rule and the Confluence and Jira approval only advise Claude.
+Nothing here is waiting to be done. The maintainer has looked at each weak rating and accepted the guardrail as it is. That doesn't change its score or verdict, which are in the [full ratings](_all_guardrails.md).
 
 ## 🤝 Kept by Choice
 
-The maintainer decided on 2026-12-29 or 30 to leave these as they are, so don't suggest the change again without new evidence. The table covers the 5 accepted guardrails and 3 unrated checks. Each number is the guardrail's row in the [full ratings](_all_guardrails.md), and "–" marks a check that isn't rated:
+The maintainer decided on 2026-12-29 or 30 to leave these as they are, so don't suggest the change again without new evidence. The table covers the 5 accepted guardrails and 3 unrated checks. Each number is the guardrail's row in the ratings, and "–" marks a check that isn't rated:
 
 | # | Guardrail | Change turned down | Reason |
 |---|---|---|---|

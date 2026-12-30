@@ -34,15 +34,16 @@ VERDICT_FILTER='.result | capture("(?s)(?<json>\\{.*\\})").json | fromjson
     | .scores |= {intent, spec, plan, writing_style, decisions}'
 
 # the user's own words from a session transcript's lines, each after the end of what Claude had just said: their messages,
-# even ones sent while Claude worked, their answers with the chosen options' descriptions, plans they approved, and their
+# even ones sent while Claude worked, their answers with any notes and the chosen options' descriptions, plans they approved, and their
 # reasons for refusing a tool; reports from agents, reminders and tool output aren't theirs, so they're left out
-# it keeps the end of a long conversation, and skips a line that isn't JSON, as the last may still be being written
+# it keeps both ends of a long message and the end of a long conversation, and skips a line that isn't JSON, as the last may still be being written
 # shellcheck disable=SC2016  # the $ names are jq's
 CONVERSATION_FILTER='
     def text: if type == "string" then . else [.[]? | select(.type == "text") | .text] | join("\n") end;
     def answers: (.toolUseResult | objects | select(.answers)) as $result | $result.questions[]
         | ($result.answers[.question] // empty | tostring) as $answer
-        | "Claude asked: \(.question)\nThe user answered: \($answer)"
+        | ($result.annotations[.question].notes // "" | if . == "" then "" else "\nThe user added: " + . end) as $notes
+        | "Claude asked: \(.question)\nThe user answered: \($answer)\($notes)"
             + ([.options[]? | select(.label as $label | $answer | contains($label)) | "\n(\(.label): \(.description))"] | join(""));
     def refusals: .message.content[]? | select(.type == "tool_result" and .is_error) | .content | text
         | select(startswith("The user doesn\u0027t want to proceed")) | split("the user said:")[1:] | join("") | select(. != "");
@@ -51,10 +52,11 @@ CONVERSATION_FILTER='
         elif .origin.kind == "human" then .message.content | text
         elif .planContent then "I approve this plan:\n" + .planContent
         else answers, refusals end;
+    def shorten: if length > 8000 then .[:4000] + "\n(part of this message is cut)\n" + .[-4000:] else . end;
     reduce (inputs | fromjson? | objects | select(.isSidechain | not)) as $row ({said: "", turns: []};
         if $row.type == "assistant" then .said = (($row.message.content | text | select(. != "")) // .said)
         else reduce ($row | user_words) as $words (.; .said as $said | .said = ""
-            | .turns += [(if $said == "" then "" else "Claude: \($said[-1500:])\n" end) + "User: \($words[:8000])\n"]) end)
+            | .turns += [(if $said == "" then "" else "Claude: \($said[-1500:])\n" end) + "User: \($words | shorten)\n"]) end)
     | .turns | join("\n")
     | if length > 60000 then "(earlier messages are left out, so a decision may have been agreed in them)\n" + .[-60000:] else . end'
 

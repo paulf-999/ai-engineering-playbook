@@ -45,6 +45,7 @@ def _make_transcript(tmp_path, session="s1"):
     answer = {
         "questions": [{"question": "Which database?", "options": [option, {"label": "MySQL", "description": "No."}]}],
         "answers": {"Which database?": "Postgres"},
+        "annotations": {"Which database?": {"notes": "version 17 only"}},
     }
     rejection = (
         "The user doesn't want to proceed with this tool use. To tell you how to proceed, the user said:\nuse one PR"
@@ -67,6 +68,9 @@ def _make_transcript(tmp_path, session="s1"):
         {"type": "user", "message": {"content": "an agent's report"}, "origin": {"kind": "peer"}},
         {"type": "user", "message": {"content": "a reminder"}, "isMeta": True},
         result("a file's text"),
+        {"type": "user", "message": {"content": "Implement the plan"}, "planContent": "Decisions: keep the old API"},
+        {"type": "user", "message": {"content": "a subagent's brief"}, "isSidechain": True, **human},
+        {"type": "user", "message": {"content": "first " + "x" * 9000 + " and drop the footer"}, **human},
     ]
     lines = [json.dumps(row) for row in rows]
     # Claude Code may still be writing the last line
@@ -209,11 +213,12 @@ def test_the_reviewer_checks_agreed_decisions_against_what_the_user_said(tmp_pat
     stub(LONG_PLAN, {"scores": ALL_TENS, "findings": []})
     prompt = stub.prompt.read_text()
     conversation = prompt.split(LONG_PLAN.strip())[1]
-    for words in ("add a login page", "yes to that", "Which database?", "Postgres", "use one PR", "skip the logo"):
+    messages = ("add a login page", "yes to that", "use one PR", "skip the logo", "first x", "and drop the footer")
+    for words in (*messages, "Which database?", "Postgres", "version 17 only", "keep the old API"):
         assert words in conversation, f"the reviewer should see {words!r}"
     assert "Shall I also add rate limiting?" in conversation, "a yes means nothing without the question"
     assert "Runs on our own server." in conversation, "a chosen option should come with its description"
-    for words in ("an agent's report", "a reminder", "a file's text", "MySQL"):
+    for words in ("an agent's report", "a reminder", "a file's text", "a subagent's brief", "MySQL"):
         assert words not in conversation, f"{words!r} isn't something the user said or chose"
     assert "take the listed decisions as agreed" not in prompt, "the reviewer should check the decisions"
 

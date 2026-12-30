@@ -46,13 +46,16 @@ def test_writes_only_the_target_dates_prompts(config_dir, tmp_path):
     assert "yesterday" not in report, "a prompt from another date leaked into the report"
 
 
+def mask_problems(example):
+    """Return a problem if the text of a (text, masked) example isn't masked as given."""
+    text, masked = example
+    result = capture.mask_secrets(text)
+    return [] if result == masked else [f"became {result!r}"]
+
+
 def assert_masked(examples):
     """Fail naming each (text, masked) example whose text isn't masked as given."""
-    expected = dict(examples)
-    assert_no_problems(
-        expected,
-        lambda text: [f"became {got!r}"] if (got := capture.mask_secrets(text)) != expected[text] else [],
-    )
+    assert_no_problems(examples, mask_problems)
 
 
 SECRETS = [

@@ -6,6 +6,7 @@ import pytest
 import yaml
 from _config_files import tracked_config_files
 from _paths import REPO_ROOT
+from _problems import assert_no_problems
 
 CONFIG_DIR = REPO_ROOT / "src" / "claude"
 
@@ -102,20 +103,6 @@ def is_entry_point(path):
     return not path.name.startswith("_")
 
 
-def assert_no_problems(paths, find_problems):
-    """Fail with one line per file that has problems, so a single run names every bad file."""
-    failures = []
-    for path in paths:
-        try:
-            problems = find_problems(path)
-        # such as an unclosed '---' block or bad YAML, so name the file and check the rest
-        except (ValueError, yaml.YAMLError) as error:
-            problems = [f"couldn't be checked: {error!r}"]
-        if problems:
-            failures.append(f"{path.relative_to(CONFIG_DIR).as_posix()}: " + "; ".join(problems))
-    assert not failures, "\n" + "\n".join(failures)
-
-
 @pytest.mark.parametrize("error", [ValueError("unclosed block"), yaml.YAMLError("bad YAML")], ids=["block", "yaml"])
 def test_a_file_that_crashes_a_check_is_named_with_the_other_bad_files(error):
     """A file whose check raises is named, and a bad file after it is still reported."""
@@ -131,6 +118,12 @@ def test_a_file_that_crashes_a_check_is_named_with_the_other_bad_files(error):
         assert_no_problems([crashing, bad], find_problems)
     assert "rules/crashing.md: couldn't be checked" in str(failure.value)
     assert "rules/bad.md: a problem" in str(failure.value)
+
+
+def test_a_check_with_nothing_to_check_fails():
+    """An empty list fails, so a scan that finds no files can't pass."""
+    with pytest.raises(AssertionError, match="found nothing to check"):
+        assert_no_problems([], lambda _: [])
 
 
 def test_rule_opens_with_h1_and_purpose():

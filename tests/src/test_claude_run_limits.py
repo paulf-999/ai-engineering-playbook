@@ -7,8 +7,8 @@ added.
 import ast
 import re
 
-import pytest
 from _paths import REPO_ROOT
+from _problems import assert_no_problems
 
 FOLDERS = [REPO_ROOT / "src", REPO_ROOT / "plugins"]
 SHELL_LIMIT = re.compile(r"--max-turns|\balarm\b|\btimeout \d")
@@ -31,13 +31,13 @@ def python_calls(text):
 
 
 def scripted_calls():
-    """Return a test case for each scripted claude -p call, as its source and the pattern of a limit."""
-    cases = []
+    """Return each scripted claude -p call by file and number, as its source and the pattern of a limit."""
+    calls = {}
     for path in sorted(path for folder in FOLDERS for path in folder.rglob("*") if path.suffix in {".sh", ".py"}):
         find, limit = (shell_calls, SHELL_LIMIT) if path.suffix == ".sh" else (python_calls, PYTHON_LIMIT)
         name = str(path.relative_to(REPO_ROOT))
-        cases += [pytest.param(call, limit, id=f"{name}-{n}") for n, call in enumerate(find(path.read_text()))]
-    return cases
+        calls |= {f"{name}-{n}": (call, limit) for n, call in enumerate(find(path.read_text()))}
+    return calls
 
 
 CALLS = scripted_calls()
@@ -45,11 +45,16 @@ CALLS = scripted_calls()
 
 def test_both_kinds_of_call_are_found():
     """The scan finds shell and Python calls, so a pattern that stops matching can't pass by finding nothing."""
-    limits = [case.values[1] for case in CALLS]
+    limits = [limit for _, limit in CALLS.values()]
     assert SHELL_LIMIT in limits and PYTHON_LIMIT in limits, "no shell or no Python claude -p call was found"
 
 
-@pytest.mark.parametrize(("call", "limit"), CALLS)
-def test_every_scripted_run_sets_a_limit(call, limit):
+def limit_problems(name):
+    """Return a problem if the named claude -p call sets no turn or time limit."""
+    call, limit = CALLS[name]
+    return [] if limit.search(call) else [f"this claude -p run sets no turn or time limit:\n{call}"]
+
+
+def test_every_scripted_run_sets_a_limit():
     """Each call passes --max-turns, or runs under a time limit."""
-    assert limit.search(call), f"this claude -p run sets no turn or time limit:\n{call}"
+    assert_no_problems(CALLS, limit_problems)

@@ -68,8 +68,8 @@ CHECK = ("check", "FILE")
 POST = ("post", "org/repo", "7", "FILE")
 
 
-@pytest.mark.parametrize("command", [CHECK, POST], ids=["check", "post"])
-@pytest.mark.parametrize("name", sorted(SECRETS))
+# post runs the same check first, so one secret is enough to prove it stops there
+@pytest.mark.parametrize(("name", "command"), [*((name, CHECK) for name in sorted(SECRETS)), ("aws", POST)])
 def test_a_secret_is_never_posted_or_echoed(name, command, run_script):
     """Every secret shape the doc lists exits 1, printing only its line number, and never reaches gh."""
     result, log = run_script(SECRETS[name], *command)
@@ -78,8 +78,7 @@ def test_a_secret_is_never_posted_or_echoed(name, command, run_script):
     assert not log.exists(), "a comment holding a secret was sent to gh"
 
 
-@pytest.mark.parametrize("earlier", [(), ("99",)], ids=["new", "update"])
-@pytest.mark.parametrize("name", sorted(SAFE))
+@pytest.mark.parametrize(("name", "earlier"), [*((name, ()) for name in sorted(SAFE)), ("prose", ("99",))])
 def test_a_clean_comment_is_posted_in_full(name, earlier, run_script):
     """Ordinary review text is posted unchanged, as a new comment, or over an earlier one when given its id."""
     update = "api -X PATCH repos/org/repo/issues/comments/99 -F body=@- "

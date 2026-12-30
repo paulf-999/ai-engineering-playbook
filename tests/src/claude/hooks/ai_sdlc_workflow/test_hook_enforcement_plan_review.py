@@ -38,6 +38,41 @@ exec "${REAL_PERL}" "$@"
 """
 
 
+def _make_transcript(tmp_path, session="s1"):
+    """Write a session transcript holding the user's words in each form Claude Code saves them, and others' words."""
+    human = {"origin": {"kind": "human"}}
+    option = {"label": "Postgres", "description": "Runs on our own server."}
+    answer = {
+        "questions": [{"question": "Which database?", "options": [option, {"label": "MySQL", "description": "No."}]}],
+        "answers": {"Which database?": "Postgres"},
+    }
+    rejection = (
+        "The user doesn't want to proceed with this tool use. To tell you how to proceed, the user said:\nuse one PR"
+    )
+
+    def said(text):
+        return {"type": "assistant", "message": {"content": [{"type": "text", "text": text}]}}
+
+    def result(text, **fields):
+        return {"type": "user", "message": {"content": [{"type": "tool_result", "content": text, **fields}]}}
+
+    rows = [
+        {"type": "user", "message": {"content": "add a login page"}, **human},
+        said("Shall I also add rate limiting?"),
+        {"type": "assistant", "message": {"content": [{"type": "tool_use", "name": "Read", "input": {}}]}},
+        {"type": "user", "message": {"content": [{"type": "text", "text": "yes to that"}]}, **human},
+        result("Your questions have been answered: Postgres") | {"toolUseResult": answer},
+        result(rejection, is_error=True),
+        {"type": "attachment", "attachment": {"type": "queued_command", "prompt": "skip the logo", **human}},
+        {"type": "user", "message": {"content": "an agent's report"}, "origin": {"kind": "peer"}},
+        {"type": "user", "message": {"content": "a reminder"}, "isMeta": True},
+        result("a file's text"),
+    ]
+    lines = [json.dumps(row) for row in rows]
+    # Claude Code may still be writing the last line
+    (tmp_path / f"{session}.jsonl").write_text("\n".join([*lines, '{"type": "us']))
+
+
 def _make_stub(tmp_path):
     """Put a stub claude first on PATH, with a memory folder beside the transcript, and return a hook runner."""
     (tmp_path / "bin").mkdir()
@@ -165,6 +200,48 @@ def test_a_decisions_score_under_10_is_blocked_and_sent_to_the_user(tmp_path):
     result = stub(LONG_PLAN, verdict)
     assert "decisions 9/10" in deny_reason(result), "the reason should give the score"
     assert "ask the user" in deny_reason(result).lower(), "the reason should send Claude to the user"
+
+
+def test_the_reviewer_checks_agreed_decisions_against_what_the_user_said(tmp_path):
+    """The reviewer sees the user's messages, answers and feedback, with what Claude had asked, and nobody else's."""
+    stub = _make_stub(tmp_path)
+    _make_transcript(tmp_path)
+    stub(LONG_PLAN, {"scores": ALL_TENS, "findings": []})
+    prompt = stub.prompt.read_text()
+    conversation = prompt.split(LONG_PLAN.strip())[1]
+    for words in ("add a login page", "yes to that", "Which database?", "Postgres", "use one PR", "skip the logo"):
+        assert words in conversation, f"the reviewer should see {words!r}"
+    assert "Shall I also add rate limiting?" in conversation, "a yes means nothing without the question"
+    assert "Runs on our own server." in conversation, "a chosen option should come with its description"
+    for words in ("an agent's report", "a reminder", "a file's text", "MySQL"):
+        assert words not in conversation, f"{words!r} isn't something the user said or chose"
+    assert "take the listed decisions as agreed" not in prompt, "the reviewer should check the decisions"
+
+
+def test_a_long_conversation_keeps_its_latest_part(tmp_path):
+    """The reviewer sees only the end of a long conversation, and is told that earlier messages are missing."""
+    stub = _make_stub(tmp_path)
+    rows = [
+        {"type": "user", "origin": {"kind": "human"}, "message": {"content": f"m{n} " + "x" * 3000}} for n in range(60)
+    ]
+    (tmp_path / "s1.jsonl").write_text("\n".join(json.dumps(row) for row in rows))
+    stub(LONG_PLAN, {"scores": ALL_TENS, "findings": []})
+    prompt = stub.prompt.read_text()
+    assert "m59 " in prompt and "m0 " not in prompt, "only the latest messages should be kept"
+    assert "earlier messages are left out" in prompt, "the reviewer should know some are missing"
+
+
+def test_with_no_conversation_to_read_the_user_hears_the_decisions_werent_checked(tmp_path):
+    """With no transcript, the reviewer trusts the plan's list, and the dialog says so on a pass or a cap."""
+    stub = _make_stub(tmp_path)
+    clean = {"scores": ALL_TENS, "findings": []}
+    weak = {"scores": ALL_TENS | {"plan": 7}, "findings": ["Step 3 has no check."]}
+    assert "weren't checked" in dialog_message(stub(LONG_PLAN, clean)), "a pass shouldn't hide the missing check"
+    assert "take the listed decisions as agreed" in stub.prompt.read_text()
+    capped = [stub(LONG_PLAN, weak) for _ in range(3)][-1]
+    assert "weren't checked" in dialog_message(capped), "a capped plan should say so too"
+    _make_transcript(tmp_path)
+    assert "weren't checked" not in dialog_message(stub(LONG_PLAN, clean)), "the decisions were checked this time"
 
 
 def test_findings_nested_in_the_scores_are_read_as_findings(tmp_path):

@@ -15,4 +15,4 @@
 | # | Guardrail | What it stops | Evidence it fired | Strength | Score | MoSCoW | Verdict |
 |---|---|---|---|---|---|---|---|
 | 4 | 📋 [Plan sections hook](../../../../../src/claude/hooks/ai_sdlc_workflow/hook_enforcement_plan_sections.sh) | Long plans with no Intent or Spec | 49 sessions | Enforced | 7 | Should | ✅ Keep |
-| 5 | 🔍 [Plan review hook](../../../../../src/claude/hooks/ai_sdlc_workflow/hook_enforcement_plan_review.sh) | Unclear plans, or ones hiding a decision | Blocked 131 of 200 reviews at its old bar of 10 out of 10. It now blocks below 8, or below 10 for decisions, and never on writing style alone | Reminder | 5 | Should | 🔧 Revise |
+| 5 | 🔍 [Plan review hook](../../../../../src/claude/hooks/ai_sdlc_workflow/hook_enforcement_plan_review.sh) | Unclear plans, or ones hiding a decision or claiming one you never made | Blocked 131 of 200 reviews at its old bar of 10 out of 10. It now blocks below 8, or below 10 for decisions, and never on writing style alone. In live tests of the check on agreed decisions, it named the made-up one in all 14 plans given one, and wrongly named none in 17 unaltered runs | Reminder | 6 | Should | 🔧 Revise |

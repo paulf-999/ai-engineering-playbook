@@ -3,7 +3,7 @@
 > [!NOTE]
 > **For Repo Maintainers Only:** you don't need this page to install or use the Claude Code instructions.
 
-**Purpose:** the latest verdict on each recurring review and test file: the problem it prevents, the evidence that it fired or helped, and whether to keep, slim or drop it. Claude's hooks, rules, skills and agents are ranked by need in [All Guardrails](../../docs/guides/claude/ai_guardrails/_all_guardrails.md).
+**Purpose:** the latest verdict on each recurring review and test file: the problem it prevents, the evidence that it fired or helped, and whether to keep, slim or drop it. Claude's hooks, rules, skills and agents are ranked by need on the pages linked from [All Guardrails](../../docs/guides/claude/ai_guardrails/_all_guardrails.md).
 
 An external review asked whether each part of this repo's process prevents a real problem, or only adds process. This run, on 2026-11-18 against `main` at `3f966a8`, gathered each item's evidence from the CI run history and a search of 132 session transcripts. A transcript count is the number of sessions holding the item's failure message, so the figures are approximate. The tests were added on 2026-11-19 from a search of 152 transcripts, and the last 3 on 2026-11-21 without one. Earlier runs are in git history.
 

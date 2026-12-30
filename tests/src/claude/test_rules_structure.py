@@ -6,6 +6,7 @@ import pytest
 import yaml
 from _config_files import tracked_config_files
 from _paths import REPO_ROOT
+from _problems import assert_no_problems
 
 CONFIG_DIR = REPO_ROOT / "src" / "claude"
 
@@ -100,20 +101,6 @@ def frontmatter_problems(text):
 def is_entry_point(path):
     """Succeed for a rule that isn't a child, since children start with '_' and inherit their parent's fields."""
     return not path.name.startswith("_")
-
-
-def assert_no_problems(paths, find_problems):
-    """Fail with one line per file that has problems, so a single run names every bad file."""
-    failures = []
-    for path in paths:
-        try:
-            problems = find_problems(path)
-        # such as an unclosed '---' block or bad YAML, so name the file and check the rest
-        except (ValueError, yaml.YAMLError) as error:
-            problems = [f"couldn't be checked: {error!r}"]
-        if problems:
-            failures.append(f"{path.relative_to(CONFIG_DIR).as_posix()}: " + "; ".join(problems))
-    assert not failures, "\n" + "\n".join(failures)
 
 
 @pytest.mark.parametrize("error", [ValueError("unclosed block"), yaml.YAMLError("bad YAML")], ids=["block", "yaml"])

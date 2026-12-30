@@ -21,9 +21,9 @@ echo "$* ${LONG_TURN_MESSAGE:-}" >> "$TMPDIR/alerts"
 """
 
 
-@pytest.fixture(scope="module", params=["osascript", "powershell.exe"])
+@pytest.fixture(scope="module")
 def commands(request, tmp_path_factory):
-    """Return a folder with only the hook's tools, a fake sleep and macOS's notifier, then the same with WSL's."""
+    """Return a folder with only the hook's tools, a fake sleep and the notifier a test asks for."""
     # shared by the module's tests, since macOS takes 0.4 seconds to check each new script the first time it runs
     folder = tmp_path_factory.mktemp("commands")
     for tool in TOOLS:
@@ -35,17 +35,20 @@ def commands(request, tmp_path_factory):
 
 
 @pytest.mark.parametrize(
-    ("events", "expected"),
+    ("commands", "events", "expected"),
     [
-        (["UserPromptSubmit"], 1),
-        (["UserPromptSubmit", "UserPromptSubmit"], 1),
-        (["UserPromptSubmit", "Stop"], 0),
-        (["UserPromptSubmit", "StopFailure"], 0),
-        (["UserPromptSubmit", "Interrupt"], 0),
-        (["UserPromptSubmit", "SessionEnd"], 0),
-        (["UserPromptSubmit", "PermissionRequest"], 0),
-        (["UserPromptSubmit", "PermissionRequest", "PostToolUse"], 1),
+        ("osascript", ["UserPromptSubmit"], 1),
+        ("osascript", ["UserPromptSubmit", "UserPromptSubmit"], 1),
+        ("osascript", ["UserPromptSubmit", "Stop"], 0),
+        ("osascript", ["UserPromptSubmit", "StopFailure"], 0),
+        ("osascript", ["UserPromptSubmit", "Interrupt"], 0),
+        ("osascript", ["UserPromptSubmit", "SessionEnd"], 0),
+        ("osascript", ["UserPromptSubmit", "PermissionRequest"], 0),
+        ("osascript", ["UserPromptSubmit", "PermissionRequest", "PostToolUse"], 1),
+        # WSL's notifier is only another way to show the same alert, so one case is enough
+        ("powershell.exe", ["UserPromptSubmit"], 1),
     ],
+    indirect=["commands"],
 )
 def test_only_a_turn_still_running_at_the_limit_alerts_and_only_once(commands, tmp_path, events, expected):
     """A running turn alerts once, naming the project, but not one that ended, or is waiting for you to answer."""

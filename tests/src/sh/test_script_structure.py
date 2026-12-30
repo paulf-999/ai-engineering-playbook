@@ -2,8 +2,8 @@
 
 import re
 
-import pytest
 from _paths import REPO_ROOT, SCRIPTS_DIR
+from _problems import assert_no_problems
 
 # the copy make install puts in the Claude config, for repos with no template of their own
 TEMPLATE = REPO_ROOT / "src" / "claude" / "_templates" / "utils" / "template_bash_script.sh"
@@ -50,20 +50,19 @@ def problems_with(path, parts=REQUIRED_PARTS):
     return problems
 
 
+def template_problems(path):
+    """Return the template parts a script lacks, or for a library, those of the parts it can keep."""
+    return problems_with(path, LIBRARY_PARTS if path in LIBRARY_PATHS else REQUIRED_PARTS)
+
+
 def test_scripts_are_found():
     """The scan finds the scripts, so an empty glob can't make every other test pass by default."""
     assert len(SCRIPTS) >= 5, f"expected at least 5 scripts in src/sh/, found {[p.name for p in SCRIPTS]}"
 
 
-@pytest.mark.parametrize(
-    ("path", "parts"),
-    [(path, REQUIRED_PARTS) for path in [TEMPLATE, *SCRIPTS]] + [(path, LIBRARY_PARTS) for path in LIBRARY_PATHS],
-    ids=lambda value: value.name if hasattr(value, "name") else None,
-)
-def test_script_follows_the_template(path, parts):
+def test_scripts_follow_the_template():
     """Each script keeps every template part, and each library the parts it can, in the template's order."""
-    problems = problems_with(path, parts)
-    assert not problems, f"{path.relative_to(REPO_ROOT)} doesn't follow {TEMPLATE.relative_to(REPO_ROOT)}: {problems}"
+    assert_no_problems([TEMPLATE, *SCRIPTS, *LIBRARY_PATHS], template_problems)
 
 
 def test_a_missing_part_is_reported(tmp_path):

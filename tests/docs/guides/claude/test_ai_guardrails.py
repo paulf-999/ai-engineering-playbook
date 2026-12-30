@@ -29,9 +29,9 @@ def test_summary_counts_match_the_ratings():
     ratings = Counter(re.findall(r"^\| \d+ \|.*\| \S+ ([^|]+) \|$", read_ratings(), re.MULTILINE))
     summary = NEEDS_WORK.read_text()
     needs_work = {verdict: int(count) for verdict, count in re.findall(r"\*\*([^*]+):\*\* (\d+) ", summary)}
-    expected_work = {verdict: n for verdict, n in ratings.items() if not verdict.startswith("Keep")}
+    expected_work = {verdict: n for verdict, n in ratings.items() if verdict != "Keep"}
     assert needs_work == expected_work, f"update the verdict bullets in {NEEDS_WORK.name}"
-    totals = re.search(r"Of the (\d+) .*, (\d+) are .*, (\d+) stays? .* (\d+) need work", summary)
+    totals = re.search(r"Of the (\d+) .*, (\d+) are .* (\d+) need work", summary)
     assert totals, f"{NEEDS_WORK.name}: reword this test's pattern to match the 'Of the ...' sentence"
-    expected = [ratings.total(), ratings["Keep"], ratings["Keep (protected)"], sum(needs_work.values())]
+    expected = [ratings.total(), ratings["Keep"], sum(needs_work.values())]
     assert [int(n) for n in totals.groups()] == expected, f"update the 'Of the ...' sentence in {NEEDS_WORK.name}"

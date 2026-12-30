@@ -2,13 +2,14 @@
 
 **Purpose:** where to find each guardrail's rating, what the ratings mean and how they were scored, as the detail behind [AI Guardrails](../ai_guardrails.md).
 
-The ratings are on three pages, by when each guardrail acts:
+The ratings are on two pages, by where each guardrail acts:
 
 | Page | What it rates | Guardrails |
 |---|---|---|
 | 💻 [While Claude Works](_all_guardrails/_while_claude_works.md) | Deny rules, hooks and rules that act during a session | 14 (rows 1 to 14) |
 | 🧰 [Skills and Agents](_all_guardrails/_skills_and_agents.md) | Limits built into skills, agents and the nightly run | 8 (rows 15 to 22) |
-| 🔀 [Before Merge](_all_guardrails/_before_merge.md) | Commit hooks, CI checks and GitHub settings | 22 (rows 23 to 44) |
+
+Commit, CI and GitHub checks aren't rated. The [design guards](../../../target_architecture/architecture/_budget_and_guards.md#️-design-guards) describe the main ones, and [`.pre-commit-config.yaml`](../../../../.pre-commit-config.yaml) lists the commit hooks.
 
 Each rating row links its source, which holds the detail. A test fails when a hook is missing from these pages. They sit in `docs/`, so they're never installed with the Claude setup.
 
@@ -19,7 +20,7 @@ Each rating row links its source, which holds the detail. A test fails when a ho
 | 💪 **Strength** | How firmly it acts: Enforced, Reminder, Reported or Advisory, as the [table below](#-how-firm-they-are) explains |
 | 🔢 **Score** | How well it prevents its problem, out of 10, judged on its strength, its coverage and the evidence that it fired |
 | 🎯 **MoSCoW** | How much the repo needs it: Must, Should, Could or Won't have |
-| ⚖️ **Verdict** | **Keep** it, **Revise** it (change how it works), **Not Doing Enough** (too weak for its problem) or **Not Justified** (drop it). **Keep (protected)** replaces Not Justified for a [protected item](../../../../maintenance/protected_files.md). |
+| ⚖️ **Verdict** | **Keep** it, **Revise** it (change how it works), **Not Doing Enough** (too weak for its problem) or **Not Justified** (drop it) |
 
 ## 🚦 How Firm They Are
 

@@ -19,4 +19,4 @@ What no guardrail here stops, each confirmed in the settings or by a test:
 | 🔗 **Passwords in Connection URLs** | A password containing brackets, braces, quotes or an unencoded `/` | gitleaks catches others, even everyday words |
 | 🧬 **Unsafe Database Queries** | A Python query built from input with `.join()`, and any in shell or SQL files | Ruff checks Python for other forms, and the code security rule advises on all three |
 
-The weak guardrails behind some of these, and what was decided about each, are in [Guardrails That Need Work](_needs_work.md).
+The weaker guardrails behind some of these, and why each was accepted, are in [Weaker Guardrails](_needs_work.md).

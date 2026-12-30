@@ -1,18 +1,15 @@
-# 🔧 Guardrails That Need Work
+# 🤝 Weaker Guardrails
 
-**Purpose:** which guardrails were rated as too weak or needing a change, and what was decided about each. It's part of [AI Guardrails](../ai_guardrails.md).
+**Purpose:** which guardrails got a weak rating, and why each was accepted as it is. It's part of [AI Guardrails](../ai_guardrails.md).
 
-The maintainer has accepted all 5 rated this way as they are, so no change is still open:
-
-- 🤝 **Accepted Rules and Hooks:** the deny rules, plan review hook, done checks hook and behaviour rule.
-- 🤝 **Accepted Skill Limit:** Confluence and Jira approval.
+Nothing here is waiting to be done. The maintainer has looked at each weak rating and accepted the guardrail as it is.
 
 ## ⚖️ How They Were Rated
 
-These are the scorers' verdicts, which the maintainer's decisions don't change. Of the 22 guardrails, rated between 2026-12-23 and 2026-12-30, 17 are worth keeping and 5 need work:
+Three Claude readers gave these verdicts, and the maintainer's decisions don't change them. Of the 22 guardrails, rated between 2026-12-23 and 2026-12-30, 17 are worth keeping as they are, and the readers said 5 need work:
 
-- 🔧 **Revise:** 2 are worth having, but need to change how they work: the plan review hook and done checks hook.
-- 📉 **Not Doing Enough:** 3 are too weak to prevent their problem: the deny rules, behaviour rule, and Confluence and Jira approval.
+- 🔧 **Revise:** 2 are worth having, but the readers would change how they work: the plan review hook and done checks hook.
+- 📉 **Not Doing Enough:** 3 can't fully prevent their problem. Scripts can get past the deny rules, while the behaviour rule and the Confluence and Jira approval only advise Claude.
 
 ## 🤝 Kept by Choice
 
@@ -22,7 +19,7 @@ The maintainer decided on 2026-12-29 or 30 to leave these as they are, so don't 
 |---|---|---|---|
 | 1 | 🔑 Deny rules | Turn on Claude Code's sandbox, so scripts can't read `.env` | Not for now, since it can break `gh` and git over SSH on macOS |
 | 3 | 🔍 Plan review hook | Check the decisions Claude lists as agreed against your actual answers | You see that list before approving a plan. In a check of 30 recent plans, a Claude reader found 3 of 118 listed decisions unsupported, all minor |
-| 4 | ✅ Done checks hook | Reject a check whose failure a later command could hide, such as `make test; git status` | CI reruns the checks on every PR, and Claude is now told to join checks with `&&`. Before that, 191 of 208 sessions that ran a check could have hidden a failure, so rejecting them risked many reruns |
+| 4 | ✅ Done checks hook | Reject a check whose failure a later command could hide, such as `make test; git status` | This repo's CI reruns the checks on every PR, and Claude is now told to join checks with `&&`. Before that, 191 of 208 sessions that ran a check could have hidden a failure, so rejecting them risked many reruns |
 | 4 | ✅ Done checks hook | Count edits by subagents (helper Claudes) | Subagents used edit tools on this repo in only 2 of 476 past sessions, and the hook would have missed files in 1. Their shell edits weren't counted |
 | 8 | 🚦 Behaviour rule | Ask before any tool that sends or publishes | The extra prompts would be disruptive |
 | 8 | 🚦 Behaviour rule | Block the 5th file edited with no go-ahead | It would have blocked none of the 39 past sessions that edited that many repo files with Claude's edit tools |

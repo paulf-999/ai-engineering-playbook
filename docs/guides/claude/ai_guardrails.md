@@ -59,5 +59,5 @@ Habits agreed for every review:
 |---|---|
 | 📋 [All guardrails](ai_guardrails/_all_guardrails.md) | The ratings for guardrails on Claude's sessions, skills and agents, including those for leaked secrets |
 | 🚧 [Design guards](../../target_architecture/architecture/_budget_and_guards.md#️-design-guards) | The CI checks on each PR, and the GitHub settings that protect `main` |
-| 🔧 [Guardrails that need work](ai_guardrails/_needs_work.md) | The ones rated as weak or needing a change, and what was decided about each |
+| 🤝 [Weaker guardrails](ai_guardrails/_needs_work.md) | The ones that got a weak rating, and why each was accepted as it is |
 | 🕳️ [Known gaps](ai_guardrails/_known_gaps.md) | Everything the guardrails are known to miss, in detail |

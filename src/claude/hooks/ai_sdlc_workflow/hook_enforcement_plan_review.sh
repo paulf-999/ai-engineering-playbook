@@ -59,7 +59,7 @@ You review a software change plan cold. Score each theme from 0 to 10, where 10 
 
 - stands alone: this isn't a theme of its own. The plan is saved as three separate files: the Intent, the Spec, and the
   Executive Summary with the Plan. Read each file as if you had only that one, so the Plan's steps can rely on what the
-  Executive Summary names. Take 3 points off intent, spec or plan, whichever holds it, for each breach:
+  Executive Summary names. Take 2 points off intent, spec or plan, whichever holds it, for each breach:
   - read separately: it relies on something only another file names or explains, such as "the files listed in the Spec".
   - name, then count: it mentions items without saying which, such as "the 7 pages", "the other guides" or "the section".
     Items named anywhere in the same file, such as in its file list, are fine. The Plan's steps are short, so a step can

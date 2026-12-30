@@ -2,14 +2,14 @@
 
 **Purpose:** which guardrails are too weak or need changing, with a suggested fix or the reason it was turned down. It's part of [AI Guardrails](../ai_guardrails.md).
 
-Of the 44 guardrails, rated on 2026-12-23 or, for 2 added later and 12 re-rated, on 2026-12-29 or 30, 35 are worth keeping, 2 stay only because they're [protected](../../../../maintenance/protected_files.md), and 7 need work:
+Of the 44 guardrails, rated on 2026-12-23 or, for 2 added later and 12 re-rated, on 2026-12-29 or 30, 34 are worth keeping, 2 stay only because they're [protected](../../../../maintenance/protected_files.md), and 8 need work:
 
 - 🔧 **Revise:** 5 need to change how they work.
-- 📉 **Not Doing Enough:** 2 are too weak for the problem they target.
+- 📉 **Not Doing Enough:** 3 are too weak for the problem they target.
 
 ## 🛠️ Suggested Changes
 
-These 2 have a change still open, and the other 5 (rows 3, 8, 18, 26 and 36) are under [Kept by Choice](#-kept-by-choice). They're ordered by how much the repo needs each one (its MoSCoW rating, explained in the [key](_all_guardrails.md#-key)). Each change is a suggestion, not a decision, and each number is the guardrail's row in the [full ratings](_all_guardrails.md).
+These 2 have a change still open, and the other 6 (rows 1, 3, 8, 18, 26 and 36) are under [Kept by Choice](#-kept-by-choice). They're ordered by how much the repo needs each one (its MoSCoW rating, explained in the [key](_all_guardrails.md#-key)). Each change is a suggestion, not a decision, and each number is the guardrail's row in the [full ratings](_all_guardrails.md).
 
 | # | Guardrail | Why | Suggested change |
 |---|---|---|---|

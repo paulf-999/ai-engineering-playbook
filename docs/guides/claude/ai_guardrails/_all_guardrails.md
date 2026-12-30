@@ -21,7 +21,7 @@ Each rating row links its source, which holds the detail. A test fails when a ho
 | 🎯 **MoSCoW** | How much the repo needs it: Must, Should, Could or Won't have |
 | ⚖️ **Verdict** | **Keep** it, **Revise** it (change how it works), **Not Doing Enough** (too weak for its problem) or **Not Justified** (drop it). **Keep (protected)** replaces Not Justified for a [protected item](../../../../maintenance/protected_files.md). |
 
-Evidence covers 618 sessions from 2026-09-21 to 2026-12-23, and CI runs since 2026-11-04 counted once per branch. Session counts are approximate, since some come from building the check itself. Rows re-rated on 2026-12-29 also cite later tests and runs. Rows 34, 36 and 39 count CI failures up to 2026-12-29, but weren't re-scored.
+Evidence covers 618 sessions from 2026-09-21 to 2026-12-23, and CI runs since 2026-11-04 counted once per branch. Session counts are approximate, since some come from building the check itself. Some re-rated rows also cite later tests and runs. Rows 34, 36 and 39 count CI failures up to 2026-12-29, but weren't re-scored.
 
 ## 🚦 How Firm They Are
 

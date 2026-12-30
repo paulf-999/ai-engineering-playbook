@@ -20,7 +20,7 @@ A session is one conversation with Claude Code. A small core is read in every se
 - 🧩 **[Implementation Overview](implementation_overview.md):** how each claim in the README intro is built, with links to the files.
 - 🎚️ **[Tiers](architecture/_tiers.md):** the three groups every component sits in, by when it loads, and tool access.
 - 🔄 **[Workflow](architecture/_workflow.md):** the four AI-native development practices it adopts, the order they're adopted in, and agent commits.
-- 💰 **[Budget and Guards](architecture/_budget_and_guards.md):** what the always-on budget counts and caps, and the three checks that protect the design.
+- 💰 **[Budget and Guards](architecture/_budget_and_guards.md):** what the always-on budget counts and caps, the checks that protect the design, and the GitHub settings that protect `main`.
 - 📏 **[Measures](architecture/_measures.md):** what each regular review records from session transcripts and git history, and how it acts on it.
 
 ## 🏛️ The Old Setup

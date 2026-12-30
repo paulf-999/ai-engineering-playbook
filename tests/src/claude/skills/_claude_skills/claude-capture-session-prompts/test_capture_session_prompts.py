@@ -90,12 +90,10 @@ def test_masks_known_secret_formats():
     assert_masked((f"use {secret} here", "use [REDACTED] here") for secret in SECRETS)
 
 
-@pytest.mark.parametrize(
-    "key", ["password", "DB_PASSWORD", "GITHUB_TOKEN", "pwd", "PGPASSWD", "DB_PASS", "AccountKey", "passphrase"]
-)
-def test_masks_a_password_value_but_keeps_its_key(key):
+def test_masks_a_password_value_but_keeps_its_key():
     """A password-like value is masked, and its key name kept, including env-style names."""
-    assert capture.mask_secrets(f"{key} = " + "hunter2hunter2") == f"{key} = [REDACTED]"
+    keys = ["password", "DB_PASSWORD", "GITHUB_TOKEN", "pwd", "PGPASSWD", "DB_PASS", "AccountKey", "passphrase"]
+    assert_masked((f"{key} = " + "hunter2hunter2", f"{key} = [REDACTED]") for key in keys)
 
 
 QUOTED_VALUES = [
@@ -130,41 +128,31 @@ def test_masks_a_whole_quoted_value():
     assert_masked(QUOTED_VALUES)
 
 
-@pytest.mark.parametrize("escape", ["\\n", "\\r", "\\t"])
-@pytest.mark.parametrize("key", ["sk" + "-ant-" + "c" * 24, "sk" + "_live_" + "f" * 16], ids=["sk", "stripe"])
-def test_masks_a_key_after_an_escaped_newline(key, escape):
+def test_masks_a_key_after_an_escaped_newline():
     """A key straight after an escaped newline or tab, as in pasted JSON, is masked."""
-    assert capture.mask_secrets(f"log{escape}{key}") == f"log{escape}[REDACTED]"
+    keys = ["sk" + "-ant-" + "c" * 24, "sk" + "_live_" + "f" * 16]
+    escapes = ["\\n", "\\r", "\\t"]
+    assert_masked((f"log{escape}{key}", f"log{escape}[REDACTED]") for key in keys for escape in escapes)
 
 
-@pytest.mark.parametrize(
-    ("text", "masked"),
-    [
-        ("connect to postgres://ann:" + "pw1@db:5432/app now", "connect to postgres://ann:[REDACTED]@db:5432/app now"),
-        ("redis://:" + "pw1@cache", "redis://:[REDACTED]@cache"),
-        ("mysql://ann:" + "p@ss:w#rd@db/app", "mysql://ann:[REDACTED]@db/app"),
-        ("mysql://ann:" + "2024#abc@db/app", "mysql://ann:[REDACTED]@db/app"),
-        ("https://x-access-token:" + "pw1@example.com/r", "https://x-access-token:[REDACTED]@example.com/r"),
-        ("smtp://ann@example.com:" + "pw1@mail:25", "smtp://ann@example.com:[REDACTED]@mail:25"),
-        ("mysql://ann:" + "p/w@db/app", "mysql://ann:[REDACTED]@db/app"),
-        ("-H 'Authorization: Bearer " + "a1B2." * 5 + "'", "-H 'Authorization: Bearer [REDACTED]'"),
-        ("log\\nBearer " + "x" * 20, "log\\nBearer [REDACTED]"),
-    ],
-    ids=[
-        "url",
-        "url_with_no_user",
-        "at_sign_in_password",
-        "starts_like_a_port",
-        "token_as_user",
-        "email_as_user",
-        "slash_in_password",
-        "bearer_header",
-        "bearer_at_20_after_an_escaped_newline",
-    ],
-)
-def test_masks_a_url_password_or_bearer_token(text, masked):
+URLS_AND_BEARER_TOKENS = [
+    ("connect to postgres://ann:" + "pw1@db:5432/app now", "connect to postgres://ann:[REDACTED]@db:5432/app now"),
+    ("redis://:" + "pw1@cache", "redis://:[REDACTED]@cache"),
+    ("mysql://ann:" + "p@ss:w#rd@db/app", "mysql://ann:[REDACTED]@db/app"),
+    # a password that starts like a port
+    ("mysql://ann:" + "2024#abc@db/app", "mysql://ann:[REDACTED]@db/app"),
+    ("https://x-access-token:" + "pw1@example.com/r", "https://x-access-token:[REDACTED]@example.com/r"),
+    ("smtp://ann@example.com:" + "pw1@mail:25", "smtp://ann@example.com:[REDACTED]@mail:25"),
+    ("mysql://ann:" + "p/w@db/app", "mysql://ann:[REDACTED]@db/app"),
+    ("-H 'Authorization: Bearer " + "a1B2." * 5 + "'", "-H 'Authorization: Bearer [REDACTED]'"),
+    # the shortest token masked
+    ("log\\nBearer " + "x" * 20, "log\\nBearer [REDACTED]"),
+]
+
+
+def test_masks_a_url_password_or_bearer_token():
     """A connection URL's password, or a bearer token of 20 or more characters, is masked, and nothing else."""
-    assert capture.mask_secrets(text) == masked
+    assert_masked(URLS_AND_BEARER_TOKENS)
 
 
 @pytest.mark.parametrize(
@@ -197,42 +185,28 @@ def test_masks_a_curl_login(text, masked):
     assert capture.mask_secrets(text) == masked
 
 
-@pytest.mark.parametrize(
-    "text",
-    [
-        "open https://example.com:8080/docs and http://localhost:3000",
-        "see https://medium.com/@ann/post:1 or https://example.com/a:b@c",
-        "open http://localhost:3000/@ann and https://example.com:8080/a?to=ann@example.com",
-        "clone ssh://git@github.com/org/repo.git",
-        "see http://localhost:3000, then email ann@example.com",
-        "bearer authentication and bearer " + "x" * 19,
-        "PWD=/Users/ann/project OLDPWD='~/some/folder' pwd: $HOME/project",
-        "run --password --interactive, or --max-tokens 100000000",
-        "an access-token authentication flow",
-        "docker run -u 1000:1000 app; curl x.com | docker run --user 1000:1000 app",
-        "curl x.com && docker run -u 1000:1000 app",
-        "tests_passed: everything, first-pass: reviewing, bypass = something",
-        "**Secrets:** description of them, and **Tokens**: approximate",
-    ],
-    ids=[
-        "ports",
-        "at_sign_in_path",
-        "port_and_at_sign",
-        "user_only",
-        "email_after_a_url",
-        "bearer_under_20",
-        "working_folder",
-        "flag_with_no_value",
-        "hyphenated_word",
-        "docker_user",
-        "docker_user_after_a_curl",
-        "words_with_pass",
-        "bold_label_with_no_digit",
-    ],
-)
-def test_keeps_ordinary_text(text):
+ORDINARY_TEXT = [
+    "open https://example.com:8080/docs and http://localhost:3000",
+    "see https://medium.com/@ann/post:1 or https://example.com/a:b@c",
+    "open http://localhost:3000/@ann and https://example.com:8080/a?to=ann@example.com",
+    "clone ssh://git@github.com/org/repo.git",
+    "see http://localhost:3000, then email ann@example.com",
+    # one character too short to be a token
+    "bearer authentication and bearer " + "x" * 19,
+    "PWD=/Users/ann/project OLDPWD='~/some/folder' pwd: $HOME/project",
+    "run --password --interactive, or --max-tokens 100000000",
+    "an access-token authentication flow",
+    "docker run -u 1000:1000 app; curl x.com | docker run --user 1000:1000 app",
+    "curl x.com && docker run -u 1000:1000 app",
+    "tests_passed: everything, first-pass: reviewing, bypass = something",
+    # a bold label whose value holds no digit
+    "**Secrets:** description of them, and **Tokens**: approximate",
+]
+
+
+def test_keeps_ordinary_text():
     """A URL with no password, a short value after bearer, a folder in PWD and a flag with no value are kept."""
-    assert capture.mask_secrets(text) == text
+    assert_masked((text, text) for text in ORDINARY_TEXT)
 
 
 def test_keeps_a_hyphenated_name():

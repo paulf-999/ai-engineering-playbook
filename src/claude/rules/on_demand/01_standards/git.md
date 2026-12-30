@@ -13,6 +13,7 @@
 
 - 🌳 **Worktrees:** before your first edit or branch switch, move into your own `git worktree` if another session or sub-agent works in the same repo, so neither sees the other's changes.
   - **Signs:** the user mentions one, `ListAgents` shows another session in this repo, or commits or staged files appear that you didn't make.
+- 🚧 **Overlapping Work:** before your first edit, run `git fetch origin main` and `gh pr list --json number,title,files`, and tell the user if an open PR changes the same files.
 
 ## 🗑️ After Merging a PR
 

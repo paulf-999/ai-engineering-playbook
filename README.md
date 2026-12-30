@@ -3,7 +3,7 @@
 [![CI](https://github.com/paulf-999/ai-engineering-playbook/actions/workflows/ci.yml/badge.svg)](https://github.com/paulf-999/ai-engineering-playbook/actions/workflows/ci.yml)
 [![Ruff](https://img.shields.io/badge/linting-ruff-blue?logo=python\&logoColor=white)](https://docs.astral.sh/ruff/)
 
-A ready-made Claude Code setup that gives your whole team the same standards, whether they're new to it or experienced. Install it with one command.
+A ready-made Claude Code setup that gives your whole team the same standards, whether they're new to Claude Code or experienced. Install it with one command.
 
 It's built around three ideas:
 

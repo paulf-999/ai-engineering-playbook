@@ -155,34 +155,28 @@ def test_masks_a_url_password_or_bearer_token():
     assert_masked(URLS_AND_BEARER_TOKENS)
 
 
-@pytest.mark.parametrize(
-    ("text", "masked"),
-    [
-        ("curl -u ann:" + "pw1 https://x.com", "curl -u ann:[REDACTED] https://x.com"),
-        ("curl -s \\\n  --user 'ann:" + "two words' x.com", "curl -s \\\n  --user 'ann:[REDACTED]' x.com"),
-        ('curl -su "a@b.com:' + 'pw1" x.com', 'curl -su "a@b.com:[REDACTED]" x.com'),
-        (
-            "curl -H 'Type: json; charset=utf-8' -u ann:" + "pw1 x.com",
-            "curl -H 'Type: json; charset=utf-8' -u ann:[REDACTED] x.com",
-        ),
-        (
-            'curl -d "{\n \\"a\\": 1; | }" -u ann:' + "pw1 x.com",
-            'curl -d "{\n \\"a\\": 1; | }" -u ann:[REDACTED] x.com',
-        ),
-        ("curl x.com?a=1&b=2 \\\n-u ann:" + "pw1", "curl x.com?a=1&b=2 \\\n-u ann:[REDACTED]"),
-    ],
-    ids=[
-        "short_flag",
-        "quoted_on_the_next_line",
-        "joined_flags",
-        "after_a_quoted_semicolon",
-        "after_a_quoted_body",
-        "after_an_ampersand_at_a_line_start",
-    ],
-)
-def test_masks_a_curl_login(text, masked):
+CURL_LOGINS = [
+    ("curl -u ann:" + "pw1 https://x.com", "curl -u ann:[REDACTED] https://x.com"),
+    ("curl -s \\\n  --user 'ann:" + "two words' x.com", "curl -s \\\n  --user 'ann:[REDACTED]' x.com"),
+    ('curl -su "a@b.com:' + 'pw1" x.com', 'curl -su "a@b.com:[REDACTED]" x.com'),
+    # a quoted semicolon doesn't end the command
+    (
+        "curl -H 'Type: json; charset=utf-8' -u ann:" + "pw1 x.com",
+        "curl -H 'Type: json; charset=utf-8' -u ann:[REDACTED] x.com",
+    ),
+    # nor does a quoted body with line breaks, a semicolon and a pipe
+    (
+        'curl -d "{\n \\"a\\": 1; | }" -u ann:' + "pw1 x.com",
+        'curl -d "{\n \\"a\\": 1; | }" -u ann:[REDACTED] x.com',
+    ),
+    # nor does an ampersand in a URL, with the option at the start of the next line
+    ("curl x.com?a=1&b=2 \\\n-u ann:" + "pw1", "curl x.com?a=1&b=2 \\\n-u ann:[REDACTED]"),
+]
+
+
+def test_masks_a_curl_login():
     """The password in curl's user:password option is masked, and the user name kept."""
-    assert capture.mask_secrets(text) == masked
+    assert_masked(CURL_LOGINS)
 
 
 ORDINARY_TEXT = [

@@ -39,7 +39,7 @@ The [Bespoke page](ai_guardrails/_all_guardrails/_bespoke_guardrails.md) lists a
 
 ### 🚦 How to Rate a PR's Risk
 
-The risk rating under Reviewable PRs asks what harm the change would do if it broke after merge. Riskier changes need a decision record, a short note of [what was decided and why](../../decisions/adr/README.md):
+The risk rating under Reviewable PRs asks what harm the change would do if it broke after merge. Riskier changes may need a decision record, a short note of [what was decided and why](../../decisions/adr/README.md):
 
 | Risk | When | Example | What the PR needs |
 |---|---|---|---|

@@ -13,4 +13,4 @@ A guardrail is common practice if most teams would want it and could set it up w
 
 Each row links its source, and the [design guards](../../../target_architecture/architecture/_budget_and_guards.md#️-design-guards) describe the PR checks in detail. The commit hooks, listed in [`.pre-commit-config.yaml`](../../../../.pre-commit-config.yaml), aren't all shown. A test fails when a Claude hook is missing from these pages. They sit in `docs/`, so they're never installed with the Claude setup.
 
-Three independent Claude readers set most of the MoSCoW ratings (Must, Should, Could or Won't have) on the Bespoke page, as the middle of their three answers. The maintainer set the 110-line rule limit. The Common Practice page lists the minimum first instead.
+The Common Practice page lists the minimum first. The Bespoke page lists the most needed first in each theme. Three independent Claude readers rated most of those, taking the middle of their three answers, and the maintainer rated the 110-line limit.

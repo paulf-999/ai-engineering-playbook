@@ -48,11 +48,11 @@ Each rule is a standard, a team convention or a preference, which decides whethe
 | 📝 **TODO list** | Adds "add to my TODOs" items to a table in your config's `TODO.md`, and moves finished ones to its completed table |
 | ✏️ **Writing style** | Keeps prose brief, with one idea per sentence, says what something does before how it works, and uses British spelling |
 | 🧱 **Markdown style** | Gives headings, bullets and table rows an emoji, caps lists at 5 items, and opens each list with a lead-in |
-| 🔍 **PR review** | Reviews each new PR it raises, with up to one round of fixes, posts the review without showing you first, and merges only with your go-ahead, telling you if any scored theme is below 8 out of 10 |
+| 🔍 **PR review** | Reviews each new PR it raises, with up to one round of fixes, and posts the review without showing you first. It merges only with your go-ahead, and asks you again if any scored theme is below 8 out of 10 |
 | 📄 **Drafts, errors and session notes** | Saves drafts to your config's `_drafts/`, error write-ups to `_errors/`, and long-task notes to `_sessions/` |
 
 - 📥 **Install:** the [getting-started guide](../../docs/guides/getting_started.md#️-3-run-it) says which installs include them.
-- 💰 **Cost:** the reply, writing style, PR review and working-files rules load in every session, while their detail and the other preferences, such as saved plans, load on demand. The [context cost report](../../maintenance/context_cost.md) gives each one's tokens.
+- 💰 **Cost:** the reply, writing style (including bold-keyword bullets), PR review and working-files rules load in every session. Their detail, saved plans and Markdown style load on demand. The [context cost report](../../maintenance/context_cost.md) gives each one's tokens.
 - ⚠️ **Limits:** without them Claude stops reading an existing `TODO.md`, plans or drafts, offers options unnumbered, no longer keeps to British spelling, and no longer reviews each new PR by itself.
 
 </details>

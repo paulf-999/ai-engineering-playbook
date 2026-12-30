@@ -1,6 +1,6 @@
 # 🛡️ AI Guardrails
 
-**Purpose:** how this repo keeps AI-written code easy to review and maintain.
+**Purpose:** why a repo with AI-written code needs guardrails, which to add first, and which extras to agree with your team.
 
 ## 🐢 The Problem
 
@@ -9,6 +9,30 @@ AI writes code faster than teams can review it:
 - 📬 **PRs Pile Up:** a PR takes seconds to generate, but far longer to review.
 - 👍 **Blind Approvals Creep In:** a quick "LGTM" lets issues reach `main` unnoticed.
 - 🧟 **Nobody Understands the Code:** one-off code for nice-to-have features is hard to review, then hard to support.
+
+## 🌍 Start with the Minimum
+
+Every repo where AI writes code should have the same 8 guardrails, which cover five areas:
+
+- 🧪 **Tested (1):** a PR can't merge until the checks you choose pass, such as its tests.
+- 👓 **Reviewed (1):** an AI review looks for quality and security problems.
+- 🔐 **Secure (2):** each PR is scanned for leaked passwords, and for common mistakes such as unsafe database queries.
+- 🗺️ **Planned (2):** Claude is told to agree its plan with you before coding, and to ask before changing many files.
+- 🗝️ **Limited (2):** Claude can't open password files or force-delete folders, and is told to ignore instructions hidden in web pages.
+
+The [Common Practice page](ai_guardrails/_all_guardrails/_common_practice_guardrails.md) lists all 8, the steps to add them and what to add next. One command installs 5 of them, but it also brings some of the extras below, so agree those with your team before you run it.
+
+## 🏠 Then Agree the Extras
+
+The extras are this repo's own ideas, so your team may not have seen them before. Suggest these three first, because their benefit is easy to see:
+
+| Guardrail | Problem it solves | What it asks of your team |
+|---|---|---|
+| 📦 **PR size limits** | Huge PRs get approved without being read | Split changes of over 20 files, which can't merge, and expect a warning over 200 added and removed lines. A label on the PR allows exceptions |
+| 🚥 **Risk level on each PR** | Reviewers can't tell which PRs need the most care | Tick one of three levels, explained below, and say how you tested the change |
+| 📋 **Plans that say why and what** | You approve a plan without noticing it never gave a reason or a scope | Nothing extra: Claude is made to add whichever is missing from plans of 15 lines or more |
+
+The first two are GitHub checks you'd copy into your repo. The third comes with the install command. The [Bespoke page](ai_guardrails/_all_guardrails/_bespoke_guardrails.md) lists all 19.
 
 ## 🚦 How Risky Is the Change?
 
@@ -22,43 +46,14 @@ The more harm a change could do, the more thought it needs. So each PR says what
 
 The [PR template](../../../.github/pull_request_template.md) holds the full definitions.
 
-## 🛡️ The Guardrails
-
-There are three kinds, each shown with two examples. Of these six, only the 20-file limit can block a merge.
-
-### 📁 Repo-Wide
-
-Rules that live in the repo itself:
-
-| Guardrail | Purpose | Prevents | The catch |
-|---|---|---|---|
-| 📝 **[PR template](../../../.github/pull_request_template.md)** | Give every review the same context | PRs that skip their testing or risk | Only the risk level is checked |
-| 📜 **[ADRs with a risk level](../../decisions/adr/README.md)** | Keep a record of why | Decisions lost once the PR closes | More writing for each decision |
-
-### ⚙️ CI Checks
-
-Scripts that GitHub runs on every PR:
-
-| Guardrail | Purpose | Prevents | The catch |
-|---|---|---|---|
-| 📏 **[PR size cap](../../../.github/CONTRIBUTING.md#-pull-requests)** | Keep each PR reviewable, at up to [200 changed lines](../../../src/sh/git/git_validate_num_line_changes.sh) and [20 files](../../../src/sh/git/git_validate_num_file_changes.sh) | Huge PRs being rubber-stamped | Anyone can skip it with the `oversized-pr` label |
-| 🧱 **[Bloated rewrite check](../../../src/sh/git/git_validate_pr_growth.sh)** | Flag a rewritten file that adds over twice the lines it removes | Bloated AI rewrites | Any stated reason passes it, size is only a rough signal, and new files aren't checked |
-
-### 🤝 Process
-
-Habits agreed for every review:
-
-| Guardrail | Purpose | Prevents | The catch |
-|---|---|---|---|
-| 🙋 **[A named author](../../../.github/ai_pr_standards.md)** | Have a person own each PR | Changes nobody owns | Nothing checks it |
-| 📋 **[Testing shown in the PR](../../../.github/pull_request_template.md)** | Make testing visible | Untested code being merged | It's self-reported |
-
 ## 📚 Find Out More
 
 | Page | What it covers |
 |---|---|
 | 🌍 [Common practice guardrails](ai_guardrails/_all_guardrails/_common_practice_guardrails.md) | The minimum every repo should have, then what to add as needs grow |
-| 🏠 [Bespoke guardrails](ai_guardrails/_all_guardrails/_bespoke_guardrails.md) | The guardrails specific to this repo, ranked by theme |
+| 🏠 [Bespoke guardrails](ai_guardrails/_all_guardrails/_bespoke_guardrails.md) | The guardrails specific to this repo, grouped by theme |
 | 📋 [All guardrails](ai_guardrails/_all_guardrails.md) | How the guardrails on those two pages were chosen and ranked |
+| 🙋 [AI PR standards](../../../.github/ai_pr_standards.md) | Six rules for PRs that use AI, such as naming a person who owns each one |
+| 📜 [Decision records](../../decisions/adr/README.md) | How to keep a record of why a high-risk change was made |
 | 🚧 [Design guards](../../target_architecture/architecture/_budget_and_guards.md#️-design-guards) | The CI checks on each PR, and the GitHub settings that protect `main` |
 | 🕳️ [Known gaps](ai_guardrails/_known_gaps.md) | Everything the guardrails are known to miss, and the changes to them that were turned down |

@@ -54,7 +54,7 @@ The last column of each table above uses one of these labels:
 
 | Label | What to do | Numbers |
 |---|---|---|
-| 📦 **Install** | Install `jq` first, or numbers 7 and 9 are skipped. From a clone of this repo, run `make install PROJECT=<path to your repo> HOOKS=1`, then commit your repo's `.claude/` folder | 2, 5 to 10, 12, 13, 16 |
+| 📦 **Install** | Install `jq` first, or numbers 7 and 9 are skipped. Everyone using the repo needs it for number 9. From a clone of this repo, run `make install PROJECT=<path to your repo> HOOKS=1`, then commit your repo's `.claude/` folder | 2, 5 to 10, 12, 13, 16 |
 | 📋 **Copy** | Copy the [files listed at the end](#-files-to-copy) | 3, 4, 11, 14, 15 |
 | ⚙️ **Switch on** | Ask an admin of your GitHub repo to require PRs and passing checks on `main` | 1 |
 
@@ -62,7 +62,7 @@ The last column of each table above uses one of these labels:
 - 🎁 **The Install Isn't Split by Level:** it adds all 10 guardrails marked Install at once, along with some [bespoke guardrails](_bespoke_guardrails.md), such as the plan checks, and [dbt and Airflow rules](../../../getting_started.md#-what-the-rules-assume) that follow one team's conventions. It has no option to leave these out, so tell your team before you run it.
 - 🤖 **Number 2 Is Run by Hand:** type `/git-review-pr <PR number>` in Claude Code to review a PR.
 - ✅ **Number 9 Needs a Line from You:** in the `CLAUDE.md` at the top of your repo, add a "Done means" line with your test commands in backticks, each of two or more words, such as `make test`, since one-word commands are ignored. See how [this repo](../../../../../CLAUDE.md) does it. `HOOKS=1` is what installs this guardrail.
-- 🚧 **Number 1 Makes Checks Count:** a copied check marked Enforced only blocks a merge once GitHub requires it, so add your own test job and each copied check to the required list.
+- 🚧 **Number 1 Makes Checks Count:** a copied check marked Enforced only blocks a merge once GitHub requires it, so add your own test job and those checks to the required list. Leave out number 11, which doesn't run on every PR, so requiring it would leave the others waiting.
 
 ## 📋 Files to Copy
 

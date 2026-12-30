@@ -64,6 +64,12 @@ def test_writes_only_the_target_dates_prompts(config_dir, tmp_path):
         "AI" + "za" + "e" * 35,
         "sk" + "_live_" + "f" * 16,
         "rk" + "_live_" + "g" * 16,
+        "h" + "f_" + "o" * 34,
+        "S" + "G." + "p" * 22 + "." + "q" * 43,
+        "da" + "pi" + "0a" * 16 + "-2",
+        "ATA" + "TT3" + "r" * 180 + "=1A2B3C",
+        "GOC" + "SPX-" + "s" * 28,
+        "https://hooks.slack" + ".com/services/T000/B000/" + "t" * 24,
         "-----BEGIN " + "RSA PRIVATE" + " KEY-----\nMIIEabc\n-----END " + "RSA PRIVATE" + " KEY-----",
     ],
 )
@@ -72,7 +78,9 @@ def test_masks_known_secret_formats(secret):
     assert capture.mask_secrets(f"use {secret} here") == "use [REDACTED] here", "a secret survived masking"
 
 
-@pytest.mark.parametrize("key", ["password", "DB_PASSWORD", "GITHUB_TOKEN", "pwd", "PGPASSWD"])
+@pytest.mark.parametrize(
+    "key", ["password", "DB_PASSWORD", "GITHUB_TOKEN", "pwd", "PGPASSWD", "DB_PASS", "AccountKey", "passphrase"]
+)
 def test_masks_a_password_value_but_keeps_its_key(key):
     """A password-like value is masked, and its key name kept, including env-style names."""
     assert capture.mask_secrets(f"{key} = " + "hunter2hunter2") == f"{key} = [REDACTED]"
@@ -96,6 +104,13 @@ def test_masks_a_password_value_but_keeps_its_key(key):
         ("x --api-key '" + "two words here' -v", "x --api-key [REDACTED] -v"),
         ("x -db-token " + "abcdefgh1", "x -db-token [REDACTED]"),
         ("Server=db;Pwd=" + "$uperSecret99", "Server=db;Pwd=[REDACTED]"),
+        ("Server=db;Pwd=" + "/uperSecret99", "Server=db;Pwd=[REDACTED]"),
+        ("token := " + '"abcdefgh1"', "token := [REDACTED]"),
+        ("{ :password => '" + "abcdefgh1' }", "{ :password => [REDACTED] }"),
+        ("**Password:** " + "abcdefgh1", "**Password:** [REDACTED]"),
+        ("**Password**: " + "abcdefgh1", "**Password**: [REDACTED]"),
+        ("my `API key`: " + "abcdefgh1", "my `API key`: [REDACTED]"),
+        ("x --db-pass " + "abcdefgh1", "x --db-pass [REDACTED]"),
     ],
     ids=[
         "json",
@@ -113,6 +128,13 @@ def test_masks_a_password_value_but_keeps_its_key(key):
         "quoted_flag",
         "one_dash_flag",
         "pwd_starting_with_a_dollar",
+        "pwd_starting_with_a_slash",
+        "colon_equals",
+        "arrow",
+        "bold_label",
+        "bold_label_before_the_colon",
+        "label_with_a_space",
+        "pass_flag",
     ],
 )
 def test_masks_a_whole_quoted_value(text, masked):
@@ -158,6 +180,36 @@ def test_masks_a_url_password_or_bearer_token(text, masked):
 
 
 @pytest.mark.parametrize(
+    ("text", "masked"),
+    [
+        ("curl -u ann:" + "pw1 https://x.com", "curl -u ann:[REDACTED] https://x.com"),
+        ("curl -s \\\n  --user 'ann:" + "two words' x.com", "curl -s \\\n  --user 'ann:[REDACTED]' x.com"),
+        ('curl -su "a@b.com:' + 'pw1" x.com', 'curl -su "a@b.com:[REDACTED]" x.com'),
+        (
+            "curl -H 'Type: json; charset=utf-8' -u ann:" + "pw1 x.com",
+            "curl -H 'Type: json; charset=utf-8' -u ann:[REDACTED] x.com",
+        ),
+        (
+            'curl -d "{\n \\"a\\": 1; | }" -u ann:' + "pw1 x.com",
+            'curl -d "{\n \\"a\\": 1; | }" -u ann:[REDACTED] x.com',
+        ),
+        ("curl x.com?a=1&b=2 \\\n-u ann:" + "pw1", "curl x.com?a=1&b=2 \\\n-u ann:[REDACTED]"),
+    ],
+    ids=[
+        "short_flag",
+        "quoted_on_the_next_line",
+        "joined_flags",
+        "after_a_quoted_semicolon",
+        "after_a_quoted_body",
+        "after_an_ampersand_at_a_line_start",
+    ],
+)
+def test_masks_a_curl_login(text, masked):
+    """The password in curl's user:password option is masked, and the user name kept."""
+    assert capture.mask_secrets(text) == masked
+
+
+@pytest.mark.parametrize(
     "text",
     [
         "open https://example.com:8080/docs and http://localhost:3000",
@@ -169,6 +221,10 @@ def test_masks_a_url_password_or_bearer_token(text, masked):
         "PWD=/Users/ann/project OLDPWD='~/some/folder' pwd: $HOME/project",
         "run --password --interactive, or --max-tokens 100000000",
         "an access-token authentication flow",
+        "docker run -u 1000:1000 app; curl x.com | docker run --user 1000:1000 app",
+        "curl x.com && docker run -u 1000:1000 app",
+        "tests_passed: everything, first-pass: reviewing, bypass = something",
+        "**Secrets:** description of them, and **Tokens**: approximate",
     ],
     ids=[
         "ports",
@@ -180,6 +236,10 @@ def test_masks_a_url_password_or_bearer_token(text, masked):
         "working_folder",
         "flag_with_no_value",
         "hyphenated_word",
+        "docker_user",
+        "docker_user_after_a_curl",
+        "words_with_pass",
+        "bold_label_with_no_digit",
     ],
 )
 def test_keeps_ordinary_text(text):

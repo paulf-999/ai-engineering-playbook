@@ -25,7 +25,7 @@ Only the done checks hook has a change left to decide. In both tables, each numb
 
 ## 🤝 Kept by Choice
 
-The maintainer decided on 2026-12-29 or 30 to leave these as they are, so don't suggest the change again without new evidence. Besides the 6 accepted guardrails, they include a second change to the done checks hook, and one to the code owners file, which is protected:
+The maintainer decided on 2026-12-29 or 30 to leave these as they are, so don't suggest the change again without new evidence. The table covers the 6 accepted guardrails, plus a second change to the done checks hook and one to the code owners file, which is protected:
 
 | # | Guardrail | Change turned down | Reason |
 |---|---|---|---|
@@ -34,7 +34,7 @@ The maintainer decided on 2026-12-29 or 30 to leave these as they are, so don't 
 | 4 | ✅ Done checks hook | Count edits by subagents (helper Claudes) | Subagents used edit tools on this repo in only 2 of 476 past sessions, and the hook would have missed files in 1. Their shell edits weren't counted |
 | 8 | 🚦 Behaviour rule | Ask before any tool that sends or publishes | The extra prompts would be disruptive |
 | 8 | 🚦 Behaviour rule | Block the 5th file edited with no go-ahead | It would have blocked none of the 39 past sessions that edited that many repo files with Claude's edit tools |
-| 18 | 📬 Confluence and Jira approval | Ask before the tools that create pages and tickets | The extra prompts would be disruptive |
-| 26 | 🏷️ Commit message | Restore the PR title check | It was removed in [#604](https://github.com/paulf-999/ai-engineering-playbook/pull/604) on 2026-11-27 as too obtrusive, and all 180 commits on `main` from then to [#794](https://github.com/paulf-999/ai-engineering-playbook/pull/794) still fit the format |
-| 36 | 🎈 Over-engineering | Cover new files too | It's a prompt for reviewers, and the [200-line PR limit](../../../../src/sh/git/git_validate_num_line_changes.sh) already counts new files |
-| 41 | 👤 Code owners | Remove the file until there's a second maintainer | The repo is meant for use at work too, so the file is now protected |
+| 20 | 📬 Confluence and Jira approval | Ask before the tools that create pages and tickets | The extra prompts would be disruptive |
+| 28 | 🏷️ Commit message | Restore the PR title check | It was removed in [#604](https://github.com/paulf-999/ai-engineering-playbook/pull/604) on 2026-11-27 as too obtrusive, and all 180 commits on `main` from then to [#794](https://github.com/paulf-999/ai-engineering-playbook/pull/794) still fit the format |
+| 38 | 🎈 Over-engineering | Cover new files too | It's a prompt for reviewers, and the [200-line PR limit](../../../../src/sh/git/git_validate_num_line_changes.sh) already counts new files |
+| 43 | 👤 Code owners | Remove the file until there's a second maintainer | The repo is meant for use at work too, so the file is now protected |

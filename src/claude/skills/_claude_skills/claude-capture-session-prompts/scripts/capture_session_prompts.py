@@ -49,9 +49,11 @@ SECRET_PATTERNS = [
 URL_PASSWORD = re.compile(r"""(://[^\s:/]*:)(?!\d{1,5}[/"'`])\S+(?=@)""")
 # 20 or more characters, so the next word in "bearer authentication" isn't masked
 BEARER_TOKEN = re.compile(r"(?i)(bearer\s+)[\w.~+/=-]{20,}")
-# The password in curl's -u user:password, on the same command, up to the closing quote if it's quoted
+# The password in curl's -u user:password, up to the closing quote if it's quoted. The scan for -u stays in one
+# command: it steps over an escaped character or a whole quoted string, and stops at a line end, |, ;, && or a new curl
 CURL_LOGIN = re.compile(
-    r"""(\bcurl\b(?:\\\n|(?!\bcurl\b)[^\n|;])*?\s(?:-\w*u|--user|--proxy-user)[\s=]*(["'])?[^\s:"']+:)"""
+    r"""(\bcurl\b(?:\\[\s\S]|"(?:[^"\\]|\\[\s\S])*"|'[^']*'|(?!\bcurl\b|&&)[^\\"'\n|;])*?"""
+    r"""(?<=\s)(?:-\w*u|--user|--proxy-user)[\s=]*(["'])?[^\s:"']+:)"""
     r"""(?(2)(?:(?!\2).)+|[^\s"']+)"""
 )
 # What can follow a closing quote: perhaps an outer quote, then a space, the end, or punctuation that ends a value

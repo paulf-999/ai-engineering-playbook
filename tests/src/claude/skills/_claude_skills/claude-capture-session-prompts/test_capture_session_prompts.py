@@ -185,8 +185,24 @@ def test_masks_a_url_password_or_bearer_token(text, masked):
         ("curl -u ann:" + "pw1 https://x.com", "curl -u ann:[REDACTED] https://x.com"),
         ("curl -s \\\n  --user 'ann:" + "two words' x.com", "curl -s \\\n  --user 'ann:[REDACTED]' x.com"),
         ('curl -su "a@b.com:' + 'pw1" x.com', 'curl -su "a@b.com:[REDACTED]" x.com'),
+        (
+            "curl -H 'Type: json; charset=utf-8' -u ann:" + "pw1 x.com",
+            "curl -H 'Type: json; charset=utf-8' -u ann:[REDACTED] x.com",
+        ),
+        (
+            'curl -d "{\n \\"a\\": 1; | }" -u ann:' + "pw1 x.com",
+            'curl -d "{\n \\"a\\": 1; | }" -u ann:[REDACTED] x.com',
+        ),
+        ("curl x.com?a=1&b=2 \\\n-u ann:" + "pw1", "curl x.com?a=1&b=2 \\\n-u ann:[REDACTED]"),
     ],
-    ids=["short_flag", "quoted_on_the_next_line", "joined_flags"],
+    ids=[
+        "short_flag",
+        "quoted_on_the_next_line",
+        "joined_flags",
+        "after_a_quoted_semicolon",
+        "after_a_quoted_body",
+        "after_an_ampersand_at_a_line_start",
+    ],
 )
 def test_masks_a_curl_login(text, masked):
     """The password in curl's user:password option is masked, and the user name kept."""
@@ -206,6 +222,7 @@ def test_masks_a_curl_login(text, masked):
         "run --password --interactive, or --max-tokens 100000000",
         "an access-token authentication flow",
         "docker run -u 1000:1000 app; curl x.com | docker run --user 1000:1000 app",
+        "curl x.com && docker run -u 1000:1000 app",
         "tests_passed: everything, first-pass: reviewing, bypass = something",
         "**Secrets:** description of them, and **Tokens**: approximate",
     ],
@@ -220,6 +237,7 @@ def test_masks_a_curl_login(text, masked):
         "flag_with_no_value",
         "hyphenated_word",
         "docker_user",
+        "docker_user_after_a_curl",
         "words_with_pass",
         "bold_label_with_no_digit",
     ],

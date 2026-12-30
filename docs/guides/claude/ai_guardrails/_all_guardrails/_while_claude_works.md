@@ -8,7 +8,7 @@ The tables group guardrails by the problem they prevent. Each keeps its number, 
 
 ## 🔐 Secrets and Safety
 
-These keep secrets private, and block destructive commands and unsafe access.
+These guard against leaked secrets, injected instructions, destructive commands and unsafe access.
 
 | # | Guardrail | What it stops | Evidence it fired | Strength | Score | MoSCoW | Verdict |
 |---|---|---|---|---|---|---|---|
@@ -19,7 +19,7 @@ These keep secrets private, and block destructive commands and unsafe access.
 
 ## 🗺️ Planning, Approval and Checks
 
-These get your go-ahead before work starts, and check it before it's called done.
+These aim to get your go-ahead before work starts, and to check it before it's called done.
 
 | # | Guardrail | What it stops | Evidence it fired | Strength | Score | MoSCoW | Verdict |
 |---|---|---|---|---|---|---|---|
@@ -31,7 +31,7 @@ These get your go-ahead before work starts, and check it before it's called done
 
 ## 🌿 Git and Parallel Work
 
-These stop sessions and branches from overwriting or losing each other's changes.
+These aim to stop sessions and branches from overwriting or losing each other's changes.
 
 | # | Guardrail | What it stops | Evidence it fired | Strength | Score | MoSCoW | Verdict |
 |---|---|---|---|---|---|---|---|
@@ -40,7 +40,7 @@ These stop sessions and branches from overwriting or losing each other's changes
 
 ## ⚖️ Keeping Work in Proportion
 
-These keep code, fixes and unattended runs no bigger than the task needs.
+These aim to keep code, fixes and unattended runs no bigger than the task needs.
 
 | # | Guardrail | What it stops | Evidence it fired | Strength | Score | MoSCoW | Verdict |
 |---|---|---|---|---|---|---|---|

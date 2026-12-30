@@ -15,10 +15,10 @@ AI writes code faster than teams can review it:
 Every repo where AI writes code should have the same 8 guardrails, which cover five areas:
 
 - 🧪 **Tested (1):** a PR can't merge until the checks you choose pass, such as its tests.
-- 👓 **Reviewed (1):** an AI review looks for quality and security problems.
-- 🔐 **Secure (2):** each PR is scanned for leaked passwords, and for common mistakes such as unsafe database queries.
+- 👓 **Reviewed (1):** an AI review, which you run on each PR, looks for quality and security problems.
+- 🔐 **Secure (2):** each PR is scanned for leaked passwords, and Python code for common mistakes such as unsafe database queries. Other languages need their own checker.
 - 🗺️ **Planned (2):** Claude is told to agree its plan with you before coding, and to ask before changing many files.
-- 🗝️ **Limited (2):** Claude can't open password files or force-delete folders, and is told to ignore instructions hidden in web pages.
+- 🗝️ **Access (2):** Claude is blocked from the usual ways of opening password files or force-deleting folders, and is told to ignore instructions hidden in web pages.
 
 The [Common Practice page](ai_guardrails/_all_guardrails/_common_practice_guardrails.md) lists all 8, the steps to add them and what to add next. One command installs 5 of them, but it also brings some of the extras below, so agree those with your team before you run it.
 
@@ -28,11 +28,17 @@ The extras are this repo's own ideas, so your team may not have seen them before
 
 | Guardrail | Problem it solves | What it asks of your team |
 |---|---|---|
-| 📦 **PR size limits** | Huge PRs get approved without being read | Split changes of over 20 files, which can't merge, and expect a warning over 200 added and removed lines. A label on the PR allows exceptions |
-| 🚥 **Risk level on each PR** | Reviewers can't tell which PRs need the most care | Tick one of three levels, explained below, and say how you tested the change |
+| 📦 **PR size limits** | Huge PRs get approved without being read | Split changes of over 20 files, which can't merge once GitHub requires the check, and expect a warning over 200 added and removed lines. A label on the PR allows exceptions |
+| 🚥 **Risk level on each PR** | Reviewers can't tell which PRs need the most care | Tick one of three levels, explained below. A PR without one is flagged but can still merge |
 | 📋 **Plans that say why and what** | You approve a plan without noticing it never gave a reason or a scope | Nothing extra: Claude is made to add whichever is missing from plans of 15 lines or more |
 
-The first two are GitHub checks you'd copy into your repo. The third comes with the install command. The [Bespoke page](ai_guardrails/_all_guardrails/_bespoke_guardrails.md) lists all 19.
+To add them, keep each copied file at the same path as in this repo:
+
+- 📦 **PR Size Limits:** copy the `pr_size` and `pr_lines` jobs from [`pr_governance.yml`](../../../.github/workflows/pr_governance.yml), [`git_validate_num_file_changes.sh`](../../../src/sh/git/git_validate_num_file_changes.sh), [`git_validate_num_line_changes.sh`](../../../src/sh/git/git_validate_num_line_changes.sh), [`_git_pr_size_utils.sh`](../../../src/sh/git/_git_pr_size_utils.sh) and [`shell_utils.sh`](../../../src/sh/shell_utils.sh). Create a label named `oversized-pr` for exceptions.
+- 🚥 **Risk Level:** copy the `risk_level` job from the same workflow, [`git_validate_risk_level.sh`](../../../src/sh/git/git_validate_risk_level.sh), `shell_utils.sh` and the Risk Level section of the [PR template](../../../.github/pull_request_template.md).
+- 📋 **Plans:** nothing to copy, since this comes with the install command.
+
+The [Bespoke page](ai_guardrails/_all_guardrails/_bespoke_guardrails.md) lists all 19 extras.
 
 ## 🚦 How Risky Is the Change?
 

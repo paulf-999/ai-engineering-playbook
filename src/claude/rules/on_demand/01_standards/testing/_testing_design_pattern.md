@@ -86,6 +86,8 @@ Test every conceivable code path (over-engineered).
 
 **Why:** Over-testing creates brittle tests that break on unrelated changes. Spot-checking catches real issues with less maintenance.
 
+- 🔎 **Pattern Tests:** for a pattern that matches text, such as a regex that hides passwords, test text it must match and ordinary text it must ignore.
+
 ## 📞 Called By
 
 This rule is invoked by [`rules/on_demand/01_standards/testing.md`](../testing.md), before writing a new test.

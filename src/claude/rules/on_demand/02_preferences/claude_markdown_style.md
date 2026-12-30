@@ -2,11 +2,12 @@
 
 **Purpose:** how headings, lists and tables are laid out, so every page scans the same way. It's a preference, left out with `make install PREFERENCES=0`.
 
-These rules cover markdown docs, while chat replies follow `claude_output_format.md`.
+These rules cover markdown docs, while chat replies follow [`claude_output_format.md`](../../always_on/02_preferences/claude_output_format.md).
 
 ## 🪜 Page Structure
 
 - 🥇 **Answer First:** open with the answer, and put detail lower down or on a child page.
+- 🔗 **File Links:** link each file a page names, the first time it appears.
 
 ## 😀 Emojis
 

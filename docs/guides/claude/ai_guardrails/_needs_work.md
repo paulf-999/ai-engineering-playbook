@@ -6,12 +6,11 @@ Nothing here is waiting to be done. The maintainer has looked at each weak ratin
 
 ## 🤝 Kept by Choice
 
-The maintainer decided on 2026-12-29 or 30 to leave these as they are, so don't suggest the change again without new evidence. The table covers the 5 accepted guardrails and 3 unrated checks. The last 3 rows are the unrated checks.
+The maintainer decided on 2026-12-29 or 30 to leave these as they are, so don't suggest the change again without new evidence. The table covers 4 accepted guardrails and 3 unrated checks. The last 3 rows are the unrated checks.
 
 | Guardrail | Change turned down | Reason |
 |---|---|---|
 | 🔑 Deny rules | Turn on Claude Code's sandbox, so scripts can't read `.env` | Not for now, since it can break `gh` and git over SSH on macOS |
-| 🔍 Plan review hook | Check the decisions Claude lists as agreed against your actual answers | You see that list before approving a plan. In a check of 30 recent plans, a Claude reader found 3 of 118 listed decisions unsupported, all minor |
 | ✅ Done checks hook | Count edits by subagents (helper Claudes) | Subagents used edit tools on this repo in only 2 of 476 past sessions, and the hook would have missed files in 1. Their shell edits weren't counted |
 | 🚦 Behaviour rule | Ask before any tool that sends or publishes | The extra prompts would be disruptive |
 | 🚦 Behaviour rule | Block the 5th file edited with no go-ahead | It would have blocked none of the 39 past sessions that edited that many repo files with Claude's edit tools |

@@ -8,6 +8,7 @@ import sys
 import pytest
 from _git_repo import isolated_git_repo
 from _paths import REPO_ROOT
+from _problems import assert_no_problems
 
 SCRIPT = REPO_ROOT / "src" / "py" / "claude_render_settings.py"
 sys.path.insert(0, str(SCRIPT.parent))
@@ -103,65 +104,64 @@ def is_denied(command):
     return any(re.fullmatch(".*".join(map(re.escape, pattern.split("*"))), command, re.DOTALL) for pattern in patterns)
 
 
-@pytest.mark.parametrize(
-    "command",
-    [
-        "source .env",
-        ". ./.env",
-        'source "$PWD/.env"',
-        """python3 -c "open('.env')\"""",
-        """.venv/bin/python -c 'open("/app/.env")'""",
-        "python3 -m dotenv -f .env run",
-        "node --env-file=.env app.js",
-        """node -e "fs.readFileSync('.env')\"""",
-        "bash -c 'source .env && env'",
-        "bash -lc 'source .env'",
-        "node app.js dotenv_config_path=.env",
-        "bash -c 'set -a; source .env; env'",
-        r'python3 -c "open(\".env\")"',
-        """python3 -c "open('/home/me/.ssh/id_rsa')\"""",
-        """node -e "fs.readFileSync('server.key')\"""",
-        "sh -c 'cat server.pem'",
-        "bash -c 'cat ~/.config/gh/hosts.yml'",
-        """python3 -c "open('/home/me/.docker/config.json')\"""",
-        """node -e "fs.readFileSync('/home/me/.config/gcloud/application_default_credentials.json')\"""",
-        "python3 -c 'sqlite3.connect(\"gcloud/credentials.db\")'",
-        "python3 -c 'sqlite3.connect(\"gcloud/access_tokens.db\")'",
-        "bash -c 'cat ~/.config/gcloud/legacy_credentials/me/adc.json'",
-        "gh auth token --hostname github.com",
-        "gh auth status --show-token",
-        "gh auth status --active -t",
-        "gcloud --quiet auth application-default print-access-token",
-        "bash -c 'gh auth token | pbcopy'",
-        "rm -rf build",
-        "rm -fr build",
-        "rm -Rf build",
-        "rm -fR build",
-        "rm -rvf build",
-        "rm -vrf build",
-        "rm -r -f build",
-        "rm -R -f build",
-        "rm -f -r build",
-        "rm -f -R build",
-        "rm --recursive --force build",
-        "rm --force --recursive build",
-        "rm build --recursive --force",
-        "rm -v -R -f build",
-        "rm -Rvf build",
-        "rm -rdf build",
-        "rm -dRf build",
-        "rm -vr -f build",
-        "rm -r -vf build",
-        "rm -f -vR build",
-        "rm -vf -r build",
-        "rm -fvr build",
-        "rm build -rf",
-        "rm -v -r -f build",
-    ],
-)
-def test_the_deny_rules_match(command):
+DENIED_COMMANDS = [
+    "source .env",
+    ". ./.env",
+    'source "$PWD/.env"',
+    """python3 -c "open('.env')\"""",
+    """.venv/bin/python -c 'open("/app/.env")'""",
+    "python3 -m dotenv -f .env run",
+    "node --env-file=.env app.js",
+    """node -e "fs.readFileSync('.env')\"""",
+    "bash -c 'source .env && env'",
+    "bash -lc 'source .env'",
+    "node app.js dotenv_config_path=.env",
+    "bash -c 'set -a; source .env; env'",
+    r'python3 -c "open(\".env\")"',
+    """python3 -c "open('/home/me/.ssh/id_rsa')\"""",
+    """node -e "fs.readFileSync('server.key')\"""",
+    "sh -c 'cat server.pem'",
+    "bash -c 'cat ~/.config/gh/hosts.yml'",
+    """python3 -c "open('/home/me/.docker/config.json')\"""",
+    """node -e "fs.readFileSync('/home/me/.config/gcloud/application_default_credentials.json')\"""",
+    "python3 -c 'sqlite3.connect(\"gcloud/credentials.db\")'",
+    "python3 -c 'sqlite3.connect(\"gcloud/access_tokens.db\")'",
+    "bash -c 'cat ~/.config/gcloud/legacy_credentials/me/adc.json'",
+    "gh auth token --hostname github.com",
+    "gh auth status --show-token",
+    "gh auth status --active -t",
+    "gcloud --quiet auth application-default print-access-token",
+    "bash -c 'gh auth token | pbcopy'",
+    "rm -rf build",
+    "rm -fr build",
+    "rm -Rf build",
+    "rm -fR build",
+    "rm -rvf build",
+    "rm -vrf build",
+    "rm -r -f build",
+    "rm -R -f build",
+    "rm -f -r build",
+    "rm -f -R build",
+    "rm --recursive --force build",
+    "rm --force --recursive build",
+    "rm build --recursive --force",
+    "rm -v -R -f build",
+    "rm -Rvf build",
+    "rm -rdf build",
+    "rm -dRf build",
+    "rm -vr -f build",
+    "rm -r -vf build",
+    "rm -f -vR build",
+    "rm -vf -r build",
+    "rm -fvr build",
+    "rm build -rf",
+    "rm -v -r -f build",
+]
+
+
+def test_the_deny_rules_match():
     """Naming .env or a key file, printing a login token, and common forced recursive deletes are all refused."""
-    assert is_denied(command)
+    assert_no_problems(DENIED_COMMANDS, lambda command: [] if is_denied(command) else ["no deny rule matches it"])
 
 
 def test_the_read_rules_end_with_the_example_file():
@@ -205,27 +205,26 @@ def test_the_read_rules_end_with_the_example_file():
     assert rules[-1] == "Read(!.env.example)"
 
 
-@pytest.mark.parametrize(
-    "command",
-    [
-        "source .env.example",
-        """python3 -c "open('.env.example')\"""",
-        "python3 -c 'import os; print(os.environ)'",
-        "python3 -c 'print({}.keys())'",
-        "python3 script.py",
-        "node -p 'process.env'",
-        "node -e 'console.log(process.env.HOME)'",
-        "bash -c 'make test'",
-        "gh auth status",
-        "gh auth status --hostname github.com",
-        "gcloud auth list",
-        "bash -c 'gh pr view 1 && docker ps && gcloud config list'",
-        "rm -f perf.log",
-        "rm -r build",
-        "rm -f -v report.txt",
-        "rm -d folder",
-    ],
-)
-def test_the_deny_rules_leave_everyday_commands_alone(command):
+EVERYDAY_COMMANDS = [
+    "source .env.example",
+    """python3 -c "open('.env.example')\"""",
+    "python3 -c 'import os; print(os.environ)'",
+    "python3 -c 'print({}.keys())'",
+    "python3 script.py",
+    "node -p 'process.env'",
+    "node -e 'console.log(process.env.HOME)'",
+    "bash -c 'make test'",
+    "gh auth status",
+    "gh auth status --hostname github.com",
+    "gcloud auth list",
+    "bash -c 'gh pr view 1 && docker ps && gcloud config list'",
+    "rm -f perf.log",
+    "rm -r build",
+    "rm -f -v report.txt",
+    "rm -d folder",
+]
+
+
+def test_the_deny_rules_leave_everyday_commands_alone():
     """The example file, environment variables, ordinary scripts and plain deletes aren't refused."""
-    assert not is_denied(command)
+    assert_no_problems(EVERYDAY_COMMANDS, lambda command: ["a deny rule matches it"] if is_denied(command) else [])

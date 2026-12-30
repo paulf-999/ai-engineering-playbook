@@ -2,12 +2,21 @@
 
 **Purpose:** where to find each guardrail's rating, what the ratings mean and how they were scored, as the detail behind [AI Guardrails](../ai_guardrails.md).
 
-The ratings are on two pages, by where each guardrail acts:
+The ratings are on four pages, by the problem each guardrail prevents:
 
-| Page | What it rates | Guardrails |
+| Page | What its guardrails prevent | Guardrails |
 |---|---|---|
-| 💻 [While Claude Works](_all_guardrails/_while_claude_works.md) | Deny rules, hooks and rules that act during a session | 14 |
-| 🧰 [Skills and Agents](_all_guardrails/_skills_and_agents.md) | Limits built into skills, agents and the nightly run | 8 |
+| 🎯 [Keeping Work in Scope](_all_guardrails/_keeping_work_in_scope.md) | Code, fixes, agents and unattended runs going beyond the job they were given | 6 |
+| 🗺️ [Planning and Checks](_all_guardrails/_planning_and_checks.md) | Work starting without your go-ahead, or finishing unchecked | 5 |
+| 🌿 [Git and Publishing](_all_guardrails/_git_and_publishing.md) | Sessions overwriting each other's changes, and anything published wrongly or before you approve it | 5 |
+| 🔐 [Secrets and Safety](_all_guardrails/_secrets_and_safety.md) | Leaked secrets, injected instructions, destructive commands and unsafe access | 6 |
+
+Each page has up to two tables:
+
+- 🌍 **Common Practice:** guardrails many teams use, even if adapted here. Claude judged which these are, without a survey.
+- 🏠 **This Repo's Own:** guardrails specific to this repo, left out where a page has none.
+
+Session counts were taken between 2026-12-23 and 2026-12-29, so they're a snapshot.
 
 Commit, CI and GitHub checks aren't rated. The [design guards](../../../target_architecture/architecture/_budget_and_guards.md#️-design-guards) describe the main ones, and [`.pre-commit-config.yaml`](../../../../.pre-commit-config.yaml) lists the commit hooks.
 

@@ -52,7 +52,7 @@ Each rule is a standard, a team convention or a preference, which decides whethe
 
 - 📥 **Install:** the [getting-started guide](../../docs/guides/getting_started.md#️-3-run-it) says which installs include them.
 - 💰 **Cost:** the reply and working-files preferences load in every session and the rest on demand, and the [context cost report](../../maintenance/context_cost.md) gives each one's tokens.
-- ⚠️ **Limits:** without them Claude stops reading an existing `TODO.md`, plans or drafts, and offers options unnumbered, still in British spelling.
+- ⚠️ **Limits:** without them Claude stops reading an existing `TODO.md`, plans or drafts, offers options unnumbered, and no longer keeps to British spelling.
 
 </details>
 

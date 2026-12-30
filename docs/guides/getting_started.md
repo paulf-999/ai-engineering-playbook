@@ -37,7 +37,7 @@ Where your project differs, Claude follows these names anyway, so check what it 
 
 Besides adding instructions, installing changes how Claude works wherever you installed it:
 
-- 💬 **Replies:** Claude uses British spelling and offers options before big changes. It also uses a scannable reply format, a [preference](../../src/claude/README.md#-preferences).
+- 💬 **Replies:** Claude offers options before big changes. It also uses British spelling and a scannable reply format, both [preferences](../../src/claude/README.md#-preferences).
 - 🗺️ **Plans:** a long plan must say what you want and how to check it's done, and work of 3 or more stages pauses after each one for your go-ahead.
 - 🔍 **Plan Review:** a separate Claude scores a long plan's intent, spec, plan, writing style and decisions, and sends it back up to twice if decisions is below 10/10 or intent, spec or plan is below 8/10. Writing style never sends it back. You see each result, in the conversation if it's sent back and in the approval dialog if not, and a failed review lets the plan through.
 - 🪝 **Automatic Checks:** hooks enforce parts of this, such as blocking long plans that skip those sections, as the [hooks README](../../src/claude/hooks/README.md) lists.
@@ -45,7 +45,7 @@ Besides adding instructions, installing changes how Claude works wherever you in
 
 ## ▶️ 3. Run It
 
-Run the command you chose in your own terminal, since the installer asks you to type `install` and refuses to run inside Claude Code. It lists every file it will add, so nothing changes until you confirm. Any file it replaces is backed up first to `backups/` in your [Claude config directory](#-words-youll-meet).
+Run the command you chose in your own terminal, since the installer asks you to type `install` and refuses to run inside Claude Code. It first says how many files it will install and lists any it will remove, and nothing changes until you confirm. Any file it replaces is backed up first to `backups/` in your [Claude config directory](#-words-youll-meet).
 
 A one-repo install leaves out the check that sends Claude back to run the repo's tests before it finishes, and the one that moves it into its own copy of the repo, so add `HOOKS=1` to include them.
 

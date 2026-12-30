@@ -10,7 +10,7 @@
   - **Experimental Warning:** start its `SKILL.md` description with "Experimental:", and have it open each run a person starts with the exit test, as [`claude-kaizen`](../../../../src/claude/skills/_claude_skills/claude-kaizen/SKILL.md) does.
   - **Stable:** proven in use, so people can rely on it.
   - **Deprecated:** due to be removed, so people should stop using it.
-- 🧪 **Coverage Level:** set the contract's `test_coverage_level` to `none` with no evals, `basic` with trigger evals only, or `comprehensive` once `behaviour: true` evals also check its main steps and stop conditions.
+- 🧪 **Coverage Level:** set the contract's `test_coverage_level` to `none` with no evals, `basic` with trigger evals, with or without some `behaviour: true` evals, or `comprehensive` once the behaviour evals check all its main steps and stop conditions.
 - 📚 **Folders:** `references/` for the files Claude reads while running the skill, starting with `_implementation.md`, and `scripts/` for any code it runs, both named as the [Agent Skills spec](https://agentskills.io/specification) suggests. Keep only `SKILL.md`, `skill.contract.yaml` and `evals.yaml` at the root.
 - 🏷️ **Name:** follow [`claude_naming_patterns.md`](../../../../src/claude/rules/on_demand/01_standards/claude_config/claude_naming_patterns.md), matching the folder name.
 - 📁 **Files It Writes:** keep any that a skill or hook saves in `_<name>/` in the Claude config directory, never in `memory/`.

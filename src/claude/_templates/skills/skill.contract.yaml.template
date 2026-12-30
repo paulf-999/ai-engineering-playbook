@@ -13,8 +13,8 @@ maturity: experimental           # [REQUIRED] experimental, stable, or deprecate
                                  # experimental: say here what makes it stable, and a review date
 summary: One-line description    # [REQUIRED] plain-language description
 test_coverage_level: none        # [REQUIRED] none, basic, or comprehensive
-                                 # none: no evals; basic: trigger evals only;
-                                 # comprehensive: trigger evals plus behaviour evals of its main steps and stops
+                                 # none: no evals; basic: trigger evals, with or without some behaviour evals;
+                                 # comprehensive: trigger evals plus behaviour evals of all its main steps and stops
 
 dispatch:
   triggers:

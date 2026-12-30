@@ -58,5 +58,5 @@ Habits agreed for every review:
 | Page | What it covers |
 |---|---|
 | 📋 [All guardrails](ai_guardrails/_all_guardrails.md) | Each guardrail's rating, including those for leaked secrets |
-| 🔧 [Guardrails that need work](ai_guardrails/_needs_work.md) | The ones rated as needing a change, with a suggestion for each |
+| 🔧 [Guardrails that need work](ai_guardrails/_needs_work.md) | The ones rated as weak or needing a change, and what was decided about each |
 | 🕳️ [Known gaps](ai_guardrails/_known_gaps.md) | Everything the guardrails are known to miss, in detail |

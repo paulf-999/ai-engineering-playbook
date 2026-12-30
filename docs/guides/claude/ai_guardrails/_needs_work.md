@@ -2,10 +2,9 @@
 
 **Purpose:** which guardrails were rated as too weak or needing a change, and what was decided about each. It's part of [AI Guardrails](../ai_guardrails.md).
 
-Of the 5 rated this way, 1 has a change still open, and the maintainer has accepted the other 4 as they are:
+The maintainer has accepted all 5 rated this way as they are, so no change is still open:
 
-- 🔧 **Still Open:** the done checks hook, which stops Claude finishing before the repo's checks have run.
-- 🤝 **Accepted Rules and Hooks:** the deny rules, plan review hook and behaviour rule.
+- 🤝 **Accepted Rules and Hooks:** the deny rules, plan review hook, done checks hook and behaviour rule.
 - 🤝 **Accepted Skill Limit:** Confluence and Jira approval.
 
 ## ⚖️ How They Were Rated
@@ -15,22 +14,15 @@ These are the scorers' verdicts, which the maintainer's decisions don't change. 
 - 🔧 **Revise:** 2 are worth having, but need to change how they work: the plan review hook and done checks hook.
 - 📉 **Not Doing Enough:** 3 are too weak to prevent their problem: the deny rules, behaviour rule, and Confluence and Jira approval.
 
-## 🛠️ Still Open
-
-Only the done checks hook has a change left to decide. In both tables, each number is the guardrail's row in the [full ratings](_all_guardrails.md), and "–" marks a check that isn't rated.
-
-| # | Guardrail | Why | Suggested change |
-|---|---|---|---|
-| 4 | ✅ Done checks hook | A failure hidden by a later command, such as `make test; git status`, counts as a pass | On 2027-01-12, two weeks after `make install` added the advice to join checks with `&&`, recount how often Claude hides a result this way, then decide whether to reject it |
-
 ## 🤝 Kept by Choice
 
-The maintainer decided on 2026-12-29 or 30 to leave these as they are, so don't suggest the change again without new evidence. The table covers the 4 accepted guardrails, a second change to the done checks hook, and changes to 3 unrated checks:
+The maintainer decided on 2026-12-29 or 30 to leave these as they are, so don't suggest the change again without new evidence. The table covers the 5 accepted guardrails and 3 unrated checks. Each number is the guardrail's row in the [full ratings](_all_guardrails.md), and "–" marks a check that isn't rated:
 
 | # | Guardrail | Change turned down | Reason |
 |---|---|---|---|
 | 1 | 🔑 Deny rules | Turn on Claude Code's sandbox, so scripts can't read `.env` | Not for now, since it can break `gh` and git over SSH on macOS |
 | 3 | 🔍 Plan review hook | Check the decisions Claude lists as agreed against your actual answers | You see that list before approving a plan. In a check of 30 recent plans, a Claude reader found 3 of 118 listed decisions unsupported, all minor |
+| 4 | ✅ Done checks hook | Reject a check whose failure a later command could hide, such as `make test; git status` | CI reruns the checks on every PR, and Claude is now told to join checks with `&&`. Before that, 191 of 208 sessions that ran a check could have hidden a failure, so rejecting them risked many reruns |
 | 4 | ✅ Done checks hook | Count edits by subagents (helper Claudes) | Subagents used edit tools on this repo in only 2 of 476 past sessions, and the hook would have missed files in 1. Their shell edits weren't counted |
 | 8 | 🚦 Behaviour rule | Ask before any tool that sends or publishes | The extra prompts would be disruptive |
 | 8 | 🚦 Behaviour rule | Block the 5th file edited with no go-ahead | It would have blocked none of the 39 past sessions that edited that many repo files with Claude's edit tools |

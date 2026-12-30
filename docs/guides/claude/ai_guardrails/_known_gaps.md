@@ -23,15 +23,15 @@ What no guardrail here stops, each confirmed in the settings or by a test:
 
 ## 🤝 Changes Turned Down
 
-The maintainer decided on 2026-12-29 or 30 to leave these guardrails as they are, so don't suggest the change again without new evidence. The last 3 rows are checks with no [score or verdict](_all_guardrails.md).
+The maintainer decided on 2026-12-29 or 30 to leave these guardrails as they are, so don't suggest the change again without new evidence.
 
 | Guardrail | Change turned down | Reason |
 |---|---|---|
-| 🔑 Deny rules | Turn on Claude Code's sandbox, so scripts can't read `.env` | Not for now, since it can break `gh` and git over SSH on macOS |
-| ✅ Done checks hook | Count edits by subagents (helper Claudes) | Subagents used edit tools on this repo in only 2 of 476 past sessions, and the hook would have missed files in 1. Their shell edits weren't counted |
-| 🚦 Behaviour rule | Ask before any tool that sends or publishes | The extra prompts would be disruptive |
-| 🚦 Behaviour rule | Block the 5th file edited with no go-ahead | It would have blocked none of the 39 past sessions that edited that many repo files with Claude's edit tools |
-| 📬 Confluence and Jira approval | Ask before the tools that create pages and tickets | The extra prompts would be disruptive |
+| ⛔ Blocked files and commands | Turn on Claude Code's sandbox, so scripts can't read `.env` | Not for now, since it can break `gh` and git over SSH on macOS |
+| ✅ Claude is sent back if the tests haven't passed | Count edits by subagents (helper Claudes) | Subagents used edit tools on this repo in only 2 of 476 past sessions, and the hook would have missed files in 1. Their shell edits weren't counted |
+| 🚦 Go-ahead before big changes | Ask before any tool that sends or publishes | The extra prompts would be disruptive |
+| 🚦 Go-ahead before big changes | Block the 5th file edited with no go-ahead | It would have blocked none of the 39 past sessions that edited that many repo files with Claude's edit tools |
+| 📬 Approval before creating pages or tickets | Ask before the tools that create pages and tickets | The extra prompts would be disruptive |
 | 🏷️ Commit message | Restore the PR title check | It was removed in [#604](https://github.com/paulf-999/ai-engineering-playbook/pull/604) on 2026-11-27 as too obtrusive, and all 180 commits on `main` from then to [#794](https://github.com/paulf-999/ai-engineering-playbook/pull/794) still fit the format |
-| 🎈 Over-engineering | Cover new files too | It's a prompt for reviewers, and the [200-line PR limit](../../../../src/sh/git/git_validate_num_line_changes.sh) already counts new files |
-| 👤 Code owners | Remove the file until there's a second maintainer | The repo is meant for use at work too, so the file is now [protected](../../../../maintenance/protected_files.md) |
+| 🎈 Bloated rewrite check | Cover new files too | It's a prompt for reviewers, and the [200-line PR limit](../../../../src/sh/git/git_validate_num_line_changes.sh) already counts new files |
+| 👤 Named owners for high-risk files | Remove the file until there's a second maintainer | The repo is meant for use at work too, so the file is now [protected](../../../../maintenance/protected_files.md) |

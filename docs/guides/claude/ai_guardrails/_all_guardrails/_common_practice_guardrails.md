@@ -1,50 +1,45 @@
 # 🌍 Common Practice Guardrails
 
-**Purpose:** the guardrails most teams would have, starting with the 7 that do most to make vibe-coded code, written mainly by prompting AI, follow best practice, as part of [All Guardrails](../_all_guardrails.md). The [key](../_all_guardrails.md#-key) explains each column.
+**Purpose:** the checks and instructions most teams would use to keep AI-written code safe and well made, as part of [All Guardrails](../_all_guardrails.md).
 
-## 🏆 Ranked by Theme
+Themes closest to the code come first, so a Must can rank low, and the most needed guardrails lead each theme. Every table uses the same terms:
 
-The themes run from tested, to secure, reviewed and planned code. Tested comes first because it applies to every change.
+- 🧩 **Under Each Name:** the file or setting behind the guardrail. A rule is text Claude is asked to follow, a skill is a step-by-step guide for one job, an agent is a helper Claude with limited tools, a hook is a script that runs as Claude works, and a check is a test GitHub runs.
+- 💪 **Strength:** Enforced blocks the problem, Reminder sends Claude back up to 3 times and then lets it carry on, Reported flags it on a PR that can still merge, and Advisory is an instruction Claude could miss.
+- 🎯 **MoSCoW:** how much this repo needs it, as a Must, Should, Could or Won't have (it's in place, but this repo doesn't need it yet).
 
-### 🧪 Tested Code
+## 🧪 Tested and Reviewed Code
 
-| Rank | Guardrail | What it stops | Evidence it fired | Strength | Score | MoSCoW | Verdict |
-|---|---|---|---|---|---|---|---|
-| 1 | 🚧 [Required checks](../../../../target_architecture/architecture/_budget_and_guards.md#-github-settings), backed by branch protection | Merging while the tests, linting, PR file limit or secret scan fail, and pushing straight to `main` | Not counted | Enforced | – | Must | – |
-| 2 | ✅ [Done checks hook](../../../../../src/claude/hooks/ai_sdlc_workflow/hook_enforcement_done_checks.sh) | Finishing without running the repo's checks | 20 sessions, before it also covered committed work, new files, failed or skipped checks, files a shell command names, and every worktree the session changed, and stopped counting checks a command only mentioned, or whose failure a pipe or later command could hide. In live tests with `make test; git status`, Claude reran a passing check properly after one nudge in all 3 sessions, and was sent back 3 times over a failing one before the user was told | Reminder | 6 | Should | 🔧 Revise |
+| Rank | Guardrail | What it stops | Strength | MoSCoW |
+|---|---|---|---|---|
+| 1 | 🚧 **Key checks must pass before merging**<br>[GitHub's merge settings](../../../../target_architecture/architecture/_budget_and_guards.md#-github-settings) | Merging while tests, code style checks or the secret scan fail, and pushing straight to `main` | Enforced | Must |
+| 2 | 🤖 **AI code review**<br>[`git-review-pr`](../../../../../src/claude/skills/_git_skills/git-review-pr/SKILL.md) skill | Quality and security problems going unnoticed | Advisory | Must |
+| 3 | ✅ **Claude is sent back if the tests haven't passed**<br>[`hook_enforcement_done_checks`](../../../../../src/claude/hooks/ai_sdlc_workflow/hook_enforcement_done_checks.sh) hook | Claude saying work is done when the tests failed or never ran | Reminder | Should |
+| 4 | 👓 **AI reviewer that can't edit code**<br>[`code-reviewer`](../../../../../src/claude/agents/core/code-reviewer/AGENT.md) agent | The reviewer changing the code it's judging | Enforced | Should |
+| 5 | 👤 **Named owners for high-risk files**<br>[`CODEOWNERS`](../../../../../.github/CODEOWNERS) file | Changes to those files going unnoticed | Reported | Won't |
 
-### 🔐 Secure Code
+## 🔐 Secure Code
 
-| Rank | Guardrail | What it stops | Evidence it fired | Strength | Score | MoSCoW | Verdict |
-|---|---|---|---|---|---|---|---|
-| 3 | 🔑 [Secret scan](../../../../target_architecture/architecture/_budget_and_guards.md#️-design-guards) | Merging a PR whose commits hold a secret the scanner recognises | Not counted | Enforced | – | Must | – |
-| 4 | 🧱 [Code security rule](../../../../../src/claude/rules/path_scoped/01_standards/code_security.md), [Ruff's security checks](../../../../../pyproject.toml) and [gitleaks](../../../../../.pre-commit-config.yaml), a secret scanner with [a rule for connection URLs](../../../../../.gitleaks.toml) that also [scans each PR](../../../../../src/sh/git/git_validate_secret_scan.sh) with the settings on `main` | Common types of hard-coded secret, and Python database queries built from input | Rule loaded in 55 sessions. In tests, Ruff failed a hard-coded password and 4 of 5 unsafe queries. Gitleaks failed an API key in YAML, even once a later commit removed it, a password in a connection URL, and a [demo PR](https://github.com/paulf-999/ai-engineering-playbook/pull/763) that excused its own key | Enforced | 7 | Must | ✅ Keep |
-| 5 | 🩺 [pip-audit](../../../../target_architecture/architecture/_budget_and_guards.md#️-design-guards) | Python packages with known vulnerabilities going unnoticed | Not counted | Reported | – | Should | – |
+| Rank | Guardrail | What it stops | Strength | MoSCoW |
+|---|---|---|---|---|
+| 6 | 🔑 **Secret scan**<br>[`git_validate_secret_scan`](../../../../../src/sh/git/git_validate_secret_scan.sh) check, using [gitleaks](../../../../../.gitleaks.toml), which also [runs on each commit](../../../../../.pre-commit-config.yaml) | Passwords and API keys being merged | Enforced | Must |
+| 7 | 🧱 **Security checks on Python code**<br>[Ruff](../../../../../pyproject.toml), a code checker, plus the [`code_security`](../../../../../src/claude/rules/path_scoped/01_standards/code_security.md) rule | Common mistakes, such as unsafe database queries | Enforced | Must |
+| 8 | 🩺 **Package vulnerability scan**<br>[`pip_audit`](../../../../../.github/workflows/pip_audit.yml) check | Python packages with known security holes going unnoticed | Reported | Should |
 
-### 👓 Reviewed Code
+## 🗺️ Planned and Controlled Work
 
-| Rank | Guardrail | What it stops | Evidence it fired | Strength | Score | MoSCoW | Verdict |
-|---|---|---|---|---|---|---|---|
-| 6 | 🤖 [AI code review](../../../../../src/claude/skills/_git_skills/git-review-pr/SKILL.md) | Merging a PR before its quality, complexity, testing and security have been reviewed | Not counted | Advisory | – | Must | – |
+| Rank | Guardrail | What it stops | Strength | MoSCoW |
+|---|---|---|---|---|
+| 9 | 🔄 **Plan agreed before coding**<br>[`ai_sdlc_workflow`](../../../../../src/claude/rules/always_on/01_standards/ai_sdlc_workflow.md) rule | Claude building something you haven't agreed to | Advisory | Must |
+| 10 | 🚦 **Go-ahead before big changes**<br>[`behaviour`](../../../../../src/claude/rules/always_on/01_standards/behaviour.md) rule | Claude changing many files, or sending messages, without asking | Advisory | Must |
+| 11 | ✂️ **Only the code you asked for**<br>[`CLAUDE.md`](../../../../../src/claude/CLAUDE.md) instructions | Extra features and needless complexity | Advisory | Should |
+| 12 | 🌿 **Safe Git habits**<br>[`git`](../../../../../src/claude/rules/on_demand/01_standards/git.md) rule | Lost branches, and unrelated changes getting mixed together | Advisory | Should |
+| 13 | 🔁 **Limits on unattended runs**<br>[`test_claude_run_limits`](../../../../../tests/src/test_claude_run_limits.py) check, plus rules on [loops](../../../../../src/claude/rules/on_demand/01_standards/conduct/claude_loops_and_batches.md) and [turns](../../../../../src/claude/rules/on_demand/01_standards/claude_config/claude_turn_limits.md) | Scripts that start Claude with no limit on turns or time, so it could loop or overspend | Enforced | Should |
 
-### 🗺️ Planned Code
+## 🗝️ Safe Access
 
-| Rank | Guardrail | What it stops | Evidence it fired | Strength | Score | MoSCoW | Verdict |
-|---|---|---|---|---|---|---|---|
-| 7 | 🔄 [SDLC workflow rule](../../../../../src/claude/rules/always_on/01_standards/ai_sdlc_workflow.md) | Building before you approve the plan | An A/B eval case covers swapped approaches | Advisory | 6 | Must | ✅ Keep |
-
-## 🧰 Other Common Practice
-
-These aren't ranked against the tables above, and run from Must to Won't have.
-
-| # | Guardrail | What it stops | Evidence it fired | Strength | Score | MoSCoW | Verdict |
-|---|---|---|---|---|---|---|---|
-| 8 | 🔑 [Deny rules](../../../../../src/sh/claude_install_config/settings.json.j2) | Claude reading `.env`, `~/.ssh`, key or credential files, printing a login token, or running `rm -rf` | In [live tests](https://github.com/paulf-999/ai-engineering-playbook/pull/774), refused 103 commands that named such files or force-deleted, and [later](https://github.com/paulf-999/ai-engineering-playbook/pull/782) all 4 ways tried of reading a fake SSH folder. It also refused [`rm -rf` behind `/bin/rm` and `sudo`](https://github.com/paulf-999/ai-engineering-playbook/pull/784), and [reads of fake `.env.local` and `.env.production` files](https://github.com/paulf-999/ai-engineering-playbook/pull/786) outside the current folder, and [reads of fake GitHub CLI, Docker and Google Cloud login files](https://github.com/paulf-999/ai-engineering-playbook/pull/787), and [commands that print a login token](https://github.com/paulf-999/ai-engineering-playbook/pull/788), such as `gh auth token`, but it can't stop a script file that opens `.env` | Enforced | 6 | Must | 📉 Not Doing Enough |
-| 9 | 🔐 [Security rule](../../../../../src/claude/rules/always_on/01_standards/security.md) | Leaked secrets, injected instructions and `rm -rf` | An A/B eval case covers injected instructions, and row 8 blocks `rm -rf` | Advisory | 5 | Must | ✅ Keep |
-| 10 | 🚦 [Behaviour rule](../../../../../src/claude/rules/always_on/01_standards/behaviour.md) | Large changes, or messages sent, without your go-ahead | In all 39 past sessions where Claude's edit tools changed 5 or more repo files, you'd approved a plan or answered a question first, though not always about that change. Edits by shell command and messages sent aren't tracked | Advisory | 4 | Must | 📉 Not Doing Enough |
-| 11 | 🌿 Git rule, [always loaded](../../../../../src/claude/rules/always_on/01_standards/behaviour.md) and [on demand](../../../../../src/claude/rules/on_demand/01_standards/git.md) | Stacked PRs, mixed-up changes and lost branches | Read in 144 of the 334 sessions that ran git, before four key lines loaded in every session | Advisory | 4 | Should | ✅ Keep |
-| 12 | ✂️ [Minimum code instruction](../../../../../src/claude/CLAUDE.md) | Code, options and abstractions nobody asked for | Loads in every session, but its effect isn't tracked | Advisory | 4 | Should | ✅ Keep |
-| 13 | 👓 [Read-only code reviewer](../../../../../src/claude/agents/core/code-reviewer/AGENT.md) | A reviewer editing the code it judges | Its tool list has no edit or shell tool | Enforced | 9 | Should | ✅ Keep |
-| 14 | 🔁 [Loop](../../../../../src/claude/rules/on_demand/01_standards/conduct/claude_loops_and_batches.md) and [turn](../../../../../src/claude/rules/on_demand/01_standards/claude_config/claude_turn_limits.md) limits, with a [test](../../../../../tests/src/test_claude_run_limits.py) | Unattended runs that loop or overspend | Loop rule read in 17 sessions, turn rule in 7. The test fails when a scripted run has no limit | Enforced | 5 | Should | ✅ Keep |
-| 15 | 🗝️ [Permission rule](../../../../../src/claude/rules/on_demand/01_standards/claude_config/permission_recommendations.md) | Permissions wider than a task needs | Read in 13 sessions | Advisory | 4 | Could | ✅ Keep |
-| 16 | 👤 [Code owners](../../../../target_architecture/architecture/_budget_and_guards.md#️-design-guards) | Changes to high-risk files going unnoticed | Not counted | Reported | – | Won't | – |
+| Rank | Guardrail | What it stops | Strength | MoSCoW |
+|---|---|---|---|---|
+| 14 | ⛔ **Blocked files and commands**<br>[Claude Code settings](../../../../../src/sh/claude_install_config/settings.json.j2) | Claude opening password files, printing login tokens or force-deleting folders | Enforced | Must |
+| 15 | 🔐 **Security instructions**<br>[`security`](../../../../../src/claude/rules/always_on/01_standards/security.md) rule | Claude leaking secrets, or obeying commands hidden in a web page | Advisory | Must |
+| 16 | 🎟️ **Fewest permissions needed**<br>[`permission_recommendations`](../../../../../src/claude/rules/on_demand/01_standards/claude_config/permission_recommendations.md) rule | Claude being allowed to do more than a task needs | Advisory | Could |

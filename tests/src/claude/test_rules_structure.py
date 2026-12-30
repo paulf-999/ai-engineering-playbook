@@ -120,6 +120,12 @@ def test_a_file_that_crashes_a_check_is_named_with_the_other_bad_files(error):
     assert "rules/bad.md: a problem" in str(failure.value)
 
 
+def test_a_check_with_nothing_to_check_fails():
+    """An empty list fails, so a scan that finds no files can't pass."""
+    with pytest.raises(AssertionError, match="found nothing to check"):
+        assert_no_problems([], lambda _: [])
+
+
 def test_rule_opens_with_h1_and_purpose():
     """Each rule has exactly one H1, and a Purpose line straight after it."""
     assert_no_problems(RULE_FILES, lambda path: opening_problems(path.read_text()))

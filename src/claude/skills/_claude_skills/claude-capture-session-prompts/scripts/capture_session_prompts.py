@@ -36,23 +36,39 @@ SECRET_PATTERNS = [
     re.compile(r"(?:(?<![\w-])|(?<=\\[nrt]))sk-[A-Za-z0-9_-]{20,}"),
     re.compile(r"AIza[0-9A-Za-z_-]{35}"),
     re.compile(r"(?:(?<!\w)|(?<=\\[nrt]))[rs]k_live_[0-9A-Za-z]{16,}"),
+    # Hugging Face, SendGrid, Databricks, Atlassian, a Google client secret and a Slack webhook
+    re.compile(r"hf_[A-Za-z0-9]{34}"),
+    re.compile(r"SG\.[\w-]{16,32}\.[\w-]{32,64}"),
+    re.compile(r"dapi[a-f0-9]{32}(?:-\d)?"),
+    re.compile(r"ATATT3[\w=-]{100,}"),
+    re.compile(r"GOCSPX-[\w-]{28}"),
+    re.compile(r"(?:https?://)?hooks\.slack\.com/(?:services|workflows|triggers)/[\w+/-]{20,}"),
 ]
 # The password in scheme://user:password@host, up to the last @ before a space, since a password can hold an @ or a /
 # Up to 5 digits then a / or quote are a port, as in http://localhost:3000/@ann, so such a password isn't masked
 URL_PASSWORD = re.compile(r"""(://[^\s:/]*:)(?!\d{1,5}[/"'`])\S+(?=@)""")
 # 20 or more characters, so the next word in "bearer authentication" isn't masked
 BEARER_TOKEN = re.compile(r"(?i)(bearer\s+)[\w.~+/=-]{20,}")
+# The password in curl's -u user:password, on the same command, up to the closing quote if it's quoted
+CURL_LOGIN = re.compile(
+    r"""(\bcurl\b(?:\\\n|(?!\bcurl\b)[^\n|;])*?\s(?:-\w*u|--user|--proxy-user)[\s=]*(["'])?[^\s:"']+:)"""
+    r"""(?(2)(?:(?!\2).)+|[^\s"']+)"""
+)
 # What can follow a closing quote: perhaps an outer quote, then a space, the end, or punctuation that ends a value
 VALUE_END = r"""(?=["']?(?:[\s,;)\]}>&|`]|[.:?!]?(?:\s|$)))"""
 # Keeps the key name, including env-style ones such as DB_PASSWORD and quoted ones in JSON, and masks only a value of 8
 # or more characters: a quoted one up to its closing quote, or the rest of the line when it's unclear where that is, as
 # in 'one'\''value' or escaped JSON, and any other up to the next space, but not a URL password that's already masked
 # The key can also be a flag with a space after it, such as --password, unless another flag comes next
-# PWD is often the working folder, so its value is kept when it starts like a path, such as /, ~/ or $HOME/
-KEY_NAME = r"(?:password|passwd|pwd|secret|token|api[_-]?key)"
+# PWD is often the working folder, so its value is kept when it starts like a path, such as /, ~/ or $HOME/, unless it
+# follows a ; as in a connection string
+# "pass" only counts after a _, as in DB_PASS, or as a flag, so "bypass" and "first-pass" are kept
+KEY_NAME = r"(?:password|passwd|passphrase|pwd|_pass(?![a-z])|secret|token|(?:api|account)[ _-]?key)"
+# A bold label, such as **Password:** or **Password**:, often starts ordinary text, so its value must hold a digit
+SEPARATOR = r"(?:\*\*(?=:\s*\S*\d))?\s*(?::=|=>|[:=])(?:\*\*(?=\s*\S*\d))?\s*"
 KEY_VALUE_SECRET = re.compile(
-    rf"""(?i)(\b(?!(?:OLD)?PWD["']?\s*[:=]\s*["']?(?:~?/|\$(?:[({{]|\w+/)))\w*{KEY_NAME}\w*\\*["']?\s*[:=]\s*"""
-    rf"""|(?<![\w-])--?[\w-]*{KEY_NAME}\s+(?!-))(?!\[REDACTED\]@)"""
+    rf"""(?i)(\b(?!(?<!;)(?:OLD)?PWD["']?{SEPARATOR}["']?(?:~?/|\$(?:[({{]|\w+/)))\w*{KEY_NAME}\w*\\*["'`]?{SEPARATOR}"""
+    rf"""|(?<![\w-])--?(?:[\w-]*{KEY_NAME}|(?:[\w-]+-)?pass)\s+(?!-))(?!\[REDACTED\]@)"""
     rf"""(?:"(?:[^"\\]|\\.){{8,}}"{VALUE_END}|'(?:[^'\\]|\\.){{8,}}'{VALUE_END}"""
     rf"""|(?!(?:"[^"]{{0,7}}"|'[^']{{0,7}}'){VALUE_END})(?:["'\\].{{7,}}|\S{{8,}}))"""
 )
@@ -86,10 +102,10 @@ def read_prompts(history_file: Path, target_date: date) -> list[dict]:
 
 
 def mask_secrets(text: str) -> str:
-    """Replace each known credential format, URL password, bearer token and password-like value with a marker."""
+    """Replace any known credential format, URL or curl password, bearer token and password-like value with a marker."""
     for pattern in SECRET_PATTERNS:
         text = pattern.sub(REDACTED, text)
-    for pattern in (URL_PASSWORD, BEARER_TOKEN, KEY_VALUE_SECRET):
+    for pattern in (URL_PASSWORD, BEARER_TOKEN, CURL_LOGIN, KEY_VALUE_SECRET):
         text = pattern.sub(rf"\1{REDACTED}", text)
     return text
 

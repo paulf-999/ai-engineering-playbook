@@ -6,19 +6,36 @@
 
 The themes run from tested, to secure, reviewed and planned code. Tested comes first because it applies to every change.
 
-| Rank | Theme | Guardrail | What it stops | Evidence it fired | Strength | Score | MoSCoW | Verdict |
-|---|---|---|---|---|---|---|---|---|
-| 1 | 🧪 Tested Code | 🚧 [Required checks](../../../../target_architecture/architecture/_budget_and_guards.md#-github-settings), backed by branch protection | Merging while the tests, linting, PR file limit or secret scan fail, and pushing straight to `main` | Not counted | Enforced | – | Must | – |
-| 2 | 🧪 Tested Code | ✅ [Done checks hook](../../../../../src/claude/hooks/ai_sdlc_workflow/hook_enforcement_done_checks.sh) | Finishing without running the repo's checks | 20 sessions, before it also covered committed work, new files, failed or skipped checks, files a shell command names, and every worktree the session changed, and stopped counting checks a command only mentioned, or whose failure a pipe or later command could hide. In live tests with `make test; git status`, Claude reran a passing check properly after one nudge in all 3 sessions, and was sent back 3 times over a failing one before the user was told | Reminder | 6 | Should | 🔧 Revise |
-| 3 | 🔐 Secure Code | 🔑 [Secret scan](../../../../target_architecture/architecture/_budget_and_guards.md#️-design-guards) | Merging a PR whose commits hold a secret the scanner recognises | Not counted | Enforced | – | Must | – |
-| 4 | 🔐 Secure Code | 🧱 [Code security rule](../../../../../src/claude/rules/path_scoped/01_standards/code_security.md), [Ruff's security checks](../../../../../pyproject.toml) and [gitleaks](../../../../../.pre-commit-config.yaml), a secret scanner with [a rule for connection URLs](../../../../../.gitleaks.toml) that also [scans each PR](../../../../../src/sh/git/git_validate_secret_scan.sh) with the settings on `main` | Common types of hard-coded secret, and Python database queries built from input | Rule loaded in 55 sessions. In tests, Ruff failed a hard-coded password and 4 of 5 unsafe queries. Gitleaks failed an API key in YAML, even once a later commit removed it, a password in a connection URL, and a [demo PR](https://github.com/paulf-999/ai-engineering-playbook/pull/763) that excused its own key | Enforced | 7 | Must | ✅ Keep |
-| 5 | 🔐 Secure Code | 🩺 [pip-audit](../../../../target_architecture/architecture/_budget_and_guards.md#️-design-guards) | Python packages with known vulnerabilities going unnoticed | Not counted | Reported | – | Should | – |
-| 6 | 👓 Reviewed Code | 🤖 [AI code review](../../../../../src/claude/skills/_git_skills/git-review-pr/SKILL.md) | Merging a PR before its quality, complexity, testing and security have been reviewed | Not counted | Advisory | – | Must | – |
-| 7 | 🗺️ Planned Code | 🔄 [SDLC workflow rule](../../../../../src/claude/rules/always_on/01_standards/ai_sdlc_workflow.md) | Building before you approve the plan | An A/B eval case covers swapped approaches | Advisory | 6 | Must | ✅ Keep |
+### 🧪 Tested Code
+
+| Rank | Guardrail | What it stops | Evidence it fired | Strength | Score | MoSCoW | Verdict |
+|---|---|---|---|---|---|---|---|
+| 1 | 🚧 [Required checks](../../../../target_architecture/architecture/_budget_and_guards.md#-github-settings), backed by branch protection | Merging while the tests, linting, PR file limit or secret scan fail, and pushing straight to `main` | Not counted | Enforced | – | Must | – |
+| 2 | ✅ [Done checks hook](../../../../../src/claude/hooks/ai_sdlc_workflow/hook_enforcement_done_checks.sh) | Finishing without running the repo's checks | 20 sessions, before it also covered committed work, new files, failed or skipped checks, files a shell command names, and every worktree the session changed, and stopped counting checks a command only mentioned, or whose failure a pipe or later command could hide. In live tests with `make test; git status`, Claude reran a passing check properly after one nudge in all 3 sessions, and was sent back 3 times over a failing one before the user was told | Reminder | 6 | Should | 🔧 Revise |
+
+### 🔐 Secure Code
+
+| Rank | Guardrail | What it stops | Evidence it fired | Strength | Score | MoSCoW | Verdict |
+|---|---|---|---|---|---|---|---|
+| 3 | 🔑 [Secret scan](../../../../target_architecture/architecture/_budget_and_guards.md#️-design-guards) | Merging a PR whose commits hold a secret the scanner recognises | Not counted | Enforced | – | Must | – |
+| 4 | 🧱 [Code security rule](../../../../../src/claude/rules/path_scoped/01_standards/code_security.md), [Ruff's security checks](../../../../../pyproject.toml) and [gitleaks](../../../../../.pre-commit-config.yaml), a secret scanner with [a rule for connection URLs](../../../../../.gitleaks.toml) that also [scans each PR](../../../../../src/sh/git/git_validate_secret_scan.sh) with the settings on `main` | Common types of hard-coded secret, and Python database queries built from input | Rule loaded in 55 sessions. In tests, Ruff failed a hard-coded password and 4 of 5 unsafe queries. Gitleaks failed an API key in YAML, even once a later commit removed it, a password in a connection URL, and a [demo PR](https://github.com/paulf-999/ai-engineering-playbook/pull/763) that excused its own key | Enforced | 7 | Must | ✅ Keep |
+| 5 | 🩺 [pip-audit](../../../../target_architecture/architecture/_budget_and_guards.md#️-design-guards) | Python packages with known vulnerabilities going unnoticed | Not counted | Reported | – | Should | – |
+
+### 👓 Reviewed Code
+
+| Rank | Guardrail | What it stops | Evidence it fired | Strength | Score | MoSCoW | Verdict |
+|---|---|---|---|---|---|---|---|
+| 6 | 🤖 [AI code review](../../../../../src/claude/skills/_git_skills/git-review-pr/SKILL.md) | Merging a PR before its quality, complexity, testing and security have been reviewed | Not counted | Advisory | – | Must | – |
+
+### 🗺️ Planned Code
+
+| Rank | Guardrail | What it stops | Evidence it fired | Strength | Score | MoSCoW | Verdict |
+|---|---|---|---|---|---|---|---|
+| 7 | 🔄 [SDLC workflow rule](../../../../../src/claude/rules/always_on/01_standards/ai_sdlc_workflow.md) | Building before you approve the plan | An A/B eval case covers swapped approaches | Advisory | 6 | Must | ✅ Keep |
 
 ## 🧰 Other Common Practice
 
-These aren't ranked against the table above, and run from Must to Won't have.
+These aren't ranked against the tables above, and run from Must to Won't have.
 
 | # | Guardrail | What it stops | Evidence it fired | Strength | Score | MoSCoW | Verdict |
 |---|---|---|---|---|---|---|---|

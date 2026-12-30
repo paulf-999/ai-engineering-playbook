@@ -20,10 +20,10 @@ Every repo where AI writes code should have these 7 guardrails. They use standar
 | 🧪 **Tested** | Block merging until checks pass | GitHub won't merge a PR until its tests pass |
 | 👓 **Reviewed** | Get an AI review of each PR | Claude looks for bugs and security problems before you approve |
 | 🔐 **Secure** | Scan each PR for secrets<br>Scan code for security mistakes | Automatic checks catch passwords and unsafe code |
-| 🗺️ **Planned** | Agree a plan before coding | Claude can't edit files until you approve its plan |
-| 🗝️ **Limited** | Block risky files and commands<br>Give Claude security instructions | Claude is kept away from password files, and told not to obey instructions planted in web pages |
+| 🗺️ **Planned** | Agree a plan before coding | With plan mode on, Claude can't edit files until you approve its plan |
+| 🗝️ **Limited** | Block risky files and commands<br>Give Claude security instructions | Claude is blocked from the usual ways of opening password files, and told not to obey instructions planted in web pages |
 
-The [Common Practice page](ai_guardrails/_all_guardrails/_common_practice_guardrails.md) explains each one, and 3 more to add when you need them.
+The [Common Practice page](ai_guardrails/_all_guardrails/_common_practice_guardrails.md) explains each one, and 3 more to add when you need them. To use this repo's versions, follow the [getting-started guide](../getting_started.md).
 
 ## 🏠 Then Add Bespoke Guardrails
 
@@ -43,7 +43,7 @@ The risk rating under Reviewable PRs asks what harm the change would do if it br
 
 | Risk | When | Example | What the PR needs |
 |---|---|---|---|
-| 🟢 **Low** | Nobody else relies on what changed | A README typo fix | Nothing extra |
+| 🟢 **Low** | Nobody else relies on it | A README typo fix | Nothing extra |
 | 🟡 **Medium** | Others rely on it, but a revert undoes the harm | A new database column | Think about writing a decision record |
 | 🔴 **High** | Breaks others' work, or a revert won't undo the harm | A renamed database column | A decision record, or a reason for not having one |
 
@@ -53,7 +53,7 @@ The [PR template](../../../.github/pull_request_template.md) holds the full risk
 
 | Page | What it covers |
 |---|---|
-| 🌍 [Common practice guardrails](ai_guardrails/_all_guardrails/_common_practice_guardrails.md) | What any repo can set up, starting with the minimum |
+| 🌍 [Common practice guardrails](ai_guardrails/_all_guardrails/_common_practice_guardrails.md) | The minimum every repo should have, then what to add as needs grow |
 | 🏠 [Bespoke guardrails](ai_guardrails/_all_guardrails/_bespoke_guardrails.md) | The guardrails specific to this repo, grouped by theme |
 | 📋 [All guardrails](ai_guardrails/_all_guardrails.md) | How the guardrails on those two pages were chosen and ranked |
 | 🙋 [AI PR standards](../../../.github/ai_pr_standards.md) | Six rules for PRs that use AI, such as naming a person who owns each one |

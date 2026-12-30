@@ -47,7 +47,7 @@ Besides adding instructions, installing changes how Claude works wherever you in
 
 Run the command you chose in your own terminal, since the installer asks you to type `install` and refuses to run inside Claude Code. It first says how many files it will install and lists any it will remove, and nothing changes until you confirm. Any file it replaces is backed up first to `backups/` in your [Claude config directory](#-words-youll-meet).
 
-A one-repo install leaves out the check that sends Claude back to run the repo's tests before it finishes, and the one that moves it into its own copy of the repo, so add `HOOKS=1` to include them.
+A one-repo install leaves out the check that sends Claude back to run the repo's tests before it finishes, and the one that moves it into its own copy of the repo, so add `HOOKS=1` to include them. The tests check also needs a "Done means" line in the `CLAUDE.md` at the top of your repo, with your test commands in backticks, like [this repo's](../../CLAUDE.md). Use commands of two or more words, such as `make test`, since shorter ones are ignored. Everyone using Claude in the repo needs `jq`, a small command-line tool. Without it, the install skips the blocked commands and automatic checks, and Claude can't submit a plan.
 
 An "Everywhere" install includes the scannable reply format and saved plans, unless you add `PREFERENCES=0`, while a one-repo install never includes them. With saved plans, each install also moves every saved plan into the folder for its status and month, and archives drafts and plan mode's own plans unchanged for 14 days. The [preferences table](../../src/claude/README.md#-preferences) says what each does.
 

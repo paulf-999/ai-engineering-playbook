@@ -18,6 +18,7 @@ The hooks and deny rules make install merges into settings.json, filled in by sr
 - Command rules match text, where "*" is anything, so each .env rule fixes what follows the name, which leaves
   .env.example and os.environ alone. Node's rules also fix what comes before it, to leave process.env alone.
   Only Read rules have a "!" carve-out, so other names, such as .env.local, aren't covered here.
+- The gh and gcloud rules refuse the commands that print a login token, and leave a plain gh auth status alone.
 #}
 {
   "hooks": {
@@ -111,6 +112,11 @@ The hooks and deny rules make install merges into settings.json, filled in by sr
 {% for program in ["python*", "*/python*", "node*", "*sh -*c *"] %}
 {% for name in ["id_rsa", "id_ecdsa", "id_ed25519", ".pem", ".key'", '.key"', "credentials.json", ".aws/credentials", ".netrc", ".git-credentials", "gh/hosts.yml", ".docker/config.json", "gcloud/credentials.db", "gcloud/access_tokens.db", "gcloud/legacy_credentials"] %}
       {{ ("Bash(" ~ program ~ name ~ "*)") | tojson }},
+{% endfor %}
+{% endfor %}
+{% for prefix in ["", "*sh -*c *"] %}
+{% for command in ["gh auth token", "gh auth status*--show-token", "gh auth status* -t", "gcloud *auth *print-*token"] %}
+      "Bash({{ prefix }}{{ command }}*)",
 {% endfor %}
 {% endfor %}
       "Read(//**/id_rsa)",

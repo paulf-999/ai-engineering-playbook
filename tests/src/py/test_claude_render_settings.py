@@ -128,6 +128,14 @@ def is_denied(command):
         "python3 -c 'sqlite3.connect(\"gcloud/credentials.db\")'",
         "python3 -c 'sqlite3.connect(\"gcloud/access_tokens.db\")'",
         "bash -c 'cat ~/.config/gcloud/legacy_credentials/me/adc.json'",
+        "gh auth token",
+        "gh auth token --hostname github.com",
+        "gh auth status --show-token",
+        "gh auth status --active -t",
+        "gcloud auth print-access-token",
+        "gcloud --quiet auth print-access-token",
+        "gcloud auth application-default print-access-token",
+        "bash -c 'gh auth token | pbcopy'",
         "rm -rf build",
         "rm -fr build",
         "rm -Rf build",
@@ -155,7 +163,7 @@ def is_denied(command):
     ],
 )
 def test_the_deny_rules_match(command):
-    """A command that names .env or a key file, or any common spelling of a forced recursive delete, is refused."""
+    """Naming .env or a key file, printing a login token, and common forced recursive deletes are all refused."""
     assert is_denied(command)
 
 
@@ -211,6 +219,9 @@ def test_the_read_rules_end_with_the_example_file():
         "node -p 'process.env'",
         "node -e 'console.log(process.env.HOME)'",
         "bash -c 'make test'",
+        "gh auth status",
+        "gh auth status --hostname github.com",
+        "gcloud auth list",
         "bash -c 'gh pr view 1 && docker ps && gcloud config list'",
         "rm -f perf.log",
         "rm -r build",

@@ -13,4 +13,4 @@ Common Practice runs from the minimum to specific situations, and Bespoke is ran
 
 Each row links its source, and the [design guards](../../../target_architecture/architecture/_budget_and_guards.md#️-design-guards) describe the PR checks in detail. The commit hooks, listed in [`.pre-commit-config.yaml`](../../../../.pre-commit-config.yaml), aren't all shown. A test fails when a Claude hook is missing from these pages. They sit in `docs/`, so they're never installed with the Claude setup.
 
-Three independent Claude readers set most of the MoSCoW ratings (Must, Should, Could or Won't have) on the Bespoke page, as the middle of their three answers. The maintainer set the 110-line rule limit. Level 1 on the Common Practice page holds the guardrails rated Must.
+Three independent Claude readers set most of the MoSCoW ratings (Must, Should, Could or Won't have) on the Bespoke page, as the middle of their three answers. The maintainer set the 110-line rule limit. The Common Practice page uses levels instead, starting with the minimum for every repo.

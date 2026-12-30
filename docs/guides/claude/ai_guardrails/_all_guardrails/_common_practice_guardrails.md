@@ -54,14 +54,14 @@ The last column of each table above uses one of these labels:
 
 | Label | What to do | Numbers |
 |---|---|---|
-| 📦 **Install** | From a clone of this repo, run `make install PROJECT=<path to your repo> HOOKS=1`, then commit your repo's `.claude/` folder | 2, 5 to 10, 12, 13, 16 |
+| 📦 **Install** | Install `jq` first, or numbers 7 and 9 are skipped. From a clone of this repo, run `make install PROJECT=<path to your repo> HOOKS=1`, then commit your repo's `.claude/` folder | 2, 5 to 10, 12, 13, 16 |
 | 📋 **Copy** | Copy the [files listed at the end](#-files-to-copy) | 3, 4, 11, 14, 15 |
 | ⚙️ **Switch on** | Ask an admin of your GitHub repo to require PRs and passing checks on `main` | 1 |
 
 - 🛟 **Existing Files:** the install only writes to `.claude/`, and backs up any file it replaces. The [getting-started guide](../../../getting_started.md) covers what changes and how to undo it.
 - 🎁 **The Install Isn't Split by Level:** it adds all 10 guardrails marked Install at once, along with some [bespoke guardrails](_bespoke_guardrails.md), such as the plan checks, and [dbt and Airflow rules](../../../getting_started.md#-what-the-rules-assume) that follow one team's conventions. It has no option to leave these out, so tell your team before you run it.
 - 🤖 **Number 2 Is Run by Hand:** type `/git-review-pr <PR number>` in Claude Code to review a PR.
-- ✅ **Number 9 Needs a Line from You:** in the `CLAUDE.md` at the top of your repo, add a "Done means" line with your test commands in backticks, as [this repo's](../../../../../CLAUDE.md) does. `HOOKS=1` is what installs this guardrail.
+- ✅ **Number 9 Needs a Line from You:** in the `CLAUDE.md` at the top of your repo, add a "Done means" line with your test commands in backticks, each of two or more words, such as `make test`, since one-word commands are ignored. See how [this repo](../../../../../CLAUDE.md) does it. `HOOKS=1` is what installs this guardrail.
 - 🚧 **Number 1 Makes Checks Count:** a copied check marked Enforced only blocks a merge once GitHub requires it, so add your own test job and each copied check to the required list.
 
 ## 📋 Files to Copy
@@ -70,8 +70,8 @@ Keep each file at the same path as in this repo, since they refer to each other:
 
 | # | Guardrail | What to copy |
 |---|---|---|
-| 3 | 🔑 Secret scan | [`pr_governance.yml`](../../../../../.github/workflows/pr_governance.yml) with only its `secrets` job, [`git_validate_secret_scan.sh`](../../../../../src/sh/git/git_validate_secret_scan.sh), [`shell_utils.sh`](../../../../../src/sh/shell_utils.sh), [`.gitleaks.toml`](../../../../../.gitleaks.toml) and the gitleaks entry in [`.pre-commit-config.yaml`](../../../../../.pre-commit-config.yaml). Each person then runs `pre-commit install` once, to scan their commits too |
-| 4 | 🧱 Security checks on code | Add `S`, Ruff's security checks, to `select` in your [Ruff settings](../../../../../pyproject.toml), then run Ruff on each PR, as the `lint` job in [`ci.yml`](../../../../../.github/workflows/ci.yml) does. The `code_security` rule comes with Install |
+| 3 | 🔑 Secret scan | [`pr_governance.yml`](../../../../../.github/workflows/pr_governance.yml) with only its `secrets` job, [`git_validate_secret_scan.sh`](../../../../../src/sh/git/git_validate_secret_scan.sh), [`shell_utils.sh`](../../../../../src/sh/shell_utils.sh), [`.gitleaks.toml`](../../../../../.gitleaks.toml) and the gitleaks entry in [`.pre-commit-config.yaml`](../../../../../.pre-commit-config.yaml). In a private repo, delete the job's `persist-credentials: false` line, or it can't fetch the PR. The scan starts with PRs opened or updated after these files reach `main`. Each person also runs `pre-commit install` once, to scan their own commits |
+| 4 | 🧱 Security checks on code | Add `S`, Ruff's security checks, to `select` in your [Ruff settings](../../../../../pyproject.toml), and ignore `S101` for your tests, or every `assert` in them fails. Then run Ruff on each PR, as the `lint` job in [`ci.yml`](../../../../../.github/workflows/ci.yml) does. The `code_security` rule comes with Install |
 | 11 | 🩺 Package vulnerability scan | [`pip_audit.yml`](../../../../../.github/workflows/pip_audit.yml), with `pip-audit` pinned in your `requirements.txt` |
 | 14 | 👤 Named owners for high-risk files | [`CODEOWNERS`](../../../../../.github/CODEOWNERS), replacing its paths and owners with yours |
 | 15 | 🔁 Limits on unattended runs | [`test_claude_run_limits.py`](../../../../../tests/src/test_claude_run_limits.py), with `FOLDERS` set to your script folders, plus [`_paths.py`](../../../../../tests/_paths.py) and [`_problems.py`](../../../../../tests/_problems.py). Delete `test_both_kinds_of_call_are_found` unless both shell and Python scripts of yours start Claude. It needs `pyyaml`, and `tests` on pytest's `pythonpath`. The two rules come with Install |

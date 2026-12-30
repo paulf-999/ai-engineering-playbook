@@ -42,7 +42,7 @@ Scripts that GitHub runs on every PR:
 | Guardrail | Purpose | Prevents | The catch |
 |---|---|---|---|
 | 📏 **[PR size cap](../../../.github/CONTRIBUTING.md#-pull-requests)** | Keep each PR reviewable, at up to [200 changed lines](../../../src/sh/git/git_validate_num_line_changes.sh) and [20 files](../../../src/sh/git/git_validate_num_file_changes.sh) | Huge PRs being rubber-stamped | Anyone can skip it with the `oversized-pr` label |
-| 🧱 **[Over-engineering check](../../../src/sh/git/git_validate_pr_growth.sh)** | Flag a rewritten file that adds over twice the lines it removes | Bloated AI rewrites | Any stated reason passes it, size is only a rough signal, and new files aren't checked |
+| 🧱 **[Bloated rewrite check](../../../src/sh/git/git_validate_pr_growth.sh)** | Flag a rewritten file that adds over twice the lines it removes | Bloated AI rewrites | Any stated reason passes it, size is only a rough signal, and new files aren't checked |
 
 ### 🤝 Process
 

@@ -12,7 +12,7 @@
 - 👀 **Reviewing a PR?** Read the files in number order, and check a build's diff against `2_spec.md`.
 - 🤖 **Who Writes Them:** Claude agrees them with the author before building, then [`git-create-pr`](../../../src/claude/skills/_git_skills/git-create-pr/SKILL.md) commits a cleaned copy and links it from the PR.
 - ⏭️ **Most Changes:** a change that ships in one PR adds nothing here, since its ticket, issue or PR says why it was made.
-- 📅 **Dated Records:** they show what was agreed at the time, so don't update them once their change is built and merged. The first few were committed with their change, rather than before it.
+- 📅 **Dated Records:** they show what was agreed at the time, so don't update them once their change is built and merged. The two from 2026-12-28 were committed with their change, rather than before it.
 - 🔀 **Opting In:** this folder turns the behaviour on, so a repo without `docs/decisions/claude_change_plans/` commits no plans.
 - 🌐 **Docs Sites:** if a tool publishes your `docs/` folder as a public site, exclude this folder from it.
 

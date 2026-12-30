@@ -128,6 +128,8 @@ def test_install_copies_every_tracked_file(default_install):
     assert set(installed) <= on_disk, f"missing: {set(installed) - on_disk}"
     expected = {installed_path(path) for path in tracked_config_files(include_preferences=True)}
     assert on_disk - BOOKKEEPING == expected, "a default install should install everything, preferences included"
+    manifest = (default_install / ".playbook_install_manifest").read_text().splitlines()
+    assert set(manifest) == expected, "the manifest should list this install"
     for target, source in installed.items():
         copied, original = (default_install / target).read_bytes(), (SOURCE / source).read_bytes()
         if target.endswith(".md"):
@@ -185,42 +187,51 @@ def test_relative_links_reach_their_targets_once_installed(request, install):
     assert not wrong, f"these install with a wrong link: {wrong}"
 
 
-def test_install_backs_up_overwrites_and_keeps_other_files(tmp_path):
-    """An existing CLAUDE.md that differs is backed up before it's replaced, and files the repo lacks are left alone."""
-    (tmp_path / "CLAUDE.md").write_text("my old config\n")
-    (tmp_path / "memory").mkdir()
-    (tmp_path / "memory" / "note.md").write_text("keep me\n")
-
-    result = run_install(tmp_path, answer="install")
-
-    assert result.returncode == 0, f"install should succeed:\n{result.stdout}{result.stderr}"
-    backups = list((tmp_path / "backups").glob("install_*/CLAUDE.md"))
-    assert len(backups) == 1 and backups[0].read_text() == "my old config\n", "the old CLAUDE.md should be backed up"
-    assert (tmp_path / "memory" / "note.md").read_text() == "keep me\n", "files the repo doesn't have must be untouched"
-
-
-def test_files_the_repo_removed_are_backed_up_then_removed_and_outside_paths_left_alone(tmp_path):
-    """A manifest path the repo no longer has is backed up and removed, skipping one already gone or outside."""
-    target, outside = tmp_path / "config", tmp_path / "outside.md"
-    (target / "rules" / "gone").mkdir(parents=True)
-    (target / "rules" / "gone" / "old.md").write_text("old rule\n")
+@pytest.fixture(scope="module")
+def upgraded_install(tmp_path_factory):
+    """Install once over an older config holding the user's own files and settings, shared by the tests that read it."""
+    folder = tmp_path_factory.mktemp("upgraded_install")
+    target = folder / "config"
+    for path, text in {
+        "CLAUDE.md": "my old config\n",
+        "memory/note.md": "keep me\n",
+        "rules/gone/old.md": "old rule\n",
+        "../outside.md": "keep me\n",
+        # the first path's file was already deleted, and the second climbs out of the config directory
+        ".playbook_install_manifest": "rules/gone.md\n../outside.md\nrules/gone/old.md\n",
+        ".playbook_install_deny_rules": json.dumps(["Read(old)"]),
+    }.items():
+        (target / path).parent.mkdir(parents=True, exist_ok=True)
+        (target / path).write_text(text)
     (target / "rules" / "mine").mkdir()
-    outside.write_text("keep me\n")
-    # the first path's file was already deleted, and the second climbs out of the config directory
-    (target / ".playbook_install_manifest").write_text("rules/gone.md\n../outside.md\nrules/gone/old.md\n")
+    permissions = {"allow": ["Bash(ls)"], "deny": ["Bash(rm:*)", "Read(old)"]}
+    seed_settings(target, target, model="opus", permissions=permissions)
 
-    result = run_install(target, answer="install", cwd=REPO_ROOT)
+    result = run_install(target, answer="install")
 
     assert result.returncode == 0, f"install should succeed:\n{result.stdout}{result.stderr}"
+    return target
+
+
+def test_install_backs_up_overwrites_and_keeps_other_files(upgraded_install):
+    """An existing CLAUDE.md that differs is backed up before it's replaced, and files the repo lacks are left alone."""
+    backups = list((upgraded_install / "backups").glob("install_*/CLAUDE.md"))
+    assert len(backups) == 1 and backups[0].read_text() == "my old config\n", "the old CLAUDE.md should be backed up"
+    note = upgraded_install / "memory" / "note.md"
+    assert note.read_text() == "keep me\n", "files the repo doesn't have must be untouched"
+
+
+def test_files_the_repo_removed_are_backed_up_then_removed_and_outside_paths_left_alone(upgraded_install):
+    """A manifest path the repo no longer has is backed up and removed, skipping one already gone or outside."""
+    target, outside = upgraded_install, upgraded_install.parent / "outside.md"
     assert not (target / "rules" / "gone").exists(), "the file and the folder it emptied should be removed"
     assert (target / "rules" / "mine").is_dir(), "an empty folder the install didn't empty should stay"
     assert outside.read_text() == "keep me\n", "a file outside the config directory must never be removed"
     backups = list((target / "backups").glob("install_*/rules/gone/old.md"))
     assert len(backups) == 1 and backups[0].read_text() == "old rule\n", "the removed file should be backed up first"
     manifest = (target / ".playbook_install_manifest").read_text().splitlines()
-    assert set(manifest) == {installed_path(path) for path in tracked_config_files(include_preferences=True)}, (
-        "the manifest should list this install"
-    )
+    installed = installed_files(target) - BOOKKEEPING - {"memory/note.md"}
+    assert set(manifest) == installed, "the manifest should list this install"
     assert (target / "CLAUDE.md").is_file(), "the config should be installed"
 
 
@@ -260,22 +271,18 @@ def stop_hook_commands(target):
     ]
 
 
-def test_install_registers_the_hooks_and_keeps_existing_settings(tmp_path):
+def test_install_registers_the_hooks_and_keeps_existing_settings(upgraded_install):
     """Install adds every shipped hook by absolute path, keeps other settings and backs up the old file."""
-    (tmp_path / "settings.json").write_text(json.dumps({"model": "opus", "permissions": {"allow": ["Bash(ls)"]}}))
-
-    result = run_install(tmp_path, answer="install")
-
-    assert result.returncode == 0, f"install should succeed:\n{result.stdout}{result.stderr}"
-    settings = json.loads((tmp_path / "settings.json").read_text())
+    target = upgraded_install
+    settings = json.loads((target / "settings.json").read_text())
     assert settings["model"] == "opus" and settings["permissions"]["allow"] == ["Bash(ls)"], "settings must be kept"
-    sdlc = f"{tmp_path}/hooks/ai_sdlc_workflow"
-    assert plan_hook_commands(tmp_path) == [f'bash "{sdlc}/hook_enforcement_plan_sections.sh"']
+    sdlc = f"{target}/hooks/ai_sdlc_workflow"
+    assert plan_hook_commands(target) == [f'bash "{sdlc}/hook_enforcement_plan_sections.sh"']
     review = "hook_enforcement_plan_review.sh"
-    assert plan_hook_commands(tmp_path, review) == [f'bash "{sdlc}/{review}"']
-    assert edit_hook_commands(tmp_path) == [f'bash "{tmp_path}/hooks/git/hook_enforcement_worktree_edits.sh"']
-    assert stop_hook_commands(tmp_path) == [f'bash "{sdlc}/hook_enforcement_done_checks.sh"']
-    assert list((tmp_path / "backups").glob("install_*/settings.json")), "the old settings.json should be backed up"
+    assert plan_hook_commands(target, review) == [f'bash "{sdlc}/{review}"']
+    assert edit_hook_commands(target) == [f'bash "{target}/hooks/git/hook_enforcement_worktree_edits.sh"']
+    assert stop_hook_commands(target) == [f'bash "{sdlc}/hook_enforcement_done_checks.sh"']
+    assert list((target / "backups").glob("install_*/settings.json")), "the old settings.json should be backed up"
     shipped = [hook for entries in settings["hooks"].values() for entry in entries for hook in entry["hooks"]]
     statuses = {hook["command"]: hook["statusMessage"] for hook in shipped if "statusMessage" in hook}
     expected = {f'bash "{sdlc}/{review}"': "Reviewing plan against quality gates"}
@@ -286,15 +293,9 @@ def test_install_registers_the_hooks_and_keeps_existing_settings(tmp_path):
 DENY_RULES = render("/hooks", all_hooks=True)["permissions"]["deny"]
 
 
-def test_install_replaces_its_own_deny_rules_and_keeps_the_users(tmp_path):
+def test_install_replaces_its_own_deny_rules_and_keeps_the_users(upgraded_install):
     """Install adds its deny rules after the user's own, and removes one it added before but no longer ships."""
-    (tmp_path / ".playbook_install_deny_rules").write_text(json.dumps(["Read(old)"]))
-    (tmp_path / "settings.json").write_text(json.dumps({"permissions": {"deny": ["Bash(rm:*)", "Read(old)"]}}))
-
-    result = run_install(tmp_path, answer="install")
-
-    assert result.returncode == 0, f"install should succeed:\n{result.stdout}{result.stderr}"
-    deny = json.loads((tmp_path / "settings.json").read_text())["permissions"]["deny"]
+    deny = json.loads((upgraded_install / "settings.json").read_text())["permissions"]["deny"]
     assert deny == ["Bash(rm:*)", *DENY_RULES], "the user's rule comes first, then the config's, without the old one"
 
 
@@ -380,10 +381,10 @@ def test_writing_settings_keeps_the_files_mode_and_symlink(tmp_path):
 OTHER_HOOK = {"matcher": "Bash", "hooks": [{"type": "command", "command": "bash /my/own/hook.sh"}]}
 
 
-def seed_settings(target, plan_hook_dir):
-    """Write a settings.json holding the plan sections hook at its old flat path in plan_hook_dir, and OTHER_HOOK."""
+def seed_settings(target, plan_hook_dir, **others):
+    """Write a settings.json with others, OTHER_HOOK and the plan sections hook at an old flat path in plan_hook_dir."""
     plan_hook = {"type": "command", "command": f'bash "{plan_hook_dir}/hooks/hook_enforcement_plan_sections.sh"'}
-    settings = {"hooks": {"PreToolUse": [{"matcher": "ExitPlanMode", "hooks": [plan_hook]}, OTHER_HOOK]}}
+    settings = {**others, "hooks": {"PreToolUse": [{"matcher": "ExitPlanMode", "hooks": [plan_hook]}, OTHER_HOOK]}}
     (target / "settings.json").write_text(json.dumps(settings))
 
 
@@ -412,16 +413,11 @@ def test_install_removes_the_plan_hook_when_it_isnt_shipped(tmp_path):
     assert list((target / "backups").glob("install_*/settings.json")), "the old settings.json should be backed up"
 
 
-def test_install_moves_a_hook_registered_at_an_old_path(tmp_path):
+def test_install_moves_a_hook_registered_at_an_old_path(upgraded_install):
     """A hook registered at its old flat path is replaced by its current path, keeping other hooks."""
-    seed_settings(tmp_path, tmp_path)
-
-    result = run_install(tmp_path, answer="install")
-
-    assert result.returncode == 0, f"install should succeed:\n{result.stdout}{result.stderr}"
-    current = f'bash "{tmp_path}/hooks/ai_sdlc_workflow/hook_enforcement_plan_sections.sh"'
-    assert plan_hook_commands(tmp_path) == [current], "only the current path should be registered"
-    assert OTHER_HOOK in pre_tool_use(tmp_path), "an unrelated hook must be kept"
+    current = f'bash "{upgraded_install}/hooks/ai_sdlc_workflow/hook_enforcement_plan_sections.sh"'
+    assert plan_hook_commands(upgraded_install) == [current], "only the current path should be registered"
+    assert OTHER_HOOK in pre_tool_use(upgraded_install), "an unrelated hook must be kept"
 
 
 def project_install(tmp_path, **extra_env):
@@ -658,14 +654,15 @@ def test_a_wrong_answer_cancels_uninstall(tmp_path):
 
 def test_uninstall_without_a_terminal_changes_nothing(tmp_path):
     """With no terminal attached, uninstall exits 1, says how to run it yourself and leaves the install in place."""
-    assert run_install(tmp_path, answer="install").returncode == 0, "the install should succeed"
-    before = installed_files(tmp_path)
+    (tmp_path / "CLAUDE.md").write_text("installed\n")
+    (tmp_path / ".playbook_install_manifest").write_text("CLAUDE.md\n")
 
     result = run_install(tmp_path, UNINSTALL="1")
 
     assert result.returncode == 1, f"uninstall should refuse without a terminal:\n{result.stdout}"
     assert "Run make uninstall from your own terminal" in result.stdout, "the refusal should name the make target"
-    assert installed_files(tmp_path) == before, "nothing should change without a terminal"
+    unchanged = {"CLAUDE.md", ".playbook_install_manifest"}
+    assert installed_files(tmp_path) == unchanged, "nothing should change without a terminal"
 
 
 def test_uninstall_with_no_manifest_removes_nothing(tmp_path):
@@ -715,21 +712,6 @@ def preference_files(target):
     return {path for path in installed_files(target) if is_preference(path)}
 
 
-def test_zero_removes_preferences_until_a_plain_reinstall(tmp_path):
-    """PREFERENCES=0 removes the preferences and their empty folders, and a plain reinstall brings them back."""
-    config = tmp_path / "config"
-    assert run_install(config, answer="install").returncode == 0, "the default install should work"
-
-    result = run_install(config, answer="install", PREFERENCES="0")
-
-    assert result.returncode == 0, f"install should succeed:\n{result.stdout}{result.stderr}"
-    assert preference_files(config) == set(), "PREFERENCES=0 should remove every preference"
-    assert not (config / "rules" / "always_on" / "02_preferences").exists(), "the empty folder should be removed"
-    assert "rerun with a plain make install" in result.stdout, "it should say how to keep them"
-    assert run_install(config, answer="install").returncode == 0, "the plain reinstall should work"
-    assert (config / OUTPUT_FORMAT).exists(), "a plain reinstall should bring the preferences back"
-
-
 @pytest.mark.parametrize("value", ["1", "yes"])
 def test_a_preferences_value_other_than_0_is_refused(tmp_path, value):
     """PREFERENCES can only be 0, since preferences install by default, and a refused install changes nothing."""
@@ -741,13 +723,21 @@ def test_a_preferences_value_other_than_0_is_refused(tmp_path, value):
 
 
 def test_opting_in_and_out_then_uninstalling_leaves_only_the_users_files(tmp_path):
-    """Install with and without preferences, then uninstall, and only the user's own files remain."""
+    """PREFERENCES=0 removes the preferences, a plain install restores them, and uninstall leaves the user's files."""
     config = tmp_path / "config"
     config.mkdir()
     (config / "CLAUDE.md").write_text("my old config\n")
     for flag in ("", "0", "", "0"):
         result = run_install(config, answer="install", **({"PREFERENCES": flag} if flag else {}))
         assert result.returncode == 0, f"install with PREFERENCES={flag!r} should work:\n{result.stdout}"
+        if flag:
+            assert preference_files(config) == set(), "PREFERENCES=0 should remove every preference"
+            assert not (config / "rules" / "always_on" / "02_preferences").exists(), (
+                "the empty folder should be removed"
+            )
+            assert "rerun with a plain make install" in result.stdout, "it should say how to keep them"
+        else:
+            assert (config / OUTPUT_FORMAT).exists(), "a plain install should bring the preferences back"
 
     result = run_install(config, answer="uninstall", UNINSTALL="1")
 

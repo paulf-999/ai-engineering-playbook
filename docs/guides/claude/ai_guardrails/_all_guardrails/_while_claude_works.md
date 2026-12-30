@@ -2,6 +2,8 @@
 
 **Purpose:** the ratings for the guardrails that act during a Claude session, as part of [All Guardrails](../_all_guardrails.md). The [key](../_all_guardrails.md#-key) explains each column.
 
+Session counts were taken between 2026-12-23 and 2026-12-29, so they're a snapshot.
+
 | # | Guardrail | What it stops | Evidence it fired | Strength | Score | MoSCoW | Verdict |
 |---|---|---|---|---|---|---|---|
 | 1 | 🔑 [Deny rules](../../../../../src/sh/claude_install_config/settings.json.j2) | Claude reading `.env`, `~/.ssh`, key or credential files, printing a login token, or running `rm -rf` | In [live tests](https://github.com/paulf-999/ai-engineering-playbook/pull/774), refused 103 commands that named such files or force-deleted, and [later](https://github.com/paulf-999/ai-engineering-playbook/pull/782) all 4 ways tried of reading a fake SSH folder. It also refused [`rm -rf` behind `/bin/rm` and `sudo`](https://github.com/paulf-999/ai-engineering-playbook/pull/784), and [reads of fake `.env.local` and `.env.production` files](https://github.com/paulf-999/ai-engineering-playbook/pull/786) outside the current folder, and [reads of fake GitHub CLI, Docker and Google Cloud login files](https://github.com/paulf-999/ai-engineering-playbook/pull/787), and [commands that print a login token](https://github.com/paulf-999/ai-engineering-playbook/pull/788), such as `gh auth token`, but it can't stop a script file that opens `.env` | Enforced | 6 | Must | 📉 Not Doing Enough |

@@ -29,7 +29,10 @@ Tests follow these layout rules:
 
 - 🔴 **Core:** cover the happy path, each failure that blocks, and both sides of any limit, such as exactly at a cap and one over it.
 - 🧱 **Shared Helpers:** test them once in `tests/src/sh/test_shell_utils.py`, and give each script that uses them one test that it calls them correctly.
-- 🔀 **Variants:** use parametrised cases rather than near-duplicate functions, and size the suite by test functions, not pytest cases.
+- 🔀 **Variants:** test them in one function rather than near-duplicates, and choose how by what each example runs:
+  - **A Function That Runs Instantly:** loop over the examples in one case with `assert_no_problems` from [`_problems.py`](_problems.py), which names every bad one.
+  - **A Script or Hook:** use parametrised cases, which run in parallel.
+- ➕ **New Examples:** add one only if it proves something the others don't.
 - 🐛 **Bug Fixes:** add one regression test.
 - 🍂 **Same PR:** a PR that changes a script updates its tests, deletes those for removed behaviour, keeps names describing what the code does now, and updates the folder's README row.
 

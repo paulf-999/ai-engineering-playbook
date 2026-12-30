@@ -41,14 +41,13 @@ Besides adding instructions, installing changes how Claude works wherever you in
 - 🗺️ **Plans:** a long plan must say what you want and how to check it's done, and work of 3 or more stages pauses after each one for your go-ahead.
 - 🔍 **Plan Review:** a separate Claude scores a long plan's intent, spec, plan, writing style and decisions, and sends it back up to twice if decisions is below 10/10 or intent, spec or plan is below 8/10. Writing style never sends it back. You see each result, in the conversation if it's sent back and in the approval dialog if not, and a failed review lets the plan through.
 - 🪝 **Automatic Checks:** hooks enforce parts of this, such as blocking long plans that skip those sections, as the [hooks README](../../src/claude/hooks/README.md) lists.
-- ⏰ **Long Turns:** a pop-up window tells you when a Claude turn passes 10 minutes. It needs Claude Code 2.1.335 or later.
 - 🔒 **Files:** Claude's file tools can't read `.env` files. Claude saves your plans and notes outside your repos, another preference.
 
 ## ▶️ 3. Run It
 
 Run the command you chose in your own terminal, since the installer asks you to type `install` and refuses to run inside Claude Code. It lists every file it will add, so nothing changes until you confirm. Any file it replaces is backed up first to `backups/` in your [Claude config directory](#-words-youll-meet).
 
-A one-repo install leaves out the check that sends Claude back to run the repo's tests before it finishes, the one that moves it into its own copy of the repo, and the pop-up when a turn passes 10 minutes, so add `HOOKS=1` to include them.
+A one-repo install leaves out the check that sends Claude back to run the repo's tests before it finishes, and the one that moves it into its own copy of the repo, so add `HOOKS=1` to include them.
 
 An "Everywhere" install includes the scannable reply format and saved plans, unless you add `PREFERENCES=0`, while a one-repo install never includes them. With saved plans, each install also moves every saved plan into the folder for its status and month, and archives drafts and plan mode's own plans unchanged for 14 days. The [preferences table](../../src/claude/README.md#-preferences) says what each does.
 

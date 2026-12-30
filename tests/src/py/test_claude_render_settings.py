@@ -18,7 +18,6 @@ import claude_render_settings as renderer  # noqa: E402
 PROJECT_ONLY_WHEN_ASKED = {
     "ai_sdlc_workflow/hook_enforcement_done_checks.sh",
     "git/hook_enforcement_worktree_edits.sh",
-    "session/hook_notification_long_turn.sh",
 }
 
 
@@ -49,7 +48,7 @@ def test_the_template_lists_exactly_the_shipped_hooks():
 
 
 def test_only_all_hooks_includes_the_ones_a_project_leaves_out():
-    """Without --all-hooks, only the done checks, worktree edits and long turn hooks are left out."""
+    """Without --all-hooks, only the done checks and worktree edits hooks are left out."""
     every, default = (renderer.named_hooks(renderer.render("/hooks", flag), "/hooks") for flag in (True, False))
     assert every - default == PROJECT_ONLY_WHEN_ASKED and default < every
 

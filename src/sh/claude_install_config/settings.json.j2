@@ -44,27 +44,9 @@ The hooks and deny rules make install merges into settings.json, filled in by sr
         ]
       }
     ]{% if all_hooks %},
-{% for event in ["UserPromptSubmit", "StopFailure", "Interrupt", "SessionEnd"] %}
-    "{{ event }}": [
-      {
-        "hooks": [{"type": "command", "command": "bash \"{{ hooks_dir }}/session/hook_notification_long_turn.sh\""}]
-      }
-    ],
-{% endfor %}
-{% for event in ["PermissionRequest", "PostToolUse"] %}
-    "{{ event }}": [
-      {
-        "matcher": "AskUserQuestion|ExitPlanMode",
-        "hooks": [{"type": "command", "command": "bash \"{{ hooks_dir }}/session/hook_notification_long_turn.sh\""}]
-      }
-    ],
-{% endfor %}
     "Stop": [
       {
         "hooks": [{"type": "command", "command": "bash \"{{ hooks_dir }}/ai_sdlc_workflow/hook_enforcement_done_checks.sh\""}]
-      },
-      {
-        "hooks": [{"type": "command", "command": "bash \"{{ hooks_dir }}/session/hook_notification_long_turn.sh\""}]
       }
     ]
 {% endif %}

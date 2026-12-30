@@ -18,5 +18,3 @@
 | 12 | 🗝️ [Permission rule](../../../../../src/claude/rules/on_demand/01_standards/claude_config/permission_recommendations.md) | Permissions wider than a task needs | Read in 13 sessions | Advisory | 4 | Could | ✅ Keep |
 | 43 | ✂️ [Minimum code instruction](../../../../../src/claude/CLAUDE.md) | Code, options and abstractions nobody asked for | Loads in every session, but its effect isn't tracked | Advisory | 4 | Should | ✅ Keep |
 | 44 | 🧰 [Proportionality rule](../../../../../src/claude/rules/on_demand/01_standards/conduct/proportionality_test.md) | Heavy fixes for small problems | Read in 4 sessions since 2026-12-03. In tests, Claude avoided a needless script in 20 of 20 runs with it, and 13 of 20 without | Advisory | 5 | Should | ✅ Keep |
-
-The [long turn hook](../../../../../src/claude/hooks/session/hook_notification_long_turn.sh) isn't rated, since its pop-up only tells you that a turn is running long and limits nothing.

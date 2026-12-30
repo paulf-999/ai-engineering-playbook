@@ -6,11 +6,11 @@ The guardrails are on two pages, common practice first:
 
 | Page | What it covers | Guardrails |
 |---|---|---|
-| 🌍 [Common Practice](_all_guardrails/_common_practice_guardrails.md) | Guardrails most teams would have, covering how AI-written code is tested, reviewed, secured and planned | 16 |
+| 🌍 [Common Practice](_all_guardrails/_common_practice_guardrails.md) | What every repo should have at a minimum, then what to add as needs grow, and how to reuse each one | 16 |
 | 🏠 [Bespoke](_all_guardrails/_bespoke_guardrails.md) | Guardrails specific to this repo, such as limits on PR size and checks on Claude's plans | 19 |
 
-Each page groups its guardrails by theme and ranks them, with the most needed first in each theme. Claude judged which are common practice, without a survey.
+Common Practice runs from the minimum to specific situations, and Bespoke is ranked by theme. Claude judged which are common practice, without a survey.
 
 Each row links its source, and the [design guards](../../../target_architecture/architecture/_budget_and_guards.md#️-design-guards) describe the PR checks in detail. The commit hooks, listed in [`.pre-commit-config.yaml`](../../../../.pre-commit-config.yaml), aren't all shown. A test fails when a Claude hook is missing from these pages. They sit in `docs/`, so they're never installed with the Claude setup.
 
-Three independent Claude readers set most of the MoSCoW ratings, as the middle of their three answers. The maintainer set the secret scan, AI code review and 110-line rule limit.
+Three independent Claude readers set most of the MoSCoW ratings (Must, Should, Could or Won't have) on the Bespoke page, as the middle of their three answers. The maintainer set the 110-line rule limit. Level 1 on the Common Practice page holds the guardrails rated Must.

@@ -1,19 +1,36 @@
 # 🌍 Common Practice Guardrails
 
-**Purpose:** the checks and instructions most teams would use to keep AI-written code safe and well made, as part of [All Guardrails](../_all_guardrails.md).
+**Purpose:** 16 checks and instructions that keep AI-written code safe and well made, and how to reuse them in any repo, as part of [All Guardrails](../_all_guardrails.md).
 
-Themes closest to the code come first, so a Must can rank low, and the most needed guardrails lead each theme. Every table uses the same terms:
+## 🚚 Use These in Your Repo
+
+Start with Install, since one command brings 10 of the 16. The last column of each table below says which label applies:
+
+| Label | What to do | Ranks |
+|---|---|---|
+| 📦 **Install** | From a clone of this repo, run `make install PROJECT=<path to your repo> HOOKS=1`, then commit your repo's `.claude/` folder | 2 to 4, 9 to 12, 14 to 16 |
+| 📋 **Copy** | Copy and adapt the [files listed at the end](#-files-to-copy) | 5 to 8, 13 |
+| ⚙️ **Switch on** | Ask an admin of your GitHub repo to require PRs and passing checks on `main` | 1 |
+
+- 🛟 **Existing Files:** the install only writes to `.claude/`, and backs up any file it replaces. The [getting-started guide](../../../getting_started.md) covers what changes and how to undo it.
+- 🎁 **What Else Installs:** some [bespoke guardrails](_bespoke_guardrails.md), such as the plan checks, and [dbt and Airflow rules](../../../getting_started.md#-what-the-rules-assume) that follow one team's conventions. The install has no option to leave these out.
+- 🤖 **Rank 2 Is Run by Hand:** type `/git-review-pr <PR number>` in Claude Code to review a PR.
+- ✅ **Rank 3 Needs a Line from You:** in the `CLAUDE.md` at the top of your repo, add a "Done means" line with your test commands in backticks, as [this repo's](../../../../../CLAUDE.md) does. `HOOKS=1` is what installs this guardrail.
+- 🚧 **Rank 1 Makes Checks Count:** a copied check can't block a merge until GitHub requires it, so add your own test job and each copied check to the required list.
+
+## 🔑 How to Read the Tables
+
+Themes closest to the code come first, so a Must can rank low, and the most needed guardrails lead each theme:
 
 - 🧩 **Under Each Name:** the file or setting behind the guardrail. A rule is text Claude is asked to follow, a skill is a step-by-step guide for one job, an agent is a helper Claude with limited tools, a hook is a script that runs as Claude works, and a check is a test GitHub runs.
 - 💪 **Strength:** Enforced blocks the problem, Reminder sends Claude back up to 3 times and then lets it carry on, Reported flags it on a PR that can still merge, and Advisory is an instruction Claude could miss.
-- 🎯 **MoSCoW:** how much this repo needs it, as a Must, Should, Could or Won't have (it's in place, but this repo doesn't need it yet).
-- 🚚 **How to Add It:** what it takes to use the guardrail in another repo, as [explained below](#-add-these-to-another-repo).
+- 🎯 **MoSCoW:** how much this repo needs it, as a Must, Should, Could or Won't have, so rate it again for yours. Named owners are a Won't here because there's one maintainer, but a team may well need them.
 
 ## 🧪 Tested and Reviewed Code
 
 | Rank | Guardrail | What it stops | Strength | MoSCoW | How to add it |
 |---|---|---|---|---|---|
-| 1 | 🚧 **Key checks must pass before merging**<br>[GitHub's merge settings](../../../../target_architecture/architecture/_budget_and_guards.md#-github-settings) | Merging while tests, code style checks, the 20-file limit or the secret scan fail, and pushing straight to `main` | Enforced | Must | Switch on |
+| 1 | 🚧 **Key checks must pass before merging**<br>[GitHub's merge settings](../../../../target_architecture/architecture/_budget_and_guards.md#-github-settings) | Merging while a required check fails, such as the tests or secret scan, and pushing straight to `main` | Enforced | Must | Switch on |
 | 2 | 🤖 **AI code review**<br>[`git-review-pr`](../../../../../src/claude/skills/_git_skills/git-review-pr/SKILL.md) skill | Quality and security problems going unnoticed | Advisory | Must | Install |
 | 3 | ✅ **Claude is sent back if the tests haven't passed**<br>[`hook_enforcement_done_checks`](../../../../../src/claude/hooks/ai_sdlc_workflow/hook_enforcement_done_checks.sh) hook | Claude saying work is done when the tests failed or never ran | Reminder | Should | Install |
 | 4 | 👓 **AI reviewer that can't edit code**<br>[`code-reviewer`](../../../../../src/claude/agents/core/code-reviewer/AGENT.md) agent | The reviewer changing the code it's judging | Enforced | Should | Install |
@@ -45,24 +62,16 @@ Themes closest to the code come first, so a Must can rank low, and the most need
 | 15 | 🔐 **Security instructions**<br>[`security`](../../../../../src/claude/rules/always_on/01_standards/security.md) rule | Claude leaking secrets, or obeying commands hidden in a web page | Advisory | Must | Install |
 | 16 | 🎟️ **Fewest permissions needed**<br>[`permission_recommendations`](../../../../../src/claude/rules/on_demand/01_standards/claude_config/permission_recommendations.md) rule | Claude being allowed to do more than a task needs | Advisory | Could | Install |
 
-## 🚚 Add These to Another Repo
+## 📋 Files to Copy
 
-Start with Install, since one command brings 10 of the 16:
+Keep each file at the same path as in this repo, since they refer to each other:
 
-| Label | What to do | Ranks |
+| Rank | Guardrail | What to copy |
 |---|---|---|
-| 📦 **Install** | From a clone of this repo, run `make install PROJECT=<path to repo> HOOKS=1`, then commit that repo's `.claude/` folder | 2 to 4, 9 to 12, 14 to 16 |
-| 📋 **Copy** | Copy the files listed below and adapt them | 5 to 8, 13 |
-| ⚙️ **Switch on** | Ask an admin of the GitHub repo to require PRs and passing checks on `main` | 1 |
+| 5 | 👤 Named owners for high-risk files | [`CODEOWNERS`](../../../../../.github/CODEOWNERS), replacing its paths and owners with yours |
+| 6 | 🔑 Secret scan | [`pr_governance.yml`](../../../../../.github/workflows/pr_governance.yml) with only its `secrets` job, [`git_validate_secret_scan.sh`](../../../../../src/sh/git/git_validate_secret_scan.sh), [`shell_utils.sh`](../../../../../src/sh/shell_utils.sh), [`.gitleaks.toml`](../../../../../.gitleaks.toml) and the gitleaks entry in [`.pre-commit-config.yaml`](../../../../../.pre-commit-config.yaml) |
+| 7 | 🧱 Security checks on Python code | Add `S`, Ruff's security checks, to `select` in your [Ruff settings](../../../../../pyproject.toml), then run Ruff on each PR. The `code_security` rule comes with Install |
+| 8 | 🩺 Package vulnerability scan | [`pip_audit.yml`](../../../../../.github/workflows/pip_audit.yml), with `pip-audit` pinned in your `requirements.txt` |
+| 13 | 🔁 Limits on unattended runs | [`test_claude_run_limits.py`](../../../../../tests/src/test_claude_run_limits.py), with `FOLDERS` set to your script folders, plus [`_paths.py`](../../../../../tests/_paths.py) and [`_problems.py`](../../../../../tests/_problems.py). Delete `test_both_kinds_of_call_are_found` unless both shell and Python scripts of yours start Claude. It needs `pyyaml`, and `tests` on pytest's `pythonpath`. The two rules come with Install |
 
-The [getting-started guide](../../../getting_started.md) says what installing changes. Rank 3 also needs a "Done means" line in the repo's `CLAUDE.md`, naming its checks in backticks, as [this repo's](../../../../../CLAUDE.md) does.
-
-These are the files to copy:
-
-| Rank | Guardrail | Files |
-|---|---|---|
-| 5 | 👤 Named owners for high-risk files | None: write your own `.github/CODEOWNERS`, listing your paths and owners |
-| 6 | 🔑 Secret scan | The `secrets` job in [`pr_governance.yml`](../../../../../.github/workflows/pr_governance.yml), its script, [`shell_utils.sh`](../../../../../src/sh/shell_utils.sh), `.gitleaks.toml` and the gitleaks entry in `.pre-commit-config.yaml` |
-| 7 | 🧱 Security checks on Python code | The Ruff settings in `pyproject.toml` and the Ruff entry in `.pre-commit-config.yaml` |
-| 8 | 🩺 Package vulnerability scan | `pip_audit.yml`, with `pip-audit` pinned in your `requirements.txt` |
-| 13 | 🔁 Limits on unattended runs | The test, pointed at your script folders, with its helpers [`_paths.py`](../../../../../tests/_paths.py) and [`_problems.py`](../../../../../tests/_problems.py) |
+Ranks 7 and 8 only cover Python, so use your own language's tools elsewhere. Skip rank 13 if no script of yours starts Claude.

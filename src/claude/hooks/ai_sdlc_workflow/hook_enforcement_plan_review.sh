@@ -65,7 +65,7 @@ You review a software change plan cold. Score each theme from 0 to 10, where 10 
     Items named anywhere in the same file, such as in its file list, are fine. The Plan's steps are short, so a step can
     also say what an item is without its file name, such as "the tests for those guides".
   - success answers problem: Success gives only general checks, such as "tests pass", and not how we'd see the Problem is
-    gone. This one comes off intent.
+    gone. This one takes 3 points off intent, not 2.
 
 Judge the plan text alone.
 

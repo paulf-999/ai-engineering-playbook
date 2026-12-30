@@ -1,9 +1,9 @@
 #!/bin/bash
 set -euo pipefail  # Fail fast, including on unset variables and errors anywhere in a pipeline.
 
-# Description: Stop hook that sends Claude back once to run the repo's done checks when files it edited this session,
-#              committed or not, have changed since the session started, unless every command CLAUDE.md's Done means
-#              line names has already passed since its last edit
+# Description: Stop hook that sends Claude back, up to 3 times a turn, to run the repo's done checks when files it edited
+#              this session, committed or not, have changed since the session started, unless every command CLAUDE.md's
+#              Done means line names has already passed since its last edit
 #              It stays quiet in a repo with no CLAUDE.md, since only a CLAUDE.md says which checks define done
 # Usage: registered in settings.json by make install; Claude Code pipes the hook's JSON input to stdin
 
@@ -15,7 +15,10 @@ set -euo pipefail  # Fail fast, including on unset variables and errors anywhere
 
 # exit code 2 tells Claude Code not to stop yet, and shows stderr to Claude
 BLOCK=2
-# one fingerprint file per session and worktree, so each session is nudged only when its changes there move on
+# after this many blocks in a turn, Claude may finish and the user is told, so a check that can't pass doesn't loop forever
+MAX_BLOCKS=3
+# one fingerprint file per session and worktree, of the changes already checked or given up on, so they aren't asked about
+# again, and one file per session counting the turn's blocks
 STATE_DIR="${TMPDIR:-/tmp}/claude_done_checks"
 # jq helpers: whether a call is an edit tool's, and whether a Bash call's command names a file, by its full path or its path
 # from the repo's root if it ran there, or started there and its cd is unclear, so app.py isn't found in lib/app.py or app.py.bak
@@ -23,8 +26,11 @@ STATE_DIR="${TMPDIR:-/tmp}/claude_done_checks"
 # in_root is whether $root, of all the worktrees in $roots, is a path's nearest, leaving out removed ones in the main folder
 # a script, wildcard or path from another folder that never spells the file out goes unseen
 # bare is a command without its heredoc bodies, quoted text and comments, which may only mention a check
-# ran is whether it runs a check, which must start a command, after any path, variables or wrapper such as timeout 60
+# runs lists the text after each run of a check in $root, where the check must start a command, after any path, variables or
+# wrapper such as timeout 60
 # trusted is whether no later pipe can hide the check failing, as pipefail was set first or there's no such pipe
+# hides is whether the text after a check can hide it failing: a lone &, or a ;, new line or || with a command after it
+# it first drops any (...) opened after the check, and joins lines that a \, && or | carries on
 # shellcheck disable=SC2016  # the $ names are jq's
 JQ_HELPERS='
     def edit_tool: .name | test("^(Edit|MultiEdit|Write|NotebookEdit)$");
@@ -44,8 +50,11 @@ JQ_HELPERS='
     def check_at($check): "(?:^|[;&|({\n]|\\b(?:do|then|else)\\s)\\s*(?:\\w+=\\S*\\s+)*"
         + "(?:[\\w/]*(?:caffeinate|env|nice|time|timeout|(?:uv|poetry)\\s+run)(?:\\s+(?:[-\\d]\\S*|[A-Z]+|\\w+=\\S*))*\\s+)*"
         + "(?:[^\\s;&|]*/)?" + ($check | bare | gsub("(?<c>[^\\w ])"; "\\\(.c)")) + "(?![\\w-])";
-    def ran($check): .cwd as $cwd | .bare | . as $text
-        | any(match(check_at($check); "g"); $text[:.offset] | folder($cwd) | in_root);
+    def runs($check): .cwd as $cwd | .bare | . as $text | [match(check_at($check); "g")
+        | select($text[:.offset] | folder($cwd) | in_root) | $text[.offset + .length:]];
+    def hides: until(test("\\([^()]*\\)") | not; gsub("\\([^()]*\\)"; ""))
+        | gsub("\\\\\n"; " ") | gsub("(?<joins>&&|\\|)\\s*\n\\s*"; .joins)
+        | test("(?<![&>|])&(?![&>])|(;|\n|\\|\\|)\\s*[^\\s;)}]");
     def trusted($check): test("(^|[;&({\n])\\s*set\\s+-[^;&|\n]*pipefail[\\s\\S]*" + check_at($check))
         or (test(check_at($check) + "(?:[^|]|\\|\\|)*\\|(?!\\|)") | not);'
 
@@ -109,23 +118,27 @@ modified_times() {
     done <<< "${2}" | jq -s 'add // {}'
 }
 
+# Print the commands the CLAUDE.md in the repo at $1 names in backticks on its Done means line, one per line
+# A one-word name, such as `pytest`, is skipped, since it may be a file's
+done_commands() {
+    # shellcheck disable=SC2016  # the backticks are literal, matching CLAUDE.md's inline code
+    cat "${1}/CLAUDE.md" "${1}/.claude/CLAUDE.md" 2> /dev/null | grep -i 'done means' | grep -o '`[^`]*`' | tr -d '`' | grep ' ' || true
+}
+
 # Succeed when the calls in $2 show that every command the CLAUDE.md in the repo at $1 names in backticks on its Done
 # means line, such as `make test`, ran in that repo after this session's last edit there, including to the files listed in
 # $3, and that the latest run of each didn't fail, so passed checks aren't asked for again
-# A one-word name, such as `pytest`, is skipped, since it may be a file's
 # A Bash call counts as an edit here when it names a file that last changed while the call ran, so committing a checked
 # file, or a later git pull that rewrites it, doesn't count
 # An edit is missed when it follows the check in the same call, or when something else has since rewritten the file
 # It goes by the call's exit code, so a check with a pipe after it counts only if the call sets pipefail
-# A failure hidden by a later command, such as in `make test; git status`, still counts as passed, and set -e doesn't help,
+# A check whose failure a later command could hide, such as in `make test; git status`, doesn't count, even after set -e,
 # since zsh ignores it in the && chain Claude Code runs each command in
 # A background run doesn't count, since its call succeeds before the command has finished
 checks_passed_since_last_edit() {
     local root="${1}" calls="${2}" commands
-    [[ -n "${calls}" ]] || return 1
-    # shellcheck disable=SC2016  # the backticks are literal, matching CLAUDE.md's inline code
-    commands="$(cat "${root}/CLAUDE.md" "${root}/.claude/CLAUDE.md" 2> /dev/null | grep -i 'done means' | grep -o '`[^`]*`' | tr -d '`' | grep ' ' || true)"
-    [[ -n "${commands}" ]] || return 1
+    commands="$(done_commands "${root}")"
+    [[ -n "${calls}" && -n "${commands}" ]] || return 1
     jq -e --arg root "${root}" --arg roots "${ROOTS}" --arg commands "${commands}" \
         --argjson modified "$(modified_times "${root}" "${3}")" "${JQ_HELPERS}"'
         def seconds: sub("\\.[0-9]+Z$"; "Z") | fromdateiso8601;
@@ -137,8 +150,8 @@ checks_passed_since_last_edit() {
         | [$calls[] | select(.key > $last_edit and .key >= $last_shell_edit) | .value
             | select(.name == "Bash" and .input.run_in_background != true)] as $runs
         | [$commands | split("\n")[] as $command
-            | [$runs[] | .bare = (.input.command // "" | bare) | select(ran($command))]
-            | last | . != null and .failed != true and (.bare | trusted($command))]
+            | [$runs[] | .bare = (.input.command // "" | bare) | .after = (runs($command) | last) | select(.after)]
+            | last | . != null and .failed != true and (.bare | trusted($command)) and (.after | hides | not)]
         | all' <<< "${calls}" > /dev/null 2>&1
 }
 
@@ -150,13 +163,16 @@ checks_passed_since_last_edit() {
 command -v jq > /dev/null || exit 0
 
 INPUT="$(cat)"
-# while a stop hook is already keeping Claude going, blocking again would loop
-[[ "$(jq -r '.stop_hook_active // false' <<< "${INPUT}" 2> /dev/null || true)" == "true" ]] && exit 0
 # the session id names a file, so keep only characters safe in a path
 SESSION="$(jq -r '.session_id // empty' <<< "${INPUT}" 2> /dev/null | tr -cd 'A-Za-z0-9_-' || true)"
 REPO="$(jq -r '.cwd // empty' <<< "${INPUT}" 2> /dev/null || true)"
 [[ -n "${SESSION}" && -n "${REPO}" ]] || exit 0
 ROOT="$(git -C "${REPO}" rev-parse --show-toplevel 2> /dev/null)" || exit 0
+
+# stop_hook_active is true once a stop hook has sent Claude back this turn, so any other stop starts the count again
+BLOCKS_FILE="${STATE_DIR}/${SESSION}_blocks"
+BLOCKS=0
+if [[ "$(jq -r '.stop_hook_active // false' <<< "${INPUT}")" == "true" ]]; then BLOCKS="$(cat "${BLOCKS_FILE}" 2> /dev/null || echo 0)"; fi
 
 TRANSCRIPT="$(jq -r '.transcript_path // empty' <<< "${INPUT}" 2> /dev/null || true)"
 CALLS="" UNCHECKED=""
@@ -180,15 +196,27 @@ while IFS= read -r WORKTREE; do
     FINGERPRINT="$(fingerprint "${WORKTREE}" "${CHANGES}")"
     STATE_FILE="${STATE_DIR}/${SESSION}_$(git hash-object --stdin <<< "${WORKTREE}")"
     [[ "$(cat "${STATE_FILE}" 2> /dev/null || true)" == "${FINGERPRINT}" ]] && continue
+    if ! checks_passed_since_last_edit "${WORKTREE}" "${CALLS}" "${CHANGES}"; then
+        UNCHECKED+="${WORKTREE}"$'\n'
+        # with no command to look for, no run could satisfy this hook, so one block is enough
+        [[ "${BLOCKS}" -ge "${MAX_BLOCKS}" || -z "$(done_commands "${WORKTREE}")" ]] || continue
+    fi
     mkdir -p "${STATE_DIR}"
     printf '%s\n' "${FINGERPRINT}" > "${STATE_FILE}"
-    # saved first, so changes whose checks passed aren't asked about again after a later edit elsewhere
-    checks_passed_since_last_edit "${WORKTREE}" "${CALLS}" "${CHANGES}" || UNCHECKED+="${WORKTREE}"$'\n'
 done <<< "${ROOTS}"
 [[ -n "${UNCHECKED}" ]] || exit 0
+
+if [[ "${BLOCKS}" -ge "${MAX_BLOCKS}" ]]; then
+    jq -n --arg folders "${UNCHECKED%$'\n'}" --arg max "${MAX_BLOCKS}" '{systemMessage: ("⚠️ Claude was sent back " + $max
+        + " times, but hasn\u0027t shown that every check passes since its changes in:\n" + $folders)}'
+    exit 0
+fi
+mkdir -p "${STATE_DIR}"
+echo "$((BLOCKS + 1))" > "${BLOCKS_FILE}"
 
 echo "You changed files in these folders, and the checks haven't all passed since, so cd into each:"$'\n'"${UNCHECKED}" \
     "Before finishing, run every check this repo's CLAUDE.md says defines done, such as its test command," \
     "and report what they showed. If you pipe a check, start the command with 'set -o pipefail' and join checks with" \
-    "'&&', since a check whose failure a pipe can hide doesn't count. If none apply, say so." >&2
+    "'&&', since a check doesn't count if a pipe, ';', '||', '&' or a new line after it could hide its failure." \
+    "If none apply, say so." >&2
 exit "${BLOCK}"

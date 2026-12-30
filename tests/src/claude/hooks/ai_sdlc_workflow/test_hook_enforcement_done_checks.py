@@ -1,4 +1,4 @@
-"""Tests for the done checks hook, which stops Claude once to run the repo's checks after files change."""
+"""Tests for the done checks hook, which sends Claude back up to 3 times to run the repo's checks after files change."""
 
 import json
 import os
@@ -92,6 +92,14 @@ def run_hook(tmp_path, cwd, active=False, session="s1", transcript=None):
     )
 
 
+def stop_until_allowed(tmp_path, cwd, transcript=None):
+    """Stop again and again in one turn, as Claude would without fixing anything, and return each result."""
+    results = [run_hook(tmp_path, cwd, transcript=transcript)]
+    while results[-1].returncode == BLOCKED and len(results) < 10:
+        results.append(run_hook(tmp_path, cwd, active=True, transcript=transcript))
+    return results
+
+
 def test_a_stop_after_changes_is_blocked_with_the_reason(tmp_path, repo):
     """A stop with uncommitted changes to tracked files exits 2 and points Claude to the repo's done checks."""
     (repo / "app.py").write_text("print('changed')\n")
@@ -112,12 +120,25 @@ def test_a_repo_without_a_claude_md_is_left_alone_unless_one_is_added(tmp_path, 
     assert run_hook(tmp_path, repo).returncode == BLOCKED, f"a CLAUDE.md in {where} should turn the hook on"
 
 
-def test_a_second_stop_with_the_same_changes_is_allowed(tmp_path, repo):
-    """Once blocked, a later stop with no further change exits 0."""
+def test_a_fourth_stop_in_a_turn_is_allowed_with_a_note(tmp_path, repo):
+    """Claude is sent back 3 times, then finishes with a note to the user, and isn't asked about that change again."""
     (repo / "app.py").write_text("print('changed')\n")
-    run_hook(tmp_path, repo)
+    results = stop_until_allowed(tmp_path, repo)
+    assert [result.returncode for result in results] == [BLOCKED] * 3 + [0], "only the 4th stop should be allowed"
+    assert str(repo) in json.loads(results[-1].stdout)["systemMessage"], "the note should name the unchecked folder"
     result = run_hook(tmp_path, repo)
-    assert result.returncode == 0, f"an unchanged stop should be allowed:\n{result.stderr}"
+    assert (result.returncode, result.stdout) == (0, ""), "a later turn shouldn't ask about the same change"
+
+
+def test_edits_made_after_being_sent_back_dont_restart_the_count(tmp_path, repo):
+    """Changing the file before each stop in a turn still ends at the 4th, but the next turn's change starts afresh."""
+    codes = []
+    for number in range(4):
+        (repo / "app.py").write_text(f"print({number})\n")
+        codes.append(run_hook(tmp_path, repo, active=number > 0).returncode)
+    assert codes == [BLOCKED] * 3 + [0], "an edit shouldn't reset the count within a turn"
+    (repo / "app.py").write_text("print('next turn')\n")
+    assert run_hook(tmp_path, repo).returncode == BLOCKED, "a new turn's change should be asked about"
 
 
 def test_a_further_change_is_blocked_again(tmp_path, repo):
@@ -184,8 +205,8 @@ def test_a_file_a_shell_command_names_counts_as_edited(tmp_path, repo, calls, ed
     assert result.returncode == expected, f"{calls} should exit {expected}:\n{result.stderr}"
 
 
-def test_work_committed_this_session_is_blocked_once(tmp_path, repo):
-    """Work the session has committed still sends Claude back, once, but a commit from before it started doesn't."""
+def test_work_committed_this_session_is_blocked(tmp_path, repo):
+    """Work the session has committed still sends Claude back, but a commit from before it started doesn't."""
     git_dir = repo / ".git/logs/HEAD"
     # date the first commit's reflog entry an hour before the session, and leave the next one at the present
     git_dir.write_text(re.sub(r"> \d+ ", "> 1000000000 ", git_dir.read_text()))
@@ -195,7 +216,6 @@ def test_work_committed_this_session_is_blocked_once(tmp_path, repo):
     commit(repo, "change the app")
     result = run_hook(tmp_path, repo, transcript=transcript)
     assert result.returncode == BLOCKED, f"committed work should be blocked:\n{result.stderr}"
-    assert run_hook(tmp_path, repo, transcript=transcript).returncode == 0, "the same work should be blocked only once"
 
 
 def test_work_pulled_from_the_remotes_main_is_not_asked_about(tmp_path, repo):
@@ -210,11 +230,11 @@ def test_work_pulled_from_the_remotes_main_is_not_asked_about(tmp_path, repo):
     assert run_hook(tmp_path, repo, transcript=transcript).returncode == BLOCKED, "this commit isn't on the remote"
 
 
-def test_a_new_file_is_blocked_once_even_when_later_committed(tmp_path, repo):
+def test_a_new_file_is_blocked_and_committing_it_starts_nothing_new(tmp_path, repo):
     """An untracked file the session made sends Claude back, and committing it unchanged doesn't do so again."""
     (repo / "new.py").write_text("print('new')\n")
     transcript = write_transcript(tmp_path, repo / "new.py", started="2001-09-09T02:46:40Z")
-    assert run_hook(tmp_path, repo, transcript=transcript).returncode == BLOCKED, "a new file should be blocked"
+    assert stop_until_allowed(tmp_path, repo, transcript)[0].returncode == BLOCKED, "a new file should be blocked"
     commit(repo, "add a file")
     assert run_hook(tmp_path, repo, transcript=transcript).returncode == 0, "committing it changes nothing to check"
 
@@ -242,13 +262,12 @@ def test_a_new_file_is_blocked_once_even_when_later_committed(tmp_path, repo):
         "still_in_the_background",
     ],
 )
-def test_a_failed_or_skipped_check_is_blocked_once_until_all_pass(tmp_path, repo, runs, failed, expected):
-    """Every check Done means names must pass on its latest run, or Claude is sent back once."""
+def test_a_failed_or_skipped_check_is_blocked_until_all_pass(tmp_path, repo, runs, failed, expected):
+    """Every check Done means names must pass on its latest run, or Claude is sent back."""
     (repo / "CLAUDE.md").write_text("Done means `make test` and `pre-commit run --all-files` pass.\n")
     transcript = write_transcript(tmp_path, repo / "CLAUDE.md", *runs, failed=failed)
     result = run_hook(tmp_path, repo, transcript=transcript)
     assert result.returncode == expected, f"{runs} with {failed} failing should exit {expected}:\n{result.stderr}"
-    assert run_hook(tmp_path, repo, transcript=transcript).returncode == 0, "it should be blocked only once"
 
 
 @pytest.mark.parametrize(
@@ -261,7 +280,17 @@ def test_a_failed_or_skipped_check_is_blocked_once_until_all_pass(tmp_path, repo
         ("set -o pipefail; make test 2>&1 | tail -1 && git status", 0),
         ("set -euo pipefail\nmake test | tail -1", 0),
         ("git status | head -1; make test", 0),
-        ("make test || exit 1", 0),
+        ("make test; git status", BLOCKED),
+        ("make test\ngit status", BLOCKED),
+        ("make test || true", BLOCKED),
+        ("make test &", BLOCKED),
+        ("make test && git status; git log", BLOCKED),
+        ("(make test); git status", BLOCKED),
+        ("make test; git status; make test", 0),
+        ("make test > out.log 2>&1 && git status", 0),
+        ("make test &> out.log;\n", 0),
+        ("make test \\\n  && git status &&\n  git log", 0),
+        ("make test && echo $(git status; git log)", 0),
         ('grep "make test" README.md', BLOCKED),
         ("grep -rn make test .", BLOCKED),
         ("git commit -m 'fix it; make test passes'", BLOCKED),
@@ -274,8 +303,8 @@ def test_a_failed_or_skipped_check_is_blocked_once_until_all_pass(tmp_path, repo
         ("env CI=1 uv run make test", 0),
     ],
 )
-def test_a_check_counts_only_if_it_ran_and_no_pipe_can_hide_its_failure(tmp_path, repo, command, expected):
-    """A check piped without pipefail, or only named in a search, message or file, still sends Claude back."""
+def test_a_check_counts_only_if_it_ran_and_nothing_can_hide_its_failure(tmp_path, repo, command, expected):
+    """A check that a pipe or later command could hide, or that a command only mentions, still sends Claude back."""
     (repo / "app.py").write_text("print('changed')\n")
     result = run_hook(tmp_path, repo, transcript=write_transcript(tmp_path, repo / "app.py", command))
     assert result.returncode == expected, f"{command} should exit {expected}:\n{result.stderr}"
@@ -320,6 +349,7 @@ def test_a_one_word_name_on_the_done_means_line_is_skipped(tmp_path, repo):
         ("repo", ["edit", 'R={repo}; W="$R/.claude/worktrees/other"\ncd "$W" && make test'], 0),
         ("repo", ["edit", "cd {worktree} && cd {repo} && make test"], BLOCKED),
         ("repo", ["edit", "(cd {worktree} && git status); make test"], BLOCKED),
+        ("repo", ["edit", "cd {worktree} && make test; cd {repo} && make test"], BLOCKED),
         ("repo", ["edit", "N=1; cd $(git rev-parse --show-toplevel) && make test"], BLOCKED),
         ("repo", ["cd {worktree} && sed -i s/hi/bye/ app.py"], BLOCKED),
         ("worktree", ["cd ~/unclear && sed -i s/hi/bye/ app.py"], BLOCKED),
@@ -336,23 +366,23 @@ def test_a_worktree_this_session_edited_needs_checks_run_in_it(tmp_path, repo, w
     assert expected == 0 or f"{worktree}\n" in result.stderr, "the reason should name the worktree"
 
 
-def test_each_unchecked_worktree_is_named_once_per_change(tmp_path, repo, worktree):
+def test_each_unchecked_worktree_is_named_per_change(tmp_path, repo, worktree):
     """One message names every unchecked worktree, and a further change names only the worktree it's in."""
     (repo / "app.py").write_text("print('changed')\n")
     transcript = write_transcript(tmp_path, repo / "app.py", worktree / "app.py")
     result = run_hook(tmp_path, repo, transcript=transcript)
     assert f"{repo}\n" in result.stderr and f"{worktree}\n" in result.stderr, f"both need checks:\n{result.stderr}"
-    assert run_hook(tmp_path, repo, transcript=transcript).returncode == 0, "neither has changed since"
+    assert stop_until_allowed(tmp_path, repo, transcript)[-1].returncode == 0, "it should give way in the end"
     (repo / "app.py").write_text("print('changed again')\n")
     result = run_hook(tmp_path, repo, transcript=transcript)
     assert f"{repo}\n" in result.stderr and str(worktree) not in result.stderr, "only the main folder changed"
 
 
-def test_a_stop_while_the_hook_is_active_is_allowed(tmp_path, repo):
-    """A stop with stop_hook_active set exits 0, even with changes."""
-    (repo / "app.py").write_text("print('changed')\n")
-    result = run_hook(tmp_path, repo, active=True)
-    assert result.returncode == 0, f"an active stop hook should never block:\n{result.stderr}"
+def test_a_claude_md_naming_no_check_command_sends_claude_back_only_once(tmp_path, repo):
+    """With no command to look for, no run could satisfy the hook, so one reminder is enough."""
+    (repo / "CLAUDE.md").write_text("Done means `pytest` passes.\n")
+    codes = [result.returncode for result in stop_until_allowed(tmp_path, repo)]
+    assert codes == [BLOCKED, 0], f"Claude should be sent back once, not {len(codes) - 1} times"
 
 
 @pytest.mark.parametrize("where", ["clean_repo", "not_a_repo"])

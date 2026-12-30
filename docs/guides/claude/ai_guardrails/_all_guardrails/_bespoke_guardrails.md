@@ -1,36 +1,53 @@
 # 🏠 Bespoke Guardrails
 
-**Purpose:** the guardrails specific to this repo, starting with the 13 ranked by how directly they help AI-written code follow best practice, as part of [All Guardrails](../_all_guardrails.md). The [key](../_all_guardrails.md#-key) explains each column.
+**Purpose:** the extra checks and instructions this repo adds to keep AI-written code easy to review and Claude under control, as part of [All Guardrails](../_all_guardrails.md).
 
-## 🏆 Ranked by Theme
+Themes closest to the code come first, so a Must can rank low, and the most needed guardrails lead each theme. Every table uses the same terms:
 
-The first three themes act on the code or the plan behind it. The last two protect Claude's own setup and unattended runs, so a Must can rank low.
+- 🧩 **Under Each Name:** the file or setting behind the guardrail. A rule is text Claude is asked to follow, a skill is a step-by-step guide for one job, an agent is a helper Claude with limited tools, a hook is a script that runs as Claude works, and a check is a test GitHub runs.
+- 💪 **Strength:** Enforced blocks the problem, Reminder blocks it at first and then lets Claude carry on, Reported only flags it, and Advisory is an instruction Claude could miss.
+- 🎯 **MoSCoW:** how much this repo needs it, as a Must, Should, Could or Won't have (in place, but not needed yet).
 
-| Rank | Theme | Guardrail | What it stops | Evidence it fired | Strength | Score | MoSCoW | Verdict |
-|---|---|---|---|---|---|---|---|---|
-| 1 | 📬 Reviewable PRs | 📦 [PR file limit](../../../../target_architecture/architecture/_budget_and_guards.md#️-design-guards) | PRs of over 20 files | Not counted | Enforced | – | Should | – |
-| 2 | 📬 Reviewable PRs | 📏 [PR line limit](../../../../target_architecture/architecture/_budget_and_guards.md#️-design-guards) | PRs of over 200 lines | Not counted | Reported | – | Could | – |
-| 3 | 📬 Reviewable PRs | 🚥 [Risk level](../../../../target_architecture/architecture/_budget_and_guards.md#️-design-guards) | PRs that don't say how much harm they could do | Not counted | Reported | – | Could | – |
-| 4 | 📬 Reviewable PRs | 🚶 [Open PRs limit](../../../../target_architecture/architecture/_budget_and_guards.md#️-design-guards) | An author opening PRs faster than they're reviewed | Not counted | Reported | – | Could | – |
-| 5 | ✂️ Right-Sized Code | 🧰 [Proportionality rule](../../../../../src/claude/rules/on_demand/01_standards/conduct/proportionality_test.md) | Heavy fixes for small problems | Read in 4 sessions since 2026-12-03. In tests, Claude avoided a needless script in 20 of 20 runs with it, and 13 of 20 without | Advisory | 5 | Should | ✅ Keep |
-| 6 | ✂️ Right-Sized Code | 🎈 [Over-engineering check](../../../../target_architecture/architecture/_budget_and_guards.md#️-design-guards) | Rewrites that add over twice the lines they remove, with no reason given | Not counted | Reported | – | Could | – |
-| 7 | 🗺️ Clear Plans | 📋 [Plan sections hook](../../../../../src/claude/hooks/ai_sdlc_workflow/hook_enforcement_plan_sections.sh) | Long plans with no Intent or Spec | 49 sessions | Enforced | 7 | Should | ✅ Keep |
-| 8 | 🗺️ Clear Plans | 🔍 [Plan review hook](../../../../../src/claude/hooks/ai_sdlc_workflow/hook_enforcement_plan_review.sh) | Unclear plans, or ones hiding a decision or claiming one you never made | Blocked 131 of 200 reviews at its old bar of 10 out of 10. It now blocks below 8, or below 10 for decisions, and never on writing style alone. In live tests of the check on agreed decisions, it named the made-up one in all 14 plans given one, and wrongly named none in 17 unaltered runs | Reminder | 6 | Should | 🔧 Revise |
-| 9 | 🪶 Lean Claude Setup | 💰 [Always-on budget](../../../../target_architecture/architecture/_budget_and_guards.md#️-design-guards) | Too much text loading into every Claude session | Not counted | Enforced | – | Should | – |
-| 10 | 🪶 Lean Claude Setup | 📐 [Rule size](../../../../target_architecture/architecture/_budget_and_guards.md#️-design-guards) | Claude rules of over 110 lines | Not counted | Enforced | – | Should | – |
-| 11 | 🪶 Lean Claude Setup | 🔖 [Skill versions](../../../../target_architecture/architecture/_budget_and_guards.md#️-design-guards) | Skills changing with no new version number | Not counted | Reported | – | Could | – |
-| 12 | 🌙 Safe Automation | 🌙 [Nightly kaizen limits](../../../../../src/sh/claude_run_kaizen_nightly.sh) | An unattended run editing other files, leaking a secret or merging | In live tests, refused edits outside the rules and reads outside its folders | Enforced | 8 | Must | ✅ Keep |
-| 13 | 🌙 Safe Automation | 🙈 [Prompt log masking](../../../../../src/claude/skills/_claude_skills/claude-capture-session-prompts/scripts/capture_session_prompts.py) | Secrets written to a prompt report | Not tracked. In tests, masked common key formats, password-like values, including after a flag such as `--password`, passwords in connection URLs and `curl -u` logins, and bearer tokens. It changed none of 6,760 real prompts by mistake | Enforced | 5 | Should | ✅ Keep |
+## 📬 Reviewable PRs
 
-## 🧰 Other Bespoke Guardrails
+| Rank | Guardrail | What it stops | Strength | MoSCoW |
+|---|---|---|---|---|
+| 1 | 📦 **20-file limit on each PR**<br>[`git_validate_num_file_changes`](../../../../../src/sh/git/git_validate_num_file_changes.sh) check | PRs that touch too many files to review properly | Enforced | Should |
+| 2 | 📏 **200-line limit on each PR**<br>[`git_validate_num_line_changes`](../../../../../src/sh/git/git_validate_num_line_changes.sh) check | PRs with too many changes to review properly | Reported | Could |
+| 3 | 🚥 **Risk level on each PR**<br>[`git_validate_risk_level`](../../../../../src/sh/git/git_validate_risk_level.sh) check | Authors not saying how much harm their change could do | Reported | Could |
+| 4 | 🚶 **Limit of 6 open PRs per person**<br>[`git_validate_open_prs`](../../../../../src/sh/git/git_validate_open_prs.sh) check | PRs being opened faster than they can be reviewed | Reported | Could |
 
-These aren't ranked against the table above, and run from Must to Could have.
+## 🗺️ Clear Plans and Right-Sized Code
 
-| # | Guardrail | What it stops | Evidence it fired | Strength | Score | MoSCoW | Verdict |
-|---|---|---|---|---|---|---|---|
-| 14 | 🙋 [Review approval](../../../../../src/claude/skills/_git_skills/git-review-pr/SKILL.md) | Posting unseen reviews, or obeying text in a PR | Not tracked | Advisory | 6 | Must | ✅ Keep |
-| 15 | 🌳 [Worktree edits hook](../../../../../src/claude/hooks/git/hook_enforcement_worktree_edits.sh) | Two sessions editing the same files | 41 sessions | Reminder | 6 | Should | ✅ Keep |
-| 16 | 🔀 [Create-PR limits](../../../../../src/claude/skills/_git_skills/git-create-pr/SKILL.md) | Commits to `main`, force-pushes and staged secret files | Not tracked | Advisory | 5 | Should | ✅ Keep |
-| 17 | 📬 [Confluence](../../../../../src/claude/skills/_atlassian_skills/confluence-create-page/SKILL.md) and [Jira](../../../../../src/claude/skills/_atlassian_skills/jira-create-issue/SKILL.md) approval | Pages or tickets created before you see them | Not tracked | Advisory | 5 | Should | 📉 Not Doing Enough |
-| 18 | 🔒 [Review secret check](../../../../../src/claude/skills/_git_skills/git-review-pr/scripts/git_review_pr_post.sh) | Posting a secret in a PR comment | On 2026-12-29, posted 8 reviews and refused 1, a false alarm over sample text | Enforced | 6 | Should | ✅ Keep |
-| 19 | ✍️ [Technical writer with no shell](../../../../../src/claude/agents/core/technical-writer/AGENT.md) | A drafting agent publishing its own text | Its tool list has no shell tool | Enforced | 8 | Could | ✅ Keep |
+| Rank | Guardrail | What it stops | Strength | MoSCoW |
+|---|---|---|---|---|
+| 5 | 📋 **Plans must say why and what**<br>[`hook_enforcement_plan_sections`](../../../../../src/claude/hooks/ai_sdlc_workflow/hook_enforcement_plan_sections.sh) hook | Plans of 15 lines or more that leave out the reason or the scope | Enforced | Should |
+| 6 | 🔍 **A second AI checks plans of 15 lines or more**<br>[`hook_enforcement_plan_review`](../../../../../src/claude/hooks/ai_sdlc_workflow/hook_enforcement_plan_review.sh) hook | Unclear plans, or ones claiming you agreed to something you didn't | Reminder | Should |
+| 7 | 🧰 **Fixes that match the size of the problem**<br>[`proportionality_test`](../../../../../src/claude/rules/on_demand/01_standards/conduct/proportionality_test.md) rule | Building a new tool to solve a small problem | Advisory | Should |
+| 8 | 🎈 **Bloated rewrite check**<br>[`git_validate_pr_growth`](../../../../../src/sh/git/git_validate_pr_growth.sh) check | Rewrites that add over twice the lines they remove, unless the PR says why | Reported | Could |
+
+## 🪶 Lean Claude Setup
+
+| Rank | Guardrail | What it stops | Strength | MoSCoW |
+|---|---|---|---|---|
+| 9 | 💰 **Cap on what Claude reads every session**<br>[`claude_validate_always_on_budget`](../../../../../src/sh/claude_validate_always_on_budget.sh) check | Too many standing instructions competing for Claude's attention | Enforced | Should |
+| 10 | 📐 **110-line limit on each rule file**<br>[`test_rules_structure`](../../../../../tests/src/claude/test_rules_structure.py) check | Instruction files too long to follow reliably | Enforced | Should |
+| 11 | 🔖 **Version number on each skill**<br>[`git_validate_skill_versions`](../../../../../src/sh/git/git_validate_skill_versions.sh) check | Unnoticed changes to skills | Reported | Could |
+
+## 🌙 Safe Automation
+
+| Rank | Guardrail | What it stops | Strength | MoSCoW |
+|---|---|---|---|---|
+| 12 | 🌙 **Limits on the nightly run that updates Claude's rules**<br>[`claude_run_kaizen_nightly`](../../../../../src/sh/claude_run_kaizen_nightly.sh) script | Claude editing other files, or merging its own changes, while nobody is watching | Enforced | Must |
+| 13 | 🌳 **Separate folder for each session**<br>[`hook_enforcement_worktree_edits`](../../../../../src/claude/hooks/git/hook_enforcement_worktree_edits.sh) hook | Two Claude sessions overwriting each other's work | Reminder | Should |
+| 14 | 🔀 **Safe steps for opening a PR**<br>[`git-create-pr`](../../../../../src/claude/skills/_git_skills/git-create-pr/SKILL.md) skill | Claude committing to `main`, overwriting history or including password files | Advisory | Should |
+
+## 📣 Safe Publishing
+
+| Rank | Guardrail | What it stops | Strength | MoSCoW |
+|---|---|---|---|---|
+| 15 | 🙋 **Approval before posting a PR review**<br>[`git-review-pr`](../../../../../src/claude/skills/_git_skills/git-review-pr/SKILL.md) skill | Claude posting a review you haven't seen | Advisory | Must |
+| 16 | 📬 **Approval before creating pages or tickets**<br>[`confluence-create-page`](../../../../../src/claude/skills/_atlassian_skills/confluence-create-page/SKILL.md) and [`jira-create-issue`](../../../../../src/claude/skills/_atlassian_skills/jira-create-issue/SKILL.md) skills | Confluence pages and Jira tickets being created before you've seen them | Advisory | Should |
+| 17 | 🔒 **Secret check on PR reviews**<br>[`git_review_pr_post`](../../../../../src/claude/skills/_git_skills/git-review-pr/scripts/git_review_pr_post.sh) script | Passwords and API keys being posted in a review | Enforced | Should |
+| 18 | 🙈 **Secrets masked in prompt reports**<br>[`capture_session_prompts`](../../../../../src/claude/skills/_claude_skills/claude-capture-session-prompts/scripts/capture_session_prompts.py) script | Passwords being saved in a report of what you typed to Claude | Enforced | Should |
+| 19 | ✍️ **AI writer that can't publish**<br>[`technical-writer`](../../../../../src/claude/agents/core/technical-writer/AGENT.md) agent | The AI that drafts PRs and pages publishing them itself | Enforced | Could |

@@ -23,7 +23,7 @@ What no guardrail here stops, each confirmed in the settings or by a test:
 
 ## 🤝 Changes Turned Down
 
-The maintainer decided on 2026-12-29 or 30 to leave these guardrails as they are, so don't suggest the change again without new evidence. The last 3 rows are checks with no [score or verdict](_all_guardrails.md).
+The maintainer decided on 2026-12-29 or 30 to leave these guardrails as they are, so don't suggest the change again without new evidence.
 
 | Guardrail | Change turned down | Reason |
 |---|---|---|

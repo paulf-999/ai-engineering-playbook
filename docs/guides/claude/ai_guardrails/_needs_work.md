@@ -2,18 +2,17 @@
 
 **Purpose:** which guardrails are too weak or need changing, with a suggested fix or the reason it was turned down. It's part of [AI Guardrails](../ai_guardrails.md).
 
-Of the 44 guardrails, rated on 2026-12-23 or, for 2 added later and 12 re-rated, on 2026-12-29, 34 are worth keeping, 2 stay only because they're [protected](../../../../maintenance/protected_files.md), and 8 need work:
+Of the 44 guardrails, rated on 2026-12-23 or, for 2 added later and 12 re-rated, on 2026-12-29 or 30, 35 are worth keeping, 2 stay only because they're [protected](../../../../maintenance/protected_files.md), and 7 need work:
 
-- 🔧 **Revise:** 6 need to change how they work.
+- 🔧 **Revise:** 5 need to change how they work.
 - 📉 **Not Doing Enough:** 2 are too weak for the problem they target.
 
 ## 🛠️ Suggested Changes
 
-These 3 have a change still open, and the other 5 (rows 3, 8, 18, 26 and 36) are under [Kept by Choice](#-kept-by-choice). They're ordered by how much the repo needs each one (its MoSCoW rating, explained in the [key](_all_guardrails.md#-key)). Each change is a suggestion, not a decision, and each number is the guardrail's row in the [full ratings](_all_guardrails.md).
+These 2 have a change still open, and the other 5 (rows 3, 8, 18, 26 and 36) are under [Kept by Choice](#-kept-by-choice). They're ordered by how much the repo needs each one (its MoSCoW rating, explained in the [key](_all_guardrails.md#-key)). Each change is a suggestion, not a decision, and each number is the guardrail's row in the [full ratings](_all_guardrails.md).
 
 | # | Guardrail | Why | Suggested change |
 |---|---|---|---|
-| 1 | 🔑 Deny rules | Some login files, such as the GitHub CLI's, Docker's and Google Cloud's, have no rule. Neither do commands that name another version of `.env`, such as `source .env.local`. Rarer deletes, such as `rm -irf`, aren't blocked outright, though they needed approval in a live test in the default permission mode | Add `Read` rules for those login files |
 | 4 | ✅ Done checks hook | Edits by subagents (helper Claudes) are missed, and a failure hidden by a later command, such as `make test; git status`, counts as a pass | On 2027-01-12, two weeks after `make install` added the advice to join checks with `&&`, recount how often Claude hides a result this way, then decide whether to reject it |
 | 19 | 🙈 Prompt log masking | It misses secrets in plain prose, values after `:=`, `=>` or names such as `DB_PASS`, `curl -u` passwords, a `pwd=` password starting with `/`, and some key formats, such as Hugging Face's | Add patterns for those separators, names and key formats |
 

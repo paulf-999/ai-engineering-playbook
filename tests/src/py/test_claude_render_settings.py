@@ -133,6 +133,7 @@ def is_denied(command):
         "gh auth status --show-token",
         "gh auth status --active -t",
         "gcloud auth print-access-token",
+        "gcloud --quiet auth print-access-token",
         "gcloud auth application-default print-access-token",
         "bash -c 'gh auth token | pbcopy'",
         "rm -rf build",

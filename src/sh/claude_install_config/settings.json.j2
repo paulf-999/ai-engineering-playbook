@@ -115,7 +115,7 @@ The hooks and deny rules make install merges into settings.json, filled in by sr
 {% endfor %}
 {% endfor %}
 {% for prefix in ["", "*sh -*c *"] %}
-{% for command in ["gh auth token", "gh auth status*--show-token", "gh auth status* -t", "gcloud auth *print-*token"] %}
+{% for command in ["gh auth token", "gh auth status*--show-token", "gh auth status* -t", "gcloud *auth *print-*token"] %}
       "Bash({{ prefix }}{{ command }}*)",
 {% endfor %}
 {% endfor %}

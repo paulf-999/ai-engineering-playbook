@@ -9,6 +9,7 @@ from datetime import datetime
 
 import pytest
 from _paths import REPO_ROOT
+from _problems import assert_no_problems
 
 SKILL = REPO_ROOT / "src/claude/skills/_claude_skills/claude-capture-session-prompts"
 SCRIPT = SKILL / "scripts/capture_session_prompts.py"
@@ -45,37 +46,45 @@ def test_writes_only_the_target_dates_prompts(config_dir, tmp_path):
     assert "yesterday" not in report, "a prompt from another date leaked into the report"
 
 
-@pytest.mark.parametrize(
-    "secret",
-    [
-        "AKIA" + "ABCDEFGHIJKLMNOP",
-        "AS" + "IA" + "ABCDEFGHIJKLMNOP",
-        "gl" + "pat-" + "h" * 20,
-        "gl" + "pat-" + "h" * 27 + ".01.abc123def",
-        "np" + "m_" + "i" * 36,
-        "py" + "pi-AgEIcHlwaS5vcmc" + "j" * 60,
-        "xa" + "pp-1-A0" + "K" * 20,
-        "ey" + "J" + "l" * 20 + ".ey" + "J" + "m" * 20 + "." + "n" * 30,
-        "gh" + "p_" + "a" * 36,
-        "github" + "_pat_" + "b" * 30,
-        "xo" + "xb-" + "1234-abcd",
-        "sk" + "-ant-" + "c" * 24,
-        "sk" + "-proj-" + "d" * 24,
-        "AI" + "za" + "e" * 35,
-        "sk" + "_live_" + "f" * 16,
-        "rk" + "_live_" + "g" * 16,
-        "h" + "f_" + "o" * 34,
-        "S" + "G." + "p" * 22 + "." + "q" * 43,
-        "da" + "pi" + "0a" * 16 + "-2",
-        "ATA" + "TT3" + "r" * 180 + "=1A2B3C",
-        "GOC" + "SPX-" + "s" * 28,
-        "https://hooks.slack" + ".com/services/T000/B000/" + "t" * 24,
-        "-----BEGIN " + "RSA PRIVATE" + " KEY-----\nMIIEabc\n-----END " + "RSA PRIVATE" + " KEY-----",
-    ],
-)
-def test_masks_known_secret_formats(secret):
+def assert_masked(examples):
+    """Fail naming each (text, masked) example whose text isn't masked as given."""
+    expected = dict(examples)
+    assert_no_problems(
+        expected,
+        lambda text: [f"became {got!r}"] if (got := capture.mask_secrets(text)) != expected[text] else [],
+    )
+
+
+SECRETS = [
+    "AKIA" + "ABCDEFGHIJKLMNOP",
+    "AS" + "IA" + "ABCDEFGHIJKLMNOP",
+    "gl" + "pat-" + "h" * 20,
+    "gl" + "pat-" + "h" * 27 + ".01.abc123def",
+    "np" + "m_" + "i" * 36,
+    "py" + "pi-AgEIcHlwaS5vcmc" + "j" * 60,
+    "xa" + "pp-1-A0" + "K" * 20,
+    "ey" + "J" + "l" * 20 + ".ey" + "J" + "m" * 20 + "." + "n" * 30,
+    "gh" + "p_" + "a" * 36,
+    "github" + "_pat_" + "b" * 30,
+    "xo" + "xb-" + "1234-abcd",
+    "sk" + "-ant-" + "c" * 24,
+    "sk" + "-proj-" + "d" * 24,
+    "AI" + "za" + "e" * 35,
+    "sk" + "_live_" + "f" * 16,
+    "rk" + "_live_" + "g" * 16,
+    "h" + "f_" + "o" * 34,
+    "S" + "G." + "p" * 22 + "." + "q" * 43,
+    "da" + "pi" + "0a" * 16 + "-2",
+    "ATA" + "TT3" + "r" * 180 + "=1A2B3C",
+    "GOC" + "SPX-" + "s" * 28,
+    "https://hooks.slack" + ".com/services/T000/B000/" + "t" * 24,
+    "-----BEGIN " + "RSA PRIVATE" + " KEY-----\nMIIEabc\n-----END " + "RSA PRIVATE" + " KEY-----",
+]
+
+
+def test_masks_known_secret_formats():
     """Each known credential format is masked."""
-    assert capture.mask_secrets(f"use {secret} here") == "use [REDACTED] here", "a secret survived masking"
+    assert_masked((f"use {secret} here", "use [REDACTED] here") for secret in SECRETS)
 
 
 @pytest.mark.parametrize(
@@ -86,60 +95,36 @@ def test_masks_a_password_value_but_keeps_its_key(key):
     assert capture.mask_secrets(f"{key} = " + "hunter2hunter2") == f"{key} = [REDACTED]"
 
 
-@pytest.mark.parametrize(
-    ("text", "masked"),
-    [
-        ('{"api_key": "' + "g" * 12 + '", "user": "ann"}', '{"api_key": [REDACTED], "user": "ann"}'),
-        ("{'api_key': '" + "h" * 12 + "'}", "{'api_key': [REDACTED]}"),
-        ('{"password": "' + 'two words"}', '{"password": [REDACTED]}'),
-        ('{"password":"' + 'esc\\"aped-quote"}', '{"password":[REDACTED]}'),
-        ("PASSWORD=" + "hunter2hunter2", "PASSWORD=[REDACTED]"),
-        ("PASSWORD='" + "abcdefgh'\\''tail'", "PASSWORD=[REDACTED]"),
-        ("\"host=db password='" + "correct horse battery'\"", '"host=db password=[REDACTED]"'),
-        ("Is password='" + "correct horse battery'? Yes", "Is password=[REDACTED]? Yes"),
-        ('PASSWORD="' + 'abc"-longer tail', "PASSWORD=[REDACTED]"),
-        ('"{\\"password\\": \\"' + 'correct horse\\"}"', '"{\\"password\\": [REDACTED]'),
-        ('{"token":"abc","user":"ann"}', '{"token":"abc","user":"ann"}'),
-        ("login --password " + "hunter2hunter2 --user ann", "login --password [REDACTED] --user ann"),
-        ("x --api-key '" + "two words here' -v", "x --api-key [REDACTED] -v"),
-        ("x -db-token " + "abcdefgh1", "x -db-token [REDACTED]"),
-        ("Server=db;Pwd=" + "$uperSecret99", "Server=db;Pwd=[REDACTED]"),
-        ("Server=db;Pwd=" + "/uperSecret99", "Server=db;Pwd=[REDACTED]"),
-        ("token := " + '"abcdefgh1"', "token := [REDACTED]"),
-        ("{ :password => '" + "abcdefgh1' }", "{ :password => [REDACTED] }"),
-        ("**Password:** " + "abcdefgh1", "**Password:** [REDACTED]"),
-        ("**Password**: " + "abcdefgh1", "**Password**: [REDACTED]"),
-        ("my `API key`: " + "abcdefgh1", "my `API key`: [REDACTED]"),
-        ("x --db-pass " + "abcdefgh1", "x --db-pass [REDACTED]"),
-    ],
-    ids=[
-        "json",
-        "single_quoted",
-        "with_a_space",
-        "with_an_escaped_quote",
-        "upper_case_key",
-        "shell_quoted",
-        "nested_quotes",
-        "before_a_question_mark",
-        "text_after_the_quote",
-        "escaped_json",
-        "short",
-        "flag",
-        "quoted_flag",
-        "one_dash_flag",
-        "pwd_starting_with_a_dollar",
-        "pwd_starting_with_a_slash",
-        "colon_equals",
-        "arrow",
-        "bold_label",
-        "bold_label_before_the_colon",
-        "label_with_a_space",
-        "pass_flag",
-    ],
-)
-def test_masks_a_whole_quoted_value(text, masked):
+QUOTED_VALUES = [
+    ('{"api_key": "' + "g" * 12 + '", "user": "ann"}', '{"api_key": [REDACTED], "user": "ann"}'),
+    ("{'api_key': '" + "h" * 12 + "'}", "{'api_key': [REDACTED]}"),
+    ('{"password": "' + 'two words"}', '{"password": [REDACTED]}'),
+    ('{"password":"' + 'esc\\"aped-quote"}', '{"password":[REDACTED]}'),
+    ("PASSWORD=" + "hunter2hunter2", "PASSWORD=[REDACTED]"),
+    ("PASSWORD='" + "abcdefgh'\\''tail'", "PASSWORD=[REDACTED]"),
+    ("\"host=db password='" + "correct horse battery'\"", '"host=db password=[REDACTED]"'),
+    ("Is password='" + "correct horse battery'? Yes", "Is password=[REDACTED]? Yes"),
+    ('PASSWORD="' + 'abc"-longer tail', "PASSWORD=[REDACTED]"),
+    ('"{\\"password\\": \\"' + 'correct horse\\"}"', '"{\\"password\\": [REDACTED]'),
+    # a value under 8 characters is kept
+    ('{"token":"abc","user":"ann"}', '{"token":"abc","user":"ann"}'),
+    ("login --password " + "hunter2hunter2 --user ann", "login --password [REDACTED] --user ann"),
+    ("x --api-key '" + "two words here' -v", "x --api-key [REDACTED] -v"),
+    ("x -db-token " + "abcdefgh1", "x -db-token [REDACTED]"),
+    ("Server=db;Pwd=" + "$uperSecret99", "Server=db;Pwd=[REDACTED]"),
+    ("Server=db;Pwd=" + "/uperSecret99", "Server=db;Pwd=[REDACTED]"),
+    ("token := " + '"abcdefgh1"', "token := [REDACTED]"),
+    ("{ :password => '" + "abcdefgh1' }", "{ :password => [REDACTED] }"),
+    ("**Password:** " + "abcdefgh1", "**Password:** [REDACTED]"),
+    ("**Password**: " + "abcdefgh1", "**Password**: [REDACTED]"),
+    ("my `API key`: " + "abcdefgh1", "my `API key`: [REDACTED]"),
+    ("x --db-pass " + "abcdefgh1", "x --db-pass [REDACTED]"),
+]
+
+
+def test_masks_a_whole_quoted_value():
     """A quoted secret is masked to its closing quote, or the line's end if that's unclear, and a short one is kept."""
-    assert capture.mask_secrets(text) == masked
+    assert_masked(QUOTED_VALUES)
 
 
 @pytest.mark.parametrize("escape", ["\\n", "\\r", "\\t"])

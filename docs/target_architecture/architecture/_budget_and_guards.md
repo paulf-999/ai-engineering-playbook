@@ -34,5 +34,5 @@ These checks protect the design itself, alongside the repo's other [CI checks](.
 These are set on GitHub, not by any file in this repo, and were last checked on 2026-12-30:
 
 - 🏰 **Branch Rules:** the `protect_main` ruleset blocks direct pushes, force-pushes and deletion of `main`, and nobody can bypass it.
-- 🚧 **Required Checks:** the same ruleset blocks a merge until the tests, lint, PR file limit and secret scan pass. Other checks report a failure without blocking.
+- 🚧 **Required Checks:** the same ruleset blocks a merge until the four checks named in [Known Gaps](../../guides/claude/ai_guardrails/_known_gaps.md) pass. Other checks report a failure without blocking.
 - 🕵️ **Push Protection:** GitHub rejects a push that holds a type of secret it recognises.

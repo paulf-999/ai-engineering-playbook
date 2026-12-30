@@ -4,11 +4,12 @@
 
 ## 🐢 The Problem
 
-AI writes code faster than teams can review it:
+AI writes code faster than teams can review it, and it can do more than write code:
 
 - 📬 **PRs Pile Up:** a PR takes seconds to generate, but far longer to review.
 - 👍 **Blind Approvals Creep In:** a quick "LGTM" lets issues reach `main` unnoticed.
 - 🧟 **Nobody Understands the Code:** code gets merged that nobody has really read, so nobody can support it later.
+- 🤖 **AI Acts in Your Name:** it can run commands, open files and post messages as you.
 
 ## 🌍 Start with the Minimum
 
@@ -20,33 +21,33 @@ Every repo where AI writes code should have these 7 guardrails. They use standar
 | 👓 **Reviewed** | Get an AI review of each PR | Claude looks for bugs and security problems before you approve |
 | 🔐 **Secure** | Scan each PR for secrets<br>Scan code for security mistakes | Automatic checks catch passwords and unsafe code |
 | 🗺️ **Planned** | Agree a plan before coding | Claude can't edit files until you approve its plan |
-| 🗝️ **Limited** | Block risky files and commands<br>Give Claude security instructions | Claude is kept away from password files, and told to ignore commands hidden in web pages |
+| 🗝️ **Limited** | Block risky files and commands<br>Give Claude security instructions | Claude is kept away from password files, and told not to obey instructions planted in web pages |
 
 The [Common Practice page](ai_guardrails/_all_guardrails/_common_practice_guardrails.md) explains each one, and 3 more to add when you need them.
 
 ## 🏠 Then Add Bespoke Guardrails
 
-Some problems need more than GitHub and Claude Code offer as standard, so this repo has its own scripts and instructions for them. Agree these with your team first, since they change how people work:
+Some problems need more than GitHub and Claude Code offer as standard, so this repo runs its own scripts and instructions for them. Before you copy any into your repo, agree them with your team, since they change how people work:
 
 | Theme | Problem it solves | What this repo does | What it asks of your team |
 |---|---|---|---|
-| 📬 **Reviewable PRs** | Huge PRs get approved without being read | • Blocks PRs of over 20 files<br>• Warns on PRs of over 200 changed lines<br>• Asks each PR for a risk level | Split big changes, and tick Low, Medium or High on each PR |
-| 🗺️ **Clear Plans and Right-Sized Code** | Claude builds the wrong thing, or far too much of it | • Sends back long plans that don't say why and what<br>• Has a second AI check those plans<br>• Warns when a rewrite adds far more than it removes | Read each plan before approving it |
+| 📬 **Reviewable PRs** | Huge PRs get approved without being read | • Blocks PRs of over 20 files<br>• Warns on PRs of over 200 changed lines<br>• Asks the author to rate each PR's risk | Split big changes, and tick Low, Medium or High on each PR |
+| 🗺️ **Clear Plans and Right-Sized Code** | Claude builds the wrong thing, or far too much of it | • Sends back long plans that don't cover what will change and why<br>• Has a second AI check those plans<br>• Warns when rewritten code adds over twice the lines it removes | Read each plan before approving it |
 | 📣 **Safe Publishing** | Claude posts something wrong or private under your name | • Tells Claude to show you PR reviews, Jira tickets and Confluence pages before posting them<br>• Checks PR reviews for passwords | Read each draft before saying yes |
 
-The [Bespoke page](ai_guardrails/_all_guardrails/_bespoke_guardrails.md) lists all 25, including two more themes: keeping Claude's setup small, and running it safely unattended.
+The [Bespoke page](ai_guardrails/_all_guardrails/_bespoke_guardrails.md) lists all 25 bespoke guardrails. They include two more themes: keeping Claude's setup small, and running it safely unattended.
 
-## 🚦 How Risky Is the Change?
+### 🚦 How to Rate a PR's Risk
 
-The more harm a change could do, the more thought it needs. So each PR says what harm it would do if it broke after merge.
+The risk rating under Reviewable PRs asks what harm the change would do if it broke after merge. Riskier changes need a decision record, a short note of [what was decided and why](../../decisions/adr/README.md):
 
 | Risk | When | Example | What the PR needs |
 |---|---|---|---|
-| 🟢 **Low** | Nobody else relies on it | A README typo fix | Nothing extra |
-| 🟡 **Medium** | Others rely on it, but a revert fixes it | A new column | Think about writing a decision record |
-| 🔴 **High** | Breaks others' work, or outlasts a revert | A renamed column | A decision record, or a reason for not having one |
+| 🟢 **Low** | Nobody else relies on what changed | A README typo fix | Nothing extra |
+| 🟡 **Medium** | Others rely on it, but a revert undoes the harm | A new database column | Think about writing a decision record |
+| 🔴 **High** | Breaks others' work, or a revert won't undo the harm | A renamed database column | A decision record, or a reason for not having one |
 
-A [decision record](../../decisions/adr/README.md) is a short note of what was decided and why. The [PR template](../../../.github/pull_request_template.md) holds the full risk definitions.
+The [PR template](../../../.github/pull_request_template.md) holds the full risk definitions.
 
 ## 📚 Find Out More
 

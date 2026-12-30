@@ -14,13 +14,15 @@ AI writes code faster than teams can review it:
 
 Every repo where AI writes code should have the same 8 guardrails, which cover five areas:
 
-- 🧪 **Tested (1):** a PR can't merge until the checks you choose pass, such as its tests.
-- 👓 **Reviewed (1):** an AI review, which you run on each PR, looks for quality and security problems.
-- 🔐 **Secure (2):** each PR is scanned for leaked passwords, and Python code for common mistakes such as unsafe database queries. Other languages need their own checker.
-- 🗺️ **Planned (2):** Claude is told to agree its plan with you before coding, and to ask before changing many files.
-- 🗝️ **Access (2):** Claude is blocked from the usual ways of opening password files or force-deleting folders, and is told to ignore instructions hidden in web pages.
+| Area | What happens | Guardrails |
+|---|---|---|
+| 🧪 **Tested** | A PR can't merge until the checks you choose pass, such as its tests | 1 |
+| 👓 **Reviewed** | An AI review, which you run on each PR, looks for quality and security problems | 1 |
+| 🔐 **Secure** | Each PR is scanned for leaked passwords, and its Python code for common mistakes, such as unsafe database queries. Other languages need their own checker | 2 |
+| 🗺️ **Planned** | Claude is told to agree its plan with you before coding, and to ask before changing many files | 2 |
+| 🗝️ **Access** | Claude is blocked from the usual ways of opening password files or force-deleting folders, and is told to ignore instructions hidden in web pages | 2 |
 
-The [Common Practice page](ai_guardrails/_all_guardrails/_common_practice_guardrails.md) lists all 8, the steps to add them and what to add next. One command installs 5 of them, but it also brings some of the extras below, so agree those with your team before you run it.
+The [Common Practice page](ai_guardrails/_all_guardrails/_common_practice_guardrails.md) lists all 8, and what to add next. One command, in the [getting-started guide](../getting_started.md), installs 5 of them, but it also brings some of the extras below, so agree those with your team before you run it.
 
 ## 🏠 Then Agree the Extras
 

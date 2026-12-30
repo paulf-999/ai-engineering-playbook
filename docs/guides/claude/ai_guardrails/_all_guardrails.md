@@ -6,7 +6,7 @@ The guardrails are on two pages, common practice first:
 
 | Page | What it covers | Guardrails |
 |---|---|---|
-| 🌍 [Common Practice](_all_guardrails/_common_practice_guardrails.md) | What every repo should have at a minimum, then what to add as needs grow, and how to reuse each one | 16 |
+| 🌍 [Common Practice](_all_guardrails/_common_practice_guardrails.md) | What every repo should have at a minimum, then what to add as needs grow | 16 |
 | 🏠 [Bespoke](_all_guardrails/_bespoke_guardrails.md) | Guardrails specific to this repo, such as limits on PR size and checks on Claude's plans | 19 |
 
 Common Practice runs from the minimum to specific situations, and Bespoke is ranked by theme. Claude judged which are common practice, without a survey.

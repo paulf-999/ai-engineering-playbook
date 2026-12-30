@@ -286,6 +286,8 @@ def test_a_failed_or_skipped_check_is_blocked_until_all_pass(tmp_path, repo, run
         ("make test &", BLOCKED),
         ("make test && git status; git log", BLOCKED),
         ("(make test); git status", BLOCKED),
+        ("make test; (git status)", BLOCKED),
+        ("make test || (echo failed)", BLOCKED),
         ("make test; git status; make test", 0),
         ("make test > out.log 2>&1 && git status", 0),
         ("make test &> out.log;\n", 0),

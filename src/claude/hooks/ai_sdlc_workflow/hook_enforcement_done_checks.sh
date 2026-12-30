@@ -30,7 +30,7 @@ STATE_DIR="${TMPDIR:-/tmp}/claude_done_checks"
 # wrapper such as timeout 60
 # trusted is whether no later pipe can hide the check failing, as pipefail was set first or there's no such pipe
 # hides is whether the text after a check can hide it failing: a lone &, or a ;, new line or || with a command after it
-# it first drops any (...) opened after the check, and joins lines that a \, && or | carries on
+# it first swaps any (...) opened after the check for a _, and joins lines that a \, && or | carries on
 # shellcheck disable=SC2016  # the $ names are jq's
 JQ_HELPERS='
     def edit_tool: .name | test("^(Edit|MultiEdit|Write|NotebookEdit)$");
@@ -52,7 +52,7 @@ JQ_HELPERS='
         + "(?:[^\\s;&|]*/)?" + ($check | bare | gsub("(?<c>[^\\w ])"; "\\\(.c)")) + "(?![\\w-])";
     def runs($check): .cwd as $cwd | .bare | . as $text | [match(check_at($check); "g")
         | select($text[:.offset] | folder($cwd) | in_root) | $text[.offset + .length:]];
-    def hides: until(test("\\([^()]*\\)") | not; gsub("\\([^()]*\\)"; ""))
+    def hides: until(test("\\([^()]*\\)") | not; gsub("\\([^()]*\\)"; "_"))
         | gsub("\\\\\n"; " ") | gsub("(?<joins>&&|\\|)\\s*\n\\s*"; .joins)
         | test("(?<![&>|])&(?![&>])|(;|\n|\\|\\|)\\s*[^\\s;)}]");
     def trusted($check): test("(^|[;&({\n])\\s*set\\s+-[^;&|\n]*pipefail[\\s\\S]*" + check_at($check))

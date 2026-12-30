@@ -1,17 +1,17 @@
 # 🏠 Bespoke Guardrails
 
-**Purpose:** what this repo adds to the [common practice guardrails](_common_practice_guardrails.md), using its own scripts and instructions. The most needed come first in each theme.
+**Purpose:** what this repo adds to the [common practice guardrails](_common_practice_guardrails.md), using its own scripts and instructions. The most needed come first in each theme. Claude can miss a guardrail that's only instructions or a skill, and [Known Gaps](../_known_gaps.md) lists what else gets through.
 
 ## 📬 Reviewable PRs
 
 | Guardrail | Implemented with | Why it matters |
 |---|---|---|
 | 📦 **Block PRs of over 20 files** | [`git_validate_num_file_changes.sh`](../../../../../src/sh/git/git_validate_num_file_changes.sh) | Nobody reads a huge PR properly |
-| ✅ **Make Claude run the tests before it finishes** | [`hook_enforcement_done_checks.sh`](../../../../../src/claude/hooks/ai_sdlc_workflow/hook_enforcement_done_checks.sh) hook | Claude can say it's done when the tests never ran |
+| ✅ **Remind Claude to run the tests before it finishes** | [`hook_enforcement_done_checks.sh`](../../../../../src/claude/hooks/ai_sdlc_workflow/hook_enforcement_done_checks.sh) hook | Claude can say it's done when the tests never ran |
 | 👓 **Use a reviewer that can't edit code** | [`code-reviewer`](../../../../../src/claude/agents/core/code-reviewer/AGENT.md) agent | A reviewer shouldn't change what it's judging |
 | 📏 **Warn on PRs of over 200 lines** | [`git_validate_num_line_changes.sh`](../../../../../src/sh/git/git_validate_num_line_changes.sh) | Small PRs get a real review, and long ones get skimmed |
 | 🚥 **Ask authors to rate each PR's risk** | [`git_validate_risk_level.sh`](../../../../../src/sh/git/git_validate_risk_level.sh) | Reviewers know where to look hardest |
-| 🚶 **Warn when someone has over 6 open PRs** | [`git_validate_open_prs.sh`](../../../../../src/sh/git/git_validate_open_prs.sh) | AI opens PRs faster than people can review them |
+| 🚶 **Warn when someone has over 6 PRs ready for review** | [`git_validate_open_prs.sh`](../../../../../src/sh/git/git_validate_open_prs.sh) | AI opens PRs faster than people can review them |
 
 ## 🗺️ Clear Plans and Right-Sized Code
 
@@ -29,7 +29,7 @@
 |---|---|---|
 | 💰 **Cap Claude's standing instructions** | [`claude_validate_always_on_budget.sh`](../../../../../src/sh/claude_validate_always_on_budget.sh) | The more Claude is told, the more it misses |
 | 📐 **Keep each rule file to 110 lines** | [`test_rules_structure.py`](../../../../../tests/src/claude/test_rules_structure.py) | Long instructions are harder to follow reliably |
-| 🔖 **Give each Claude skill a version number** | [`git_validate_skill_versions.sh`](../../../../../src/sh/git/git_validate_skill_versions.sh) | A small edit to a skill can change how Claude works |
+| 🔖 **Warn when a skill changes but its version doesn't** | [`git_validate_skill_versions.sh`](../../../../../src/sh/git/git_validate_skill_versions.sh) | A small edit to a skill can change how Claude works |
 
 ## 🌙 Safe Automation
 
@@ -37,7 +37,7 @@
 |---|---|---|
 | 🌙 **Limit the unattended run that improves Claude's instructions** | [`claude_run_kaizen_nightly.sh`](../../../../../src/sh/claude_run_kaizen_nightly.sh) | Nobody is watching, so it can only propose a change |
 | 🌳 **Warn Claude before it edits the repo's main folder** | [`hook_enforcement_worktree_edits.sh`](../../../../../src/claude/hooks/git/hook_enforcement_worktree_edits.sh) hook | Two sessions can overwrite each other's work |
-| 🔀 **Open PRs in safe steps** | [`git-create-pr`](../../../../../src/claude/skills/_git_skills/git-create-pr/SKILL.md) skill | Keeps password files out, and commits off `main` |
+| 🔀 **Open PRs in safe steps** | [`git-create-pr`](../../../../../src/claude/skills/_git_skills/git-create-pr/SKILL.md) skill | Claude could commit a password file, or commit straight to `main` |
 | 🌿 **Give Claude safe Git habits** | [`git.md`](../../../../../src/claude/rules/on_demand/01_standards/git.md) instructions | A careless delete can lose a whole branch |
 | 🔁 **Limit scripts that start Claude** | [`test_claude_run_limits.py`](../../../../../tests/src/test_claude_run_limits.py), plus instructions on [loops](../../../../../src/claude/rules/on_demand/01_standards/conduct/claude_loops_and_batches.md) and [turn limits](../../../../../src/claude/rules/on_demand/01_standards/claude_config/claude_turn_limits.md) | An unattended loop can run up a large bill |
 | 🎟️ **Suggest only safe permissions** | [`permission_recommendations.md`](../../../../../src/claude/rules/on_demand/01_standards/claude_config/permission_recommendations.md) instructions | Each permission is one less chance to stop a mistake |

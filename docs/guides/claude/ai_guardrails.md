@@ -21,7 +21,7 @@ Every repo where AI writes code should have these 6 guardrails. They use standar
 | 🚧 **Block merging until tests pass** | AI code can look right and still be broken |
 | 🤖 **Have a second AI review each PR** | The AI that wrote the code shouldn't be its only judge |
 | 🔐 **Scan each PR for secrets and unsafe code** | A quick read misses a leaked password or unsafe query |
-| ⛔ **Block actions you can't undo** | One bad command can delete files or expose a login |
+| ⛔ **Block risky deletes and password reads** | One bad command can delete files or expose a login |
 | 🕵️ **Treat web pages as untrusted** | A page can hide instructions meant for Claude |
 
 The [Common Practice page](ai_guardrails/_all_guardrails/_common_practice_guardrails.md) shows how each one is implemented, and 3 more to add when you need them. The [getting-started guide](../getting_started.md) installs this repo's Claude skills, instructions and blocked commands. You set up the GitHub settings, CI/CD jobs and file owners yourself.

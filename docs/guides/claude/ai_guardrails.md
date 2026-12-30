@@ -41,7 +41,7 @@ Scripts that GitHub runs on every PR:
 
 | Guardrail | Purpose | Prevents | The catch |
 |---|---|---|---|
-| 📏 **PR size cap** | Keep each PR reviewable, at up to [200 changed lines](../../../src/sh/git/git_validate_num_line_changes.sh) and [20 files](../../../src/sh/git/git_validate_num_file_changes.sh) | Huge PRs being rubber-stamped | Anyone can skip it with the `oversized-pr` label |
+| 📏 **[PR size cap](../../../.github/CONTRIBUTING.md#-pull-requests)** | Keep each PR reviewable, at up to [200 changed lines](../../../src/sh/git/git_validate_num_line_changes.sh) and [20 files](../../../src/sh/git/git_validate_num_file_changes.sh) | Huge PRs being rubber-stamped | Anyone can skip it with the `oversized-pr` label |
 | 🧱 **[Over-engineering check](../../../src/sh/git/git_validate_pr_growth.sh)** | Flag a rewritten file that adds over twice the lines it removes | Bloated AI rewrites | Any stated reason passes it, size is only a rough signal, and new files aren't checked |
 
 ### 🤝 Process
@@ -59,5 +59,4 @@ Habits agreed for every review:
 |---|---|
 | 📋 [All guardrails](ai_guardrails/_all_guardrails.md) | The ratings for guardrails on Claude's sessions, skills and agents, including those for leaked secrets |
 | 🚧 [Design guards](../../target_architecture/architecture/_budget_and_guards.md#️-design-guards) | The CI checks on each PR, and the GitHub settings that protect `main` |
-| 🤝 [Weaker guardrails](ai_guardrails/_needs_work.md) | The ones that got a weak rating, and why each was accepted as it is |
-| 🕳️ [Known gaps](ai_guardrails/_known_gaps.md) | Everything the guardrails are known to miss, in detail |
+| 🕳️ [Known gaps](ai_guardrails/_known_gaps.md) | Everything the guardrails are known to miss, and the changes to them that were turned down |

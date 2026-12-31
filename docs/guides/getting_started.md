@@ -27,7 +27,7 @@ The dbt and Airflow rules follow one team's conventions. Claude uses them in a n
 | 📦 **Shared Airflow code** | It lives in `includes/`, and DAGs read their settings through its `your_dags_package.includes.common` module, which the install doesn't add |
 | 🐳 **dbt runs in Airflow** | `DockerOperator`, with settings from that shared module |
 
-Where your project already has its own clear layout, names or style, Claude is told to follow those instead and say so once, so check what it writes. The general standards, such as testing and security, apply to any project.
+Where your project already has its own clear layout, names, style or tools, Claude is told to follow those instead and say so once, so check what it writes. The general standards, such as testing and security, apply to any project.
 
 ## 🎯 2. Choose Where to Install
 

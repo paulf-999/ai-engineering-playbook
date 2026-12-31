@@ -499,9 +499,9 @@ def test_mismatched_team_convention_globs_are_reported(tmp_path):
 
 # the line that makes a team's conventions give way to a project's own, so an install fits a project that differs
 EXISTING_PROJECTS_LINE = (
-    "🧭 **Existing Projects First:** where a project already has its own clear layout, names or style, follow those "
-    "instead of this file and the team conventions it points to, and say so once. Use these conventions in a new or "
-    "empty project, or where there's no clear pattern."
+    "🧭 **Existing Projects First:** where a project already has its own clear layout, names, style or tools, follow "
+    "those instead of this file and the team conventions it points to, and say so once. Use these conventions in a new "
+    "or empty project, or where there's no clear pattern."
 )
 
 

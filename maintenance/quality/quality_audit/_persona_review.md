@@ -5,7 +5,7 @@
 
 **Purpose:** the latest blind review by three likely users, following the [persona rubric](../quality_rubrics/_personas.md).
 
-It ran on 2026-12-31 against commit `af55431`. Each run replaces this page, with earlier runs in git history.
+It ran on 2026-12-31 against commit `75ed011`, the day's second run, after personal preferences became opt-in in [#842](https://github.com/paulf-999/ai-engineering-playbook/pull/842). Each run replaces this page, with earlier runs in git history.
 
 - 🤖 **Readers:** three Sonnet models, not people, playing a data engineer (DE), a data analyst (DA) and an engineering manager (EM), with one run each.
 - 🙈 **Blind Setup:** each had its own clone, without this page, the rest of the audit or the persona rubric. A test session run the same way quoted no instructions.
@@ -13,53 +13,56 @@ It ran on 2026-12-31 against commit `af55431`. Each run replaces this page, with
 
 ## 🏗️ Over-Engineering Verdict
 
-No reader uses the word "over-engineered" for the repo, but all three find what it installs heavy for what it delivers. On 2026-11-18 they found the repo heavy only around the installed config.
+No reader uses the word "over-engineered", but all three still find the setup heavy for what it delivers. DE and DA now count having preferences off by default as a strength.
 
-- 📦 **What You Get:** "It looks heavy" (DE), "high complexity for a modest gain" (DA) and "heavy for what's been shown" (EM). They cite 26 file-triggered rules, 96 on-demand files, and guides a data team may never use.
-- 🗺️ **Planning:** all three single out the second Claude that scores long plans. Kept by choice: the [plan review hook](../../protected_files.md#-never-removed).
-- 🧪 **Evidence:** all three trust the [measured runs](../../../docs/other/rules_evidence/rules_measured.md), then use them against the config: dbt work was no more correct, at about twice the cost.
-- 🚦 **Adoption:** DE and DA would try it in one dbt repo only. EM says "not yet", and wants a two-week pilot of an edited copy.
+- 📦 **What You Get:** "The complexity is high for that" (DE), "It's heavy for my job" (DA) and "Too high for what's proven" (EM). They cite 26 file-triggered rules and 96 on-demand files, and DE and DA would use only a few topics.
+- 🧪 **Evidence:** all three trust the [measured runs](../../../docs/other/rules_evidence/rules_measured.md), then use them against the config: dbt work was more consistent but no more correct, at about twice the cost.
+- 🗺️ **Planning:** DE and EM mention more pauses and planning steps, but nobody raises the second Claude that scores long plans, now a preference.
+- 🚦 **Adoption:** DE would try it in one repo, on a branch. DA would use it only if their dbt project already matches the layout. EM says "not yet", and wants a small pilot on a trimmed copy.
 
 ## 🎯 Shared Points
 
-"Open" means the maintainer hasn't decided what to do yet. This run only records findings, so no open point has an issue:
+"Open" means the maintainer hasn't decided what to do yet, and no issue tracks it:
 
 | # | Theme | Raised by | Impact | Status |
 |---|---|---|---|---|
-| 1️⃣ | **The dbt and Airflow rules fit one team's project, and the [assumptions table](../../../docs/guides/getting_started.md#-what-the-rules-assume) understates it**: it omits the `base` layer, macros such as `limit_rows()`, audit columns and `DockerOperator` | DE, DA, EM | Blocks use | Kept by choice: one team's conventions, changed by PR. Open: the table's gaps |
-| 2️⃣ | **No smaller install**: DE wants data guides only, DA an analyst set, and EM a small starter | DE, DA, EM | Confuses | Open |
-| 3️⃣ | **More process than expected**, mostly the fixed plan layout and plan scoring | DE, DA, EM | Confuses | Kept by choice: the [plan hooks](../../protected_files.md#-never-removed) stay on for everyone |
-| 4️⃣ | **An "Everywhere" install posts PR reviews without showing you first**. The getting-started guide doesn't say so, and [AI Guardrails](../../../docs/guides/claude/ai_guardrails.md) says Claude shows you them | DE, DA, EM | Confuses | Open |
-| 5️⃣ | **Results and cost are hard to find**: DA wants them in the getting-started guide and EM in the README, while DE wants plan review's cost spelt out | DE, DA, EM | Confuses | Kept by choice: the evidence sits in `docs/other/`, since [#709](https://github.com/paulf-999/ai-engineering-playbook/pull/709). Open: a line about it elsewhere |
-| 6️⃣ | **Setup steps**: your own terminal, `jq`, and choosing between a repo, hooks and preferences | DE, DA, EM | Confuses | Kept by choice: the installer needs a person to confirm |
-| 7️⃣ | **An install can replace your `CLAUDE.md` without naming it**: the prompt gives a file count and lists removals, not overwrites, though it backs them up | DE, EM | Confuses | Open |
-| 8️⃣ | **dbt's `profiles.yml` isn't in the blocked reads**, though it can hold a Snowflake password | DE, DA | Confuses | Open |
-| 9️⃣ | **The README doesn't say who it's for**, and never mentions dbt, Snowflake or Airflow | DA, EM | Confuses | Open: [#404](https://github.com/paulf-999/ai-engineering-playbook/pull/404) removed the line that did |
-| 🔟 | **README jargon**: "AI-SDLC" and "Selective Context Loading" | DE, DA | Confuses | Open |
-| 1️⃣1️⃣ | **The README leads with the every-project install, while the guide suggests one repo** | DE, EM | Confuses | Open: [#418](https://github.com/paulf-999/ai-engineering-playbook/pull/418) chose the README's order |
-| 1️⃣2️⃣ | **Two dbt conventions look questionable**: incremental staging models, and the snapshot settings that blind reviewers scored 2 out of 5 | DE, EM | Confuses | Open |
+| 1️⃣ | **One team's conventions apply even where a project differs**, as the [getting-started guide](../../../docs/guides/getting_started.md#-what-the-rules-assume) says. DE would likely give up at changing one, DA at a dbt project laid out differently, and EM can't leave them out | DE, DA, EM | Blocks use | Planned in [#850](https://github.com/paulf-999/ai-engineering-playbook/issues/850): Claude follows a project's own clear pattern |
+| 2️⃣ | **No smaller install**: DE wants dbt, Airflow, SQL and Python, DA wants SQL, dbt and git, and EM wants the core, standards and conventions split | DE, DA, EM | Confuses | Open |
+| 3️⃣ | **`git-create-pr` assumes this repo's setup**: it needs a PR template and targets `main`. DA and EM add that it names check scripts that don't install | DE, DA, EM | Confuses | Open |
+| 4️⃣ | **Setup steps**: your own terminal, `jq` and other tools. DE and EM add that a teammate without `jq` can't submit a plan | DE, DA, EM | Confuses | Kept by choice: the installer needs a person to confirm. Open: listing the tools up front |
+| 5️⃣ | **The README doesn't give the results or cost**: DE and DA want it to say the gain is consistency, not correctness, and EM wants a one-page summary with the cost | DE, DA, EM | Confuses | Kept by choice: the evidence sits in `docs/other/`, since [#709](https://github.com/paulf-999/ai-engineering-playbook/pull/709). Open: a line about it in the README |
+| 6️⃣ | **`git-create-pr` opens a PR without asking first**, and DA adds that a stray customer CSV could be pushed | DA, EM | Confuses | Planned in [#850](https://github.com/paulf-999/ai-engineering-playbook/issues/850): it holds data files back. Kept by choice: asking for a PR is the approval |
+| 7️⃣ | **The README doesn't say who it's for**, and never mentions dbt, Snowflake or Airflow | DA, EM | Confuses | Open: [#404](https://github.com/paulf-999/ai-engineering-playbook/pull/404) removed the line that did |
+| 8️⃣ | **README jargon**: "AI-SDLC" and "Selective Context Loading" | DE, DA | Confuses | Open |
+| 9️⃣ | **The README leads with the every-project install, while the guide suggests one repo** | DE, DA | Confuses | Open: [#418](https://github.com/paulf-999/ai-engineering-playbook/pull/418) chose the README's order |
+| 🔟 | **Conventions name code the install doesn't add**, such as `your_dags_package` | DE, EM | Confuses | Partly fixed: [#835](https://github.com/paulf-999/ai-engineering-playbook/pull/835) says so in the guide. Open: marking it as a placeholder in the rule |
+| 1️⃣1️⃣ | **More pauses and planning than expected** | DE, EM | Confuses | Kept by choice: the [plan sections hook](../../protected_files.md#-never-removed) stays on for everyone |
+| 1️⃣2️⃣ | **The AI Guardrails guide describes checks that don't install** | DE, EM | Confuses | Partly fixed after this run: [#848](https://github.com/paulf-999/ai-engineering-playbook/pull/848) says which parts you set up yourself |
+| 1️⃣3️⃣ | **Rules and their examples disagree**, such as a rule for singular names beside plural examples, and a `base_orders` CTE that reads a raw source though `base` is a dbt layer | DE, DA | Polish | Open |
 
 ## 🔁 Earlier Points
 
-Seven of the 10 points from the last run, on 2026-11-18, came up again, and three didn't:
+Eight of the 12 points from the day's first run, against commit `af55431`, came up again, and four didn't:
 
 | Point | Raised again? | Now |
 |---|---|---|
-| 🧰 **Setup prerequisites and switches** | Yes: DE, DA, EM | Point 6. No reader would stop there for good |
-| 🏷️ **One team's conventions** | Yes: DE, DA, EM | Point 1, now the main blocker |
-| 🔧 **Installing changes behaviour** | Yes: DE, DA, EM | Points 3 and 4 |
-| 🗄️ **Maintainer material outweighs the product** | No, but not a like-for-like test | The clones left some of this material out. The complaint moved to what's installed |
-| 😀 **Emoji density** | No | |
-| 📖 **Jargon** | Yes: DE, DA | Point 10. It's now the README's, and both praise the guide's glossary |
-| 🎯 **No single recommended command** | Yes: DE, EM | Point 11. [#384](https://github.com/paulf-999/ai-engineering-playbook/pull/384) fixed it, then [#418](https://github.com/paulf-999/ai-engineering-playbook/pull/418) reversed the order |
-| 👋 **README doesn't say who it's for** | Yes: DA, EM | Point 9. [#384](https://github.com/paulf-999/ai-engineering-playbook/pull/384) fixed it, then [#404](https://github.com/paulf-999/ai-engineering-playbook/pull/404) removed the line |
-| 📏 **Airflow and infra guides unmeasured** | No | Since measured, and DE cites the Airflow results |
-| 👤 **Preferences read as one person's taste** | Yes: DE | [#411](https://github.com/paulf-999/ai-engineering-playbook/pull/411) made an "Everywhere" install include them by default |
+| 🏷️ **One team's conventions** | Yes: DE, DA, EM | Point 1. [#835](https://github.com/paulf-999/ai-engineering-playbook/pull/835) filled the gaps in the guide's table |
+| 📦 **No smaller install** | Yes: DE, DA, EM | Point 2 |
+| 🗺️ **More process than expected** | Yes: DE, EM | Point 11. [#842](https://github.com/paulf-999/ai-engineering-playbook/pull/842) made plan scoring opt-in |
+| 📬 **PR reviews posted without showing you** | No | [#842](https://github.com/paulf-999/ai-engineering-playbook/pull/842) made them opt-in |
+| 💰 **Results and cost hard to find** | Yes: DE, DA, EM | Point 5 |
+| 🧰 **Setup steps** | Yes: DE, DA, EM | Point 4 |
+| 📄 **An install can replace your `CLAUDE.md` unnamed** | No | Fixed in [#839](https://github.com/paulf-999/ai-engineering-playbook/pull/839). DA and EM now praise the list of files it replaces |
+| 🔐 **dbt's `profiles.yml` can be read** | No | Fixed in [#836](https://github.com/paulf-999/ai-engineering-playbook/pull/836). DA now praises the block |
+| 👋 **README doesn't say who it's for** | Yes: DA, EM | Point 7 |
+| 📖 **README jargon** | Yes: DE, DA | Point 8 |
+| 🎯 **README and guide suggest different installs** | Yes: DE, DA | Point 9 |
+| 🧊 **Two questionable dbt conventions** | No | Open: neither convention has changed |
 
 ## 💬 Single-Reader Points
 
-- 🛠️ **DE:** the Airflow guide gives `airflow dags backfill`, which Airflow 3 replaced with `airflow backfill create`, `sql.md` asks for keys such as `order_id` while the dbt convention uses `"KEY"`, and merged branches are deleted without asking.
-- 📊 **DA:** `limit_rows()` can make dev totals wrong, and there's no guide to business requests, dbt releases, Looker or Omni. `dbt.md` asks for `dbt test` before a PR, but not a build.
-- 🧭 **EM:** `git-create-pr` stops in a repo with no PR template, which the install doesn't add. EM also wants a named owner, and a comparison with a one-page `CLAUDE.md`.
+- 🛠️ **DE:** Claude runs `git reset` before each commit, which loses a selection staged with `git add -p` (planned in [#850](https://github.com/paulf-999/ai-engineering-playbook/issues/850)). The Airflow guide gives `airflow dags backfill`, which Airflow 3 replaced with `airflow backfill create`. The getting-started guide names only `.env` files as blocked, not the others. Plain `make` installs everywhere, though it asks first.
+- 📊 **DA:** `limit_rows()` on intermediate steps can make dev totals wrong (planned in [#850](https://github.com/paulf-999/ai-engineering-playbook/issues/850)). Nothing blocks `dbt run --target prod`. There's no Looker or Omni guide, and no example that starts from a business request.
+- 🧭 **EM:** a one-repo install leaves out the check that tests ran, unless you add `HOOKS=1`. Windows needs WSL, which only a contributor page says. EM also wants a named owner, and preferences moved out of the repo.
 
-All three readers named the same strengths: measured runs that report the weak results too, a careful installer that backs up and can be undone, and blocked `rm -rf` and secret-file reads.
+All three readers named the same two strengths: measured runs that report the weak results too, and a careful installer that backs up and can be undone. DA and EM also praise the blocks on risky deletes and password files.

@@ -51,7 +51,7 @@ Besides adding instructions, installing changes how Claude works wherever you in
 
 ## ▶️ 3. Run It
 
-Run the command you chose in your own terminal, since the installer asks you to type `install` and refuses to run inside Claude Code. It first says how many files it will install and lists any it will remove, and nothing changes until you confirm. Any file it replaces is backed up first to `backups/` in your [Claude config directory](#-words-youll-meet).
+Run the command you chose in your own terminal, since the installer asks you to type `install` and refuses to run inside Claude Code. It first says how many files it will install and lists any of your own it will replace, such as a `CLAUDE.md`, and any it will remove. It doesn't list a copy from an earlier install that you've since edited. Nothing changes until you confirm, and any file it replaces is backed up first to `backups/` in your [Claude config directory](#-words-youll-meet).
 
 A one-repo install leaves out the check that sends Claude back to run the repo's tests before it finishes, and the one that moves it into its own copy of the repo, so add `HOOKS=1` to include them. The tests check also needs a "Done means" line in the `CLAUDE.md` at the top of your repo, with your test commands in backticks, like [this repo's](../../CLAUDE.md). Use commands of two or more words, such as `make test`, since shorter ones are ignored. Everyone using Claude in the repo needs `jq`, a small command-line tool. Without it, the install skips the blocked commands and automatic checks, and Claude can't submit a plan.
 

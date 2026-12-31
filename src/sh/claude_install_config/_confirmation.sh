@@ -48,6 +48,20 @@ print_opt_in_note() {
     done
 }
 
+# List your own files that an install replaces, leaving out any copy an earlier install wrote
+print_replacements() {
+    local file replaced=()
+    for file in "${SOURCE_FILES[@]}"; do
+        target_path "${file}"
+        file_exists "${TARGET_DIR}/${TARGET_PATH}" || continue
+        is_earlier_copy "${TARGET_PATH}" && continue
+        is_up_to_date "${file}" "${TARGET_DIR}/${TARGET_PATH}" || replaced+=("${TARGET_PATH}")
+    done
+    [[ "${#replaced[@]}" -gt 0 ]] || return 0
+    log_message "${WARNING}" "Replacing ${#replaced[@]} of your own file(s), after backing up each one:"
+    printf '  %s\n' "${replaced[@]}"
+}
+
 # List the files an install removes and why
 print_removals() {
     local file
@@ -72,6 +86,7 @@ confirm_install() {
     fi
     [[ "${ASSUME_YES}" == 1 ]] || require_terminal install
     log_message "${INFO}" "Installing ${#SOURCE_FILES[@]} file(s) into ${TARGET_DIR}."
+    print_replacements
     print_removals
     echo
     echo "It also updates settings.json, backing up anything it changes to $(dirname "${BACKUP_DIR}")."

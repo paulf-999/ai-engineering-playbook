@@ -105,6 +105,23 @@ def test_a_wrong_answer_cancels(tmp_path):
     assert not any(tmp_path.iterdir()), "nothing should be written after cancelling"
 
 
+def test_the_prompt_names_only_your_own_files_it_would_replace(tmp_path):
+    """Your own differing file is named before you confirm, but not an identical one or a copy an install wrote."""
+    hook = "hooks/ai_sdlc_workflow/hook_enforcement_plan_sections.sh"
+    for path, text in {
+        "CLAUDE.md": "my own config\n",
+        hook: (SOURCE / hook).read_text(),
+        OUTPUT_FORMAT: "an earlier version\n",
+        ".playbook_install_manifest": f"{OUTPUT_FORMAT}\n",
+    }.items():
+        (tmp_path / path).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / path).write_text(text)
+    result = run_install(tmp_path, answer="no")
+    assert "Replacing 1 of your own file(s)" in result.stdout and "\n  CLAUDE.md\n" in result.stdout, result.stdout
+    assert hook not in result.stdout and OUTPUT_FORMAT not in result.stdout, "no other file should be named"
+    assert (tmp_path / "CLAUDE.md").read_text() == "my own config\n", "nothing should change before you confirm"
+
+
 @pytest.fixture(scope="module")
 def default_install(tmp_path_factory):
     """Install once into a fresh config directory, shared by the tests that only read a plain install."""

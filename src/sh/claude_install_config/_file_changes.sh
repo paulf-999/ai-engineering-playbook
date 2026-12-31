@@ -37,9 +37,14 @@ back_up_and_remove() {
     rm "${TARGET_DIR}/${2}"
 }
 
+# Succeed if an earlier install wrote the installed path
+is_earlier_copy() {
+    file_exists "${MANIFEST}" && grep -Fxq -- "${1}" "${MANIFEST}"
+}
+
 # Print where to back up an installed path: the upgrade folder for a copy an earlier install wrote, else the usual one
 backup_dir_for() {
-    if file_exists "${MANIFEST}" && grep -Fxq -- "${1}" "${MANIFEST}"; then
+    if is_earlier_copy "${1}"; then
         echo "${UPGRADE_BACKUP_DIR}"
     else
         echo "${BACKUP_DIR}"

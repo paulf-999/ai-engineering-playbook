@@ -8,5 +8,5 @@
 
 ## 📚 Read on Demand
 
-- [`_on_demand/02_preferences/claude_loops_and_batches.md`](../../on_demand/02_preferences/claude_loops_and_batches.md), before proposing a loop or unattended run.
+- [`_on_demand/02_preferences/claude_loops_and_batches.md`](../../on_demand/02_preferences/claude_loops_and_batches.md), before proposing a loop, unattended run or trial of a change.
 - [`_on_demand/02_preferences/claude_blind_reviews.md`](../../on_demand/02_preferences/claude_blind_reviews.md), before a blind review or naming several files.

@@ -1,6 +1,6 @@
 # ⚙️ Loops and Batches
 
-**Purpose:** how to cut the user's replies on multi-step work, either with a loop for repeated units or with a front-loaded batch run for varied ones.
+**Purpose:** how to cut the user's replies on multi-step work, either with a loop for repeated units or with a front-loaded batch run for varied ones, and how to limit trials of a change.
 
 ## 🧮 Choosing the Mode
 
@@ -35,6 +35,15 @@ Stay interactive when neither column fits.
 
 - 🛑 **Stop and Ask:** when a check fails without an obvious fix, a new decision appears, or a unit's finding changes its scope.
 
+## 🧪 Trials
+
+These limits cover trying out a change to see if it works, such as redrafting a page to see if a rule helps:
+
+- 🎯 **Finish Line First:** before starting, tell the user what you'll test, roughly how long it takes and what result is good enough.
+- 🛑 **Two Rounds:** stop after 2 rounds on the same change, whatever kind of test each one is, then show the results and let the user decide on more.
+- ⚡ **Side by Side:** start independent runs together, in separate worktrees if they edit the same files.
+- ✅ **Full Checks Once:** run the repo's whole test suite before calling a step done, not after each wording edit.
+
 ## 🧯 When a Run Misbehaves
 
 1. **Stop It:** cancel the loop, or stop the batch before its next unit.
@@ -46,4 +55,4 @@ Stay interactive when neither column fits.
 
 ## 📞 Called By
 
-This rule is invoked by [`rules/always_on/02_preferences/claude_working_habits.md`](../../always_on/02_preferences/claude_working_habits.md), before proposing a loop or unattended run.
+This rule is invoked by [`rules/always_on/02_preferences/claude_working_habits.md`](../../always_on/02_preferences/claude_working_habits.md), before proposing a loop, unattended run or trial of a change.

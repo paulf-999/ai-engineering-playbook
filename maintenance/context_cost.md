@@ -36,15 +36,15 @@ This page belongs to the repo's maintenance records. `make context_cost` writes 
 | 1 | `rules/always_on/02_preferences/claude_output_format.md` | ~227 |
 | 2 | `rules/always_on/02_preferences/claude_pr_review.md` | ~68 |
 | 3 | `rules/always_on/02_preferences/claude_working_files.md` | ~185 |
-| 4 | `rules/always_on/02_preferences/claude_working_habits.md` | ~158 |
+| 4 | `rules/always_on/02_preferences/claude_working_habits.md` | ~163 |
 | 5 | `rules/always_on/02_preferences/claude_writing_style.md` | ~271 |
 | 6 | `skills/_claude_skills/claude-capture-session-prompts/SKILL.md` (description) | ~39 |
 | 7 | `skills/_claude_skills/claude-kaizen/SKILL.md` (description) | ~0 |
-| | **Subtotal** | **~950** |
+| | **Subtotal** | **~955** |
 
 ## 💤 Only When Needed
 
 | Load type | Files | Tokens |
 |---|---|---|
 | 📂 Path-scoped rules, with matching files | 26 | ~12900 |
-| 💤 On demand, via a pointer | 96 | ~72200 |
+| 💤 On demand, via a pointer | 96 | ~72300 |

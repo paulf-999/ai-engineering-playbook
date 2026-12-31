@@ -29,6 +29,9 @@ opportunistically when a file is being actively modified for another reason.
 UTC is the required timezone for all datetimes. The `Z` suffix must always be included —
 it makes the timezone explicit and avoids ambiguity.
 
+The one exception is a saved plan's header, which a person reads, and which may follow an installed preference instead, such as
+`2026-04-10 - 14:30 (GMT)`.
+
 ---
 
 ## 📋 Applies To — Technical Contexts

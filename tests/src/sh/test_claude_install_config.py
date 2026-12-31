@@ -123,9 +123,9 @@ def test_the_prompt_names_only_your_own_files_it_would_replace(tmp_path):
 
 
 @pytest.fixture(scope="module")
-def full_install(tmp_path_factory):
+def default_install(tmp_path_factory):
     """Install everything once, preferences included, shared by the tests that only read an install."""
-    target = tmp_path_factory.mktemp("full_install")
+    target = tmp_path_factory.mktemp("default_install")
     result = run_install(target, answer="install", cwd=REPO_ROOT, PREFERENCES="1")
     assert result.returncode == 0, f"install should succeed:\n{result.stdout}{result.stderr}"
     return target
@@ -135,35 +135,35 @@ def full_install(tmp_path_factory):
 BOOKKEEPING = {".playbook_install_manifest", ".playbook_install_deny_rules", "settings.json"}
 
 
-def test_install_copies_every_tracked_file(full_install):
+def test_install_copies_every_tracked_file(default_install):
     """Each tracked file, preferences included, and nothing else installs, with on-demand files in _on_demand/ and
     grouped skills flat."""
     sources = tracked_config_files()
     assert sources, "git should list at least one file under src/claude/"
     installed = {installed_path(path): path for path in sources}
-    on_disk = installed_files(full_install)
+    on_disk = installed_files(default_install)
     assert set(installed) <= on_disk, f"missing: {set(installed) - on_disk}"
     expected = {installed_path(path) for path in tracked_config_files(include_preferences=True)}
     assert on_disk - BOOKKEEPING == expected, "PREFERENCES=1 should install everything, preferences included"
-    manifest = (full_install / ".playbook_install_manifest").read_text().splitlines()
+    manifest = (default_install / ".playbook_install_manifest").read_text().splitlines()
     assert set(manifest) == expected, "the manifest should list this install"
     for target, source in installed.items():
-        copied, original = (full_install / target).read_bytes(), (SOURCE / source).read_bytes()
+        copied, original = (default_install / target).read_bytes(), (SOURCE / source).read_bytes()
         if target.endswith(".md"):
             # install corrects the paths of relative links, which their own test checks
             copied, original = (re.sub(rb"\]\(\.\./[^)#\s]+", b"](", text) for text in (copied, original))
         assert copied == original, f"{target} should match {source}"
-    assert (full_install / "_on_demand" / "01_standards" / "claude_config" / "guiding_principles.md").is_file(), (
+    assert (default_install / "_on_demand" / "01_standards" / "claude_config" / "guiding_principles.md").is_file(), (
         "on-demand files should install to _on_demand/"
     )
-    assert not (full_install / "rules" / "on_demand").exists(), "no on-demand file should install under rules/"
-    assert not (full_install / "on_demand").exists(), "no on-demand file should install to on_demand/"
+    assert not (default_install / "rules" / "on_demand").exists(), "no on-demand file should install under rules/"
+    assert not (default_install / "on_demand").exists(), "no on-demand file should install to on_demand/"
     assert (SOURCE / "skills" / "_git_skills" / "git-create-pr" / "SKILL.md").is_file(), "the repo should group it"
-    assert (full_install / "skills" / "git-create-pr" / "SKILL.md").is_file(), "the skill should install flat"
-    assert not (full_install / "skills" / "_git_skills").exists(), "no group folder, nor its README, should install"
+    assert (default_install / "skills" / "git-create-pr" / "SKILL.md").is_file(), "the skill should install flat"
+    assert not (default_install / "skills" / "_git_skills").exists(), "no group folder, nor its README, should install"
 
 
-@pytest.mark.parametrize("install", ["full_install", "default_project_install"])
+@pytest.mark.parametrize("install", ["default_install", "default_project_install"])
 def test_no_installed_file_points_at_a_bare_on_demand_path(install, request):
     """Each pointer names _on_demand/, where on-demand files install, never the bare on_demand/ folder."""
     target = request.getfixturevalue(install)
@@ -181,7 +181,7 @@ def climbing_links(path):
     return re.findall(r"\]\((\.\./[^)#\s]+)", path.read_text())
 
 
-@pytest.mark.parametrize("install", ["full_install", "default_project_install"])
+@pytest.mark.parametrize("install", ["default_install", "default_project_install"])
 def test_relative_links_reach_their_targets_once_installed(request, install):
     """Each link that climbs out of its folder leads to where its target installs, whether either file moved or not."""
     target = request.getfixturevalue(install)
@@ -707,10 +707,10 @@ def test_yes_is_refused_inside_claude_code(tmp_path):
     assert not any(tmp_path.iterdir()), "nothing should be written"
 
 
-def test_authoring_templates_and_readmes_never_install(full_install):
+def test_authoring_templates_and_readmes_never_install(default_install):
     """Authoring templates and READMEs, which explain folders to people browsing, stay in the repo, while templates
     that rules point to still install."""
-    installed = installed_files(full_install)
+    installed = installed_files(default_install)
     assert not {path for path in installed if path in AUTHORING_TEMPLATES or path.startswith("_templates/skills/")}
     assert "_templates/preferences/TODO.md.template" in installed, "the TODO template a preference points to installs"
     for readme in ("README.md", "hooks/README.md", "rules/always_on/README.md"):

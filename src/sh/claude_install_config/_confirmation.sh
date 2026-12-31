@@ -50,12 +50,11 @@ print_opt_in_note() {
 
 # List your own files that an install replaces, leaving out any copy an earlier install wrote
 print_replacements() {
-    local file installed="" replaced=()
-    if file_exists "${MANIFEST}"; then installed="$(< "${MANIFEST}")"; fi
+    local file replaced=()
     for file in "${SOURCE_FILES[@]}"; do
         target_path "${file}"
         file_exists "${TARGET_DIR}/${TARGET_PATH}" || continue
-        [[ $'\n'"${installed}"$'\n' == *$'\n'"${TARGET_PATH}"$'\n'* ]] && continue
+        is_earlier_copy "${TARGET_PATH}" && continue
         is_up_to_date "${file}" "${TARGET_DIR}/${TARGET_PATH}" || replaced+=("${TARGET_PATH}")
     done
     [[ "${#replaced[@]}" -gt 0 ]] || return 0

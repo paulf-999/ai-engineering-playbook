@@ -19,7 +19,7 @@
 |---|---|---|
 | 🚦 **Make Claude ask before big changes** | [`behaviour.md`](../../../../../src/claude/rules/always_on/01_standards/behaviour.md) instructions | You steer the change before it spreads across files |
 | 📋 **Send back long plans with no why or what** | [`hook_enforcement_plan_sections.sh`](../../../../../src/claude/hooks/ai_sdlc_workflow/hook_enforcement_plan_sections.sh) hook | You can't judge a plan that hides its reason or scope |
-| 🔍 **Have a second AI check long plans** | [`hook_enforcement_plan_review.sh`](../../../../../src/claude/hooks/ai_sdlc_workflow/hook_enforcement_plan_review.sh) hook | A plan can claim you agreed to something you didn't |
+| 🔍 **Have a second AI check plans of 30 or more lines** | [`hook_enforcement_plan_review.sh`](../../../../../src/claude/hooks/ai_sdlc_workflow/hook_enforcement_plan_review.sh) hook | A plan can claim you agreed to something you didn't |
 | 🧰 **Match the fix to the size of the problem** | [`proportionality_test.md`](../../../../../src/claude/rules/on_demand/01_standards/conduct/proportionality_test.md) instructions | AI makes it easy to build a tool nobody needed |
 | 🎈 **Warn when a rewrite makes code much longer** | [`git_validate_pr_growth.sh`](../../../../../src/sh/git/git_validate_pr_growth.sh) | A rewrite should rarely double the code |
 

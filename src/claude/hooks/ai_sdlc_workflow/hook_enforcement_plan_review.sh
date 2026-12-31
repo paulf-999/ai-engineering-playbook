@@ -1,8 +1,9 @@
 #!/bin/bash
 set -euo pipefail  # Fail fast, including on unset variables and errors anywhere in a pipeline.
 
-# Description: PreToolUse hook on ExitPlanMode that blocks a long plan for up to two rounds, until a cold reviewer scores its
-#              decisions 10/10 and every other theme but writing style, which never blocks, at least 8/10
+# Description: PreToolUse hook on ExitPlanMode that blocks a plan of 30 or more lines for up to two rounds, until a cold
+#              reviewer scores its decisions 10/10 and every other theme but writing style, which never blocks, at
+#              least 8/10
 #              The reviewer also reads what the user said in the session, to check the decisions the plan lists as agreed
 # Usage: registered in settings.json by make install; Claude Code pipes the hook's JSON input to stdin
 
@@ -12,8 +13,9 @@ set -euo pipefail  # Fail fast, including on unset variables and errors anywhere
 # Variables
 #=======================================================================
 
-# a plan with fewer non-blank lines than this is a small task, so it isn't reviewed
-MIN_PLAN_LINES=15
+# a plan with fewer non-blank lines than this is a small task, so it isn't reviewed;
+# the plan sections hook still checks shorter ones, from 15 lines
+MIN_PLAN_LINES=30
 # the same headings the plan sections hook checks; a plan without them is that hook's to block
 INTENT_HEADING='^#{1,6}[[:space:]]+[^[:alpha:]]*intent\b'
 SPEC_HEADING='^#{1,6}[[:space:]]+[^[:alpha:]]*spec\b'

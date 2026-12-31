@@ -7,12 +7,13 @@ import subprocess
 
 import pytest
 from _paths import REPO_ROOT
-from test_hook_enforcement_plan_sections import MIN_PLAN_LINES, exit_plan_input, steps
+from test_hook_enforcement_plan_sections import exit_plan_input, steps
 
 HOOK = REPO_ROOT / "src" / "claude" / "hooks" / "ai_sdlc_workflow" / "hook_enforcement_plan_review.sh"
 RULES = REPO_ROOT / "src" / "claude" / "rules"
 WORKFLOW_RULE = RULES / "always_on" / "01_standards" / "ai_sdlc_workflow.md"
 SAVING_RULE = RULES / "on_demand" / "02_preferences" / "claude_saved_plans.md"
+MIN_PLAN_LINES = 30
 INTENT_SECTIONS = (
     "Problem",
     "Proposed Outcome",
@@ -147,15 +148,26 @@ def deny_reason(result):
 
 @pytest.mark.parametrize(
     "plan",
-    ["## Intent\n\nWhy.\n\n## Spec\n\nWhat.\n", "# Plan\n\nNo sections here.\n" + steps(MIN_PLAN_LINES)],
+    [
+        "## Intent\n\nWhy.\n\n## Spec\n\nWhat.\n" + steps(MIN_PLAN_LINES - 5),
+        "# Plan\n\nNo sections here.\n" + steps(MIN_PLAN_LINES),
+    ],
 )
 def test_a_short_plan_or_one_without_sections_is_not_reviewed(tmp_path, plan):
-    """A plan under 15 lines, or one the sections hook already blocks, exits 0 without calling claude."""
+    """A plan one line short of 30, or one the sections hook already blocks, exits 0 without calling claude."""
     stub = _make_stub(tmp_path)
     result = stub(plan, {"scores": ALL_TENS, "findings": []})
     assert result.returncode == 0 and result.stdout == "", f"the plan should pass silently:\n{result.stderr}"
     assert not stub.prompt.exists(), "claude should not be called"
     assert not stub.log.exists(), "a plan that isn't reviewed should not be logged"
+
+
+def test_a_plan_of_exactly_30_lines_is_reviewed(tmp_path):
+    """The shortest plan that counts as long, headings included, goes to the reviewer."""
+    stub = _make_stub(tmp_path)
+    plan = "## Intent\n\nWhy.\n\n## Spec\n\nWhat.\n" + steps(MIN_PLAN_LINES - 4)
+    stub(plan, {"scores": ALL_TENS, "findings": []})
+    assert stub.prompt.exists(), "claude should be called"
 
 
 def test_a_plan_scored_10_on_every_theme_is_allowed(tmp_path):

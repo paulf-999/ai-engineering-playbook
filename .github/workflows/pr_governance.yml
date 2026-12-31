@@ -44,8 +44,10 @@ jobs:
                   PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
               run: src/sh/git/git_validate_num_file_changes.sh "${PR_LABELS}" "$(cat "${RUNNER_TEMP}/changed_files")"
 
-    pr_lines:
-        name: "PR size: check it's within the line limit"
+    # Small advisory rules share one job, to save starting a machine for each
+    # Each rule's step runs even if an earlier one fails, so one failure doesn't hide the others
+    pr_rules:
+        name: 'PR rules: lines, open PRs, skill versions and risk level'
         runs-on: ubuntu-latest
         timeout-minutes: 10
         steps:
@@ -58,11 +60,33 @@ jobs:
                   PR_NUMBER: ${{ github.event.pull_request.number }}
                   GH_TOKEN: ${{ github.token }}
               run: gh api --paginate "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}/files" --jq '.[] | "\(.additions + .deletions)\t\(.filename)"' > "${RUNNER_TEMP}/changed_lines"
-            # Passed through env, not ${{ }} in the script, so a crafted label can't inject shell
+            # Labels and the PR body are passed through env, not ${{ }} in the script, so crafted text can't inject shell
             - name: Validate number of changed lines
+              if: ${{ !cancelled() }}
               env:
                   PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
               run: src/sh/git/git_validate_num_line_changes.sh "${PR_LABELS}" "$(cat "${RUNNER_TEMP}/changed_lines")"
+            - name: Validate number of open PRs
+              if: ${{ !cancelled() }}
+              env:
+                  PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+                  PR_NUMBER: ${{ github.event.pull_request.number }}
+                  GH_TOKEN: ${{ github.token }}
+              run: src/sh/git/git_validate_open_prs.sh "${PR_AUTHOR}" "${GITHUB_REPOSITORY}" "${PR_NUMBER}"
+            # cut drops the line counts, leaving the file names
+            - name: Validate skill contract versions
+              if: ${{ !cancelled() }}
+              env:
+                  BASE_SHA: ${{ github.event.pull_request.base.sha }}
+                  HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+                  GH_TOKEN: ${{ github.token }}
+              run: src/sh/git/git_validate_skill_versions.sh "${GITHUB_REPOSITORY}" "${BASE_SHA}" "${HEAD_SHA}" "$(cut -f2- "${RUNNER_TEMP}/changed_lines")"
+            - name: Validate the ticked risk level
+              if: ${{ !cancelled() }}
+              env:
+                  PR_BODY: ${{ github.event.pull_request.body }}
+                  PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+              run: src/sh/git/git_validate_risk_level.sh "${PR_BODY}" "${PR_AUTHOR}"
 
     over_engineering:
         name: Over-engineering
@@ -84,57 +108,6 @@ jobs:
               env:
                   PR_BODY: ${{ github.event.pull_request.body }}
               run: src/sh/git/git_validate_pr_growth.sh "$(cat "${RUNNER_TEMP}/changed_lines")" "${PR_BODY}"
-
-    open_prs:
-        name: 'Open PRs: check the author is within the limit'
-        runs-on: ubuntu-latest
-        timeout-minutes: 10
-        steps:
-            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-              with:
-                  persist-credentials: false
-            - name: Validate number of open PRs
-              env:
-                  PR_AUTHOR: ${{ github.event.pull_request.user.login }}
-                  PR_NUMBER: ${{ github.event.pull_request.number }}
-                  GH_TOKEN: ${{ github.token }}
-              run: src/sh/git/git_validate_open_prs.sh "${PR_AUTHOR}" "${GITHUB_REPOSITORY}" "${PR_NUMBER}"
-
-    skill_versions:
-        name: 'Skill versions: check each changed skill bumps its version'
-        runs-on: ubuntu-latest
-        timeout-minutes: 10
-        steps:
-            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-              with:
-                  persist-credentials: false
-            # A step of its own, so a failed fetch fails the check rather than passing an empty list
-            - name: List the changed files
-              env:
-                  PR_NUMBER: ${{ github.event.pull_request.number }}
-                  GH_TOKEN: ${{ github.token }}
-              run: gh api --paginate "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}/files" --jq '.[].filename' > "${RUNNER_TEMP}/changed_files"
-            - name: Validate skill contract versions
-              env:
-                  BASE_SHA: ${{ github.event.pull_request.base.sha }}
-                  HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-                  GH_TOKEN: ${{ github.token }}
-              run: src/sh/git/git_validate_skill_versions.sh "${GITHUB_REPOSITORY}" "${BASE_SHA}" "${HEAD_SHA}" "$(cat "${RUNNER_TEMP}/changed_files")"
-
-    risk_level:
-        name: 'Risk level: check the PR states one'
-        runs-on: ubuntu-latest
-        timeout-minutes: 10
-        steps:
-            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-              with:
-                  persist-credentials: false
-            # Passed through env, not ${{ }} in the script, so a crafted PR body can't inject shell
-            - name: Validate the ticked risk level
-              env:
-                  PR_BODY: ${{ github.event.pull_request.body }}
-                  PR_AUTHOR: ${{ github.event.pull_request.user.login }}
-              run: src/sh/git/git_validate_risk_level.sh "${PR_BODY}" "${PR_AUTHOR}"
 
     secrets:
         name: "Secrets: scan with main's settings"

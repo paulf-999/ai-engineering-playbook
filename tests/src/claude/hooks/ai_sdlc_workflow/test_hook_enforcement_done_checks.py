@@ -180,6 +180,7 @@ def test_checks_run_after_the_last_edit_are_not_asked_for_again(tmp_path, repo, 
         (["sed -i s/hi/bye/ app.py", "make test", "git add app.py", "git pull"], 3, 0),
         (["make test", "cat app.py"], 3, 0),
         (["cat app.py"], 3, BLOCKED),
+        (["cat app.py"], -1, 0),
         (["cat my_app.py lib/app.py app.py.bak"], 0, 0),
     ],
     ids=[
@@ -191,7 +192,8 @@ def test_checks_run_after_the_last_edit_are_not_asked_for_again(tmp_path, repo, 
         "committed_after_the_check",
         "pulled_after_the_check",
         "read_after_the_check",
-        "read_with_no_check",
+        "read_and_changed_this_session",
+        "read_but_changed_before_the_session",
         "another_file_named",
     ],
 )
@@ -203,6 +205,19 @@ def test_a_file_a_shell_command_names_counts_as_edited(tmp_path, repo, calls, ed
     transcript = write_transcript(tmp_path, *[call.format(repo=repo) for call in calls])
     result = run_hook(tmp_path, repo, transcript=transcript)
     assert result.returncode == expected, f"{calls} should exit {expected}:\n{result.stderr}"
+
+
+@pytest.mark.parametrize("change", ["edit_tool", "deleted", "renamed"])
+def test_an_old_modified_time_doesnt_hide_a_real_change(tmp_path, repo, change):
+    """A file edited with an edit tool, deleted or renamed needs a check, even if its time predates the session."""
+    call = {"edit_tool": repo / "app.py", "deleted": "rm app.py", "renamed": "git mv app.py main.py"}[change]
+    if change == "edit_tool":
+        (repo / "app.py").write_text("print('changed')\n")
+    os.utime(repo / "app.py", (CALLS_START - 60, CALLS_START - 60))
+    if change != "edit_tool":
+        subprocess.run(call.split(), cwd=repo, check=True)
+    result = run_hook(tmp_path, repo, transcript=write_transcript(tmp_path, call))
+    assert result.returncode == BLOCKED, f"a file that was {change} should be blocked:\n{result.stderr}"
 
 
 def test_work_committed_this_session_is_blocked(tmp_path, repo):

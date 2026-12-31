@@ -12,11 +12,8 @@ WORKFLOW = yaml.safe_load(WORKFLOW_TEXT)
 # the check names the ruleset and the PR process rely on, so renaming a job can't silently drop a required check
 CHECK_NAMES = {
     "PR size: check it's within the file limit",
-    "PR size: check it's within the line limit",
+    "PR rules: lines, open PRs, skill versions and risk level",
     "Over-engineering",
-    "Open PRs: check the author is within the limit",
-    "Skill versions: check each changed skill bumps its version",
-    "Risk level: check the PR states one",
     "Secrets: scan with main's settings",
 }
 
@@ -55,6 +52,19 @@ def test_it_keeps_every_check_name():
     """Each governance check keeps the exact name the ruleset requires."""
     names = {job["name"] for job in WORKFLOW["jobs"].values()}
     assert names == CHECK_NAMES, f"missing: {CHECK_NAMES - names}, unexpected: {names - CHECK_NAMES}"
+
+
+def test_each_pr_rule_runs_even_if_another_fails():
+    """The combined job runs each rule's script in its own step, which an earlier failure doesn't skip."""
+    rules = [step for step in WORKFLOW["jobs"]["pr_rules"]["steps"] if "src/sh/git/" in step.get("run", "")]
+    assert [step["run"].split()[0] for step in rules] == [
+        "src/sh/git/git_validate_num_line_changes.sh",
+        "src/sh/git/git_validate_open_prs.sh",
+        "src/sh/git/git_validate_skill_versions.sh",
+        "src/sh/git/git_validate_risk_level.sh",
+    ], "each rule needs its own step"
+    skippable = [step["name"] for step in rules if step.get("if") != "${{ !cancelled() }}"]
+    assert not skippable, f"an earlier failure would skip these rules: {skippable}"
 
 
 def test_no_run_line_interpolates_an_expression():

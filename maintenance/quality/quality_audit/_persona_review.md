@@ -35,10 +35,10 @@ No reader uses the word "over-engineered", but all three still find the setup he
 | 7️⃣ | **The README doesn't say who it's for**, and never mentions dbt, Snowflake or Airflow | DA, EM | Confuses | Partly fixed after this run in [#871](https://github.com/paulf-999/ai-engineering-playbook/pull/871): the [getting-started guide](../../../docs/guides/getting_started.md#-is-it-for-you) says so. Kept by choice: the README doesn't, since [#404](https://github.com/paulf-999/ai-engineering-playbook/pull/404) |
 | 8️⃣ | **README jargon**: "AI-SDLC" and "Selective Context Loading" | DE, DA | Confuses | Kept by choice: each label has a plain explanation beside it |
 | 9️⃣ | **The README leads with the every-project install, while the guide suggests one repo** | DE, DA | Confuses | Fixed after this run in [#871](https://github.com/paulf-999/ai-engineering-playbook/pull/871): both give one repo first |
-| 🔟 | **Conventions name code the install doesn't add**, such as `your_dags_package` | DE, EM | Confuses | Partly fixed: [#835](https://github.com/paulf-999/ai-engineering-playbook/pull/835) says so in the guide. Open: marking it as a placeholder in the rule |
+| 🔟 | **Conventions name code the install doesn't add**, such as `your_dags_package` | DE, EM | Confuses | Fixed after this run in [#872](https://github.com/paulf-999/ai-engineering-playbook/pull/872): the rule calls it a placeholder. [#835](https://github.com/paulf-999/ai-engineering-playbook/pull/835) had already said so in the guide |
 | 1️⃣1️⃣ | **More pauses and planning than expected** | DE, EM | Confuses | Kept by choice: the [plan sections hook](../../protected_files.md#-never-removed) stays on for everyone |
 | 1️⃣2️⃣ | **The AI Guardrails guide describes checks that don't install** | DE, EM | Confuses | Partly fixed after this run: [#848](https://github.com/paulf-999/ai-engineering-playbook/pull/848) says which parts you set up yourself |
-| 1️⃣3️⃣ | **Rules and their examples disagree**, such as a rule for singular names beside plural examples, and a `base_orders` CTE that reads a raw source though `base` is a dbt layer | DE, DA | Polish | Open |
+| 1️⃣3️⃣ | **Rules and their examples disagree**, such as a rule for singular names beside plural examples, and a `base_orders` CTE that reads a raw source though `base` is a dbt layer | DE, DA | Polish | Fixed after this run in [#872](https://github.com/paulf-999/ai-engineering-playbook/pull/872): the example table is singular, and the CTE is now `import_orders` |
 
 ## 🔁 Earlier Points
 
@@ -61,7 +61,7 @@ Eight of the 12 points from the day's first run, against commit `af55431`, came 
 
 ## 💬 Single-Reader Points
 
-- 🛠️ **DE:** Claude runs `git reset` before each commit, which loses a selection staged with `git add -p` (fixed after this run in [#861](https://github.com/paulf-999/ai-engineering-playbook/pull/861)). The Airflow guide gives `airflow dags backfill`, which Airflow 3 replaced with `airflow backfill create`. The getting-started guide names only `.env` files as blocked, not the others. Plain `make` installs everywhere, though it asks first.
+- 🛠️ **DE:** Claude runs `git reset` before each commit, which loses a selection staged with `git add -p` (fixed after this run in [#861](https://github.com/paulf-999/ai-engineering-playbook/pull/861)). The Airflow guide gives `airflow dags backfill`, which Airflow 3 replaced with `airflow backfill create` (fixed after this run in [#872](https://github.com/paulf-999/ai-engineering-playbook/pull/872)). The getting-started guide names only `.env` files as blocked, not the others. Plain `make` installs everywhere, though it asks first.
 - 📊 **DA:** `limit_rows()` on intermediate steps can make dev totals wrong (fixed after this run in [#858](https://github.com/paulf-999/ai-engineering-playbook/pull/858)). Nothing blocks `dbt run --target prod`. There's no Looker or Omni guide, and no example that starts from a business request.
 - 🧭 **EM:** a one-repo install leaves out the check that tests ran, unless you add `HOOKS=1`. Windows needs WSL, which only a contributor page says. EM also wants a named owner, and preferences moved out of the repo.
 

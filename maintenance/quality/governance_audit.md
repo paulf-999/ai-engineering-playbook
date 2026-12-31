@@ -3,7 +3,7 @@
 > [!NOTE]
 > **For Repo Maintainers Only:** you don't need this page to install or use the Claude Code instructions.
 
-This audit asks whether each recurring review and test file in this repo prevents a real problem, or only adds process. The latest run, on 2026-11-18, covered 23 of them: **keep 22 and slim 1**. Three of the 22 are "kept by decision", meaning the maintainer had already chosen to keep them. The team also has one finding to decide on.
+This audit asks whether each recurring review and test file in this repo prevents a real problem, or only adds process. The latest run, on 2026-11-18 with tests added by 2026-11-21, covered 23 of them: **keep 22 and slim 1**. Three of the 22 are "kept by decision", meaning the maintainer had already chosen to keep them. The team also has one finding to decide on.
 
 | Section | What it tells you |
 |---|---|
@@ -11,8 +11,6 @@ This audit asks whether each recurring review and test file in this repo prevent
 | 🔁 [Recurring Reviews and Measures](#-recurring-reviews-and-measures) | What each of the 4 prevents, and the evidence |
 | 🧪 [Tests](#-tests) | What each of the 19 test files protects, and how often it failed |
 | 🔎 [How It Was Judged](#-how-it-was-judged) | Where the evidence came from |
-
-Claude's hooks, rules, skills and agents are ranked by need on the pages linked from [AI Guardrails](../../docs/guides/claude/ai_guardrails.md).
 
 ## 🎯 Points to Act On
 
@@ -61,3 +59,5 @@ An external review asked whether each part of this repo's process prevents a rea
 - 🏗️ **CI Run History:** for what fired.
 - 💬 **Session Transcripts:** a search of 132, counting those that hold an item's failure message, so the figures are approximate.
 - ➕ **Later Additions:** the tests were added on 2026-11-19 from a search of 152 transcripts, and the last 3 on 2026-11-21 without one.
+
+Claude's hooks, rules, skills and agents are ranked by need on the pages linked from [AI Guardrails](../../docs/guides/claude/ai_guardrails.md).

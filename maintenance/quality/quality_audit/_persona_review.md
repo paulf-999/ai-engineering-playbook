@@ -3,7 +3,7 @@
 > [!NOTE]
 > **For Repo Maintainers Only:** you don't need this page to install or use the Claude Code instructions.
 
-What three likely users would struggle with if they installed this repo's Claude Code setup: a data engineer, a data analyst and an engineering manager. All three found it heavy for what it delivers, and **2 shared points are still open**. The readers were AI models, not people, and the run was on 2026-12-31.
+What three likely users would struggle with if they installed this repo's Claude Code setup: a data engineer, a data analyst and an engineering manager. All three found it heavy for what it delivers, and **2 shared points are still open**: there's no smaller install, and the skill that raises PRs assumes this repo's setup. The readers were AI models, not people, and the run was on 2026-12-31.
 
 | Section | What it tells you |
 |---|---|

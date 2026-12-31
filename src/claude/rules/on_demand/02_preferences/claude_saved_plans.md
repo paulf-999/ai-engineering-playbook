@@ -3,7 +3,7 @@
 **Purpose:** where to keep a plan, with its `intent.md` and `spec.md`, once the user approves it, so approved plans aren't lost in plan mode's scratch folder, and how to track it until it ends.
 
 - 🔗 **Spec Link:** open the plan's Spec section with a **spec.md** bullet linking the absolute path it will be saved to, marked "(saved on approval)".
-- 🔎 **Self-Check:** before submitting a plan, check it against the scoring in [`hook_enforcement_plan_review.sh`](../../../hooks/ai_sdlc_workflow/hook_enforcement_plan_review.sh), and ask the user about any material choice they haven't made, rather than listing it under Assumptions.
+- 🔎 **Self-Check:** before submitting a plan, check it against the scoring in [`hook_enforcement_plan_review.sh`](../../../hooks/02_preferences/hook_enforcement_plan_review.sh), and ask the user about any material choice they haven't made, rather than listing it under Assumptions.
 - 📂 **Change Folder:** before starting work, make `_plans/active/YYYY/MM/YYYY_MM_DD_<topic>/` in your Claude config directory (`$CLAUDE_CONFIG_DIR`, or `~/.claude` when unset), rather than in the repo you're working in.
   - **Month:** take `YYYY/MM` from the date in the folder's name, such as `2026/12/2026_12_01_add_login/`, and keep it when the status changes.
 - ✂️ **Split It:** write the plan's Intent section to `intent.md` in the [layout below](#-intent-layout), its Spec section to `spec.md` in the [Spec layout](claude_plan_file_layouts.md#-spec-layout), and the rest to `plan.md` in the [Plan layout](claude_plan_file_layouts.md#-plan-layout), which links to both. Wait until approval, since plan mode lets Claude write only its own plan file.

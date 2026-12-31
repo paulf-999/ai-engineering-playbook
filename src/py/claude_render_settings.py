@@ -3,7 +3,7 @@
 It lists the tracked hooks under src/claude/hooks/ from the current folder, stops if the template lacks one, and leaves
 out any hook the template names that isn't there. It needs Jinja, which make install sets up in .venv.
 
-Usage: claude_render_settings.py <folder the hooks install into> [--all-hooks], from the repo root
+Usage: claude_render_settings.py <folder the hooks install into> [--all-hooks] [--preferences], from the repo root
 """
 
 import argparse
@@ -23,12 +23,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("hooks_dir", help="the folder the hooks install into")
     parser.add_argument("--all-hooks", action="store_true", help="include the hooks a project install leaves out")
+    parser.add_argument("--preferences", action="store_true", help="include the hooks that are preferences")
     args = parser.parse_args()
     shipped = shipped_hooks()
-    unlisted = shipped - named_hooks(render(args.hooks_dir, all_hooks=True), args.hooks_dir)
+    unlisted = shipped - named_hooks(render(args.hooks_dir, all_hooks=True, preferences=True), args.hooks_dir)
     if unlisted:
         sys.exit(f"{TEMPLATE.name} has no entry for: {', '.join(sorted(unlisted))}")
-    settings = render(args.hooks_dir, args.all_hooks)
+    settings = render(args.hooks_dir, args.all_hooks, args.preferences)
     print(json.dumps(without_missing_hooks(settings, args.hooks_dir, shipped), ensure_ascii=False))
 
 
@@ -42,11 +43,12 @@ def shipped_hooks(root=Path()):
     return {str(hook.relative_to(HOOKS_SOURCE)) for hook in hooks if (root / hook).is_file()}
 
 
-def render(hooks_dir, all_hooks):
+def render(hooks_dir, all_hooks, preferences):
     """Return the settings the template holds, as a dictionary.
 
     :param hooks_dir: the folder the hooks install into
     :param all_hooks: whether to include the hooks a project install leaves out
+    :param preferences: whether to include the hooks that are preferences
     """
     environment = Environment(
         loader=FileSystemLoader(TEMPLATE.parent),
@@ -55,7 +57,8 @@ def render(hooks_dir, all_hooks):
         autoescape=False,  # noqa: S701
     )
     escaped_dir = json.dumps(hooks_dir, ensure_ascii=False)[1:-1]
-    return json.loads(environment.get_template(TEMPLATE.name).render(hooks_dir=escaped_dir, all_hooks=all_hooks))
+    template = environment.get_template(TEMPLATE.name)
+    return json.loads(template.render(hooks_dir=escaped_dir, all_hooks=all_hooks, preferences=preferences))
 
 
 def hook_path(hook, hooks_dir):

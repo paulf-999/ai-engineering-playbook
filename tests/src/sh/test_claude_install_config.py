@@ -288,6 +288,11 @@ def stop_hook_commands(target):
     ]
 
 
+def preference_hook_commands(target):
+    """Return the hook commands in the target's settings.json that run a preference's hook."""
+    return plan_hook_commands(target, "hook_enforcement_plan_review.sh") + edit_hook_commands(target)
+
+
 def test_install_registers_the_hooks_and_keeps_existing_settings(upgraded_install):
     """Install adds every shipped hook by absolute path, keeps other settings and backs up the old file."""
     target = upgraded_install
@@ -295,19 +300,19 @@ def test_install_registers_the_hooks_and_keeps_existing_settings(upgraded_instal
     assert settings["model"] == "opus" and settings["permissions"]["allow"] == ["Bash(ls)"], "settings must be kept"
     sdlc = f"{target}/hooks/ai_sdlc_workflow"
     assert plan_hook_commands(target) == [f'bash "{sdlc}/hook_enforcement_plan_sections.sh"']
-    review = "hook_enforcement_plan_review.sh"
-    assert plan_hook_commands(target, review) == [f'bash "{sdlc}/{review}"']
-    assert edit_hook_commands(target) == [f'bash "{target}/hooks/git/hook_enforcement_worktree_edits.sh"']
+    review = f'bash "{target}/hooks/02_preferences/hook_enforcement_plan_review.sh"'
+    assert plan_hook_commands(target, "hook_enforcement_plan_review.sh") == [review]
+    assert edit_hook_commands(target) == [f'bash "{target}/hooks/02_preferences/hook_enforcement_worktree_edits.sh"']
     assert stop_hook_commands(target) == [f'bash "{sdlc}/hook_enforcement_done_checks.sh"']
     assert list((target / "backups").glob("install_*/settings.json")), "the old settings.json should be backed up"
     shipped = [hook for entries in settings["hooks"].values() for entry in entries for hook in entry["hooks"]]
     statuses = {hook["command"]: hook["statusMessage"] for hook in shipped if "statusMessage" in hook}
-    expected = {f'bash "{sdlc}/{review}"': "Reviewing plan against quality gates"}
+    expected = {review: "Reviewing plan against quality gates"}
     assert statuses == expected, "only the plan review hook should show a status message"
 
 
 # the deny rules install keeps last in permissions.deny, in order, so the carve-out follows the rules it narrows
-DENY_RULES = render("/hooks", all_hooks=True)["permissions"]["deny"]
+DENY_RULES = render("/hooks", all_hooks=True, preferences=True)["permissions"]["deny"]
 
 
 def test_install_replaces_its_own_deny_rules_and_keeps_the_users(upgraded_install):
@@ -472,9 +477,9 @@ def test_project_install_points_rules_at_the_project_folder(default_project_inst
     assert "in this project's `.claude/` folder" in (target / "CLAUDE.md").read_text(), "CLAUDE.md should name it"
 
 
-def test_project_install_registers_only_the_hooks_asked_for_and_their_pointer_prints(tmp_path, default_project_install):
-    """A project install always registers the plan hook, and the done checks and worktree hooks only with HOOKS=1,
-    when the worktree hook prints a pointer that names the project's folder."""
+def test_project_install_registers_only_the_hooks_asked_for(tmp_path, default_project_install):
+    """A project install always registers the plan sections hook, the done checks hook only with HOOKS=1, and never a
+    preference's hook."""
     plan = 'bash "$CLAUDE_PROJECT_DIR/.claude/hooks/ai_sdlc_workflow/hook_enforcement_plan_sections.sh"'
     _, target = default_project_install
     assert plan_hook_commands(target) == [plan], "the plan hook should be registered through CLAUDE_PROJECT_DIR"
@@ -482,21 +487,12 @@ def test_project_install_registers_only_the_hooks_asked_for_and_their_pointer_pr
         "no done checks hook by default"
     )
     assert not stop_hook_commands(target), "no done checks hook should be registered by default"
-    assert not edit_hook_commands(target), "no worktree edits hook should be registered by default"
 
     _, target = project_install(tmp_path / "with", HOOKS="1")
     done = 'bash "$CLAUDE_PROJECT_DIR/.claude/hooks/ai_sdlc_workflow/hook_enforcement_done_checks.sh"'
     assert stop_hook_commands(target) == [done], "HOOKS=1 should register the done checks hook"
-    edits = 'bash "$CLAUDE_PROJECT_DIR/.claude/hooks/git/hook_enforcement_worktree_edits.sh"'
-    assert edit_hook_commands(target) == [edits], "HOOKS=1 should register the worktree edits hook"
-
-    # run the installed hook, as its rewritten pointer must print as text, not run as a backticked command
-    env = {**isolated_git_repo(target.parent), "TMPDIR": str(tmp_path / "state")}
-    edit = {"file_path": str(target.parent / "app.py")}
-    payload = json.dumps({"hook_event_name": "PreToolUse", "session_id": "s1", "tool_name": "Edit", "tool_input": edit})
-    hook = target / "hooks" / "git" / "hook_enforcement_worktree_edits.sh"
-    result = subprocess.run(["bash", str(hook)], input=payload, env=env, capture_output=True, text=True, check=False)
-    assert "in this project's `.claude/` folder" in result.stderr, f"the pointer should print intact:\n{result.stderr}"
+    assert preference_hook_commands(target) == [], "HOOKS=1 should register no preference's hook"
+    assert preference_files(target) == set(), "HOOKS=1 should install no preference"
 
 
 def test_project_install_backs_up_into_your_config_directory(tmp_path):
@@ -748,12 +744,14 @@ def test_opting_in_and_out_then_uninstalling_leaves_only_the_users_files(tmp_pat
         assert result.returncode == 0, f"install with PREFERENCES={flag!r} should work:\n{result.stdout}"
         if flag:
             assert preference_files(config) == set(), "PREFERENCES=0 should remove every preference"
+            assert preference_hook_commands(config) == [], "PREFERENCES=0 should unregister the preferences' hooks"
             assert not (config / "rules" / "always_on" / "02_preferences").exists(), (
                 "the empty folder should be removed"
             )
             assert "rerun with a plain make install" in result.stdout, "it should say how to keep them"
         else:
             assert (config / OUTPUT_FORMAT).exists(), "a plain install should bring the preferences back"
+            assert len(preference_hook_commands(config)) == 2, "a plain install should register the preferences' hooks"
 
     result = run_install(config, answer="uninstall", UNINSTALL="1")
 

@@ -31,7 +31,8 @@ JQ_STRIP='
 # Set RENDERED_SETTINGS from the settings template, or stop if a hook isn't in it, before anything has changed
 render_settings() {
     local options=()
-    if [[ -z "${PROJECT}" || "${WITH_HOOKS}" == 1 ]]; then options=(--all-hooks); fi
+    if [[ -z "${PROJECT}" || "${WITH_HOOKS}" == 1 ]]; then options+=(--all-hooks); fi
+    if [[ "${PREFERENCES}" == 1 ]]; then options+=(--preferences); fi
     if ! RENDERED_SETTINGS="$("${RENDER_PYTHON}" "${RENDERER}" "${HOOKS_DIR}" ${options[@]+"${options[@]}"})"; then
         log_message "${ERROR}" "The hooks and deny rules couldn't be rendered, as shown above - nothing changed."
         echo "If Jinja is missing, run make install, which sets up .venv, or install jinja2 and set RENDER_PYTHON to its Python."

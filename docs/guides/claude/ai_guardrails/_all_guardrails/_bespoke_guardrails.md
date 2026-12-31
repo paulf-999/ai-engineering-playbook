@@ -19,7 +19,7 @@
 |---|---|---|
 | 🚦 **Make Claude ask before big changes** | [`behaviour.md`](../../../../../src/claude/rules/always_on/01_standards/behaviour.md) instructions | You steer the change before it spreads across files |
 | 📋 **Send back long plans with no why or what** | [`hook_enforcement_plan_sections.sh`](../../../../../src/claude/hooks/ai_sdlc_workflow/hook_enforcement_plan_sections.sh) hook | You can't judge a plan that hides its reason or scope |
-| 🔍 **Have a second AI check plans of 30 or more lines** | [`hook_enforcement_plan_review.sh`](../../../../../src/claude/hooks/ai_sdlc_workflow/hook_enforcement_plan_review.sh) hook | A plan can claim you agreed to something you didn't |
+| 🔍 **Have a second AI check plans of 30 or more lines** | [`hook_enforcement_plan_review.sh`](../../../../../src/claude/hooks/02_preferences/hook_enforcement_plan_review.sh) hook, a [preference](../../../../../src/claude/README.md#-preferences) | A plan can claim you agreed to something you didn't |
 | 🧰 **Match the fix to the size of the problem** | [`proportionality_test.md`](../../../../../src/claude/rules/on_demand/01_standards/conduct/proportionality_test.md) instructions | AI makes it easy to build a tool nobody needed |
 | 🎈 **Warn when a rewrite makes code much longer** | [`git_validate_pr_growth.sh`](../../../../../src/sh/git/git_validate_pr_growth.sh) | A rewrite should rarely double the code |
 
@@ -36,10 +36,10 @@
 | Guardrail | Implemented with | Why it matters |
 |---|---|---|
 | 🌙 **Limit the unattended run that improves Claude's instructions** | [`claude_run_kaizen_nightly.sh`](../../../../../src/sh/claude_run_kaizen_nightly.sh) | Nobody is watching, so it can only propose a change |
-| 🌳 **Warn Claude before it edits the repo's main folder** | [`hook_enforcement_worktree_edits.sh`](../../../../../src/claude/hooks/git/hook_enforcement_worktree_edits.sh) hook | Two sessions can overwrite each other's work |
+| 🌳 **Warn Claude before it edits the repo's main folder** | [`hook_enforcement_worktree_edits.sh`](../../../../../src/claude/hooks/02_preferences/hook_enforcement_worktree_edits.sh) hook, a [preference](../../../../../src/claude/README.md#-preferences) | Two sessions can overwrite each other's work |
 | 🔀 **Open PRs in safe steps** | [`git-create-pr`](../../../../../src/claude/skills/_git_skills/git-create-pr/SKILL.md) skill | Claude could commit a password file, or commit straight to `main` |
 | 🌿 **Give Claude safe Git habits** | [`git.md`](../../../../../src/claude/rules/on_demand/01_standards/git.md) instructions | A careless delete can lose a whole branch |
-| 🔁 **Limit scripts that start Claude** | [`test_claude_run_limits.py`](../../../../../tests/src/test_claude_run_limits.py), plus instructions on [loops](../../../../../src/claude/rules/on_demand/01_standards/conduct/claude_loops_and_batches.md) and [turn limits](../../../../../src/claude/rules/on_demand/01_standards/claude_config/claude_turn_limits.md) | An unattended loop can run up a large bill |
+| 🔁 **Limit scripts that start Claude** | [`test_claude_run_limits.py`](../../../../../tests/src/test_claude_run_limits.py), plus instructions on [loops](../../../../../src/claude/rules/on_demand/02_preferences/claude_loops_and_batches.md), a preference, and [turn limits](../../../../../src/claude/rules/on_demand/01_standards/claude_config/claude_turn_limits.md) | An unattended loop can run up a large bill |
 | 🎟️ **Suggest only safe permissions** | [`permission_recommendations.md`](../../../../../src/claude/rules/on_demand/01_standards/claude_config/permission_recommendations.md) instructions | Each permission is one less chance to stop a mistake |
 
 ## 📣 Safe Publishing
@@ -49,5 +49,5 @@
 | 🙋 **Approve each PR review before it posts** | [`git-review-pr`](../../../../../src/claude/skills/_git_skills/git-review-pr/SKILL.md) skill, unless the [PR review preference](../../../../../src/claude/README.md#-preferences) is installed | It goes out under your name |
 | 📬 **Approve pages and tickets before they're created** | [`confluence-create-page`](../../../../../src/claude/skills/_atlassian_skills/confluence-create-page/SKILL.md) and [`jira-create-issue`](../../../../../src/claude/skills/_atlassian_skills/jira-create-issue/SKILL.md) skills | Colleagues act on what they read there |
 | 🔒 **Check PR reviews for secrets** | [`git_review_pr_post.sh`](../../../../../src/claude/skills/_git_skills/git-review-pr/scripts/git_review_pr_post.sh) | A review can quote a password straight from the code |
-| 🙈 **Hide secrets in reports of your prompts** | [`capture_session_prompts.py`](../../../../../src/claude/skills/_claude_skills/claude-capture-session-prompts/scripts/capture_session_prompts.py) | People paste passwords into prompts |
+| 🙈 **Hide secrets in reports of your prompts** | [`capture_session_prompts.py`](../../../../../src/claude/skills/_claude_skills/claude-capture-session-prompts/scripts/capture_session_prompts.py), a preference | People paste passwords into prompts |
 | ✍️ **Use a writer that can't publish** | [`technical-writer`](../../../../../src/claude/agents/core/technical-writer/AGENT.md) agent | Writing a draft shouldn't include sending it |

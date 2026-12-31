@@ -7,9 +7,9 @@ import subprocess
 
 import pytest
 from _paths import REPO_ROOT
-from test_hook_enforcement_plan_sections import exit_plan_input, steps
+from _plan_hook_input import exit_plan_input, steps
 
-HOOK = REPO_ROOT / "src" / "claude" / "hooks" / "ai_sdlc_workflow" / "hook_enforcement_plan_review.sh"
+HOOK = REPO_ROOT / "src" / "claude" / "hooks" / "02_preferences" / "hook_enforcement_plan_review.sh"
 RULES = REPO_ROOT / "src" / "claude" / "rules"
 WORKFLOW_RULE = RULES / "always_on" / "01_standards" / "ai_sdlc_workflow.md"
 SAVING_RULE = RULES / "on_demand" / "02_preferences" / "claude_saved_plans.md"

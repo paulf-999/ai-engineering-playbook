@@ -40,6 +40,7 @@ A single review runs step 1 alone, and a loop runs these steps each round, with 
 - ⏳ **CI:** wait for it to finish.
 - 🚦 **Merge Bar:** merge only once every scored theme is at least 8, ignoring any N/A, even if the user has already allowed the merge. If one is lower, say which and what would lift it, then ask the user.
 - 📊 **Report:** give the exit reason, first and last scores per theme, declined findings with reasons, and what's left.
+- 🔗 **Merged PRs:** in a message reporting a PR you merged, put its link after any next steps and before any closing question.
 - 🗣️ **Plain Words:** in the report and every progress update, including each round's, say what each finding is and why it's fixed, declined or left, so a reader who doesn't know this rule can follow, and end each reason with its source as "(rule origin: `<file>`)".
   - **Example:** write "I'm leaving an optional suggestion to reword one line, since it wouldn't lift a score (rule origin: `claude_pr_review_loop.md`)", not "leaving Could #1, as the loop allows".
 - 📬 **Posting:** on every PR, post the final review's saved draft with `git-review-pr`'s posting script, which checks it for secrets, before any merge, and link it in the report. If the check flags anything, post and merge nothing until the user decides. Asking for the PR is the approval `git-review-pr` asks for, a deliberate exception to showing the user each comment before it's sent.

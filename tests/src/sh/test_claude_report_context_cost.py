@@ -77,6 +77,19 @@ def test_report_lists_preferences_apart_from_every_session_files(tmp_path):
     assert "| | **Subtotal** | **~100** |" in opted, "the preference table has its own subtotal"
 
 
+def test_a_preference_skills_description_is_listed_with_the_preferences(tmp_path):
+    """The description of a skill that's a preference counts apart from what every install loads."""
+    env = config_repo(tmp_path)
+    skill = "skills/_claude_skills/claude-kaizen/SKILL.md"
+    (tmp_path / "src/claude" / skill).parent.mkdir(parents=True)
+    # a 39-character description plus its newline is an estimated 10 tokens
+    (tmp_path / "src/claude" / skill).write_text("---\ndescription: " + "d" * 39 + "\n---\n")
+    subprocess.run(["git", "add", "."], cwd=tmp_path, env=env, check=True)
+    every, _, opted = write_report(tmp_path, env).partition("## 👤 Every Session, Unless Opted Out")
+    assert skill not in every, "a preference's description shouldn't count as every session for everyone"
+    assert f"| 2 | `{skill}` (description) | ~10 |" in opted and "**~110**" in opted, "it joins the preferences"
+
+
 def test_terminal_lists_every_file_by_load_type(tmp_path):
     """Writing the report prints every file's tokens, with path-scoped globs, grouped by load type."""
     result = run_report(tmp_path, config_repo(tmp_path))

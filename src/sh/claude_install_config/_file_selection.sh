@@ -28,7 +28,6 @@ REMOVED_FILES=()
 
 # Settle which files install and which are removed
 select_files() {
-    resolve_preferences
     list_source_files
     list_removed_files
 }
@@ -49,9 +48,10 @@ resolve_preferences() {
     esac
 }
 
-# Succeed if an installed path is a preference
+# Succeed if a source or installed path is a preference, by its folder, or by name for a skill, as skills have no kind folders
 is_preference() {
-    [[ "/${1}" == */preferences/* || "/${1}" == */02_preferences/* ]]
+    [[ "/${1}" == */preferences/* || "/${1}" == */02_preferences/* \
+        || "/${1}" == */claude-kaizen/* || "/${1}" == */claude-capture-session-prompts/* ]]
 }
 
 # Succeed if a tracked file under SOURCE_DIR should install

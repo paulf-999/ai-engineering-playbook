@@ -18,7 +18,7 @@ Three independent AI reviewers, called readers here, scored the repo. Findings a
 | Finding | Raised by | Where |
 |---|---|---|
 | 1️⃣ **Keep the checks for changing Claude's config in one file**, not restated in 3 | All 3 | [`guiding_principles.md`](../../../src/claude/rules/on_demand/01_standards/claude_config/guiding_principles.md), [`01_principles.md`](../../../docs/target_architecture/design_principles/01_principles.md), [`02_evaluation_criteria.md`](../../../docs/target_architecture/design_principles/02_evaluation_criteria.md) |
-| 2️⃣ **Drop `YES=1`**, which skips the install's confirmation for provisioning scripts the repo doesn't have | 2 | [`claude_install_config.sh`](../../../src/sh/claude_install_config.sh), the [`Makefile`](../../../Makefile) and 2 tests |
+| 2️⃣ **Drop `YES=1`**, which skips the install's confirmation. Readers found it serves provisioning scripts the repo doesn't have | 2 | [`claude_install_config.sh`](../../../src/sh/claude_install_config.sh), the [`Makefile`](../../../Makefile) and 2 tests |
 | 3️⃣ **State `PREFERENCES=0` once**, the install option that leaves out personal preferences | 2 | [`_rule_classification.md`](../../../docs/guides/claude/authoring_guide/_rule_classification.md) and the rules READMEs |
 
 **Declined:** all three also proposed cutting or folding [`governance_audit.md`](../governance_audit.md). It stays, though slimming its hand-kept Tests table is still open.
@@ -32,7 +32,7 @@ Each theme scores ✅ 2, 🟡 1 or ❌ 0, as the [repo rubric](../quality_rubric
 | Theme | Score | What it rests on |
 |---|---|---|
 | ⚖️ **Proportionality** | ✅ 2 | 55 support files against 178 product files |
-| 🧾 **Evidence of need** | ✅ 2 | At most 2 files with no user or inbound link |
+| 🧾 **Evidence of need** | ✅ 2 | No count recorded, but it met the rubric's pass mark |
 | 🎯 **Single source** | 🟡 1 | 4 to 7 repeated facts, led by findings 1 and 3 |
 | 📦 **Always-on headroom** | ✅ 2 | About 2,890 tokens loaded in every session, under the 2,900 ceiling |
 | 🚧 **Placeholders** | ✅ 2 | None |
@@ -41,13 +41,13 @@ Each theme scores ✅ 2, 🟡 1 or ❌ 0, as the [repo rubric](../quality_rubric
 
 | Theme | Score | What it rests on |
 |---|---|---|
-| 🔗 **Cross-file consistency** | 🟡 1 | 2 to 4 contradictions, listed below |
+| 🔗 **Cross-file consistency** | 🟡 1 | 2 to 4 contradictions, with examples below |
 | 🔁 **Upkeep cost** | ✅ 2 | 8 of the last 50 commits (16%) went on upkeep |
 | 🗃️ **Process weight** | ✅ 2 | 7 `maintenance/` files besides the audit |
-| 🪜 **Simplest mechanism** | ✅ 2 | At most 2 checks heavier than needed |
-| 🔮 **Built for today** | ✅ 2 | At most 2 features built ahead of need |
+| 🪜 **Simplest mechanism** | ✅ 2 | No count recorded, but it met the rubric's pass mark |
+| 🔮 **Built for today** | ✅ 2 | No count recorded, but it met the rubric's pass mark |
 
-The contradictions include:
+Examples include:
 
 - 📄 **`protected_files.md`:** its further-reading row.
 - 🔢 **`governance_audit.md`:** its test counts.
@@ -55,7 +55,7 @@ The contradictions include:
 
 ## 💬 Component Feedback
 
-A component is one part of the setup, such as a rule, hook, skill or check. 26 have helped, each with its evidence in [Components That Helped](_components_that_helped.md).
+A component is one part of the setup, such as a rule, hook, skill or check. Those that helped are listed, with their evidence, in [Components That Helped](_components_that_helped.md).
 
 The latest feedback, from [#489](https://github.com/paulf-999/ai-engineering-playbook/pull/489), lists two areas going unused and none that got in the way. Both were kept, since the [protected files](../../protected_files.md) page says unused isn't a reason to cut:
 

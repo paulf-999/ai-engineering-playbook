@@ -1,23 +1,23 @@
 # 🛠️ Authoring Skills
 
-**Purpose:** how to lay out, describe and test a new skill, for anyone adding one. Write its contract first, which sets the scope. Part of the [authoring guide](../authoring_guide.md).
+**Purpose:** how to [lay out](#-files), [set up](#-contract-settings), [describe](#️-name-and-description), [secure](#-safety) and [test](#-before-merging) a new skill, for its author. Write its contract first, which sets the scope. Part of the [authoring guide](../authoring_guide.md).
 
 ## 📁 Files
 
-Keep only the first three at the root. Folder names are the [Agent Skills spec](https://agentskills.io/specification)'s suggestions:
+Only the first three stay at the root. The [Agent Skills spec](https://agentskills.io/specification) suggests the folder names:
 
 | File or folder | What goes in it |
 |---|---|
 | 📜 `skill.contract.yaml` | [Settings](#-contract-settings), from its template |
 | 📄 `SKILL.md` | About 60 lines, from `_templates/skills/SKILL.md.template` |
 | 🧪 `evals.yaml` | [Evals](#-before-merging) |
-| 📚 `references/` | Longer detail Claude reads while running, starting with `_implementation.md` |
+| 📚 `references/` | Detail Claude reads while running, starting with `_implementation.md` |
 | 🐚 `scripts/` | Code it runs |
 
 ## 📜 Contract Settings
 
 - 🚧 **`not_for`:** what the skill doesn't do, which matters most.
-- 🏷️ **`version`:** bump it in any PR changing the skill, the minor number for behaviour changes and patch for fixes, which CI checks.
+- 🏷️ **`version`:** bump it in any PR changing it, the minor number for behaviour changes and patch for fixes, which CI checks.
 - 🌱 **`maturity`:** set it here and in the group's `README.md` index, which a test compares.
 - ✋ **`confirmation_required`:** `true` for anything irreversible or visible to others, such as a push, unless asking for the skill is approval, as with `git-create-pr`.
 
@@ -44,16 +44,16 @@ An experimental skill, such as [`claude-kaizen`](../../../../src/claude/skills/_
 ## 🔐 Safety
 
 - 🔑 **Handling:** read secrets from the environment, validate input before it reaches a shell or API, and hard-code no paths.
-- 💾 **Files It Writes:** a skill or hook saves them in `_<name>/` in the Claude config directory, never in `memory/`.
+- 💾 **Files It Writes:** keep any that a skill or hook saves in `_<name>/` in the Claude config directory, never in `memory/`.
 
 ## 🏁 Before Merging
 
-- 🧪 **Evals:** cover its main triggers and one case where it shouldn't fire. Tag each, or nothing runs it:
+- 🧪 **Evals:** cover its main triggers and one where it shouldn't fire. Tag every scenario, or nothing runs it:
   - **Trigger:** `trigger: <skill-or-agent>` or `trigger: none`, so `make evals` checks it.
   - **Behaviour:** `behaviour: true` too when its setup is local git state, so `make evals BEHAVIOUR=1` grades its assertions.
-  - **Top of `evals.yaml`:** name any script tests and uncovered cases in a comment.
+- 💬 **Top of `evals.yaml`:** name any script tests and uncovered cases in a comment.
 - 🚩 **Red Flags:** name any from the [evaluation criteria](../../../target_architecture/design_principles/02_evaluation_criteria.md) under the PR's Additional Details.
-- 🏅 **Review:** have a fresh-context reviewer check it against a checklist for its type, modelled on the [rules checklist](../../../../maintenance/quality/quality_rubrics/_repo.md#-rules-and-tests-checklists).
+- 🏅 **Review:** have a fresh-context reviewer use a checklist for its type, modelled on the [rules checklist](../../../../maintenance/quality/quality_rubrics/_repo.md#-rules-and-tests-checklists).
 
 Then set the contract's `test_coverage_level`:
 

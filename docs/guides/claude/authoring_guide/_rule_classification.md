@@ -1,6 +1,6 @@
 # 🧭 Sorting a Rule by Kind
 
-**Purpose:** how to decide whether a rule is a standard, a team convention or a preference, for anyone adding or splitting one. Its kind sets where it lives and when it installs. Part of the [authoring guide](../authoring_guide.md).
+**Purpose:** [how to decide](#️-deciding) whether a rule is a standard, a team convention or a preference, [where each lives](#-where-each-lives) and [how to split a guide](#️-splitting-a-guide-by-kind), for anyone adding or changing one. Part of the [authoring guide](../authoring_guide.md).
 
 ## 🗂️ The Three Kinds
 
@@ -9,6 +9,8 @@
 | 🧰 **Standard** | Good practice for anyone using the tool, whatever their team | Always |
 | 🏢 **Team convention** | This company's own choice for its shared work | By default, since the repo starts the team from its shared conventions |
 | 👤 **Preference** | Something the maintainer has ruled a preference | Only with `make install PREFERENCES=1`, and never in a one-repo install |
+
+Team conventions cover folder layouts, environment names, naming patterns, macros, helper modules, CI and vendor tools, lint skips, required fields, version pins and house writing style.
 
 ## ⚖️ Deciding
 
@@ -20,7 +22,10 @@ Ask these in order, and stop at the first yes:
 4. 🔢 **Is It a Number?** It's a team convention when the reference or the tool's own default sets a different one, such as 120-character lines where ruff defaults to 88. It's a standard when neither sets one, such as a 3-day lookback.
 5. 🧰 **Otherwise,** it's a standard.
 
-Team conventions cover folder layouts, environment names, naming patterns, macros, helper modules, CI and vendor tools, lint skips, required fields, version pins or house writing style.
+The maintainer has also ruled on these:
+
+- 🧰 **Standards:** `snake_case` names, and Claude's skill and agent naming patterns, which the Agent Skills spec sets, in `always_on/01_standards/naming_standards.md`.
+- 👤 **Preference:** writing style, such as brevity, leading with what something does and British spelling, in `always_on/02_preferences/claude_writing_style.md`.
 
 ## 📂 Where Each Lives
 
@@ -67,8 +72,3 @@ When one guide holds both kinds, split it rather than mixing them:
 | Azure DevOps | Microsoft's "Secure Azure Pipelines" guidance |
 | Datetime | ISO 8601 |
 | Mermaid, Jira, naming and audiences | none, so every style pick is a team convention |
-
-The maintainer has also ruled on these:
-
-- 🧰 **Standards:** `snake_case` names, and Claude's skill and agent naming patterns, which the Agent Skills spec sets, in `always_on/01_standards/naming_standards.md`.
-- 👤 **Preference:** writing style, such as brevity, leading with what something does and British spelling, in `always_on/02_preferences/claude_writing_style.md`.

@@ -1,6 +1,6 @@
 # 📐 Plan File Layouts
 
-**Purpose:** the layouts of the `spec.md` and `plan.md` files saved once the user approves a plan.
+**Purpose:** the layouts of the `spec.md` and `plan.md` files saved once the user approves a plan, and the measures worked out from a saved plan's fields.
 
 ## 📐 Spec Layout
 
@@ -62,6 +62,17 @@ End `spec.md` and `plan.md` with their scores from the plan review hook for the 
 - 🔎 **Finding Them:** the hook's text starts "Plan review scores:". If approval started a new session, look in the earlier session's transcript for the last `hook_additional_context` entry with that text, and use it only if it scored the approved version.
 - 🚫 **No Scores:** write "not reviewed" if the hook didn't score the approved version, such as for a plan under 30 lines or a failed review.
 
+## 📏 Measures
+
+These measures show whether capturing intent and the spec helps, and come from the fields in `intent.md` and `spec.md`:
+
+| Measure | Type | How to work it out |
+|---|---|---|
+| ⏱️ Time to a saved intent | Leading, an early sign | **Saved** minus **Started**, expected to be hours rather than weeks |
+| 🌱 Survival rate | Lagging, seen later | Accepted intents divided by accepted plus closed intents |
+| ✏️ Edits after spec | Lagging, seen later | The **Edits after Spec** count |
+| 📐 Spec edits after the plan | Lagging, seen later | The **Edits after Plan** count |
+
 ## 📞 Called By
 
-This rule is invoked by [`rules/on_demand/02_preferences/claude_saved_plans.md`](claude_saved_plans.md), before saving `spec.md` or `plan.md`.
+This rule is invoked by [`rules/on_demand/02_preferences/claude_saved_plans.md`](claude_saved_plans.md), before saving `spec.md` or `plan.md`, or working out the measures.

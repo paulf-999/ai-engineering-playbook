@@ -15,7 +15,7 @@ This page sits in `docs/`, so it's never installed. It lists parent files only, 
 | 🪜 [ai_sdlc_stages.md](../../../src/claude/rules/on_demand/01_standards/ai_sdlc_stages.md) | On-demand rule | Before work on an SDLC stage |
 | 🛡️ [behaviour.md](../../../src/claude/rules/always_on/01_standards/behaviour.md) | Always-on rule | Every session |
 | 📤 [claude_saved_plans.md](../../../src/claude/rules/on_demand/02_preferences/claude_saved_plans.md) | On-demand rule | When writing a plan |
-| 📐 [claude_plan_file_layouts.md](../../../src/claude/rules/on_demand/02_preferences/claude_plan_file_layouts.md) | On-demand rule | Before saving `spec.md` or `plan.md` |
+| 📐 [claude_plan_file_layouts.md](../../../src/claude/rules/on_demand/02_preferences/claude_plan_file_layouts.md) | On-demand rule | Before saving `spec.md` or `plan.md`, or working out the measures |
 | 🗂️ [claude_working_files.md](../../../src/claude/rules/always_on/02_preferences/claude_working_files.md) | Always-on rule | Every session, if installed with `PREFERENCES=1` |
 | ✅ [claude_task_reporting.md](../../../src/claude/rules/on_demand/01_standards/conduct/claude_task_reporting.md) | On-demand rule | Before saying a task is done |
 | 🧰 [claude_working_habits.md](../../../src/claude/rules/always_on/02_preferences/claude_working_habits.md) | Always-on rule | Every session, if installed with `PREFERENCES=1` |

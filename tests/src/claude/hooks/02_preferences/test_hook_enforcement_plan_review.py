@@ -349,8 +349,8 @@ def test_the_hook_prompt_and_both_rules_name_the_five_intent_sections(tmp_path):
     criterion = " ".join(criterion.split())
     row = next(line for line in WORKFLOW_RULE.read_text().splitlines() if line.startswith("| `1. Intent`"))
     template = SAVING_RULE.read_text().split("```markdown")[1].split("```")[0]
-    # the saved file is one table, whose last column holds the Success checks
-    saved_names = {"Problem": "**Problem 1**", "Success": "| How We'll Know It's Fixed |"}
+    # the saved file lists the Success checks under their own heading, below the table
+    saved_names = {"Problem": "**Problem 1**", "Success": "\n## How We'll Know It's Fixed\n"}
     for section in INTENT_SECTIONS:
         assert section in criterion, f"the hook's intent criterion should name {section}"
         assert f"**{section}**" in row, f"the workflow rule's Intent row should name {section}"

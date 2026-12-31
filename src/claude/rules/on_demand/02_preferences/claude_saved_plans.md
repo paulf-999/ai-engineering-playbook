@@ -11,7 +11,7 @@
 - 🔹 **Bullets:** in all three files, turn a paragraph of more than one sentence into a list, with a bullet for each sentence and its wording unchanged.
 - 🔗 **Links:** in all three files, hyperlink each file, decision record, issue and PR they mention, adding links without changing the approved wording. Use the full GitHub URL on `main` for a repo file, and a relative link for the plan's own files, such as `[spec.md](spec.md)`, so a move keeps the links working. Leave a file that doesn't exist yet as plain text until it's merged.
 - 🔠 **Headings:** in `spec.md` and `plan.md`, turn each top-level bold bullet into the level 2 heading its layout gives, start its text with a capital, and move its child bullets up a level. Leave out the **spec.md** link bullet.
-- 🎯 **Intent Table:** in `intent.md`, write the whole Intent section as the one table its layout gives, with a numbered row per problem. Put the Success check that answers each problem in its last column, which stays blank for the outcome, constraints and open questions. Keep the wording, and put any child bullets, or several checks for one problem, in the same cell. Repeat a check that answers several problems, write "none" beside a problem with no check, and give a check with no problem its own **Other Check** row, with "none" as its content. Put text introducing the problems as a whole in a **Background** row above them, with any text introducing Success in its last column, and leave the row out if there's neither.
+- 🎯 **Intent Table:** in `intent.md`, write the Intent section as the table its layout gives, with a numbered row per problem, keeping the wording and putting any child bullets in the same cell. Put text introducing the problems as a whole in a **Background** row above them, or leave the row out if there's none. Below the table, list the Success checks under **How We'll Know It's Fixed**, with a bullet per problem and its checks as child bullets. Repeat a check that answers several problems, write "none" under a problem with no check, and put a check with no problem under its own **Other Check** bullet. Put any text introducing Success directly under the heading.
 - 🤝 **Decisions and Assumptions:** in `plan.md`, write each as a table, with the columns `#` and `Decision`, or `#` and `Assumption`. Give each item a row, keeping its wording and putting any child bullets in the same cell.
 - 📋 **Steps Table:** in `plan.md`, write the Plan section's numbered steps as a table with the columns `#`, `Step`, `Check` and `Status`, keeping each step's and check's wording. Apart from links, bullets and "Replaced by" markers, the headings and the tables these rules describe are the only changes of form allowed, and only in the saved files, since the plan shown in plan mode keeps its bold bullets and numbered steps. Start each step at ⬜ To do, set it to 🔄 In progress when work on it starts, then ✅ Done when its check passes or ❌ Failed when it fails.
 - 🔁 **Replaced Items:** in `spec.md` and `plan.md`, when something later replaces an item, such as a design, decision or step, open the old item with "Replaced by" and its replacement, such as "Replaced by decision 5:", and keep its wording after that. A replaced step keeps the status it had.
@@ -67,30 +67,26 @@ Write `intent.md` in this layout, with one to three lines per cell, and "none" f
 
 > 🎯 **intent.md:** Written before any work starts, this explains WHY a change is needed and how we'll know it worked.
 
-| Section | Content | How We'll Know It's Fixed |
-|---|---|---|
-| 📖 **Background** | <text introducing the problems> | <text introducing Success> |
-| 🧩 **Problem 1** | <problem> | <success check, or "none"> |
-| 🎯 **Proposed Outcome** | <outcome> | |
-| 🚧 **Constraints** | <constraints> | |
-| ❓ **Open Questions** | <questions> | |
+| Section | Content |
+|---|---|
+| 📖 **Background** | <text introducing the problems> |
+| 🧩 **Problem 1** | <problem> |
+| 🎯 **Proposed Outcome** | <outcome> |
+| 🚧 **Constraints** | <constraints> |
+| ❓ **Open Questions** | <questions> |
+
+## How We'll Know It's Fixed
+
+<text introducing Success>
+
+- 🧩 **Problem 1:**
+  - <success check, or "none">
 ```
 
 - ✍️ **Recording:** fill in every field on saving, with **Started** as the time of the first conversation, taken from its transcript, or "unknown" when there isn't one.
 - ✅ **Decision:** approving a plan accepts its intent. When the user abandons a plan before approving it, save its intent in `_plans/dropped/YYYY/MM/YYYY_MM_DD_<topic>/` with `**Decision:** closed`, once plan mode allows writes, beside a short `plan.md` with status `🗑️ Dropped`.
 - 🔢 **Edits:** add 1 to **Edits after Spec** for each change to `intent.md` after `spec.md` is first saved, and to **Edits after Plan** for each change to `spec.md` after `plan.md` is first saved.
 - ❓ **Open Questions:** list only minor or deferred points, since material choices are settled first.
-
-## 📏 Measures
-
-These measures show whether capturing intent and the spec helps, and come from the fields above:
-
-| Measure | Type | How to work it out |
-|---|---|---|
-| ⏱️ Time to a saved intent | Leading, an early sign | **Saved** minus **Started**, expected to be hours rather than weeks |
-| 🌱 Survival rate | Lagging, seen later | Accepted intents divided by accepted plus closed intents |
-| ✏️ Edits after spec | Lagging, seen later | The **Edits after Spec** count |
-| 📐 Spec edits after the plan | Lagging, seen later | The **Edits after Plan** count |
 
 ## 🏷️ Statuses
 
@@ -107,7 +103,7 @@ Each status has its own folder in `_plans/`, holding its plans by year and month
 
 ## 📚 Read on Demand
 
-[`_on_demand/02_preferences/claude_plan_file_layouts.md`](claude_plan_file_layouts.md), in your Claude config directory, before saving `spec.md` or `plan.md`.
+[`_on_demand/02_preferences/claude_plan_file_layouts.md`](claude_plan_file_layouts.md), in your Claude config directory, before saving `spec.md` or `plan.md`, or working out the measures.
 
 ## 📞 Called By
 

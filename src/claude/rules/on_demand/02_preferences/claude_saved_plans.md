@@ -11,11 +11,10 @@
 - 🔹 **Bullets:** in all three files, turn a paragraph of more than one sentence into a list, with a bullet for each sentence and its wording unchanged.
 - 🔗 **Links:** in all three files, hyperlink each file, decision record, issue and PR they mention, adding links without changing the approved wording. Use the full GitHub URL on `main` for a repo file, and a relative link for the plan's own files, such as `[spec.md](spec.md)`, so a move keeps the links working. Leave a file that doesn't exist yet as plain text until it's merged.
 - 🔠 **Headings:** in `spec.md` and `plan.md`, turn each top-level bold bullet into the level 2 heading its layout gives, start its text with a capital, and move its child bullets up a level. Leave out the **spec.md** link bullet.
-- 🎯 **Problem and Success:** in `intent.md`, write these two parts of the Intent section as one table, with the columns `#`, `Problem` and `How We'll Know It's Fixed`. Give each problem a row beside the check that answers it, keeping both wordings and putting any child bullets in the same cell. Repeat a check that answers several problems, write "none" where a problem or check has no match, and put text introducing either list as a whole above the table.
+- 🎯 **Intent Table:** in `intent.md`, write the whole Intent section as the one table its layout gives, with a numbered row per problem. Put the Success check that answers each problem in its last column, which stays blank for the outcome, constraints and open questions. Keep the wording, and put any child bullets, or several checks for one problem, in the same cell. Repeat a check that answers several problems, write "none" beside a problem with no check, and give a check with no problem its own **Other Check** row, with "none" as its content. Put text introducing either list as a whole above the table.
 - 🤝 **Decisions and Assumptions:** in `plan.md`, write each as a table, with the columns `#` and `Decision`, or `#` and `Assumption`. Give each item a row, keeping its wording and putting any child bullets in the same cell.
 - 📋 **Steps Table:** in `plan.md`, write the Plan section's numbered steps as a table with the columns `#`, `Step`, `Check` and `Status`, keeping each step's and check's wording. Apart from links and bullets, the headings and the tables these rules describe are the only changes of form allowed, and only in the saved files, since the plan shown in plan mode keeps its bold bullets and numbered steps. Start each step at ⬜ To do, set it to 🔄 In progress when work on it starts, then ✅ Done when its check passes or ❌ Failed when it fails.
-- 📊 **Quality Score:** end each of the three files with its own score from the plan review hook, such as "9/10", then the findings that open with its theme's name as bullets, or "none". Use the scores the hook gave for the approved version, and don't update them later.
-  - **Whole-Plan Scores:** in `plan.md`, also give the writing style and decisions scores, each with its findings.
+- 📊 **Quality Score:** end `spec.md` and `plan.md` with their own score from the plan review hook, such as "9/10", then the findings that open with its theme's name as bullets, or "none". In `plan.md`, also give the writing style and decisions scores, each with its findings. Use the scores the hook gave for the approved version, and don't update them later.
   - **Finding Them:** they start "Plan review scores:". If approval started a new session, look in the earlier session's transcript for the last `hook_additional_context` entry with that text, and use it only if it scored the approved version.
   - **No Scores:** write "not reviewed" if the hook didn't score the approved version, such as for a plan under 30 lines or a failed review.
 - ✏️ **Writing Style:** follow [`claude_writing_style.md`](../../always_on/02_preferences/claude_writing_style.md) in every section of all three files, from the plan's first draft, since saving copies its text unchanged.
@@ -55,7 +54,7 @@ A planned change ships in one PR, and its plan stays out of the repo, unless oth
 
 ## 🎯 Intent Layout
 
-Write `intent.md` in this layout, with one to three lines per section, a table row per problem, and "none" for an empty section:
+Write `intent.md` in this layout, with one to three lines per cell, and "none" for an empty section:
 
 ```markdown
 # Intent: <topic>
@@ -69,11 +68,12 @@ Write `intent.md` in this layout, with one to three lines per section, a table r
 
 > 🎯 **intent.md:** Written before any work starts, this explains WHY a change is needed and how we'll know it worked.
 
-## Proposed Outcome
-## Problem and Success
-## Constraints
-## Open Questions
-## Quality Score
+| Section | Content | How We'll Know It's Fixed |
+|---|---|---|
+| 🧩 **Problem 1** | <problem> | <success check, or "none"> |
+| 🎯 **Proposed Outcome** | <outcome> | |
+| 🚧 **Constraints** | <constraints> | |
+| ❓ **Open Questions** | <questions> | |
 ```
 
 - ✍️ **Recording:** fill in every field on saving, with **Started** as the time of the first conversation, taken from its transcript, or "unknown" when there isn't one.

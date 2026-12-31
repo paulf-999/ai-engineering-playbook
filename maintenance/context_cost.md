@@ -47,4 +47,4 @@ This page belongs to the repo's maintenance records. `make context_cost` writes 
 | Load type | Files | Tokens |
 |---|---|---|
 | 📂 Path-scoped rules, with matching files | 26 | ~12800 |
-| 💤 On demand, via a pointer | 96 | ~71100 |
+| 💤 On demand, via a pointer | 96 | ~71200 |

@@ -64,4 +64,4 @@ A [decision record](../../decisions/adr/README.md) notes what was decided and wh
 | 🌍 [Common practice guardrails](ai_guardrails/_all_guardrails/_common_practice_guardrails.md) | The minimum every repo should have, then what to add as needs grow |
 | 🏠 [Bespoke guardrails](ai_guardrails/_all_guardrails/_bespoke_guardrails.md) | The guardrails specific to this repo, grouped by theme |
 | 🙋 [AI PR standards](../../../.github/ai_pr_standards.md) | Six rules for PRs that use AI, such as naming a person who owns each one |
-| 🕳️ [Known gaps](ai_guardrails/_known_gaps.md) | What the guardrails are known to miss, and the changes to them that were turned down |
+| 🕳️ [Known gaps](ai_guardrails/_known_gaps.md) | What the guardrails are known to miss |

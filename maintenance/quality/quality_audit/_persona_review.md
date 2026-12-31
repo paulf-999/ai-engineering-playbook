@@ -3,7 +3,7 @@
 > [!NOTE]
 > **For Repo Maintainers Only:** you don't need this page to install or use the Claude Code instructions.
 
-What three likely users would struggle with if they installed this repo's Claude Code setup: a data engineer, a data analyst and an engineering manager. All three found it heavy for what it delivers, and **2 shared points are still open**: there's no smaller install, and the skill that raises PRs assumes this repo's setup. The readers were AI models, not people, and the run was on 2026-12-31.
+A blind review of this repo's Claude Code setup by AI models playing three likely users: a data engineer, a data analyst and an engineering manager. All three found it heavy for what it delivers, and **2 shared points are still open**: there's no smaller install, and the skill that raises PRs assumes this repo's setup. The run was on 2026-12-31.
 
 | Section | What it tells you |
 |---|---|
@@ -19,7 +19,7 @@ No reader uses the word "over-engineered", but all three still find the setup he
 - 📦 **What You Get:** "The complexity is high for that" (engineer), "It's heavy for my job" (analyst) and "Too high for what's proven" (manager). They cite 26 file-triggered rules and 96 on-demand files, and the engineer and analyst would use only a few topics.
 - 🧪 **Evidence:** all three trust the [measured runs](../../../docs/other/rules_evidence/rules_measured.md), then use them against the config: dbt work was more consistent but no more correct, at about twice the cost.
 - 🗺️ **Planning:** the engineer and manager mention more pauses and planning steps, but nobody raises the second Claude that scores long plans, now a preference.
-- 🚦 **Adoption:** the engineer would try it in one repo, on a branch. The analyst would use it only if their dbt project already matches the layout. The manager says "not yet", and wants a small pilot on a trimmed copy.
+- 🚦 **Adoption:** the engineer would try it in one repo, on a branch. The analyst would use it only if their dbt project already matches the layout, though since the run Claude follows a project's own clear pattern ([#860](https://github.com/paulf-999/ai-engineering-playbook/pull/860)). The manager says "not yet", and wants a small pilot on a trimmed copy.
 
 ## 🎯 Shared Points
 
@@ -55,9 +55,11 @@ The day's first run also raised two questionable dbt conventions. No reader rais
 
 ### 💪 Shared Strengths
 
-All three named measured runs that report the weak results too, and a careful installer that backs up and can be undone. The analyst and manager also praise the blocks on risky deletes and password files.
+All three named measured runs that report the weak results too, and a careful installer that backs up and can be undone. The analyst and manager also praise the blocks on risky deletes and password files, and the list of files an install replaces.
 
 ## 💬 Single-Reader Points
+
+Points fixed since the run are left out here too:
 
 - 🛠️ **Engineer:** the getting-started guide names only `.env` files as blocked, not the others. Plain `make` installs everywhere, though it asks first.
 - 📊 **Analyst:** nothing blocks `dbt run --target prod`. There's no Looker or Omni guide, and no example that starts from a business request.

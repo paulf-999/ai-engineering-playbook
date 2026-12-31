@@ -43,7 +43,7 @@ Next, create guardrails for your own use cases, such as keeping PRs small enough
 | 🗺️ **Clear Plans** | Sends back long plans with no why or what | Read each plan before approving it |
 | 📣 **Safe Publishing** | Tells Claude to show you tickets and pages before posting | Read each draft before saying yes |
 
-See [all 25 bespoke guardrails](ai_guardrails/_all_guardrails/_bespoke_guardrails.md).
+See the [bespoke guardrails](ai_guardrails/_all_guardrails/_bespoke_guardrails.md) page for all 25.
 
 ### 🚦 How to Rate a PR's Risk
 

@@ -139,6 +139,7 @@ The overall score does not determine the verdict. Must items decide whether it b
 - **For Request Changes:** cover only the Must items. State what must change before this can merge. Be direct — do not soften. Omit Shoulds from the header entirely.
 - **For Approve with Suggestions:** lead with why the PR is safe to merge, then briefly note what the Should items cover so the reader knows what to expect in the detail below.
 - **For Approve:** explain briefly why it is safe to merge (logic sound, no breaking changes, no concerns).
+- **Stands Alone:** describe the PR as it is now, never what an earlier review or commit got wrong, such as "now names the label again", since the reader never saw it
 - Aim for 1–2 bullets; add a third only if there is a materially distinct point that does not fit elsewhere.
 
 **Summary Guidance (Pass This to the Agent):**

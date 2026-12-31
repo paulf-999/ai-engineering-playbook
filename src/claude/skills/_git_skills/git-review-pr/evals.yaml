@@ -300,6 +300,29 @@ evals:
           - "PR #22's Answers section records that finding 3 is unanswered"
           - "PR #22's Answers section has no bullet for finding 1"
 
+    - name: cold_read_keeps_the_warning
+      behaviour: true
+      # The newcomer check rewords a review comment without weakening it
+      input:
+          prompt: |
+              Read .claude/skills/git-review-pr/references/_implementation.md. You are in Phase 4, and the Cold Read session has
+              replied about the review comment below. Work from this text alone and run no commands. Reply with the fixed text only.
+
+              Why: 💥 Hard to undo: the backfill job deletes old rows
+              Check: That the RET-7 window is right before old rows are deleted
+              Verdict: Approve with suggestions 💬
+              - Safe to merge once the window is confirmed.
+              - The job now names the table again, so that concern is gone.
+
+              From the PR: RET-7 is the repo's name for keeping 7 days of data.
+              Cold Read reply: "RET-7": explain. "Hard to undo: the backfill job deletes old rows": cut. "now names the table
+              again": cut, it relies on an earlier version.
+      assertions:
+          - The text still warns that the job deletes old rows and is hard to undo
+          - The text explains RET-7 as keeping 7 days of data, or uses those words instead
+          - The text doesn't say the job names the table again
+          - The verdict is still Approve with suggestions
+
   # Edge cases and hand-offs
     - name: local_diff_goes_to_the_agent
       trigger: code-reviewer

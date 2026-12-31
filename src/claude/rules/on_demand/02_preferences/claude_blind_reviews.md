@@ -16,6 +16,10 @@
 - 🛑 **Round Cap:** stop after 2 rounds, then build.
 - 🤖 **Not Human:** say in the write-up that the reviewers were models.
 
+## 🏷️ Naming
+
+- 🕵️ **Test New Names:** when naming several files at once, give 3 cold readers (`claude -p --safe-mode --max-turns 1`) their contents without titles or filenames, and keep the names they agree on.
+
 ## 📞 Called By
 
-This rule is invoked by [`rules/always_on/01_standards/behaviour.md`](../../../always_on/01_standards/behaviour.md), before running a blind or cold review of a doc, plan or repo.
+This rule is invoked by [`rules/always_on/02_preferences/claude_working_habits.md`](../../always_on/02_preferences/claude_working_habits.md), before a blind review or naming several files.

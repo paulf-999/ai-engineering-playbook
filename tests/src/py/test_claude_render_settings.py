@@ -15,9 +15,10 @@ sys.path.insert(0, str(SCRIPT.parent))
 
 import claude_render_settings as renderer  # noqa: E402
 
-PROJECT_ONLY_WHEN_ASKED = {
-    "ai_sdlc_workflow/hook_enforcement_done_checks.sh",
-    "git/hook_enforcement_worktree_edits.sh",
+PROJECT_ONLY_WHEN_ASKED = {"ai_sdlc_workflow/hook_enforcement_done_checks.sh"}
+PREFERENCES = {
+    "02_preferences/hook_enforcement_plan_review.sh",
+    "02_preferences/hook_enforcement_worktree_edits.sh",
 }
 
 
@@ -42,15 +43,21 @@ def test_the_template_lists_exactly_the_shipped_hooks():
     """Every hook file has a template entry, and every template entry names a hook file."""
     shipped = renderer.shipped_hooks(REPO_ROOT)
     assert shipped, "the repo should ship hooks"
-    listed = renderer.named_hooks(renderer.render("/hooks", all_hooks=True), "/hooks")
+    listed = renderer.named_hooks(renderer.render("/hooks", all_hooks=True, preferences=True), "/hooks")
     assert shipped - listed == set(), f"add these hooks to {renderer.TEMPLATE.name}"
     assert listed - shipped == set(), f"{renderer.TEMPLATE.name} names hooks that don't exist"
 
 
-def test_only_all_hooks_includes_the_ones_a_project_leaves_out():
-    """Without --all-hooks, only the done checks and worktree edits hooks are left out."""
-    every, default = (renderer.named_hooks(renderer.render("/hooks", flag), "/hooks") for flag in (True, False))
-    assert every - default == PROJECT_ONLY_WHEN_ASKED and default < every
+def test_each_option_adds_only_its_own_hooks():
+    """--all-hooks adds only the done checks hook, and --preferences only the plan review and worktree edits hooks."""
+
+    def named(**options):
+        return renderer.named_hooks(renderer.render("/hooks", **options), "/hooks")
+
+    default = named(all_hooks=False, preferences=False)
+    assert default == {"ai_sdlc_workflow/hook_enforcement_plan_sections.sh"}
+    assert named(all_hooks=True, preferences=False) - default == PROJECT_ONLY_WHEN_ASKED
+    assert named(all_hooks=False, preferences=True) - default == PREFERENCES
 
 
 @pytest.mark.parametrize("hooks_dir", ["/plain/hooks", '/a "quoted" \\\\ path/hooks', "/café & <co>/hooks"])
@@ -58,7 +65,7 @@ def test_the_hooks_folder_survives_json_escaping(hooks_dir):
     """Whatever characters the folder's path has, the command names it exactly."""
     commands = [
         hook["command"]
-        for entries in renderer.render(hooks_dir, all_hooks=True)["hooks"].values()
+        for entries in renderer.render(hooks_dir, all_hooks=True, preferences=True)["hooks"].values()
         for entry in entries
         for hook in entry["hooks"]
     ]
@@ -98,7 +105,7 @@ def test_a_failed_git_listing_stops_it(tmp_path):
 
 def is_denied(command):
     """Return whether a Bash deny rule matches the command, with "*" as any text, as Claude Code matches one command."""
-    rules = renderer.render("/hooks", all_hooks=False)["permissions"]["deny"]
+    rules = renderer.render("/hooks", all_hooks=False, preferences=False)["permissions"]["deny"]
     patterns = [rule[len("Bash(") : -1] for rule in rules if rule.startswith("Bash(")]
     return any(re.fullmatch(".*".join(map(re.escape, pattern.split("*"))), command, re.DOTALL) for pattern in patterns)
 
@@ -166,7 +173,7 @@ def test_the_deny_rules_match():
 
 def test_the_read_rules_end_with_the_example_file():
     """Every secret file has a Read rule, and the .env.example exception, which narrows earlier rules, comes last."""
-    rules = renderer.render("/hooks", all_hooks=False)["permissions"]["deny"]
+    rules = renderer.render("/hooks", all_hooks=False, preferences=False)["permissions"]["deny"]
     assert [rule for rule in rules if rule.startswith("Read(")] == [
         "Read(//**/id_rsa)",
         "Read(//**/id_ecdsa)",

@@ -46,4 +46,4 @@ Stay interactive when neither column fits.
 
 ## 📞 Called By
 
-This rule is invoked by [`rules/always_on/01_standards/behaviour.md`](../../../always_on/01_standards/behaviour.md), before proposing or starting a loop or other unattended run.
+This rule is invoked by [`rules/always_on/02_preferences/claude_working_habits.md`](../../always_on/02_preferences/claude_working_habits.md), before proposing a loop or unattended run.

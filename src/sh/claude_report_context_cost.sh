@@ -9,6 +9,9 @@ set -euo pipefail  # Fail fast, including on unset variables and errors anywhere
 # Load reusable shell script vars & functions
 # shellcheck source=SCRIPTDIR/shell_utils.sh
 source "$(dirname "${BASH_SOURCE[0]}")/shell_utils.sh"
+# is_preference, so the report and the installer agree on what a preference is
+# shellcheck source=SCRIPTDIR/claude_install_config/_file_selection.sh
+source "$(dirname "${BASH_SOURCE[0]}")/claude_install_config/_file_selection.sh"
 
 # Catch Ctrl+C, so an interrupted run says so and exits 1
 trap handle_interruption SIGINT
@@ -43,7 +46,7 @@ load_condition() {
     globs="$(rule_path_globs "${REPO_DIR}/${file}" | awk '{ printf "%s`%s`", sep, $0; sep = ", " }')"
     if [[ -n "${globs}" ]]; then
         echo "With matching files: ${globs}"
-    elif [[ "${file}" == */preferences/* || "${file}" == */02_preferences/* ]]; then
+    elif is_preference "${file}"; then
         # PREFERENCES=0 leaves preferences out
         echo "Every session, unless opted out"
     else
@@ -72,9 +75,15 @@ table_body() {
         # only a skill's or agent's description loads every session, and the rest loads when Claude invokes it
         if [[ "${file}" == "${CONFIG_DIR}/agents/"* || "${file}" == "${CONFIG_DIR}/skills/"*/SKILL.md ]]; then
             described=$(description_text "${REPO_DIR}/${file}" | wc -m | tr -d ' ')
-            every_n=$((every_n + 1))
-            every+="| ${every_n} | ${name} (description) | ~$((described / 4)) |"$'\n'
-            every_chars=$((every_chars + described))
+            if is_preference "${file}"; then
+                opted_n=$((opted_n + 1))
+                opted+="| ${opted_n} | ${name} (description) | ~$((described / 4)) |"$'\n'
+                opted_chars=$((opted_chars + described))
+            else
+                every_n=$((every_n + 1))
+                every+="| ${every_n} | ${name} (description) | ~$((described / 4)) |"$'\n'
+                every_chars=$((every_chars + described))
+            fi
             condition="On demand, when invoked"
         fi
         case "${condition}" in

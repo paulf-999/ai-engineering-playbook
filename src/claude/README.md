@@ -49,11 +49,16 @@ Each rule is a standard, a team convention or a preference, which decides whethe
 | ✏️ **Writing style** | Keeps prose brief, with one idea per sentence, says what something does before how it works, and uses British spelling |
 | 🧱 **Markdown style** | Gives headings, bullets and table rows an emoji, caps lists at 5 items, and opens each list with a lead-in |
 | 🔍 **PR review** | Reviews each new PR it raises, with up to one round of fixes, and posts the review without showing you first. It merges only with your go-ahead, and asks you again if any scored theme is below 8 out of 10 |
+| 🗺️ **Plan review** | Has a separate Claude score each plan of 30 or more lines, and sends a weak one back before you see it |
+| 🌳 **Worktree edits** | Blocks a session's first edit in a repo's main folder once, so Claude moves into its own copy when another session may share it |
+| 🧰 **Working habits** | Shares a first version early, offers slimming beside removal, and deletes merged branches without asking |
+| 🙈 **Blind reviews, loops and batches** | Sets how to get an unprimed review, and how to run work unattended |
+| 🔁 **Setup-tuning skills** | Adds `/claude-kaizen` and `/claude-capture-session-prompts`, for improving your own setup |
 | 📄 **Drafts, errors and session notes** | Saves drafts to your config's `_drafts/`, error write-ups to `_errors/`, and long-task notes to `_sessions/` |
 
 - 📥 **Install:** the [getting-started guide](../../docs/guides/getting_started.md#️-3-run-it) says which installs include them.
-- 💰 **Cost:** the reply, writing style (including bold-keyword bullets), PR review and working-files rules load in every session. Their detail, saved plans and Markdown style load on demand. The [context cost report](../../maintenance/context_cost.md) gives each one's tokens.
-- ⚠️ **Limits:** without them Claude stops reading an existing `TODO.md`, plans or drafts, offers options unnumbered, no longer keeps to British spelling, and no longer reviews each new PR by itself.
+- 💰 **Cost:** the reply, writing style (including bold-keyword bullets), PR review, working-files and working-habits rules load in every session. Their detail, saved plans and Markdown style load on demand, and the plan review and worktree checks run as [hooks](hooks/README.md). The [context cost report](../../maintenance/context_cost.md) gives each one's tokens.
+- ⚠️ **Limits:** without them Claude stops reading an existing `TODO.md`, plans or drafts, offers options unnumbered, no longer keeps to British spelling, no longer reviews each plan or new PR by itself, and asks before deleting a merged branch.
 
 </details>
 

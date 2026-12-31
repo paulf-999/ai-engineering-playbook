@@ -17,7 +17,7 @@
 
 ## 🗑️ After Merging a PR
 
-- 🌿 **Delete Short-Lived Branches:** once GitHub shows a PR you merged as merged, always delete its `feature`, `hotfix` or `bugfix` branch, such as `feature/add_login`, locally and on GitHub, without asking again.
+- 🌿 **Offer to Delete Short-Lived Branches:** once GitHub shows a PR you merged as merged, ask whether to delete its `feature`, `hotfix` or `bugfix` branch, such as `feature/add_login`, locally and on GitHub, and delete it only on a yes, unless an installed preference says not to ask.
   - **Check First:** compare each copy's latest commit with the PR's, from `gh pr view <n> --json headRefOid`, since comparing with `main` shows every commit as unmerged after a squash merge.
   - **Worktree First:** remove the branch's worktree if you made it, since git won't delete a branch that's checked out.
   - **Squash Merges:** use `git branch -D`, since git doesn't see a squash-merged branch as merged.
@@ -31,7 +31,4 @@
 
 ## 📞 Called By
 
-This rule is invoked by:
-
-- [`rules/always_on/01_standards/behaviour.md`](../../always_on/01_standards/behaviour.md), before any git command.
-- [`hooks/git/hook_enforcement_worktree_edits.sh`](../../../hooks/git/hook_enforcement_worktree_edits.sh), when it blocks a session's first edit in a repo's main folder.
+This rule is invoked by [`rules/always_on/01_standards/behaviour.md`](../../always_on/01_standards/behaviour.md), before any git command.

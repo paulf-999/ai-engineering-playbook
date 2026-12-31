@@ -10,13 +10,13 @@ Every rule sits in a load-time folder, then a kind folder: `rules/<always_on|pat
 |---|---|---|---|
 | 🧰 **Standard** | Good practice for anyone using the tool, whatever their team | `01_standards/` | Always |
 | 🏢 **Team convention** | This company's own choice for its shared work: folder layouts, environment names, naming patterns, macros, helper modules, CI and vendor tools, lint skips, required fields, version pins or house writing style | A `_team_conventions` file beside the standard or style guide it extends | By default, since the repo starts the team from its shared conventions |
-| 👤 **Preference** | Something the maintainer has ruled a preference: how Claude lays out its replies and docs, where it keeps one user's own working files, or how much review a new PR gets | `02_preferences/` | Unless `make install PREFERENCES=0`, or a one-repo install |
+| 👤 **Preference** | Something the maintainer has ruled a preference: how Claude lays out its replies and docs, where it keeps one user's own working files, how much review a plan or new PR gets, or how someone tunes their own setup | `02_preferences/`, or named in the installer's [`is_preference()`](../../../../src/sh/claude_install_config/_file_selection.sh) for a skill | Unless `make install PREFERENCES=0`, or a one-repo install |
 
 ## ⚖️ Deciding
 
 Ask these in order, and stop at the first yes:
 
-1. 👤 **Is It on the Preference List?** The reply format, bold-keyword bullets, the writing style rule, the markdown style rule, how much review a new PR gets, and where Claude saves plans, TODOs, drafts, error write-ups and session notes are preferences. A new preference needs the maintainer's ruling.
+1. 👤 **Is It on the Preference List?** The reply format, bold-keyword bullets, the writing style rule, the markdown style rule, how much review a plan or new PR gets, working habits such as deleting merged branches without asking, blind reviews, loops and batches, moving into a worktree before editing, the `claude-kaizen` and `claude-capture-session-prompts` skills, and where Claude saves plans, TODOs, drafts, error write-ups and session notes are preferences. A new preference needs the maintainer's ruling.
 2. 🏢 **Does It Name This Company's Files, Tools, Teams or Roles?** Examples are `includes/common.py`, Azure Pipelines, the `data_management` owner or CODEOWNERS steps. If so, it's a team convention.
 3. 🎨 **Is It a Pick between Equally Valid Styles?** It's a standard only when it matches the guide's reference below, and a team convention otherwise, including where the reference is silent.
 4. 🔢 **Is It a Number?** It's a team convention when the reference or the tool's own default sets a different one, such as 120-character lines where ruff defaults to 88. It's a standard when neither sets one, such as a 3-day lookback.

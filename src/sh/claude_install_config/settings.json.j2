@@ -4,7 +4,8 @@ The hooks and deny rules make install merges into settings.json, filled in by sr
 - hooks_dir: where the hooks install, already escaped for JSON. A project's settings are shared, so there it starts with
   Claude Code's own $CLAUDE_PROJECT_DIR, while your own config has an absolute path, as its hook commands can't refer to
   CLAUDE_CONFIG_DIR.
-- all_hooks: false in a project install without HOOKS=1, which leaves out the hooks inside the ifs.
+- all_hooks: false in a project install without HOOKS=1, which leaves out the done checks hook.
+- preferences: false with PREFERENCES=0 or in a project install, which leaves out the hooks in 02_preferences/.
 - Every hook file under src/claude/hooks/ needs an entry here, or the install stops.
 - The deny rules block the common spellings of a forced recursive delete, and Claude Code 2.1.358 also applies them to
   one behind /bin/rm, sudo, env or xargs, though not find -exec or bash -c. They also block reads of .env and common key
@@ -23,26 +24,27 @@ The hooks and deny rules make install merges into settings.json, filled in by sr
 {
   "hooks": {
     "PreToolUse": [
-{% if all_hooks %}
+{% if preferences %}
       {
         "matcher": "Edit|Write|NotebookEdit",
-        "hooks": [{"type": "command", "command": "bash \"{{ hooks_dir }}/git/hook_enforcement_worktree_edits.sh\""}]
+        "hooks": [{"type": "command", "command": "bash \"{{ hooks_dir }}/02_preferences/hook_enforcement_worktree_edits.sh\""}]
       },
 {% endif %}
       {
         "matcher": "ExitPlanMode",
         "hooks": [{"type": "command", "command": "bash \"{{ hooks_dir }}/ai_sdlc_workflow/hook_enforcement_plan_sections.sh\""}]
-      },
+      }{% if preferences %},
       {
         "matcher": "ExitPlanMode",
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"{{ hooks_dir }}/ai_sdlc_workflow/hook_enforcement_plan_review.sh\"",
+            "command": "bash \"{{ hooks_dir }}/02_preferences/hook_enforcement_plan_review.sh\"",
             "statusMessage": "Reviewing plan against quality gates"
           }
         ]
       }
+{% endif %}
     ]{% if all_hooks %},
     "Stop": [
       {

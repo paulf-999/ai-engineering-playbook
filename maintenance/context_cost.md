@@ -20,16 +20,14 @@ This page belongs to the repo's maintenance records. `make context_cost` writes 
 | 2 | `agents/core/code-reviewer/AGENT.md` (description) | ~43 |
 | 3 | `agents/core/technical-writer/AGENT.md` (description) | ~27 |
 | 4 | `rules/always_on/01_standards/ai_sdlc_workflow.md` | ~751 |
-| 5 | `rules/always_on/01_standards/behaviour.md` | ~722 |
+| 5 | `rules/always_on/01_standards/behaviour.md` | ~588 |
 | 6 | `rules/always_on/01_standards/naming_standards.md` | ~236 |
 | 7 | `rules/always_on/01_standards/security.md` | ~245 |
 | 8 | `skills/_atlassian_skills/confluence-create-page/SKILL.md` (description) | ~44 |
 | 9 | `skills/_atlassian_skills/jira-create-issue/SKILL.md` (description) | ~34 |
-| 10 | `skills/_claude_skills/claude-capture-session-prompts/SKILL.md` (description) | ~39 |
-| 11 | `skills/_claude_skills/claude-kaizen/SKILL.md` (description) | ~0 |
-| 12 | `skills/_git_skills/git-create-pr/SKILL.md` (description) | ~29 |
-| 13 | `skills/_git_skills/git-review-pr/SKILL.md` (description) | ~37 |
-| | **Subtotal** | **~2734** |
+| 10 | `skills/_git_skills/git-create-pr/SKILL.md` (description) | ~29 |
+| 11 | `skills/_git_skills/git-review-pr/SKILL.md` (description) | ~37 |
+| | **Subtotal** | **~2561** |
 
 ## 👤 Every Session, Unless Opted Out
 
@@ -38,12 +36,15 @@ This page belongs to the repo's maintenance records. `make context_cost` writes 
 | 1 | `rules/always_on/02_preferences/claude_output_format.md` | ~227 |
 | 2 | `rules/always_on/02_preferences/claude_pr_review.md` | ~68 |
 | 3 | `rules/always_on/02_preferences/claude_working_files.md` | ~185 |
-| 4 | `rules/always_on/02_preferences/claude_writing_style.md` | ~271 |
-| | **Subtotal** | **~753** |
+| 4 | `rules/always_on/02_preferences/claude_working_habits.md` | ~158 |
+| 5 | `rules/always_on/02_preferences/claude_writing_style.md` | ~271 |
+| 6 | `skills/_claude_skills/claude-capture-session-prompts/SKILL.md` (description) | ~39 |
+| 7 | `skills/_claude_skills/claude-kaizen/SKILL.md` (description) | ~0 |
+| | **Subtotal** | **~950** |
 
 ## 💤 Only When Needed
 
 | Load type | Files | Tokens |
 |---|---|---|
 | 📂 Path-scoped rules, with matching files | 26 | ~12000 |
-| 💤 On demand, via a pointer | 96 | ~70500 |
+| 💤 On demand, via a pointer | 96 | ~70400 |

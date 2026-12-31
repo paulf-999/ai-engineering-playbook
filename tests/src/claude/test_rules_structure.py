@@ -4,7 +4,7 @@ import re
 
 import pytest
 import yaml
-from _config_files import tracked_config_files
+from _config_files import is_preference, tracked_config_files
 from _paths import REPO_ROOT
 from _problems import assert_no_problems
 
@@ -253,6 +253,9 @@ def expected_callers(path, config_dir=CONFIG_DIR):
     target = path.relative_to(config_dir / "rules").as_posix()
     callers = {}
     for source in caller_files(config_dir):
+        # a standard may install without the preferences that name it, so it doesn't list them
+        if is_preference(source.relative_to(config_dir).as_posix()) and not is_preference(target):
+            continue
         lines = without_called_by(source.read_text().splitlines())
         if source == path or target not in ON_DEMAND_MENTION.findall("\n".join(lines)):
             continue

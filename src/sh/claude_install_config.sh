@@ -5,8 +5,8 @@ set -euo pipefail  # Fail fast, including on unset variables and errors anywhere
 #              backing up each file it overwrites or removes and keeping your other settings
 # Usage: [OPTION=value ...] src/sh/claude_install_config.sh, from the repo root (make install and make uninstall call it)
 #        PROJECT=<repo>   use that repo's .claude/ folder instead, without preferences
-#        HOOKS=1          with PROJECT, include the done checks and worktree edits hooks
-#        PREFERENCES=0    leave out the rules in 02_preferences/ folders
+#        HOOKS=1          with PROJECT, include the done checks hook
+#        PREFERENCES=0    leave out the preferences: rules and hooks in 02_preferences/ folders, and two skills
 #        UNINSTALL=1      remove what the last install added, restoring the files it replaced
 #        YES=1            skip install's typed confirmation, but never from Claude Code
 #        RENDER_PYTHON=   a Python that has Jinja, if not the repo's .venv
@@ -40,6 +40,8 @@ trap handle_interruption SIGINT
 
 # Copy the config into the target, after a typed confirmation
 run_install() {
+    # Source: _file_selection.sh, before the settings, which name a preference's hook only when preferences install
+    resolve_preferences
     # Source: _settings.sh
     render_settings
     # Source: _file_selection.sh

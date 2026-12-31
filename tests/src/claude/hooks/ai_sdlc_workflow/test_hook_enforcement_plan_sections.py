@@ -5,6 +5,7 @@ import subprocess
 
 import pytest
 from _paths import REPO_ROOT
+from _plan_hook_input import exit_plan_input, steps
 
 HOOK = REPO_ROOT / "src" / "claude" / "hooks" / "ai_sdlc_workflow" / "hook_enforcement_plan_sections.sh"
 # exit code 2 is how a PreToolUse hook tells Claude Code to block the call
@@ -15,19 +16,9 @@ MIN_PLAN_LINES = 15
 MAX_LINE_CHARS = 100
 
 
-def steps(count):
-    """Return count numbered step lines, to pad a plan to a given length."""
-    return "".join(f"{n}. Step {n}.\n" for n in range(1, count + 1))
-
-
 def run_hook(payload):
     """Run the hook with payload as its stdin, as Claude Code would."""
     return subprocess.run(["bash", str(HOOK)], input=payload, capture_output=True, text=True, check=False, timeout=10)
-
-
-def exit_plan_input(plan):
-    """Return the JSON Claude Code sends a PreToolUse hook for ExitPlanMode with this plan."""
-    return json.dumps({"hook_event_name": "PreToolUse", "tool_name": "ExitPlanMode", "tool_input": {"plan": plan}})
 
 
 def assert_lines_fit(text):

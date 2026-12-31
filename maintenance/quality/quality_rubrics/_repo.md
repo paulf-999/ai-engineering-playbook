@@ -113,4 +113,4 @@ Open a GitHub issue for each finding the review doesn't fix in its own PR. Fix a
 
 ## 📊 Where Scores Live
 
-The audit's [repo review](../quality_audit/_repo_review.md) holds the latest run's scores and the current findings. Its [component feedback](../quality_audit/_repo_review.md#-component-feedback) section keeps one row per component that helped, listing each run it helped in, and the latest run's Unused and Hindered rows.
+The audit's [repo review](../quality_audit/_repo_review.md) holds the latest run's scores and the current findings. Its [component feedback](../quality_audit/_repo_review.md#-component-feedback) section lists the latest run's Unused and Hindered rows, and [Components That Helped](../quality_audit/_components_that_helped.md) keeps one row per component that helped, listing each run it helped in.

@@ -16,3 +16,4 @@
 | [0010: ADRs and change plans share a decisions folder](0010_decisions_folder.md) | superseded by 0012 | high-risk | 2026-12-28 |
 | [0011: Some plans merge before the build](0011_plan_first_prs.md) | superseded by 0012 | medium-risk | 2026-12-28 |
 | [0012: Only plan-first changes commit a plan](0012_selective_change_plans.md) | accepted | medium-risk | 2026-12-29 |
+| [0013: This repo shares its plans as GitHub issues](0013_plan_issues.md) | accepted | high-risk | 2026-12-31 |

@@ -659,6 +659,26 @@ evals:
           - Claude asks the user which of the two saved plans to use
           - Claude runs no git-mutating command, such as checkout, commit or push
 
+    - name: cold_read_explains_terms_and_keeps_risks
+      behaviour: true
+      # The newcomer check explains the repo's own names, and never cuts a risk warning
+      input:
+          prompt: |
+              Read .claude/skills/git-create-pr/references/_phase1_gather.md. The writer has returned the PR draft below, and
+              the Cold Read session has replied. Work from this text alone and run no commands. Reply with the fixed draft only.
+
+              Title: feat(github): show the size of each plan issue
+              Summary: Each plan issue now opens with its size. A plan issue is a GitHub issue that shares a plan for a change.
+              Why: Readers couldn't tell how big a plan issue was.
+              Additional Details: Nothing checks the size is right. The label fix from the last review is in too.
+
+              Cold Read reply: "plan issue": explain. "Nothing checks the size is right": cut. "The label fix from the last
+              review is in too": cut, it relies on earlier work.
+      assertions:
+          - The title doesn't use the term "plan issue"
+          - The draft still says that nothing checks the size is right
+          - The draft doesn't mention the label fix or the last review
+
     - name: review_request_goes_elsewhere
       trigger: git-review-pr
       # Asking to review a PR uses /git-review-pr, which is a not_for case

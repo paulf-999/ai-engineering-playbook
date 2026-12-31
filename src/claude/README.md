@@ -34,7 +34,7 @@ Every rule costs context, so its top folder, `always_on/`, `path_scoped/` or `on
 
 Each rule is a standard, a team convention or a preference, which decides whether it installs. The [rule kinds guide](../../docs/guides/claude/authoring_guide/_rule_classification.md) covers where each lives, when it installs and how to sort a rule.
 
-- 📁 **Folders:** inside a load folder, `01_standards/` and `02_preferences/` hold those kinds, and `style_guides/` holds style guides.
+- 📁 **Folders:** inside a load folder, `01_standards/` holds standards, `02_preferences/` holds preferences and `style_guides/` holds style guides.
 - 🤝 **Team Conventions:** each sits beside the standard it extends, as `<name>_team_conventions.md`.
 
 ## 🏗️ Installing into One Repo

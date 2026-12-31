@@ -4,10 +4,9 @@
 
 | Test | What it checks |
 |---|---|
-| 📖 [test_claude_run_readme_evals.py](test_claude_run_readme_evals.py) | The README evals runner briefs each reader with its persona and the README, keeps each persona's readers apart, and passes one only at a mean of 7 with no score under 6 |
+| 📖 [test_claude_run_readme_evals.py](test_claude_run_readme_evals.py) | The README evals runner briefs each reader with its persona and the README, keeps each persona's readers apart, and passes a persona only at a mean of 7 with no score under 6 |
 | 🎯 [test_claude_run_trigger_evals.py](test_claude_run_trigger_evals.py) | The trigger evals runner picks the tagged scenarios, names the repo's skills and agents, and grades which one a run called |
 | 🗂️ [test_claude_manage_plans.py](test_claude_manage_plans.py) | The plan manager lists plans by status, files each by its status line and the month in its name, archives scratch plans and drafts at 14 days, and never overwrites |
-| ⚙️ [test_claude_render_settings.py](test_claude_render_settings.py) | The settings renderer escapes paths and stops for an unlisted hook, its template lists exactly the shipped hooks, and its deny rules match only the commands they should |
 | 🫥 [test_find_missed_rules.py](test_find_missed_rules.py) | The missed rules script counts a miss only when a rule applied and never loaded, and skips sessions with no matching file, from before the start date or without rules |
 
 ## 🔎 Longer Tests
@@ -28,3 +27,6 @@
   - Clones a repo without its untracked files, or copies a file, or a folder without `.env` files or followed symlinks.
   - Briefs each lens with only the scratch path, and keeps the other readers when one fails.
   - Splits and resolves each cited file, and ranks files by how many readers named them.
+- ⚙️ [test_claude_render_settings.py](test_claude_render_settings.py), the settings renderer:
+  - Escapes paths and stops for an unlisted hook.
+  - Its template lists exactly the shipped hooks, and its deny rules match only the commands they should.

@@ -62,7 +62,7 @@ Do third-party assessors need access too?
 
 ## 📏 Measures
 
-The [saved-plans measures](../../02_preferences/claude_saved_plans.md#-measures) define these, if installed:
+The [saved-plans measures](../../02_preferences/claude_plan_file_layouts.md#-measures) define these, if installed:
 
 - ⏱️ **Early Sign:** time from the first conversation to a saved intent.
 - 🌱 **Later Result:** the survival rate, and edits to the intent after the spec.

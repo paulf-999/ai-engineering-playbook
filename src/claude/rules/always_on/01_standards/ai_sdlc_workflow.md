@@ -1,13 +1,13 @@
 # 🔄 SDLC Workflow
 
-**Purpose:** how Claude takes a change from idea to merged pull request (PR), from Anthropic's [software development lifecycle (SDLC) course](https://academy.claude.com/courses/ai-native-sdlc-playbook/introduction).
+**Purpose:** how Claude takes a code change from idea to merged pull request (PR), from Anthropic's [software development lifecycle (SDLC) course](https://academy.claude.com/courses/ai-native-sdlc-playbook/introduction).
 
 | Stage | What happens |
 |---|---|
-| 1. Settle Decisions | Claude asks about key choices |
-| 2. Plan Layout | User approves the plan |
-| 3. Build and Review | Claude builds, tests and reviews |
-| 4. Pause for Approval | Long work waits after each phase |
+| 1. Settle Decisions | Ask about key choices |
+| 2. Plan Layout | Write plan; user approves |
+| 3. Build and Review | Build, test, review, merge |
+| 4. Pause for Approval | Long work pauses by phase |
 
 ## 🤝 Settle Decisions
 
@@ -19,7 +19,7 @@
 
 ## 🗺️ Plan Layout
 
-A plan is the proposal the user approves before Claude edits anything. If it's 15 lines or more, use only these sections, in order; shorter plans need none:
+A plan is the proposal the user approves before Claude edits anything. If it's 15 lines or more, use only these sections, in order; shorter plans need no layout:
 
 | Section | Answers | Contains |
 |---|---|---|

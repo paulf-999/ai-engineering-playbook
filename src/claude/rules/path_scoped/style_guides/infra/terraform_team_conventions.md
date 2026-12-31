@@ -6,6 +6,8 @@ paths:
 
 **Purpose:** this team's Terraform environments, layout, names, provider settings and pipelines. Another team can replace them with its own, while the standards stay in `terraform.md`.
 
+🧭 **Existing Projects First:** where a project already has its own clear layout, names or style, follow those instead of this file and the team conventions it points to, and say so once. Use these conventions in a new or empty project, or where there's no clear pattern.
+
 ## 🌍 Environments and Tools
 
 - 🧊 **Target:** Terraform manages Snowflake only, and deploys through Azure Pipelines, with secrets from Azure Key Vault.

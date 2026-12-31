@@ -6,6 +6,8 @@ paths:
 
 **Purpose:** this team's Airflow layout, helpers, names and values. Another team can replace them with its own, while the standards stay in `airflow.md`.
 
+🧭 **Existing Projects First:** where a project already has its own clear layout, names or style, follow those instead of this file and the team conventions it points to, and say so once. Use these conventions in a new or empty project, or where there's no clear pattern.
+
 ## 🧱 Basics
 
 - 📁 **DAG as a Folder:** each DAG is a folder under `dags/topics/<topic>/` with `dag.py`, `config.yaml` and `README.md`, and shared code lives in `includes/`, not `plugins/`.

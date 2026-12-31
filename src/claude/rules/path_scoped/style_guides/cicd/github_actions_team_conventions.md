@@ -7,6 +7,8 @@ paths:
 
 **Purpose:** this team's workflow triggers, names, values and scripts. Another team can replace them with its own, while the standards stay in `github_actions.md`.
 
+🧭 **Existing Projects First:** where a project already has its own clear layout, names or style, follow those instead of this file and the team conventions it points to, and say so once. Use these conventions in a new or empty project, or where there's no clear pattern.
+
 ## 🧱 Basics
 
 - 📁 **Files:** one `snake_case.yml` per trigger set, such as `ci.yml` or `pip_audit.yml`, opening with `---` and a comment saying what it checks and why.

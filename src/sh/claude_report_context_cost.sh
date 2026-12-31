@@ -47,8 +47,8 @@ load_condition() {
     if [[ -n "${globs}" ]]; then
         echo "With matching files: ${globs}"
     elif is_preference "${file}"; then
-        # PREFERENCES=0 leaves preferences out
-        echo "Every session, unless opted out"
+        # preferences install only when asked for
+        echo "Every session, if opted in"
     else
         echo "Every session"
     fi
@@ -91,7 +91,7 @@ table_body() {
                 every_n=$((every_n + 1))
                 every+="| ${every_n} | ${name} | ~$((chars / 4)) |"$'\n'
                 every_chars=$((every_chars + chars)) ;;
-            "Every session, unless opted out")
+            "Every session, if opted in")
                 opted_n=$((opted_n + 1))
                 opted+="| ${opted_n} | ${name} | ~$((chars / 4)) |"$'\n'
                 opted_chars=$((opted_chars + chars)) ;;
@@ -107,7 +107,7 @@ table_body() {
     # sort by byte value, so the order is the same on every machine whatever its locale
     done < <(git -C "${REPO_DIR}" ls-files -- "${CONFIG_DIR}/*.md" | LC_ALL=C sort)
     printf '## 🔒 Every Session\n\n| # | File | Tokens |\n|---|---|---|\n%s| | **Subtotal** | **~%s** |\n' "${every}" "$((every_chars / 4))"
-    printf '\n## 👤 Every Session, Unless Opted Out\n\n| # | File | Tokens |\n|---|---|---|\n%s| | **Subtotal** | **~%s** |\n' \
+    printf '\n## 👤 Every Session, If Opted In\n\n| # | File | Tokens |\n|---|---|---|\n%s| | **Subtotal** | **~%s** |\n' \
         "${opted}" "$((opted_chars / 4))"
     if [[ "${mode}" == summary ]]; then
         printf '\n## 💤 Only When Needed\n\n| Load type | Files | Tokens |\n|---|---|---|\n'
@@ -132,7 +132,7 @@ report_body() {
 This page belongs to the repo's maintenance records. `make context_cost` writes it from `src/claude/` and prints every file's tokens in the terminal, and a pre-commit hook rewrites and stages it when a commit changes `src/claude/`, so don't edit the tables by hand.
 
 - 🔒 **Every Session:** counts towards the [always-on budget](../docs/target_architecture/architecture/_budget_and_guards.md#-always-on-budget), which also counts this repo's own `CLAUDE.md`.
-- 👤 **Every Session, Unless Opted Out:** preferences, which load in every session unless `make install PREFERENCES=0` leaves them out, and never in a one-repo install. The budget check always counts them, the worst case.
+- 👤 **Every Session, If Opted In:** preferences, which load in every session once `make install PREFERENCES=1` adds them, and never in a one-repo install. The budget check always counts them, the worst case.
 - 📂 **Path-Scoped Rules:** loads only once Claude opens a file that matches one of its globs.
 - 💤 **On Demand:** loads only when Claude follows a pointer to it.
 

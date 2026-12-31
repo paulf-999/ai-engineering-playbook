@@ -18,7 +18,7 @@ def config_repo(tmp_path):
     files = {
         # HTML comments are stripped before Claude loads a file, so this still counts as 100 tokens
         "src/claude/CLAUDE.md": "<!-- created: 2026-11-13 -->\n" + HUNDRED_TOKENS,
-        # a preference loads every session, unless the user opts out with PREFERENCES=0
+        # a preference loads every session, once the user opts in with PREFERENCES=1
         "src/claude/rules/always_on/02_preferences/taste.md": HUNDRED_TOKENS,
         "src/claude/rules/scoped.md": '---\npaths:\n  - "**/*.py"\n  - "**/*.sh"\n---\n' + HUNDRED_TOKENS,
         "src/claude/rules/on_demand/guide.md": HUNDRED_TOKENS,
@@ -70,7 +70,7 @@ def test_report_lists_every_session_files_and_totals_the_rest(tmp_path):
 def test_report_lists_preferences_apart_from_every_session_files(tmp_path):
     """A preference gets its own table, so the every-session subtotal stays what every install loads."""
     report = write_report(tmp_path, config_repo(tmp_path))
-    every, _, rest = report.partition("## 👤 Every Session, Unless Opted Out")
+    every, _, rest = report.partition("## 👤 Every Session, If Opted In")
     assert "taste.md" not in every, "a preference shouldn't count as every session for everyone"
     opted = rest.partition("## 💤")[0]
     assert "| 1 | `rules/always_on/02_preferences/taste.md` | ~100 |" in opted, "the preference gets its own table"
@@ -85,7 +85,7 @@ def test_a_preference_skills_description_is_listed_with_the_preferences(tmp_path
     # a 39-character description plus its newline is an estimated 10 tokens
     (tmp_path / "src/claude" / skill).write_text("---\ndescription: " + "d" * 39 + "\n---\n")
     subprocess.run(["git", "add", "."], cwd=tmp_path, env=env, check=True)
-    every, _, opted = write_report(tmp_path, env).partition("## 👤 Every Session, Unless Opted Out")
+    every, _, opted = write_report(tmp_path, env).partition("## 👤 Every Session, If Opted In")
     assert skill not in every, "a preference's description shouldn't count as every session for everyone"
     assert f"| 2 | `{skill}` (description) | ~10 |" in opted and "**~110**" in opted, "it joins the preferences"
 

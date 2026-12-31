@@ -26,7 +26,7 @@ The [getting-started guide](docs/guides/getting_started.md) covers which install
    cd ai-engineering-playbook
    ```
 
-2. Run `make install` for every project, or `make install PROJECT=<path to repo>` for just one repo.
+2. Run `make install PROJECT=<path to repo>` for just one repo, or `make install` for every project.
 
 ---
 

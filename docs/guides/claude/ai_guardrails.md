@@ -1,6 +1,6 @@
 # 🛡️ AI Guardrails
 
-**Purpose:** why AI-written code needs guardrails, which to add first, and examples of your own, for any team setting them up. To install the Claude parts, follow the [getting-started guide](../getting_started.md).
+**Purpose:** why AI-written code needs guardrails, which to add first, and examples of adding your own, for any team setting them up.
 
 Guardrails are the practical part of AI governance, which also covers who is accountable and which uses of AI are allowed.
 
@@ -29,7 +29,7 @@ Every repo where AI writes code should have these 6 guardrails. They use standar
 To put them in place:
 
 - 📖 **Learn How:** the [Common Practice page](ai_guardrails/_all_guardrails/_common_practice_guardrails.md) covers each one, plus 6 more for later.
-- 📥 **Install the Claude Parts:** this also adds some bespoke guardrails.
+- 📥 **Install the Claude Parts:** follow the [getting-started guide](../getting_started.md), which also adds some bespoke guardrails.
 - 🛠️ **Set Up the Rest Yourself:** GitHub settings and CI/CD jobs.
 - 👤 **Keep a Person Approving PRs:** guardrails have [known gaps](ai_guardrails/_known_gaps.md), such as Claude missing an instruction.
 

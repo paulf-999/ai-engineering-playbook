@@ -8,7 +8,7 @@
 | 🔐 [Security](#-security) | Secrets, secure code and permissions |
 | 🧠 [Claude Config Authoring](#-claude-config-authoring) | Adding or naming rules, skills, hooks and agents, and changing settings |
 | 🧪 [Testing](#-testing) | When and how to test |
-| 🌿 [Git and PRs](#-git-and-prs) | Commits and reviews |
+| 🌿 [Git and PRs](#-git-and-prs) | Commits, branches and reviews |
 | ✏️ [Writing and Docs](#️-writing-and-docs) | Style, layout and audience |
 | 📛 [Naming](#-naming) | Names and dates |
 

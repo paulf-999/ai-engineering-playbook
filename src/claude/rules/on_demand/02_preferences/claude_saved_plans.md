@@ -13,6 +13,10 @@
 - 🔠 **Headings:** in `spec.md` and `plan.md`, turn each top-level bold bullet into the level 2 heading its layout gives, start its text with a capital, and move its child bullets up a level. Leave out the **spec.md** link bullet.
 - 🤝 **Decisions and Assumptions:** in `plan.md`, write each as a table, with the columns `#` and `Decision`, or `#` and `Assumption`. Give each item a row, keeping its wording and putting any child bullets in the same cell.
 - 📋 **Steps Table:** in `plan.md`, write the Plan section's numbered steps as a table with the columns `#`, `Step`, `Check` and `Status`, keeping each step's and check's wording. Apart from links and bullets, these tables and the headings are the only changes of form allowed, and only in the saved files, since the plan shown in plan mode keeps its bold bullets and numbered steps. Start each step at ⬜ To do, set it to 🔄 In progress when work on it starts, then ✅ Done when its check passes or ❌ Failed when it fails.
+- 📊 **Quality Score:** end each of the three files with its own score from the plan review hook, such as "9/10", then the findings that open with its theme's name as bullets, or "none". Use the scores the hook gave for the approved version, and don't update them later.
+  - **Whole-Plan Scores:** in `plan.md`, also give the writing style and decisions scores, each with its findings.
+  - **Finding Them:** they start "Plan review scores:". If approval started a new session, look in the earlier session's transcript for the last `hook_additional_context` entry with that text, and use it only if it scored the approved version.
+  - **No Scores:** write "not reviewed" if the hook didn't score the approved version, such as for a plan under 30 lines or a failed review.
 - ✏️ **Writing Style:** follow [`claude_writing_style.md`](../../always_on/02_preferences/claude_writing_style.md) in every section of all three files, from the plan's first draft, since saving copies its text unchanged.
 - 🧩 **Stands Alone:** write each section for a reader with no context, assuming no knowledge. Explain acronyms, tools and files as well as new terms, and say what any issue, PR or earlier decision was about. Use a child bullet where the 100-character limit leaves no room.
   - **Read Separately:** name things again in each of the three files, since a reader may open only one. The Plan's steps can rely on the Executive Summary, as both go in `plan.md`.
@@ -69,6 +73,7 @@ Write `intent.md` in this layout, with one to three lines per section and "none"
 ## Success
 ## Constraints
 ## Open Questions
+## Quality Score
 ```
 
 - ✍️ **Recording:** fill in every field on saving, with **Started** as the time of the first conversation, taken from its transcript, or "unknown" when there isn't one.

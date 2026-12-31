@@ -197,17 +197,18 @@ SCORES="$(jq -r '.scores | to_entries | map("\(.key)=\(.value)") | join(" ")' <<
 SHOWN_SCORES="$(jq -r '.scores | to_entries | map("\(.key) \(.value)/10") | join(", ")' <<< "${VERDICT}")"
 ROUNDS_FILE="${TMPDIR:-/tmp}/claude_plan_review_${SESSION}"
 LISTED="$(jq -r '.findings // [] | .[] | "- \(.)"' <<< "${VERDICT}")"
+FINDINGS="Plan review scores: ${SHOWN_SCORES}.
+${LISTED}"
 # a plan that passes or is capped ends its rounds, so the session's next plan starts at none
+# Claude gets the scores either way, to save with the plan's files
 if jq -e --argjson min "${MIN_SCORE}" '.scores | del(.writing_style) | .decisions == 10 and all(.[]; . >= $min)' <<< "${VERDICT}" > /dev/null; then
     rm -f "${ROUNDS_FILE}"
     log_review passed "${SCORES}"
     allow "✅ Plan review passed: ${SHOWN_SCORES}.${UNCHECKED}${LISTED:+
 Minor findings:
-${LISTED}}"
+${LISTED}}" "${FINDINGS}"
 fi
 
-FINDINGS="Plan review scores: ${SHOWN_SCORES}.
-${LISTED}"
 ROUNDS="$(cat "${ROUNDS_FILE}" 2> /dev/null || echo 0)"
 
 if [[ "${ROUNDS}" -ge "${MAX_BLOCKS}" ]]; then

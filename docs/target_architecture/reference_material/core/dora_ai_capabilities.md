@@ -19,7 +19,7 @@
 
 ## 🎯 Applicability to This Playbook
 
-How far each applies to this repo's personal Claude setup, as decided at the maintainer's review:
+How far each of DORA's seven capabilities applies to this repo's personal Claude setup, as decided at the maintainer's review:
 
 | Capability | Applies here | Why |
 |---|---|---|

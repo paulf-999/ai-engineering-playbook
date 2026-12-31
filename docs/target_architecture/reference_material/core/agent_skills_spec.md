@@ -1,6 +1,6 @@
 # 🧩 Agent Skills: The Open Skill Format
 
-**Purpose:** what the Agent Skills standard, the open format for skill folders Claude Code and other agents load, requires, for anyone writing or reviewing a skill here. Use it to check names, fields or sizes. One of this repo's [reference summaries](../README.md).
+**Purpose:** what a skill must do to meet Agent Skills, the open format Claude Code and other agents load, for anyone writing or reviewing one here. Use it to check names, fields or sizes. One of this repo's [reference summaries](../README.md).
 
 ## 📋 Executive Summary
 

@@ -27,7 +27,8 @@ Use these in preference to writing equivalent logic inline.
 | `limit_rows()` | Returns `LIMIT {{ var('limit_rows') }}` on `dev` and `cicd` targets, and nothing in `prod`. |
 | `dbt_last_modified_field()` | Appends the `DA_FILE_LAST_MODIFIED` audit column. |
 
-- **Row Limiting:** append `{{ limit_rows() }}` to the final SELECT, to major intermediate CTEs and to snapshots.
+- **Row Limiting:** append `{{ limit_rows() }}` to a model's final SELECT only, never to an earlier CTE or a snapshot, since cutting rows before a join or total makes the result wrong.
+  - **Dev Totals:** when you add it, tell the user that dev and CI totals come from a sample, since later models read the cut-down table, so check figures against `prod`.
 - **Documented:** every macro is documented in a `macros.yml` file.
 
 ## 📦 dbt Packages

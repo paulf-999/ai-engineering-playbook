@@ -25,9 +25,4 @@ They cover PRs only. For data and access, see the [security rule](../src/claude/
 
 ## ⚖️ How Strict Each Rule Is
 
-- 🟡 **Should or Must:** a rule is a "should" until a required check covers some of it, and then becomes a "must".
-- 🧾 **Evidence, Not Truth:** a check proves that evidence exists, such as a written reason, not that it's true or the author's own.
-- 🚦 **Review Status:** `git-review-pr` sets `ai_pr_standards_review` on the commit it reviewed, which fails while a Must or Should finding is neither fixed nor declined with a reason.
-  - **Advisory:** it blocks a merge only where repo settings require it.
-  - **Limit:** anyone with write access could set it by hand.
-- 📌 **Which Copy Applies:** `git-review-pr` judges a PR by the base branch's copy of this file, and CI runs the base branch's copy of the checks, so a PR can't relax the rules it's judged by.
+The Claude review asks for changes when a PR breaks a "must", and its status fails until each broken rule is fixed or declined with a reason.

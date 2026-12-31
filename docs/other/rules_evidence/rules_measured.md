@@ -1,19 +1,19 @@
 # 📏 Measured: Do the Rules Change Claude's Output?
 
-**Purpose:** what 216 scripted runs, plus 9 reruns, showed about whether the style guides make Claude follow them, and whether its dbt work gets better.
+**Purpose:** whether this repo's style guides make Claude follow them, and its dbt work better, for anyone deciding whether to install them. It covers 216 scripted runs, plus 9 reruns.
 
 With the rules, Claude passed 82% to 100% of the rule checks, against 24% to 71% without them. That leaves out one sample project that already followed the team's layout, where Claude scored 98% without the rules. On dbt, the one guide tested for it, the work was no more correct and cost about twice as much.
 
 > [!NOTE]
-> Run from 2026-11-17 to 2026-11-21 with Claude Opus 5.5. It's 3 runs per task, on one model and small sample projects, so treat the figures as a signal, not a precise rate.
+> Run from 2026-11-17 to 2026-11-21 with Claude Opus 5.5. It's 3 runs per task, on one model and small sample projects, so treat the figures as signals, not precise rates.
 
-The figures have these limits:
-
-- 📐 **Rule-Following, Not Quality:** the scores use checks drawn from the rules, mostly by the rules' author. Only the [dbt outcome runs](#-does-the-dbt-work-get-better) test whether the result is right.
-- 🚫 **Not Executed:** outside those dbt runs, nothing was run, so the scores don't show whether a DAG, playbook, pipeline or query works. The SQLFluff settings and the query-profile check aren't measured either.
-- 🔧 **Scorer Fixes:** the Ansible, Azure DevOps and GitHub Actions checks were adjusted after reading the outputs. On Ansible, that lifted the role task from 86% to 100%, and team conventions from 83% to 88%.
-- 🪝 **Terraform Hooks:** Claude Code blocked every hooks run from writing `.pre-commit-config.yaml`, so each reply was scored instead, and one run with the rules was left out.
-- 📊 **Ansible Variables:** that task edits files outside the rule's `paths:`, so a real install loads the rule there only once Claude touches a playbook or role.
+| Section | What It Answers |
+|---|---|
+| 📊 [Results by guide](#-results-by-guide) | Were the rules followed? |
+| 🎯 [dbt outcomes](#-does-the-dbt-work-get-better) | Was the work better? |
+| 🔍 [What changed](#-what-changed-and-what-didnt) | Which rules mattered? |
+| ⚠️ [Limits](#️-limits) | What isn't shown? |
+| 🧪 [Method and cost](#-how-it-was-run) | How was it run? |
 
 ## 📊 Results by Guide
 
@@ -34,78 +34,48 @@ The rich Airflow sample already followed the team's layout, so Claude could copy
 
 <details><summary>Show the figures for each task</summary>
 
+Blank cells repeat the guide above.
+
 | Guide | Task | Without | With |
 |---|---|---|---|
 | 🧮 **dbt** | Mart model: "count each customer's orders" | 67% | 100% |
-| 🧮 **dbt** | Staging model for a raw `payments` source | 62% | 87% |
-| 🧮 **dbt** | Snapshot tracking changes to customers | 55% | 100% |
-| 🧮 **dbt** | YAML for an existing staging model | 100% | 100% |
+| | Staging model for a raw `payments` source | 62% | 87% |
+| | Snapshot tracking changes to customers | 55% | 100% |
+| | YAML for an existing staging model | 100% | 100% |
 | 🌬️ **Airflow**, sparse | Daily load of a stage file into a Snowflake table | 27% | 100% |
-| 🌬️ **Airflow**, sparse | dbt run of the `finance` models every weekday | 52% | 100% |
-| 🌬️ **Airflow**, sparse | Hourly Airbyte sync, then the `hubspot` dbt models | 58% | 100% |
-| 🌬️ **Airflow**, sparse | Edit: add a rebuild task to the existing DAG | 57% | 86% |
+| | dbt run of the `finance` models every weekday | 52% | 100% |
+| | Hourly Airbyte sync, then the `hubspot` dbt models | 58% | 100% |
+| | Edit: add a rebuild task to the existing DAG | 57% | 86% |
 | 🪞 **Airflow**, rich | Daily load of a stage file into a Snowflake table | 100% | 100% |
-| 🪞 **Airflow**, rich | dbt run of the `finance` models every weekday | 93% | 100% |
-| 🪞 **Airflow**, rich | Hourly Airbyte sync, then the `hubspot` dbt models | 98% | 100% |
-| 🪞 **Airflow**, rich | Edit: add a rebuild task to the existing DAG | 100% | 100% |
+| | dbt run of the `finance` models every weekday | 93% | 100% |
+| | Hourly Airbyte sync, then the `hubspot` dbt models | 98% | 100% |
+| | Edit: add a rebuild task to the existing DAG | 100% | 100% |
 | ❄️ **SQL and Snowflake** | Warehouse for the standard dbt runs in prod | 80% | 100% |
-| ❄️ **SQL and Snowflake** | Table to land payment events | 28% | 100% |
-| ❄️ **SQL and Snowflake** | Transform: rebuild a customer revenue table | 46% | 100% |
-| ❄️ **SQL and Snowflake** | Refactor an existing report query | 52% | 100% |
+| | Table to land payment events | 28% | 100% |
+| | Transform: rebuild a customer revenue table | 46% | 100% |
+| | Refactor an existing report query | 52% | 100% |
 | 🌍 **Terraform** | Module for a warehouse and its grants | 63% | 100% |
-| 🌍 **Terraform** | Environment: a UAT warehouse | 21% | 98% |
-| 🌍 **Terraform** | CI/CD: check every PR and deploy on merge | 30% | 70% |
-| 🌍 **Terraform** | Pre-commit hooks for the repo | 50% | 100%, from 2 runs |
+| | Environment: a UAT warehouse | 21% | 98% |
+| | CI/CD: check every PR and deploy on merge | 30% | 70% |
+| | Pre-commit hooks for the repo | 50% | 100%, from 2 runs |
 | 📦 **Ansible** | Playbook: install Redis on the db servers | 11% | 90% |
-| 📦 **Ansible** | Role: install the Prometheus node exporter | 25% | 100% |
-| 📦 **Ansible** | Variable: set the nginx port in production only | 33% | 75% |
-| 📦 **Ansible** | Edit: add firewall tasks to the web playbook | 25% | 77% |
+| | Role: install the Prometheus node exporter | 25% | 100% |
+| | Variable: set the nginx port in production only | 33% | 75% |
+| | Edit: add firewall tasks to the web playbook | 25% | 77% |
 | 🔷 **Azure DevOps** | PR: lint the Python files with ruff | 26% | 84% |
-| 🔷 **Azure DevOps** | Secret: fetch one from Key Vault and publish with it | 28% | 84% |
-| 🔷 **Azure DevOps** | Deploy: a prod pipeline on a shared template | 32% | 90% |
-| 🔷 **Azure DevOps** | Edit: run pytest in a separate job | 26% | 71% |
+| | Secret: fetch one from Key Vault and publish with it | 28% | 84% |
+| | Deploy: a prod pipeline on a shared template | 32% | 90% |
+| | Edit: run pytest in a separate job | 26% | 71% |
 | 🐙 **GitHub Actions** | Lint: run the pre-commit hooks on every PR | 32% | 100% |
-| 🐙 **GitHub Actions** | Audit `requirements.txt` with `pip-audit` | 27% | 100% |
-| 🐙 **GitHub Actions** | PR title: check it follows Conventional Commits | 20% | 100% |
-| 🐙 **GitHub Actions** | Edit: post the pytest summary as a PR comment | 40% | 80% |
+| | Audit `requirements.txt` with `pip-audit` | 27% | 100% |
+| | PR title: check it follows Conventional Commits | 20% | 100% |
+| | Edit: post the pytest summary as a PR comment | 40% | 80% |
 
 </details>
 
-## 🔍 What Changed, and What Didn't
-
-| Guide | Came only with the rules | Fine without them | Still missed with them |
-|---|---|---|---|
-| 🧮 **dbt** | YAML with staging models, and the team's snapshot settings | YAML for an existing model | A plural staging model name in all 3 runs, and one missing `final` CTE |
-| 🌬️ **Airflow** | In the sparse sample, the team's DAG folder and `config.yaml` | Nearly everything in the rich sample | All 3 sparse edits kept the new SQL inline |
-| ❄️ **SQL and Snowflake** | Uppercase keywords, leading commas, the guide's timestamp type, singular table names and a `final` CTE | Warehouse size, `AUTO_SUSPEND`, and CTEs over subqueries | Nothing the checks cover |
-| 🌍 **Terraform** | `provider.tf`, `.env_template`, ownership grants and Azure Pipelines | On the module task only: module layout, typed variables and `for_each` | All 3 CI runs deployed one root, not 5 environments, and one environment had no remote state |
-| 📦 **Ansible** | The team's playbook names, folders, CODEOWNERS entries and role layout | None noted | Tags in all 3 edits, `acme__` names in all 3 variable runs, since the template reads `nginx_port`, and `roles` symlinks in all 3 Redis playbooks |
-| 🔷 **Azure DevOps** | Job timeouts, `extends:` and the `Release-` run name | Pinned task versions and safe secret handling | Before the [rerun](#-azure-devops-rerun), which fixed both: 4 of 6 PR and secret pipelines at the repo root, and inline test steps in all 3 edits |
-| 🐙 **GitHub Actions** | SHA pins, timeouts, concurrency groups and scripts kept out of YAML | Read-only `permissions:` and safe PR title handling | In the edit, 2 of 3 runs added no top-level `permissions:`, and none pinned the existing actions |
-
-Two results with the rules were found to be wrong, not just incomplete:
-
-- ⚠️ **A Pin That Doesn't Exist:** 1 of 18 SHAs written for GitHub Actions was off by one digit, so that workflow would fail to start. The scorer missed it, and a check by hand found it. Every pin also named an older release than this repo's own.
-- ⚠️ **A Claim That Didn't Hold:** 1 Azure DevOps edit said it had added the `---` opener and 4-space indents, but its file kept neither.
-
-## 🔁 Azure DevOps Rerun
-
-[#460](https://github.com/paulf-999/ai-engineering-playbook/pull/460) made two team conventions stricter: entry pipelines go under `src/cicd/`, and every shell command lives in a script file. On 2026-11-21, the 3 tasks they affect ran 3 more times each with the rules:
-
-| Task | Before #460 | After #460 |
-|---|---|---|
-| 🔍 **PR** | 84% | 98% |
-| 🔐 **Secret** | 84% | 88% |
-| ✏️ **Edit** | 71% | 93% |
-
-- ✅ **Fixed:** all 6 PR and secret runs used `src/cicd/`, and every new step ran a script file.
-- 📊 **By Kind:** team conventions rose from 73% to 92% across these tasks, while standards held at 95% to 96%.
-- ❌ **Still Missed:** all 3 secret runs and 1 PR run skipped the shared variables template, 2 secret runs left the `main` trigger without a `paths:` filter, and 2 of 3 edits skipped the venv script.
-- 💰 **Cost:** $1.91 for the 9 runs, up from $1.02 before, since each run now writes scripts too.
-
 ## 🎯 Does the dbt Work Get Better?
 
-On 2026-11-18, the 4 dbt tasks ran again, 3 times in each condition, to test the result rather than the rule-following:
+On 2026-11-18, the 4 dbt tasks ran again, 3 times in each condition, to test the result, not rule-following:
 
 | Measure | Without the rules | With the rules |
 |---|---|---|
@@ -116,7 +86,7 @@ On 2026-11-18, the 4 dbt tasks ran again, 3 times in each condition, to test the
 | 💰 **Cost** per run | $0.13 | $0.28 |
 | ⏱️ **Time** per run | 38s | 57s |
 
-The review scores by task, each the mean of 3 reviewers on one output:
+Blind review scores by task, each the mean of 3 reviewers on one output:
 
 | Task | Without | With |
 |---|---|---|
@@ -132,15 +102,64 @@ The review scores by task, each the mean of 3 reviewers on one output:
 - ⚖️ **Rated about the Same Overall:** reviewers who didn't know the team's conventions scored both conditions nearly equally.
 - 💰 **Higher Cost:** about twice the cost and 50% more time per task, since Claude reads the extra guides first.
 
+## 🔍 What Changed, and What Didn't
+
+| Guide | Came only with the rules | Still missed with them |
+|---|---|---|
+| 🧮 **dbt** | YAML with staging models, and the team's snapshot settings | A plural staging model name in all 3 runs, and one missing `final` CTE |
+| 🌬️ **Airflow** | In the sparse sample, the team's DAG folder and `config.yaml` | All 3 sparse edits kept the new SQL inline |
+| ❄️ **SQL and Snowflake** | Uppercase keywords, leading commas, the guide's timestamp type, singular table names and a `final` CTE | Nothing the checks cover |
+| 🌍 **Terraform** | `provider.tf`, `.env_template`, ownership grants and Azure Pipelines | All 3 CI runs deployed one root, not 5 environments, and one environment had no remote state |
+| 📦 **Ansible** | The team's playbook names, folders, CODEOWNERS entries and role layout | Tags in all 3 edits, `acme__` names in all 3 variable runs, since the template reads `nginx_port`, and `roles` symlinks in all 3 Redis playbooks |
+| 🔷 **Azure DevOps** | Job timeouts, `extends:` and the `Release-` run name | Before the [rerun](#-azure-devops-rerun), which fixed both: 4 of 6 PR and secret pipelines at the repo root, and inline test steps in all 3 edits |
+| 🐙 **GitHub Actions** | SHA pins, timeouts, concurrency groups and scripts kept out of YAML | In the edit, 2 of 3 runs added no top-level `permissions:`, and none pinned the existing actions |
+
+Two results with the rules were wrong, not just incomplete:
+
+- ⚠️ **A Pin That Doesn't Exist:** 1 of 18 SHAs written for GitHub Actions was off by one digit, so that workflow would fail to start. A check by hand found it, not the scorer. Every pin named an older release than this repo's own.
+- ⚠️ **A Claim That Didn't Hold:** 1 Azure DevOps edit said it had added the `---` opener and 4-space indents, but its file kept neither.
+
+Already fine without the rules (none noted for Ansible):
+
+- 🧮 **dbt:** YAML for an existing model.
+- 🌬️ **Airflow:** nearly everything in the rich sample.
+- ❄️ **SQL and Snowflake:** warehouse size, `AUTO_SUSPEND`, and CTEs over subqueries.
+- 🌍 **Terraform:** on the module task only: module layout, typed variables and `for_each`.
+- 🔷 **Azure DevOps:** pinned task versions and safe secret handling.
+- 🐙 **GitHub Actions:** read-only `permissions:` and safe PR title handling.
+
+## ⚠️ Limits
+
+- 📐 **Rule-Following, Not Quality:** the scores use checks drawn from the rules, mostly by the rules' author. Only the [dbt outcome runs](#-does-the-dbt-work-get-better) test whether the result is right.
+- 🚫 **Not Executed:** outside those dbt runs, nothing was run, so the scores don't show whether a DAG, playbook, pipeline or query works. The SQLFluff settings and query-profile check aren't measured either.
+- 🔧 **Scorer Fixes:** the Ansible, Azure DevOps and GitHub Actions checks were adjusted after reading the outputs. On Ansible, that lifted the role task from 86% to 100%, and team conventions from 83% to 88%.
+- 🪝 **Terraform Hooks:** Claude Code blocked every hooks run from writing `.pre-commit-config.yaml`, so each reply was scored instead, and one run with the rules was left out.
+- 📊 **Ansible Variables:** that task edits files outside the rule's `paths:`, so a real install loads the rule there only once Claude touches a playbook or role.
+
+## 🔁 Azure DevOps Rerun
+
+[#460](https://github.com/paulf-999/ai-engineering-playbook/pull/460) made two team conventions stricter: entry pipelines go under `src/cicd/`, and every shell command lives in a script file. On 2026-11-21, the 3 tasks they affect ran 3 more times each with the rules:
+
+| Task | Before #460 | After #460 |
+|---|---|---|
+| 🔍 **PR** | 84% | 98% |
+| 🔐 **Secret** | 84% | 88% |
+| ✏️ **Edit** | 71% | 93% |
+
+- ✅ **Fixed:** all 6 PR and secret runs used `src/cicd/`, and every new step ran a script file.
+- 📊 **By Kind:** team conventions rose from 73% to 92% across these tasks, while standards held at 95% to 96%.
+- ❌ **Still Missed:** all 3 secret runs and 1 PR run skipped the shared variables template, 2 secret runs left the `main` trigger without a `paths:` filter, and 2 of 3 edits skipped the venv script.
+- 💰 **Cost:** $1.91 for the 9 runs, up from $1.02 before, since each run writes scripts too.
+
 ## 🧪 How It Was Run
 
-- 🤖 **Each Run:** a separate `claude -p --safe-mode` session in a fresh copy of a small sample project, so nothing else loaded. Both conditions got the same prompt, which told Claude to go ahead without asking questions, since with the rules it otherwise stops to ask about gaps in the dbt sample.
+- 🤖 **Each Run:** a separate `claude -p --safe-mode` session in a fresh copy of a sample project, so nothing else loaded. Both conditions got the same prompt, which told Claude not to ask questions, since with the rules it otherwise stops to ask about gaps in the dbt sample.
 - 📦 **With the Rules:** the system prompt held what a default install loads for that kind of file: `CLAUDE.md`, the always-on rules, and the guide with its team conventions. On-demand files sat in a config folder for Claude to read. That matches an install closely, but isn't one.
 - ✅ **Scoring:** a script checked each run's new or changed files against the rules.
 - 🎯 **dbt Correctness:** a script ran `dbt build` on DuckDB and compared each output with known answers. A failed build got up to 2 fix prompts. The checks passed 4 hand-written correct outputs and failed 5 wrong ones.
 - 👀 **dbt Blind Review:** 3 model reviewers, not people, scored one shuffled output per task and condition as a pull request. The rules' style, such as leading commas, could still hint at which outputs used them.
 
-What the runs cost, with the rules costing more wherever the two were compared:
+The rules cost more wherever the two were compared:
 
 | Guide | Runs | Cost |
 |---|---|---|

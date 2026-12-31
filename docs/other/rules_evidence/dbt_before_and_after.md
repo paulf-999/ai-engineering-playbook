@@ -1,15 +1,29 @@
 # 👀 Before and After: A dbt Model
 
-**Purpose:** what Claude actually wrote for the same dbt request, with and without the playbook's instructions.
+**Purpose:** one dbt request, answered with and without this playbook's instructions, for anyone considering them. In this run, they added the team's layer prefix, CTE structure and column descriptions. The tests stayed the same.
 
-Both runs got the same prompt, *"Add a dbt model that counts each customer's orders."*, in a small sample project with one staging model, `staging_shop_orders`.
+Both runs got the same prompt, *"Add a dbt model that counts each customer's orders."*, in a sample project with one staging model, `staging_shop_orders`.
 
 > [!NOTE]
-> This is one run of each, on 2026-11-16 with Claude Opus 5.5, so it illustrates the difference rather than measuring it. The [measured runs](rules_measured.md) repeat this across 4 tasks, 3 times each.
+> This is one run of each, on 2026-11-16 with Claude Opus 5.5, so it illustrates rather than measures the difference. The [measured runs](rules_measured.md) repeat this across 4 tasks, 3 times each.
+
+## 🔍 What Changed
+
+| | Without | With |
+|---|---|---|
+| 🏷️ **Name** | `customer_order_counts` in `marts/` | `mart_shop_customer_order_counts` in `mart/shop/`, with the layer prefix |
+| 🧱 **Structure** | One `SELECT` | An import CTE and a `final` CTE, with explicit columns |
+| 🧊 **Materialisation** | Not set | `table`, the mart layer's default |
+| 📝 **Descriptions** | The model only | The model and every column |
+| 🧪 **Tests** | `unique` and `not_null` on the grain | The same |
+| ⚠️ **Gaps flagged** | The undeclared source | The undeclared source, and the missing base layer and `limit_rows()` macro |
+
+- ❌ **Still Breaks a Rule:** the name is plural, `counts`, though the [SQL guide](../../../src/claude/rules/path_scoped/style_guides/sql.md) asks for singular names.
+- 🔑 **No Key Column:** correctly, since the [team conventions](../../../src/claude/rules/on_demand/style_guides/dbt/_macros_and_keys_team_conventions.md) give an aggregate model none.
 
 ## ➖ Without the Playbook
 
-Claude already uses `ref()`, and adds a YAML file with `unique` and `not_null` tests on the grain:
+Claude already uses `ref()`, and tests the grain in a YAML file:
 
 ```sql
 -- models/marts/customer_order_counts.sql
@@ -84,20 +98,6 @@ models:
           - not_null
 ```
 
-## 🔍 What Changed
-
-| | Without | With |
-|---|---|---|
-| 🏷️ **Name** | `customer_order_counts` in `marts/` | `mart_shop_customer_order_counts` in `mart/shop/`, with the layer prefix |
-| 🧱 **Structure** | One `SELECT` | An import CTE and a `final` CTE, with an explicit column list |
-| 🧊 **Materialisation** | Not set | `table`, the mart layer's default |
-| 📝 **Descriptions** | The model only | The model and every column |
-| 🧪 **Tests** | `unique` and `not_null` on the grain | The same |
-| ⚠️ **Gaps flagged** | The undeclared source | The undeclared source, the missing base layer and the missing `limit_rows()` macro |
-
-- ❌ **Still Breaks a Rule:** the name is plural, `counts`, though the [SQL guide](../../../src/claude/rules/path_scoped/style_guides/sql.md) asks for singular names.
-- 🔑 **No Key Column:** correctly, since the [team conventions](../../../src/claude/rules/on_demand/style_guides/dbt/_macros_and_keys_team_conventions.md) give an aggregate model none.
-
 ## 🧪 How It Was Run
 
-Each run was a separate `claude -p --safe-mode` session in the same sample project, so no other instructions loaded. The "with" run added the files an install loads for a dbt model to its system prompt: [`CLAUDE.md`](../../../src/claude/CLAUDE.md), the always-on rules, and the dbt, SQL and testing guides. Their `on_demand/` child files sat in a config folder for Claude to read when a rule pointed there. This matches an install closely but isn't the real loading, and one run of each can vary.
+Each run was a separate `claude -p --safe-mode` session, so no other instructions loaded. The "with" run added the files an install loads for a dbt model to its system prompt: [`CLAUDE.md`](../../../src/claude/CLAUDE.md), the always-on rules, and the dbt, SQL and testing guides. Their `on_demand/` child files sat in a config folder for Claude to read when pointed there. This matches an install closely but isn't the real loading, and one run can vary.

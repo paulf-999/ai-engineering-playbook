@@ -4,6 +4,8 @@
 
 Each technology has its own page, which holds the detail and current status of its ideas. The problems they describe are general risks, not findings about a real system.
 
+New to this? Start with the [AI-ready data platform](ai_ready_data_platform.md) strategy, which covers what to do first, and what to put off, before picking an idea for a tool.
+
 ## 🧭 Technologies
 
 | Technology | How AI Is Mainly Used |

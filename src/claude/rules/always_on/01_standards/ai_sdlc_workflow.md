@@ -31,7 +31,7 @@ A plan is the proposal the user approves before Claude edits anything. If it's 1
 
 ## 🔨 Build and Review
 
-- 🔁 **Feedback Loop:** run the repo's test command, such as `make test`, before calling a step done, and fix what fails rather than skip it. If you pipe checks, start with `set -o pipefail` and join them with `&&`, or a failure is hidden.
+- 🔁 **Feedback Loop:** run the repo's test command, such as `make test`, before calling a step done, and fix what fails rather than skip it. Run checks in their own call, joined with `&&` and after `set -o pipefail` if piped, or a failure is hidden.
 - 👀 **Review:** check the diff against the saved Spec before merge.
 
 ## 🛑 Pause for Approval

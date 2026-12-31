@@ -11,8 +11,9 @@
 - 🔹 **Bullets:** in all three files, turn a paragraph of more than one sentence into a list, with a bullet for each sentence and its wording unchanged.
 - 🔗 **Links:** in all three files, hyperlink each file, decision record, issue and PR they mention, adding links without changing the approved wording. Use the full GitHub URL on `main` for a repo file, and a relative link for the plan's own files, such as `[spec.md](spec.md)`, so a move keeps the links working. Leave a file that doesn't exist yet as plain text until it's merged.
 - 🔠 **Headings:** in `spec.md` and `plan.md`, turn each top-level bold bullet into the level 2 heading its layout gives, start its text with a capital, and move its child bullets up a level. Leave out the **spec.md** link bullet.
+- 🎯 **Problem and Success:** in `intent.md`, write these two parts of the Intent section as one table, with the columns `#`, `Problem` and `How We'll Know It's Fixed`. Give each problem a row beside the check that answers it, keeping both wordings and putting any child bullets in the same cell. Repeat a check that answers several problems, write "none" where a problem or check has no match, and put text introducing either list as a whole above the table.
 - 🤝 **Decisions and Assumptions:** in `plan.md`, write each as a table, with the columns `#` and `Decision`, or `#` and `Assumption`. Give each item a row, keeping its wording and putting any child bullets in the same cell.
-- 📋 **Steps Table:** in `plan.md`, write the Plan section's numbered steps as a table with the columns `#`, `Step`, `Check` and `Status`, keeping each step's and check's wording. Apart from links and bullets, these tables and the headings are the only changes of form allowed, and only in the saved files, since the plan shown in plan mode keeps its bold bullets and numbered steps. Start each step at ⬜ To do, set it to 🔄 In progress when work on it starts, then ✅ Done when its check passes or ❌ Failed when it fails.
+- 📋 **Steps Table:** in `plan.md`, write the Plan section's numbered steps as a table with the columns `#`, `Step`, `Check` and `Status`, keeping each step's and check's wording. Apart from links and bullets, the headings and the tables these rules describe are the only changes of form allowed, and only in the saved files, since the plan shown in plan mode keeps its bold bullets and numbered steps. Start each step at ⬜ To do, set it to 🔄 In progress when work on it starts, then ✅ Done when its check passes or ❌ Failed when it fails.
 - 📊 **Quality Score:** end each of the three files with its own score from the plan review hook, such as "9/10", then the findings that open with its theme's name as bullets, or "none". Use the scores the hook gave for the approved version, and don't update them later.
   - **Whole-Plan Scores:** in `plan.md`, also give the writing style and decisions scores, each with its findings.
   - **Finding Them:** they start "Plan review scores:". If approval started a new session, look in the earlier session's transcript for the last `hook_additional_context` entry with that text, and use it only if it scored the approved version.
@@ -54,7 +55,7 @@ A planned change ships in one PR, and its plan stays out of the repo, unless oth
 
 ## 🎯 Intent Layout
 
-Write `intent.md` in this layout, with one to three lines per section and "none" for an empty one:
+Write `intent.md` in this layout, with one to three lines per section, a table row per problem, and "none" for an empty section:
 
 ```markdown
 # Intent: <topic>
@@ -68,9 +69,8 @@ Write `intent.md` in this layout, with one to three lines per section and "none"
 
 > 🎯 **intent.md:** Written before any work starts, this explains WHY a change is needed and how we'll know it worked.
 
-## Problem
 ## Proposed Outcome
-## Success
+## Problem and Success
 ## Constraints
 ## Open Questions
 ## Quality Score

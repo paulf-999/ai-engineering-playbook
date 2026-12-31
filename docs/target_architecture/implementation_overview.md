@@ -1,6 +1,6 @@
 # 🧩 Implementation Overview
 
-**Purpose:** which files deliver each claim in the [README](../../README.md) intro, for anyone checking a claim or finding its code. Pick one and follow its links.
+**Purpose:** which files deliver each claim in the [README](../../README.md) intro, for anyone checking a claim or finding its code.
 
 | Claim | How It's Built |
 |---|---|
@@ -36,7 +36,7 @@ Claude agrees a plan before coding, and hooks enforce key steps, per the [workfl
 
 ## 📏 Evidence
 
-- 💰 **Budget:** a pre-commit check, [`claude_validate_always_on_budget.sh`](../../src/sh/claude_validate_always_on_budget.sh), caps [always-on text](architecture/_budget_and_guards.md), and `make context_cost` writes the [token report](../../maintenance/context_cost.md).
-- 🔍 **Measured Runs:** [these](../other/rules_evidence/rules_measured.md) compare Claude with and without the rules on dbt, Airflow, SQL and Snowflake, Terraform, Ansible, GitHub Actions and Azure DevOps.
+- 💰 **Budget:** a pre-commit check, [`claude_validate_always_on_budget.sh`](../../src/sh/claude_validate_always_on_budget.sh), caps always-on text ([budget and guards](architecture/_budget_and_guards.md)), and `make context_cost` writes the [token report](../../maintenance/context_cost.md).
+- 🔍 **Measured Runs:** the [measured runs](../other/rules_evidence/rules_measured.md) compare Claude with and without the rules on dbt, Airflow, SQL and Snowflake, Terraform, Ansible, GitHub Actions and Azure DevOps.
 - 🧪 **Evals:** `make evals RULES=1` runs each case in [`evals.yaml`](../../src/claude/rules/evals.yaml) with and without its rule.
 - 📏 **Reviews:** each regular review records which parts helped, per the [measures](architecture/_measures.md).

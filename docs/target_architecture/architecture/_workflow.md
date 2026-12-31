@@ -17,12 +17,12 @@ The design adopts these from Anthropic's [course on AI-native development](../re
 ## 🗂️ What a Plan Holds, and Where It's Saved
 
 - 📐 **Layout:** a plan past the size [`ai_sdlc_workflow.md`](../../../src/claude/rules/always_on/01_standards/ai_sdlc_workflow.md) sets opens with an Executive Summary of the material decisions, then Intent and Spec sections.
-- 💾 **Saved Files:** the [saved-plans preference](../../../src/claude/README.md#-preferences) gives each approved plan a folder, by year and month, in the Claude config directory's `_plans/active/`. Intent and Spec become `intent.md` and `spec.md`, whose self-reported fields supply this practice's measures.
+- 💾 **Saved Files:** the [saved-plans preference](../../../src/claude/README.md#-preferences) gives each approved plan a folder, by year and month, in the Claude config directory's `_plans/active/`. Intent and Spec become `intent.md` and `spec.md`, whose self-reported fields supply the Intent and spec measures.
 - 🔀 **Copy in the Repo:** where a [`docs/decisions/claude_change_plans/`](../../decisions/claude_change_plans/README.md) folder exists, `git-create-pr` commits a cleaned copy only when the plan needs line-by-line review or a later Claude session will build from it, in its own PR before the build ([ADR 0012](../../decisions/adr/log/0012_selective_change_plans.md)).
 
 ## 🪜 Adoption Order
 
-A practice starts only once its prerequisites in the [course's graph](../reference_material/core/anthropic_ai_native_sdlc.md#-overview) are in place.
+Each practice waits for its prerequisites in the [course's graph](../reference_material/core/anthropic_ai_native_sdlc.md#-overview).
 
 - 🧪 **Evals:** followed their prerequisites, `CLAUDE.md` and the feedback loop. `make evals` runs the trigger cases, or the rule, behaviour (including PR review) or README evals with `RULES=1`, `BEHAVIOUR=1` or `README=1`, and [#234](https://github.com/paulf-999/ai-engineering-playbook/issues/234) tracks the rest.
 - 🚀 **CI/CD and Metrics Loops:** adapted as guidance in the [SDLC stage pages](../../../src/claude/rules/on_demand/01_standards/ai_sdlc_stages.md), for repos that deploy a service, unlike this one.

@@ -17,7 +17,7 @@ Only the first three stay at the root. The [Agent Skills spec](https://agentskil
 ## 📜 Contract Settings
 
 - 🚧 **`not_for`:** what the skill doesn't do, which matters most.
-- 🏷️ **`version`:** bump it in any PR changing it, the minor number for behaviour changes and patch for fixes, which CI checks.
+- 🏷️ **`version`:** bump it in any PR changing the skill, the minor number for behaviour changes and patch for fixes, which CI checks.
 - 🌱 **`maturity`:** set it here and in the group's `README.md` index, which a test compares.
 - ✋ **`confirmation_required`:** `true` for anything irreversible or visible to others, such as a push, unless asking for the skill is approval, as with `git-create-pr`.
 
@@ -51,7 +51,7 @@ An experimental skill, such as [`claude-kaizen`](../../../../src/claude/skills/_
 - 🧪 **Evals:** cover its main triggers and one where it shouldn't fire. Tag every scenario, or nothing runs it:
   - **Trigger:** `trigger: <skill-or-agent>` or `trigger: none`, so `make evals` checks it.
   - **Behaviour:** `behaviour: true` too when its setup is local git state, so `make evals BEHAVIOUR=1` grades its assertions.
-- 💬 **Top of `evals.yaml`:** name any script tests and uncovered cases in a comment.
+- 💬 **Top of `evals.yaml`:** list script tests and uncovered cases in a comment.
 - 🚩 **Red Flags:** name any from the [evaluation criteria](../../../target_architecture/design_principles/02_evaluation_criteria.md) under the PR's Additional Details.
 - 🏅 **Review:** have a fresh-context reviewer use a checklist for its type, modelled on the [rules checklist](../../../../maintenance/quality/quality_rubrics/_repo.md#-rules-and-tests-checklists).
 

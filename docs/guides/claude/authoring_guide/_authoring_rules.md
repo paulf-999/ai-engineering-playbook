@@ -10,7 +10,7 @@ The tier folder sets when it loads:
 |---|---|
 | 🔒 `always_on/` | Only rules every task needs, while its budget holds |
 | 📂 `path_scoped/` | Rules for one file type, with a `paths:` setting |
-| 📚 `on_demand/` | Everything else, and whenever you're unsure |
+| 📚 `on_demand/` | Everything else, and when unsure |
 
 Inside it, standards go in `01_standards/`, preferences in `02_preferences/`, style guides in `style_guides/`, and a team convention in a `_team_conventions` file beside the standard it extends, sorted by [kind](_rule_classification.md).
 
@@ -30,6 +30,6 @@ Inside it, standards go in `01_standards/`, preferences in `02_preferences/`, st
 
 - 🧪 **Test the Pointer:** in a lean session on a matching task, check Claude reads it before acting.
 - 🛡️ **Before Merging:** a rule backed by a hook, test or CI check gets a test in `tests/`.
-- 🔒 **Always-On Rules:** check against the [evaluation criteria](../../../target_architecture/design_principles/02_evaluation_criteria.md).
+- 🔒 **Always-On:** before merging, check against the [evaluation criteria](../../../target_architecture/design_principles/02_evaluation_criteria.md).
 - 📈 **Proof:** to show it changes what Claude does, add a case to `rules/evals.yaml` and run `make evals RULES=1`, which tests with and without the rule.
 - 🔁 **Trial:** it then faces the [Is it working?](../../../target_architecture/design_principles/02_evaluation_criteria.md#-is-it-working) checks.

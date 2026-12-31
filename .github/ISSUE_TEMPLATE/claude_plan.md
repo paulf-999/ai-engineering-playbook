@@ -11,21 +11,21 @@ assignees: ''
 
 | Size | Potential Impact | Required Effort |
 |---|---|---|
-| S | Only this repo's maintainers notice | One small PR |
-| M | People who install the setup notice, in one area | One larger PR, or 2 small ones |
-| L | They notice across several areas | 3 or more PRs |
-| XL | It breaks something, or changes how they work every day | Too big for one plan, so suggest a split |
+| Small | Only this repo's maintainers notice | One small PR |
+| Medium | People who install the setup notice, in one area | One larger PR, or 2 small ones |
+| Large | They notice across several areas | 3 or more PRs |
+| Extra Large | It breaks something, or changes how they work every day | Too big for one plan, so suggest a split |
 
 Delete this comment before posting. -->
 
 > [!NOTE]
 > This issue contains a generated Claude plan for a change to this repo.
 
-| At a Glance | Details |
-|---|---|
-| 💥 **Potential Impact** | **[S, M, L or XL]:** [who would notice, and how] |
-| 🛠️ **Required Effort** | **[S, M, L or XL]:** [the work involved] |
-| 🔗 **Dependencies** | [Links to what must happen first, or "none"] |
+| At a Glance | Size | Details |
+|---|---|---|
+| 💥 **Potential Impact** | [Small, Medium, Large or Extra Large] | [Who would notice, and how] |
+| 🛠️ **Required Effort** | [Small, Medium, Large or Extra Large] | [The work involved] |
+| 🔗 **Dependencies** | – | [Links to what must happen first, or "None"] |
 
 **Status:** ⏳ Approved, not built
 **Download:** [links to the three gist files, and the gist]

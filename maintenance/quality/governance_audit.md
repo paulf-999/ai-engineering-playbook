@@ -5,9 +5,16 @@
 
 **Purpose:** the latest verdict on each recurring review and test file: the problem it prevents, the evidence that it fired or helped, and whether to keep, slim or drop it. Use it before proposing to cut one. Claude's hooks, rules, skills and agents are ranked by need on the pages linked from [AI Guardrails](../../docs/guides/claude/ai_guardrails.md).
 
+| Section | What it covers |
+|---|---|
+| 🎯 [What Needs a Decision](#-what-needs-a-decision) | The open point |
+| ⚖️ [Verdict Totals](#️-verdict-totals) | Items per verdict |
+| 🔁 [Recurring Reviews and Measures](#-recurring-reviews-and-measures) | 4 verdicts |
+| 🧪 [Tests](#-tests) | 19 verdicts |
+| 🔎 [How It Was Run](#-how-it-was-run) | Dates and evidence |
+
 ## 🎯 What Needs a Decision
 
-- ✂️ **One Rule to Slim:** [two sessions, not one](#-recurring-reviews-and-measures) should retire a part only when two sessions show it got in the way.
 - 📸 **The Snapshot Convention Scored Lowest:** in the blind review of the [outcome runs](../../docs/other/rules_evidence/rules_measured.md#-does-the-dbt-work-get-better), all 3 reviewers gave the snapshot built to the [team's convention](../../src/claude/rules/path_scoped/style_guides/dbt_team_conventions.md#-snapshots) 2 out of 5. They called the extra `dim_` model, the `check` strategy and the `WAREHOUSE` schema over-built. The reviewers didn't know the team's reasons, so the convention is left unchanged.
 
 ## ⚖️ Verdict Totals
@@ -16,9 +23,8 @@ How many of the 23 recurring reviews and test files in this audit got each verdi
 
 | Verdict | Items |
 |---|---|
-| ✅ **Keep** | 19 |
+| ✅ **Keep** | 20 |
 | 🔒 **Keep (decided)** | 3 |
-| ✂️ **Slim** | 1 |
 
 "Keep (decided)" marks an item the maintainer has already chosen to keep, so this audit records its evidence without re-proposing it.
 
@@ -27,7 +33,7 @@ How many of the 23 recurring reviews and test files in this audit got each verdi
 | Item | Problem it prevents | Evidence it fired or helped | Verdict |
 |---|---|---|---|
 | 🗓️ [Review every 20 tasks or 4 weeks](../../docs/target_architecture/design_principles/01_principles.md#-numbers-and-tests) | Parts that don't pay building up | The repo is 18 days old and has had 6 reviews, so the cadence hasn't yet applied | ✅ Keep |
-| 🚩 [Two sessions, not one](../../docs/target_architecture/design_principles/01_principles.md#-numbers-and-tests) | Cutting a part on one bad session | Never applied, and the maintainer has overruled its "or if it's unused" half | ✂️ Slim |
+| 🚩 [Two sessions, not one](../../docs/target_architecture/design_principles/01_principles.md#-numbers-and-tests) | Cutting a part on one bad session | Never applied | ✅ Keep |
 | 📏 [Component feedback and tokens](../../docs/target_architecture/architecture/_measures.md) | Reviews with no evidence | Recorded in the [repo review](quality_audit/_repo_review.md#-component-feedback), and the source of most of this page's evidence | ✅ Keep |
 | 📄 `ai_sdlc_workflow.md` and `CLAUDE.md` | Not assessed | Not assessed | 🔒 Keep (decided) |
 

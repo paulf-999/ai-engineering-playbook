@@ -1,15 +1,28 @@
 # 🔄 Workflow
 
-**Purpose:** the AI-native development practices the design adopts. It's part of the [target architecture](../README.md).
+**Purpose:** how Claude takes a change from plan to reviewed PR in this repo's setup, for anyone using or changing it. Use it to see what Claude does at each step, what it saves, and which practices came later. Part of the [target architecture](../README.md).
 
-The design adopts these practices from Anthropic's course on AI-native software development, as its [relevance section](../reference_material/core/anthropic_ai_native_sdlc.md#-relevance-to-this-playbook) sets out.
+## 🧭 From Plan to PR
 
-| Practice | In this design | Source |
-|---|---|---|
-| 🗺️ **Plan first** | Plan mode, with each approved plan saved to its own folder, by year and month, in the Claude config directory's `_plans/active/`, unless the user leaves out preferences. In a repo with a [`docs/decisions/claude_change_plans/`](../../decisions/claude_change_plans/README.md) folder, `git-create-pr` commits a cleaned copy only when the plan needs line-by-line review or a later Claude session will build from it, in its own PR before the build ([ADR 0012](../../decisions/adr/log/0012_selective_change_plans.md)) | [Plan mode as the default](../reference_material/core/anthropic_ai_native_sdlc.md#-plays-by-stage) |
-| 📝 **Intent and spec** | Claude settles material decisions with the user first. Each plan past the size [`ai_sdlc_workflow.md`](../../../src/claude/rules/always_on/01_standards/ai_sdlc_workflow.md) sets opens with an Executive summary of them, then Intent and Spec sections, which become the change's `intent.md` and `spec.md` once the plan is approved, saved by the [saved-plans preference](../../../src/claude/README.md#-preferences). Its measures come from fields in the saved files, which are self-reported | [Capture as intent.md, and Requirements and design](../reference_material/core/anthropic_ai_native_sdlc.md#-plays-by-stage) |
-| 🔁 **Feedback loop** | `make test` and `pre-commit run --all-files`, which define done in [`CLAUDE.md`](../../../CLAUDE.md), and a [Stop hook](../../../src/claude/hooks/ai_sdlc_workflow/hook_enforcement_done_checks.sh) that sends Claude back, up to 3 times a turn, to run them after files change | [Give Claude a feedback loop](../reference_material/core/anthropic_ai_native_sdlc.md#-plays-by-stage) |
-| 👀 **PR review loop** | Claude reviews each PR with `git-review-pr`, checks its diff against the saved Spec, if it has one, and fixes what the review finds in one round | [AI in the PR review loop](../reference_material/core/anthropic_ai_native_sdlc.md#-plays-by-stage) |
+| Step | What Happens |
+|---|---|
+| 🗺️ **Plan first** | Claude works in plan mode, and [saves each approved plan](#️-what-a-plan-holds-and-where-its-saved) if preferences are installed |
+| 📝 **Intent and spec** | Claude settles material decisions with the user first, and longer plans open with them |
+| 🔁 **Feedback loop** | After files change, a [Stop hook](../../../src/claude/hooks/ai_sdlc_workflow/hook_enforcement_done_checks.sh) sends Claude back, up to 3 times a turn, to run the checks that define done in [`CLAUDE.md`](../../../CLAUDE.md): `make test` and `pre-commit run --all-files` |
+| ✍️ **Commit** | Claude commits once per task, when it's done and its checks pass, per [`git.md`](../../../src/claude/rules/on_demand/01_standards/git.md). A pre-commit hook blocks commits to `main` |
+| 👀 **PR review loop** | Claude reviews each PR with `git-review-pr`, checks its diff against any saved Spec, and fixes what it finds in one round |
 
-- 🧭 **Adoption Order:** a practice is taken up only once its prerequisites in the [course's graph](../reference_material/core/anthropic_ai_native_sdlc.md#-overview) are in place. Evals followed once their prerequisites, `CLAUDE.md` and the feedback loop, were in place, and `make evals` now runs the trigger cases, or the rule, behaviour or README evals with `RULES=1`, `BEHAVIOUR=1` or `README=1`, with [#234](https://github.com/paulf-999/ai-engineering-playbook/issues/234) tracking the rest. CI/CD and metrics loops are adapted as guidance in the [SDLC stage pages](../../../src/claude/rules/on_demand/01_standards/ai_sdlc_stages.md), for use in repos that deploy a service, since this one has none. The PR review loop has its own behaviour evals, which `make evals BEHAVIOUR=1` runs.
-- ✍️ **Agent Commits:** Claude commits as [`git.md`](../../../src/claude/rules/on_demand/01_standards/git.md) sets out: once a task is done and its checks pass, one commit per task, as [DORA advises deciding](../reference_material/core/dora_ai_capabilities.md#-findings-worth-carrying-forward), and a pre-commit hook blocks commits to `main`.
+The design adopts these from Anthropic's [course on AI-native development](../reference_material/core/anthropic_ai_native_sdlc.md#-relevance-to-this-playbook), which has [a lesson on each](../reference_material/core/anthropic_ai_native_sdlc.md#-plays-by-stage). The commit step is the exception, as [DORA advises deciding](../reference_material/core/dora_ai_capabilities.md#-findings-worth-carrying-forward) it.
+
+## 🗂️ What a Plan Holds, and Where It's Saved
+
+- 📐 **Layout:** a plan past the size [`ai_sdlc_workflow.md`](../../../src/claude/rules/always_on/01_standards/ai_sdlc_workflow.md) sets opens with an Executive Summary of the material decisions, then Intent and Spec sections.
+- 💾 **Saved Files:** the [saved-plans preference](../../../src/claude/README.md#-preferences) gives each approved plan a folder, by year and month, in the Claude config directory's `_plans/active/`. Intent and Spec become `intent.md` and `spec.md`, whose self-reported fields supply this practice's measures.
+- 🔀 **Copy in the Repo:** where a [`docs/decisions/claude_change_plans/`](../../decisions/claude_change_plans/README.md) folder exists, `git-create-pr` commits a cleaned copy only when the plan needs line-by-line review or a later Claude session will build from it, in its own PR before the build ([ADR 0012](../../decisions/adr/log/0012_selective_change_plans.md)).
+
+## 🪜 Adoption Order
+
+A practice starts only once its prerequisites in the [course's graph](../reference_material/core/anthropic_ai_native_sdlc.md#-overview) are in place.
+
+- 🧪 **Evals:** followed their prerequisites, `CLAUDE.md` and the feedback loop. `make evals` runs the trigger cases, or the rule, behaviour (including PR review) or README evals with `RULES=1`, `BEHAVIOUR=1` or `README=1`, and [#234](https://github.com/paulf-999/ai-engineering-playbook/issues/234) tracks the rest.
+- 🚀 **CI/CD and Metrics Loops:** adapted as guidance in the [SDLC stage pages](../../../src/claude/rules/on_demand/01_standards/ai_sdlc_stages.md), for repos that deploy a service, unlike this one.

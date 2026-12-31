@@ -22,7 +22,7 @@ The project's layers, with what each selects from and materialises as, are the t
 | **dbt tests** | At minimum, apply `unique` and `not_null` tests to the surrogate key, or to an aggregate's grain columns. |
 | **Source selection** | Only `staging` models select from `source()`. All downstream models use `ref()`. |
 | **CTEs over subqueries** | Use CTEs — never subqueries. See [`../sql/_cte_style_guide.md`](../sql/_cte_style_guide.md). |
-| **Row limiting** | Append the team's row-limiting macro, per [`_macros_and_keys_team_conventions.md`](_macros_and_keys_team_conventions.md), so dev and CI runs read fewer rows. |
+| **Row limiting** | Append the team's row-limiting macro to the final SELECT only, per [`_macros_and_keys_team_conventions.md`](_macros_and_keys_team_conventions.md), so dev and CI runs read fewer rows. |
 | **Audit fields** | Staging models include the team's audit fields, per [`_macros_and_keys_team_conventions.md`](_macros_and_keys_team_conventions.md). |
 
 ---

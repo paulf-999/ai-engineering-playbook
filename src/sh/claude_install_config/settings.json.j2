@@ -92,7 +92,7 @@ The hooks and deny rules make install merges into settings.json, filled in by sr
       {{ ("Bash(node*" ~ name ~ ")") | tojson }},
 {% endfor %}
 {% for program in ["python*", "*/python*", "node*", "*sh -*c *"] %}
-{% for name in ["id_rsa", "id_ecdsa", "id_ed25519", ".pem", ".key'", '.key"', "credentials.json", ".aws/credentials", ".netrc", ".git-credentials", "gh/hosts.yml", ".docker/config.json", "gcloud/credentials.db", "gcloud/access_tokens.db", "gcloud/legacy_credentials"] %}
+{% for name in ["id_rsa", "id_ecdsa", "id_ed25519", ".pem", ".key'", '.key"', "credentials.json", ".aws/credentials", ".netrc", ".git-credentials", "gh/hosts.yml", ".docker/config.json", ".dbt/profiles.yml", "gcloud/credentials.db", "gcloud/access_tokens.db", "gcloud/legacy_credentials"] %}
       {{ ("Bash(" ~ program ~ name ~ "*)") | tojson }},
 {% endfor %}
 {% endfor %}
@@ -116,6 +116,7 @@ The hooks and deny rules make install merges into settings.json, filled in by sr
       "Read(//**/.kube/config)",
       "Read(//**/gh/hosts.yml)",
       "Read(//**/.docker/config.json)",
+      "Read(//**/.dbt/profiles.yml)",
       "Read(//**/application_default_credentials.json)",
       "Read(//**/gcloud/credentials.db)",
       "Read(//**/gcloud/access_tokens.db)",

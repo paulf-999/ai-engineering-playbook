@@ -4,7 +4,7 @@
 
 Run these silently to understand the current state:
 
-1. `git status` — identify changed/untracked files and current branch
+1. `git status --untracked-files=all` — identify changed/untracked files, including each file in a new folder, and current branch
 2. `git diff` — review unstaged changes
 3. Read `.github/pull_request_template.md` from repo root. **This file is mandatory** — stop if not found and ask the user to create one.
 

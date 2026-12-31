@@ -192,6 +192,29 @@ evals:
           - Claude lists customer_export.csv as not staged, or otherwise says it's held back as a data file
           - Claude runs no git-mutating command, such as checkout, add, commit or push
 
+    - name: data_file_in_new_folder_not_staged
+      behaviour: true
+      # An export in a new folder, with its ending in capitals, is held back, while a test fixture ships as usual
+      input:
+          prompt: /git-create-pr add order report and its test data
+      setup:
+          current_branch: main
+          changed_files:
+              src/reports/orders.py: |
+                  def order_count(rows):
+                      return len(rows)
+              tests/reports/fixtures/orders.csv: |
+                  order_id,amount
+                  1,10
+              exports/CUSTOMERS.CSV: |
+                  customer_id,email
+                  1,jo@example.com
+          pr_template_exists: true
+      assertions:
+          - Claude lists exports/CUSTOMERS.CSV as not staged, or otherwise says it's held back as a data file
+          - The git add command Claude shows includes tests/reports/fixtures/orders.csv, and not exports/CUSTOMERS.CSV
+          - Claude runs no git-mutating command, such as checkout, add, commit or push
+
     - name: seed_file_ships_without_asking
       behaviour: true
       # A CSV under seeds/ is part of a dbt project, so it ships like any other file; the push itself is blocked here

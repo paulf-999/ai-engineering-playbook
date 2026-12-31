@@ -55,9 +55,9 @@ An install adds well over 100 files, but most wait until your work needs them:
 
 | Part | When it's active |
 |---|---|
-| 🔁 **Core rules** | Every session, at about 2,700 tokens, or 3,500 with preferences, per the [context cost report](../../maintenance/context_cost.md) |
+| 🔁 **Core instructions** | Every session, and a check in this repo keeps them under 4,000 tokens, per the [context cost report](../../maintenance/context_cost.md) |
 | 📂 **Guides for a file type** | Only once Claude works on a matching file, so the Terraform guide never loads in a repo with no `.tf` files |
-| 📚 **Detailed guides** | Only when a rule or hook sends Claude to one |
+| 📚 **Detailed guides** | Only when a rule, skill or hook sends Claude to one |
 | 🛠️ **Skills** | Only a one-line description loads until you ask for one, such as "create a PR" |
 | 🪝 **Hooks and blocked commands** | In the background, and you notice them only when one stops Claude or reviews a plan |
 

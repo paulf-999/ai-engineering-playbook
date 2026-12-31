@@ -17,9 +17,15 @@ The dbt and Airflow rules follow one team's conventions, so they fit best where 
 
 | Area | The rules assume |
 |---|---|
-| 🏷️ **dbt model names** | Layer prefixes `staging_`, `mart_` and `pub_`, each layer in its own folder under `models/` |
+| 🏛️ **dbt layers** | Four layers under `models/`: `staging/`, `base/`, `mart/` and `publication/`. Staging models are incremental, and marts read from base models |
+| 📁 **Other dbt folders** | `warehouse/` for dimensions, facts and the tables snapshots read, plus `intermediate/`, `operations/` and `dq_framework/` |
+| 🏷️ **dbt model names** | Prefixes `staging_`, `mart_` and `pub_`, with none for base models |
+| 🧩 **dbt macros and packages** | [Macros](../../src/claude/rules/on_demand/style_guides/dbt/_macros_and_keys_team_conventions.md) such as `create_surrogate_key()` and `limit_rows()`, and the packages listed there, all already in your project, since the install doesn't add them |
+| 🔍 **dbt key and audit columns** | A surrogate key named `KEY`, and `DA_*` audit columns in staging models |
 | 📸 **dbt snapshots** | Snapshots built in the Snowflake `WAREHOUSE` schema |
-| 🌬️ **Airflow DAGs** | DAGs read their settings through a shared `your_dags_package.includes.common` module |
+| 🌬️ **Airflow DAGs** | Each DAG is a folder under `dags/topics/<topic>/` with its own `config.yaml` |
+| 📦 **Shared Airflow code** | It lives in `includes/`, and DAGs read their settings through its `your_dags_package.includes.common` module, which the install doesn't add |
+| 🐳 **dbt runs in Airflow** | `DockerOperator`, with settings from that shared module |
 
 Where your project differs, Claude follows these names anyway, so check what it writes. The general standards, such as testing and security, apply to any project.
 
@@ -38,10 +44,10 @@ Where your project differs, Claude follows these names anyway, so check what it 
 Besides adding instructions, installing changes how Claude works wherever you installed it:
 
 - 💬 **Replies:** Claude offers options before big changes. It also uses British spelling and a scannable reply format, both [preferences](../../src/claude/README.md#-preferences).
-- 🗺️ **Plans:** a long plan must say what you want and how to check it's done, and work of 3 or more stages pauses after each one for your go-ahead.
+- 🗺️ **Plans:** a long plan must say what you want and how to check it's done, and work of 3 or more stages pauses after each one for your go-ahead. Claude saves your plans and notes outside your repos, another preference.
 - 🔍 **Plan Review:** a separate Claude scores a long plan's intent, spec, plan, writing style and decisions, and sends it back up to twice if decisions is below 10/10 or intent, spec or plan is below 8/10. Writing style never sends it back. It also reads what you said in the session, to catch a decision listed as agreed that you never made. You see each result, in the conversation if it's sent back and in the approval dialog if not, and a failed review lets the plan through.
-- 🪝 **Automatic Checks:** hooks enforce parts of this, such as blocking long plans that skip those sections, as the [hooks README](../../src/claude/hooks/README.md) lists.
-- 🔒 **Files:** Claude's file tools can't read `.env` files. Claude saves your plans and notes outside your repos, another preference.
+- 🪝 **Automatic Checks:** hooks enforce parts of this, such as blocking long plans that skip those sections, as the [hooks README](../../src/claude/hooks/README.md) lists. A blocked list in the settings also stops Claude's file tools reading `.env` files.
+- 📬 **PR Reviews:** an "Everywhere" install has Claude review each PR it raises with `git-create-pr`, make up to one round of fixes and post the review without showing you first, another preference. A one-repo install, or `PREFERENCES=0`, leaves this out.
 
 ## ▶️ 3. Run It
 
@@ -49,7 +55,7 @@ Run the command you chose in your own terminal, since the installer asks you to 
 
 A one-repo install leaves out the check that sends Claude back to run the repo's tests before it finishes, and the one that moves it into its own copy of the repo, so add `HOOKS=1` to include them. The tests check also needs a "Done means" line in the `CLAUDE.md` at the top of your repo, with your test commands in backticks, like [this repo's](../../CLAUDE.md). Use commands of two or more words, such as `make test`, since shorter ones are ignored. Everyone using Claude in the repo needs `jq`, a small command-line tool. Without it, the install skips the blocked commands and automatic checks, and Claude can't submit a plan.
 
-An "Everywhere" install includes the scannable reply format and saved plans, unless you add `PREFERENCES=0`, while a one-repo install never includes them. With saved plans, each install also moves every saved plan into the folder for its status and month, and archives drafts and plan mode's own plans unchanged for 14 days. The [preferences table](../../src/claude/README.md#-preferences) says what each does.
+An "Everywhere" install includes the scannable reply format, automatic PR reviews and saved plans, unless you add `PREFERENCES=0`, while a one-repo install never includes them. With saved plans, each install also moves every saved plan into the folder for its status and month, and archives drafts and plan mode's own plans unchanged for 14 days. The [preferences table](../../src/claude/README.md#-preferences) says what each does.
 
 ## 🧪 4. Try It
 

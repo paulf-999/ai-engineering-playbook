@@ -46,7 +46,7 @@
 
 | Guardrail | Implemented with | Why it matters |
 |---|---|---|
-| 🙋 **Approve each PR review before it posts** | [`git-review-pr`](../../../../../src/claude/skills/_git_skills/git-review-pr/SKILL.md) skill | It goes out under your name |
+| 🙋 **Approve each PR review before it posts** | [`git-review-pr`](../../../../../src/claude/skills/_git_skills/git-review-pr/SKILL.md) skill, unless the [PR review preference](../../../../../src/claude/README.md#-preferences) is installed | It goes out under your name |
 | 📬 **Approve pages and tickets before they're created** | [`confluence-create-page`](../../../../../src/claude/skills/_atlassian_skills/confluence-create-page/SKILL.md) and [`jira-create-issue`](../../../../../src/claude/skills/_atlassian_skills/jira-create-issue/SKILL.md) skills | Colleagues act on what they read there |
 | 🔒 **Check PR reviews for secrets** | [`git_review_pr_post.sh`](../../../../../src/claude/skills/_git_skills/git-review-pr/scripts/git_review_pr_post.sh) | A review can quote a password straight from the code |
 | 🙈 **Hide secrets in reports of your prompts** | [`capture_session_prompts.py`](../../../../../src/claude/skills/_claude_skills/claude-capture-session-prompts/scripts/capture_session_prompts.py) | People paste passwords into prompts |

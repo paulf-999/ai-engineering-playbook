@@ -34,7 +34,7 @@ Some problems need more than GitHub and Claude Code offer as standard, so this r
 |---|---|---|---|
 | 📬 **Reviewable PRs** | Huge PRs get approved without being read | • Blocks PRs of over 20 files<br>• Warns on PRs of over 200 changed lines<br>• Asks the author to rate each PR's risk | Split big changes, and tick Low, Medium or High on each PR |
 | 🗺️ **Clear Plans and Right-Sized Code** | Claude builds the wrong thing, or far too much of it | • Sends back long plans that don't cover what will change and why<br>• Has a second AI check those plans<br>• Warns when rewritten code adds over twice the lines it removes | Read each plan before approving it |
-| 📣 **Safe Publishing** | Claude posts something wrong or private under your name | • Tells Claude to show you PR reviews, Jira tickets and Confluence pages before posting them<br>• Checks PR reviews for passwords | Read each draft before saying yes |
+| 📣 **Safe Publishing** | Claude posts something wrong or private under your name | • Tells Claude to show you PR reviews, Jira tickets and Confluence pages before posting them, though the [PR review preference](../../../src/claude/README.md#-preferences) posts reviews on Claude's own PRs unseen<br>• Checks PR reviews for passwords | Read each draft before saying yes, and any review posted unseen soon after |
 
 The [Bespoke page](ai_guardrails/_all_guardrails/_bespoke_guardrails.md) lists all 25 bespoke guardrails. They include two more themes: keeping Claude's setup small, and running it safely unattended.
 

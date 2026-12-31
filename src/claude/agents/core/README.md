@@ -1,6 +1,6 @@
 # 🤖 Core Agents
 
-**Purpose:** indexes the core agents, which skills and the user hand focused work to, and which install under `agents/core/` in your Claude config directory.
+**Purpose:** the agents you or a skill can hand focused work to. They install under `agents/core/` in your Claude config directory.
 
 | Agent | What it does |
 |---|---|

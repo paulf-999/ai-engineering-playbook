@@ -1,9 +1,9 @@
 # 💤 on_demand
 
-**Purpose:** rules Claude reads only when a "Read on Demand" pointer or a hook sends it here, sorted by [kind of rule](../../README.md#-three-kinds-of-rule).
+**Purpose:** rules Claude reads only when a rule's "Read on Demand" link or a hook sends it here. To find or add one, pick a folder by [kind of rule](../../README.md#-three-kinds-of-rule).
 
 | Folder | What it holds |
 |---|---|
-| 🧰 [`01_standards/`](01_standards/) | Good practice for anyone using the tool, whatever their team, such as reporting on a task or using git safely |
-| 👤 [`02_preferences/`](02_preferences/) | One person's taste in how Claude replies, lays out docs and keeps their own files, installed only with `PREFERENCES=1` |
+| 🧰 [`01_standards/`](01_standards/) | Good practice for any Claude Code user, whatever their team, such as task reporting or safe git use |
+| 👤 [`02_preferences/`](02_preferences/) | One person's taste in replies, docs and file keeping, installed only with `PREFERENCES=1` |
 | 🎨 [`style_guides/`](style_guides/) | Style guide detail, with this team's conventions beside each topic's standards |

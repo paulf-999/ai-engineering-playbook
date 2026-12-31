@@ -1,6 +1,6 @@
 # 👤 02_preferences
 
-**Purpose:** optional personal preferences, loaded in every session once you run `make install PREFERENCES=1`. Use it to see what you'd get.
+**Purpose:** personal preferences, loaded in every session once you run `make install PREFERENCES=1`. Use it to see which rules you'd get.
 
 | File | What it covers |
 |---|---|

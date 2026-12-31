@@ -1,6 +1,6 @@
 # 👤 02_preferences
 
-**Purpose:** optional personal preferences that Claude reads only when a rule points to them. Use it to see what `make install PREFERENCES=1` adds.
+**Purpose:** personal preferences that Claude reads only when a rule points to them. Use it to see which on-demand rules `make install PREFERENCES=1` adds.
 
 | File or folder | What it covers |
 |---|---|

@@ -1,6 +1,6 @@
 # 🧰 01_standards
 
-**Purpose:** good practice for any Claude Code user, which Claude reads only when a rule's "Read on Demand" link or a hook sends it there. Use it to find a rule. Style guides: [`style_guides/`](../style_guides/).
+**Purpose:** good practice for any Claude Code user, which Claude reads only when a rule's "Read on Demand" link or a hook sends it there. Use it to find a rule. Style guide detail: [`style_guides/`](../style_guides/).
 
 | Folder or file | What it covers |
 |---|---|

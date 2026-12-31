@@ -5,7 +5,7 @@ The hooks and deny rules make install merges into settings.json, filled in by sr
   Claude Code's own $CLAUDE_PROJECT_DIR, while your own config has an absolute path, as its hook commands can't refer to
   CLAUDE_CONFIG_DIR.
 - all_hooks: false in a project install without HOOKS=1, which leaves out the done checks hook.
-- preferences: false with PREFERENCES=0 or in a project install, which leaves out the hooks in 02_preferences/.
+- preferences: false when preferences don't install, which leaves out the hooks in 02_preferences/.
 - Every hook file under src/claude/hooks/ needs an entry here, or the install stops.
 - The deny rules block the common spellings of a forced recursive delete, and Claude Code 2.1.358 also applies them to
   one behind /bin/rm, sudo, env or xargs, though not find -exec or bash -c. They also block reads of .env and common key

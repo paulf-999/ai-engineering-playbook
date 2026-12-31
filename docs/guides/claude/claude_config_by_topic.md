@@ -16,9 +16,9 @@ This page sits in `docs/`, so it's never installed. It lists parent files only, 
 | 🛡️ [behaviour.md](../../../src/claude/rules/always_on/01_standards/behaviour.md) | Always-on rule | Every session |
 | 📤 [claude_saved_plans.md](../../../src/claude/rules/on_demand/02_preferences/claude_saved_plans.md) | On-demand rule | When writing a plan |
 | 📐 [claude_plan_file_layouts.md](../../../src/claude/rules/on_demand/02_preferences/claude_plan_file_layouts.md) | On-demand rule | Before saving `spec.md` or `plan.md` |
-| 🗂️ [claude_working_files.md](../../../src/claude/rules/always_on/02_preferences/claude_working_files.md) | Always-on rule | Every session, unless installed with `PREFERENCES=0` |
+| 🗂️ [claude_working_files.md](../../../src/claude/rules/always_on/02_preferences/claude_working_files.md) | Always-on rule | Every session, if installed with `PREFERENCES=1` |
 | ✅ [claude_task_reporting.md](../../../src/claude/rules/on_demand/01_standards/conduct/claude_task_reporting.md) | On-demand rule | Before saying a task is done |
-| 🧰 [claude_working_habits.md](../../../src/claude/rules/always_on/02_preferences/claude_working_habits.md) | Always-on rule | Every session, unless installed with `PREFERENCES=0` |
+| 🧰 [claude_working_habits.md](../../../src/claude/rules/always_on/02_preferences/claude_working_habits.md) | Always-on rule | Every session, if installed with `PREFERENCES=1` |
 | 🤖 [claude_loops_and_batches.md](../../../src/claude/rules/on_demand/02_preferences/claude_loops_and_batches.md) | On-demand rule | Before proposing a loop or unattended run |
 | 🙈 [claude_blind_reviews.md](../../../src/claude/rules/on_demand/02_preferences/claude_blind_reviews.md) | On-demand rule | Before a blind review or naming several files |
 | 📏 [proportionality_test.md](../../../src/claude/rules/on_demand/01_standards/conduct/proportionality_test.md) | On-demand rule | Before proposing or approving a new script, tool, hook or pipeline, or when asked if a change is over-engineered |
@@ -72,7 +72,7 @@ This page sits in `docs/`, so it's never installed. It lists parent files only, 
 | File | Kind | When it loads |
 |---|---|---|
 | 🌿 [git.md](../../../src/claude/rules/on_demand/01_standards/git.md) | On-demand rule | Before any git command, or when the worktree hook blocks an edit |
-| 🔍 [claude_pr_review.md](../../../src/claude/rules/always_on/02_preferences/claude_pr_review.md) | Always-on rule | Every session, unless installed with `PREFERENCES=0` |
+| 🔍 [claude_pr_review.md](../../../src/claude/rules/always_on/02_preferences/claude_pr_review.md) | Always-on rule | Every session, if installed with `PREFERENCES=1` |
 | 🔁 [claude_pr_review_loop.md](../../../src/claude/rules/on_demand/02_preferences/claude_pr_review_loop.md) | On-demand rule | Before running `git-create-pr` |
 
 </details>
@@ -84,8 +84,8 @@ This page sits in `docs/`, so it's never installed. It lists parent files only, 
 
 | File | Kind | When it loads |
 |---|---|---|
-| ✏️ [claude_writing_style.md](../../../src/claude/rules/always_on/02_preferences/claude_writing_style.md) | Always-on rule | Every session, unless installed with `PREFERENCES=0` |
-| 📝 [claude_output_format.md](../../../src/claude/rules/always_on/02_preferences/claude_output_format.md) | Always-on rule | Every session, unless installed with `PREFERENCES=0` |
+| ✏️ [claude_writing_style.md](../../../src/claude/rules/always_on/02_preferences/claude_writing_style.md) | Always-on rule | Every session, if installed with `PREFERENCES=1` |
+| 📝 [claude_output_format.md](../../../src/claude/rules/always_on/02_preferences/claude_output_format.md) | Always-on rule | Every session, if installed with `PREFERENCES=1` |
 | 🧱 [claude_markdown_style.md](../../../src/claude/rules/on_demand/02_preferences/claude_markdown_style.md) | On-demand rule | Before writing or restructuring a markdown doc |
 | 👥 [audience_and_depth.md](../../../src/claude/rules/on_demand/01_standards/conduct/audience_and_depth.md) | On-demand rule | Before writing for people outside the repo, such as a Confluence page, ticket or email |
 | 👥 [audience_and_depth_team_conventions.md](../../../src/claude/rules/on_demand/01_standards/conduct/audience_and_depth_team_conventions.md) | On-demand rule | Before setting a page's depth for this team's audiences |

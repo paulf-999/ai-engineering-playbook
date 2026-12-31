@@ -20,7 +20,7 @@ OLD_BACKUP_PREFIX=""
 UNINSTALL="${UNINSTALL:-}"
 # skips install's typed confirmation, for devcontainers and onboarding scripts that have no terminal
 ASSUME_YES="${YES:-}"
-# 0 leaves out the preferences, one person's taste, which otherwise install everywhere but a project
+# 1 installs the preferences, one person's taste, and 0 leaves them out, which resolve_preferences settles when unset
 PREFERENCES="${PREFERENCES:-}"
 if [[ -n "${PROJECT}" ]]; then
     if [[ ! -d "${PROJECT}" ]]; then

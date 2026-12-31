@@ -9,7 +9,7 @@
 #=======================================================================
 
 # what a project install says about preferences, which only go into your own config
-PROJECT_PREFERENCES_NOTE="Preferences don't install into a project; add them to your own config with make install"
+PROJECT_PREFERENCES_NOTE="Preferences don't install into a project; add them to your own config with make install PREFERENCES=1"
 
 #=======================================================================
 # Functions
@@ -32,17 +32,18 @@ require_typed() {
     fi
 }
 
-# Say how to keep the preferences an install is removing, if it's removing any
+# Say how to add the preferences, when your own config's install leaves them out, or why a project install removes any
 print_opt_in_note() {
     local file
     [[ "${PREFERENCES}" == 1 ]] && return 0
+    if [[ -z "${PROJECT}" ]]; then
+        log_message "${INFO}" "Preferences, the maintainer's own habits, are left out: add them with make install PREFERENCES=1."
+        return 0
+    fi
+    [[ "${#REMOVED_FILES[@]}" -gt 0 ]] || return 0
     for file in "${REMOVED_FILES[@]}"; do
         if is_preference "${file}"; then
-            if [[ -n "${PROJECT}" ]]; then
-                log_message "${WARNING}" "${PROJECT_PREFERENCES_NOTE}."
-            else
-                log_message "${WARNING}" "PREFERENCES=0 removes the preferences: rerun with a plain make install to keep them."
-            fi
+            log_message "${WARNING}" "${PROJECT_PREFERENCES_NOTE}."
             return 0
         fi
     done
@@ -74,7 +75,6 @@ print_removals() {
             echo "  ${file} (no longer in the repo)"
         fi
     done
-    print_opt_in_note
 }
 
 # Show what will change and require 'install' typed at a real terminal,
@@ -88,6 +88,7 @@ confirm_install() {
     log_message "${INFO}" "Installing ${#SOURCE_FILES[@]} file(s) into ${TARGET_DIR}."
     print_replacements
     print_removals
+    print_opt_in_note
     echo
     echo "It also updates settings.json, backing up anything it changes to $(dirname "${BACKUP_DIR}")."
     if [[ "${PREFERENCES}" == 1 ]]; then

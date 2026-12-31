@@ -43,15 +43,15 @@ Where your project differs, Claude follows these names anyway, so check what it 
 
 Besides adding instructions, installing changes how Claude works wherever you installed it:
 
-- 💬 **Replies:** Claude offers options before big changes. It also uses British spelling and a scannable reply format, both [preferences](../../src/claude/README.md#-preferences).
-- 🗺️ **Plans:** a plan of 15 or more lines must say what you want and how to check it's done, and work of 3 or more stages pauses after each one for your go-ahead. Claude saves your plans and notes outside your repos, another preference.
+- 💬 **Replies:** Claude offers options before big changes. With the [preferences](../../src/claude/README.md#-preferences), it also uses British spelling and a scannable reply format.
+- 🗺️ **Plans:** a plan of 15 or more lines must say what you want and how to check it's done, and work of 3 or more stages pauses after each one for your go-ahead. With the preferences, Claude saves your plans and notes outside your repos.
 - 🔍 **Plan Review:** with the preferences, a separate Claude scores a plan of 30 or more lines on its intent, spec, plan, writing style and decisions, and sends it back up to twice if decisions is below 10/10 or intent, spec or plan is below 8/10. Writing style never sends it back. It also reads what you said in the session, to catch a decision listed as agreed that you never made. You see each result, in the conversation if it's sent back and in the approval dialog if not, and a failed review lets the plan through.
 - 🪝 **Automatic Checks:** hooks enforce parts of this, such as blocking long plans that skip those sections, as the [hooks README](../../src/claude/hooks/README.md) lists. A blocked list in the settings also stops Claude's file tools reading `.env` files.
-- 📬 **PR Reviews:** an "Everywhere" install has Claude review each PR it raises with `git-create-pr`, make up to one round of fixes and post the review without showing you first, another preference. A one-repo install, or `PREFERENCES=0`, leaves this out.
+- 📬 **PR Reviews:** with the preferences, Claude reviews each PR it raises with `git-create-pr`, makes up to one round of fixes and posts the review without showing you first.
 
 ## 💤 What's Active, and What Waits
 
-An install adds well over 100 files, but most wait until your work needs them:
+Most of what installs waits until your work needs it:
 
 | Part | When it's active |
 |---|---|
@@ -67,7 +67,12 @@ Run the command you chose in your own terminal, since the installer asks you to 
 
 A one-repo install leaves out the check that sends Claude back to run the repo's tests before it finishes, so add `HOOKS=1` to include it. That check also needs a "Done means" line in the `CLAUDE.md` at the top of your repo, with your test commands in backticks, like [this repo's](../../CLAUDE.md). Use commands of two or more words, such as `make test`, since shorter ones are ignored. Everyone using Claude in the repo needs `jq`, a small command-line tool. Without it, the install skips the blocked commands and automatic checks, and Claude can't submit a plan.
 
-An "Everywhere" install includes the scannable reply format, automatic plan and PR reviews, saved plans, and a check that moves Claude into its own copy of a repo before it edits, unless you add `PREFERENCES=0`, while a one-repo install never includes them. With saved plans, each install also moves every saved plan into the folder for its status and month, and archives drafts and plan mode's own plans unchanged for 14 days. The [preferences table](../../src/claude/README.md#-preferences) says what each does.
+The preferences are the maintainer's own habits, such as the scannable reply format, automatic plan and PR reviews, saved plans, and a check that moves Claude into its own copy of a repo before it edits. An "Everywhere" install leaves them out unless you ask, and a one-repo install never includes them:
+
+- ➕ **Add Them:** run `make install PREFERENCES=1`, and later installs keep them.
+- ➖ **Remove Them:** run `make install PREFERENCES=0`, and later installs leave them out.
+
+With saved plans, each install also moves every saved plan into the folder for its status and month, and archives drafts and plan mode's own plans unchanged for 14 days. The [preferences table](../../src/claude/README.md#-preferences) says what each does.
 
 ## 🧪 4. Try It
 

@@ -19,7 +19,7 @@ assignees: ''
 Delete this comment before posting. -->
 
 > [!NOTE]
-> **Planned Change:** this issue holds an approved Claude plan for a change to this repo. It isn't a bug report or a feature request.
+> This issue contains a generated Claude plan for a change to this repo.
 
 | At a Glance | Details |
 |---|---|

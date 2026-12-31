@@ -13,7 +13,7 @@
 
 - 🧮 **Three Reviewers:** run 3 reviewers in parallel, each in its own clone, and record the median for each theme.
 - ⚡ **Fast Rounds:** use narrow Sonnet reviewers that report only blocking and should-fix issues.
-- 🛑 **Round Cap:** stop after 2 rounds, then build.
+- 🛑 **Round Cap:** stop after 2 rounds, as [Trials](claude_loops_and_batches.md#-trials) sets out.
 - 🤖 **Not Human:** say in the write-up that the reviewers were models.
 
 ## 🏷️ Naming

@@ -19,7 +19,7 @@ This page sits in `docs/`, so it's never installed. It lists parent files only, 
 | 🗂️ [claude_working_files.md](../../../src/claude/rules/always_on/02_preferences/claude_working_files.md) | Always-on rule | Every session, if installed with `PREFERENCES=1` |
 | ✅ [claude_task_reporting.md](../../../src/claude/rules/on_demand/01_standards/conduct/claude_task_reporting.md) | On-demand rule | Before saying a task is done |
 | 🧰 [claude_working_habits.md](../../../src/claude/rules/always_on/02_preferences/claude_working_habits.md) | Always-on rule | Every session, if installed with `PREFERENCES=1` |
-| 🤖 [claude_loops_and_batches.md](../../../src/claude/rules/on_demand/02_preferences/claude_loops_and_batches.md) | On-demand rule | Before proposing a loop or unattended run |
+| 🤖 [claude_loops_and_batches.md](../../../src/claude/rules/on_demand/02_preferences/claude_loops_and_batches.md) | On-demand rule | Before proposing a loop, unattended run or trial of a change |
 | 🙈 [claude_blind_reviews.md](../../../src/claude/rules/on_demand/02_preferences/claude_blind_reviews.md) | On-demand rule | Before a blind review or naming several files |
 | 📏 [proportionality_test.md](../../../src/claude/rules/on_demand/01_standards/conduct/proportionality_test.md) | On-demand rule | Before proposing or approving a new script, tool, hook or pipeline, or when asked if a change is over-engineered |
 | ⏱️ [claude_turn_limits.md](../../../src/claude/rules/on_demand/01_standards/claude_config/claude_turn_limits.md) | On-demand rule | When setting turn caps for `claude -p` or another unattended run |

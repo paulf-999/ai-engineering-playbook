@@ -6,6 +6,7 @@
 **Purpose:** the files, checks and processes this repo keeps on purpose, so reviews and trims leave them alone even when a reviewer proposes cutting them. Some files are [never trimmed](#-never-trimmed), and others can be slimmed but are [never removed](#-never-removed).
 
 - 🚫 **Declined, Not Acted On:** when a review proposes cutting an item here, record the finding as declined and link this page.
+- ℹ️ **Unused Isn't a Reason to Cut:** a `src/claude/` component that transcripts show going unused stays, since the repo holds the intended setup, not one project's usage.
 - 🔀 **Changing the List:** add or remove an item by PR, like any other change.
 
 ## 🔒 Never Trimmed
@@ -61,7 +62,3 @@ These can be slimmed, but not removed or made opt-in.
 |---|---|
 | [`docs/target_architecture/architecture/`](../docs/target_architecture/architecture/) | The child pages split the design for the maintainer's reading |
 | The further-reading list in [`reference_material/README.md`](../docs/target_architecture/reference_material/README.md) | It's kept as a reading list |
-
-## ℹ️ Unused Isn't a Reason to Cut
-
-A `src/claude/` component that transcripts show going unused stays, since the repo holds the intended setup, not one project's usage.

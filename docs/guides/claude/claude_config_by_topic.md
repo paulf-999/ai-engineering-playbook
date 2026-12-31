@@ -1,6 +1,6 @@
 # 🗺️ Rules by Topic
 
-Find every Claude rule in this repo on one topic, such as security, and see when Claude loads each one. It's for anyone changing or checking the rules, and saves searching the `always_on/`, `path_scoped/` and `on_demand/` folders separately.
+Find every Claude rule in this repo on one topic, such as security, and see when Claude loads each one. It's for anyone changing or checking the rules, and saves searching their three folders separately: `always_on/` loads in every session, `path_scoped/` when Claude reads a matching file, and `on_demand/` when another rule points Claude to it.
 
 | Topic | What its rules cover |
 |---|---|
@@ -11,8 +11,6 @@ Find every Claude rule in this repo on one topic, such as security, and see when
 | 🌿 [Git and PRs](#-git-and-prs) | Git commands and PR reviews |
 | ✏️ [Writing and Docs](#️-writing-and-docs) | Style, layout and audience |
 | 📛 [Naming](#-naming) | Files, folders and dates |
-
-It lists parent files only, since each parent links its own `_` child files. A test fails when a parent rule is missing, except the style guides. The page is never installed, as it sits in `docs/`.
 
 ## 🔄 Workflow and Planning
 
@@ -114,3 +112,7 @@ It lists parent files only, since each parent links its own `_` child files. A t
 | 📅 [datetime_team_conventions.md](../../../src/claude/rules/on_demand/style_guides/utilities/datetime_team_conventions.md) | On-demand rule | Before writing a date into a filename or human-facing document |
 
 </details>
+
+## 🛠️ Keeping This Page Up to Date
+
+This page lists parent files only, since each parent links its own child files, whose names start with `_`. A test fails when a parent rule is missing, except the style guides. The page sits in `docs/`, so it's never installed with the rules.

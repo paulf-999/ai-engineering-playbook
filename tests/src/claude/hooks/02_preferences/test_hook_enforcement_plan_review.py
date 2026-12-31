@@ -176,7 +176,7 @@ def test_a_plan_scored_10_on_every_theme_is_allowed(tmp_path):
     result = stub(LONG_PLAN, {"scores": ALL_TENS, "findings": []})
     assert not denied(result), f"the plan should be allowed:\n{result.stdout}"
     assert "passed" in dialog_message(result) and "intent 10/10" in dialog_message(result)
-    assert "intent 10/10" in context(result), "Claude needs the scores to save them with the plan"
+    assert "Plan review scores: intent 10/10" in context(result), "the saving rule finds the scores by this text"
     prompt = stub.prompt.read_text()
     assert LONG_PLAN.strip() in prompt, "the reviewer should see the plan"
     assert "British Spelling" in prompt, "the reviewer should see the writing style rule"

@@ -1,8 +1,18 @@
 # 🗺️ Rules by Topic
 
-**Purpose:** every rule for one topic, such as security, and when each loads, so you needn't search `always_on/`, `path_scoped/` and `on_demand/` separately.
+Find every Claude rule in this repo on one topic, such as security, and see when Claude loads each one. It's for anyone changing or checking the rules, and saves searching the `always_on/`, `path_scoped/` and `on_demand/` folders separately.
 
-This page sits in `docs/`, so it's never installed. It lists parent files only, since each parent links its own `_` child files. A test fails when a parent rule is missing from the map, except the style guides.
+| Topic | What its rules cover |
+|---|---|
+| 🔄 [Workflow and Planning](#-workflow-and-planning) | Planning, saving and reporting work |
+| 🔐 [Security](#-security) | Untrusted content, secrets and permissions |
+| 🧠 [Claude Config Authoring](#-claude-config-authoring) | Adding or naming a rule, skill or hook |
+| 🧪 [Testing](#-testing) | Writing and reviewing tests |
+| 🌿 [Git and PRs](#-git-and-prs) | Git commands and PR reviews |
+| ✏️ [Writing and Docs](#️-writing-and-docs) | Style, layout and audience |
+| 📛 [Naming](#-naming) | Files, folders and dates |
+
+It lists parent files only, since each parent links its own `_` child files. A test fails when a parent rule is missing, except the style guides. The page is never installed, as it sits in `docs/`.
 
 ## 🔄 Workflow and Planning
 

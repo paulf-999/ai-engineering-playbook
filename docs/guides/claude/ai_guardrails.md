@@ -1,6 +1,6 @@
 # 🛡️ AI Guardrails
 
-**Purpose:** why a repo with AI-written code needs guardrails, which to add first, and how to add your own.
+**Purpose:** why a repo with AI-written code needs guardrails, which to add first, and examples of adding your own.
 
 Guardrails are the practical part of AI governance, which also covers who is accountable and which uses of AI are allowed.
 
@@ -15,7 +15,7 @@ AI writes code faster than teams can review it, and it can do more than write co
 
 ## 🌍 Start with the Minimum
 
-Every repo where AI writes code should have these 6 guardrails. They use standard tools and built-in features, so any team can set them up. The examples use Claude Code:
+Every repo where AI writes code should have these 6 guardrails. They use standard tools and built-in features, so any team can set them up:
 
 | Guardrail | Why it matters |
 |---|---|
@@ -30,7 +30,7 @@ To put them in place:
 
 - 📖 **Learn How:** the [Common Practice page](ai_guardrails/_all_guardrails/_common_practice_guardrails.md) covers each one, plus 6 more for later.
 - 📥 **Install the Claude Parts:** follow the [getting-started guide](../getting_started.md), which also adds some bespoke guardrails.
-- 🛠️ **Set Up the Rest Yourself:** GitHub settings, CI/CD jobs and file owners.
+- 🛠️ **Set Up the Rest Yourself:** GitHub settings and CI/CD jobs.
 - 👤 **Keep a Person Approving PRs:** guardrails have [known gaps](ai_guardrails/_known_gaps.md), such as Claude missing an instruction.
 
 ## 🏠 Then Add Bespoke Guardrails
@@ -39,7 +39,7 @@ Next, create guardrails for your own use cases, such as keeping PRs small enough
 
 | Theme | What this repo does | Your team's part |
 |---|---|---|
-| 📬 **Reviewable PRs** | Blocks PRs of over 20 files | Split big changes, and rate each PR's risk |
+| 📬 **Reviewable PRs** | Blocks PRs of over 20 files, unless labelled `oversized-pr` | Split big changes, and rate each PR's risk |
 | 🗺️ **Clear Plans** | Sends back long plans with no why or what | Read each plan before approving it |
 | 📣 **Safe Publishing** | Tells Claude to show you tickets and pages before posting | Read each draft before saying yes |
 

@@ -15,10 +15,8 @@
 ## 🔎 Longer Tests
 
 - ✅ [hooks/ai_sdlc_workflow/test_hook_enforcement_done_checks.py](hooks/ai_sdlc_workflow/test_hook_enforcement_done_checks.py), the done checks hook:
-  - Stops Claude once after it changes files, by edit tool or shell command.
-  - Needs every check the repo names to pass in each worktree it changed.
+  - Stops Claude once after it changes files, by edit tool or shell command, until every check the repo names has passed in each worktree it changed.
 - 🔍 [hooks/02_preferences/test_hook_enforcement_plan_review.py](hooks/02_preferences/test_hook_enforcement_plan_review.py), the plan review hook:
   - Blocks a long plan under 10/10 on decisions, or under 8/10 on any other theme but writing style.
   - Passes each plan after 2 blocks, with the findings, or if the reviewer fails.
-  - Shows the reviewer what the user said, to check the agreed decisions.
-  - Tells the user and logs each outcome.
+  - Shows the reviewer what the user said, to check the agreed decisions, then tells the user and logs each outcome.

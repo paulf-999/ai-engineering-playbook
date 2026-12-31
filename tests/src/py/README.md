@@ -16,8 +16,7 @@
   - Render the transcript and capped diff the grader sees, and reject missing verdicts.
   - Set a permission mode only when asked, and delete only the scratch repo's projects/ folder.
 - ⚖️ [test_claude_run_rule_evals.py](test_claude_run_rule_evals.py), rule A/B runner:
-  - Cases name real rules, conditions differ only by the rule, and folder names hide case and condition.
-  - Runs may edit files, the grader sees the diff, and failed runs print their reasons.
+  - Cases name real rules, conditions differ only by the rule, and folder names hide case and condition. Runs may edit files, the grader sees the diff, and failed runs print their reasons.
   - `RULE_EVALS_FILE` and `RULES_DIR` point it at a plugin user's cases and rules.
   - Its staged verdict stops early only on a clear result, then needs a one-sided Fisher p under 0.01.
 - 🧪 [test_claude_run_behaviour_evals.py](test_claude_run_behaviour_evals.py), behaviour evals runner:
@@ -28,5 +27,4 @@
   - Briefs each lens with only the scratch path, and keeps the other readers when one fails.
   - Splits and resolves each cited file, and ranks files by how many readers named them.
 - ⚙️ [test_claude_render_settings.py](test_claude_render_settings.py), the settings renderer:
-  - Escapes paths and stops for an unlisted hook.
-  - Its template lists exactly the shipped hooks, and its deny rules match only the commands they should.
+  - Escapes paths and stops for an unlisted hook. Its template lists exactly the shipped hooks, and its deny rules match only the commands they should.

@@ -1,8 +1,6 @@
 # 🧩 Agent Skills: The Open Skill Format
 
-**Purpose:** what the Agent Skills standard, the open format for skill folders that Claude Code and other agents load, requires of a skill, and what it means for this repo's skills.
-
-It's one of the summaries listed in this repo's [reference material](../README.md).
+**Purpose:** what a skill must do to meet Agent Skills, the open format Claude Code and other agents load, for anyone writing or reviewing one here. Use it to check names, fields or sizes. One of this repo's [reference summaries](../README.md).
 
 ## 📋 Executive Summary
 
@@ -11,16 +9,9 @@ It's one of the summaries listed in this repo's [reference material](../README.m
 - 🏷️ **Names:** a skill's `name` uses lowercase letters, digits and hyphens, and matches its folder.
 - 🎯 **For This Repo:** it's why skill names here use hyphens, and it caps what a `SKILL.md` should hold.
 
-## 🔗 Source
-
-- 🏠 **Overview:** [Agent Skills overview](https://agentskills.io/home), agentskills.io.
-- 📄 **Specification:** [Specification](https://agentskills.io/specification), agentskills.io.
-- 📅 **Version:** neither page shows a date or version, so cite the section heading and the capture date.
-- 🗓️ **Captured:** 2026-11-09, after reading both pages in full.
-
 ## 📋 The Pages Say
 
-The pages make these points, by section:
+[Two pages](#-source) make these points, by section:
 
 - 🏛️ **Origin:** the format "was originally developed by Anthropic, released as an open standard", and is open to contributions (overview, "Open development").
 - 🏷️ **`name`:** 1–64 characters, only `a-z`, `0-9` and hyphens, with no leading, trailing or doubled hyphen, and it "must match the parent directory name" (spec, "`name` field").
@@ -42,3 +33,10 @@ This section is this repo's reading, not the pages':
 - 🧾 **House Fields:** this repo's [skill template](../../../../src/claude/_templates/skills/SKILL.md.template) uses only the spec's fields, so a strict validator accepts it.
 - 🔇 **Exception:** `claude-kaizen` also sets `disable-model-invocation`, a [Claude Code field](https://code.claude.com/docs/en/skills#using-skill-frontmatter-outside-claude-code) that keeps it slash-only, so a strict validator and claude.ai uploads reject it.
 - ⚠️ **Limit:** the standard covers skills only, and says nothing about agents.
+
+## 🔗 Source
+
+- 🏠 **Overview:** [Agent Skills overview](https://agentskills.io/home), agentskills.io.
+- 📄 **Specification:** [Specification](https://agentskills.io/specification), agentskills.io.
+- 📅 **Version:** neither page shows a date or version, so cite the section heading and the capture date.
+- 🗓️ **Captured:** 2026-11-09, after reading both pages in full.

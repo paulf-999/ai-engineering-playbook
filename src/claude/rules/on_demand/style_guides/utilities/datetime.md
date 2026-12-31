@@ -29,6 +29,9 @@ opportunistically when a file is being actively modified for another reason.
 UTC is the required timezone for all datetimes. The `Z` suffix must always be included —
 it makes the timezone explicit and avoids ambiguity.
 
+The one exception is a saved plan's header, which a person reads, and which may follow an installed preference instead, such as
+`2026-04-10 - 14:30 (GMT)`.
+
 ---
 
 ## 📋 Applies To — Technical Contexts
@@ -38,7 +41,7 @@ Use ISO format where dates are machine-readable, sortable, or stored:
 - Changelog and release note dates
 - Log entries and audit outputs
 - Code files and technical documentation
-- Memory files and plan files
+- Memory files
 
 ---
 

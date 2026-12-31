@@ -9,7 +9,7 @@ Asking for the PR is the approval to raise it, so run the numbered commands in t
 Run nothing until the user replies when any of these applies, saying which one:
 
 - **Asked For:** the user wants to see or approve the plan first, such as "show me the plan first".
-- **Likely Secrets:** "Not staged" lists a file.
+- **Likely Secrets or Data Files:** "Not staged" lists a file.
 - **Unrelated Files:** a changed or untracked file doesn't clearly belong to the request, so ask whether to include it. A plan PR leaves it out without asking.
 - **Over the Size Limit:** the PR breaks the file or line limit CI enforces, so suggest a split.
 - **Several Saved Plans:** more than one plan matches the branch.
@@ -35,7 +35,7 @@ Here is what I will run:
 
 Commit message: <type(scope): imperative description>
 Missing labels: <labels not in the repo, or "none">   # reply `create labels` to add them
-Not staged:     <likely secret files left out, or "none">   # name a file to stage it anyway
+Not staged:     <likely secret and data files left out, or "none">   # name a file to stage it anyway
 Saved plan:     <the matched plan's folder, or "none">   # (omit if your config doesn't save plans)
 Shared plan:    <its docs/decisions/claude_change_plans/ folder, with "plan PR" or "build PR", or why it was left out>   # (omit in any other PR)
 Review:         <the tier your config's review rule picks>   # (omit if your config has no review rule)

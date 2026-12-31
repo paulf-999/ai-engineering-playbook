@@ -17,9 +17,13 @@ The dbt and Airflow rules follow one team's conventions, so they fit best where 
 
 | Area | The rules assume |
 |---|---|
-| 🏷️ **dbt model names** | Layer prefixes `staging_`, `mart_` and `pub_`, each layer in its own folder under `models/` |
+| 🏛️ **dbt layers** | Four folders under `models/`: `staging/`, `base/`, `mart/` and `publication/`. Staging models are incremental, and marts read from base models |
+| 🏷️ **dbt model names** | Prefixes `staging_`, `mart_` and `pub_`, with none for base models |
+| 🧩 **dbt macros and packages** | [Macros](../../src/claude/rules/on_demand/style_guides/dbt/_macros_and_keys_team_conventions.md) such as `create_surrogate_key()` and `limit_rows()`, and 7 packages, all already in your project, since the install doesn't add them |
+| 🔍 **dbt key and audit columns** | A surrogate key named `KEY`, and `DA_*` audit columns in staging models |
 | 📸 **dbt snapshots** | Snapshots built in the Snowflake `WAREHOUSE` schema |
-| 🌬️ **Airflow DAGs** | DAGs read their settings through a shared `your_dags_package.includes.common` module |
+| 🌬️ **Airflow DAGs** | Each DAG is a folder with its own `config.yaml`, read through a shared `your_dags_package.includes.common` module, which the install doesn't add |
+| 🐳 **dbt runs in Airflow** | `DockerOperator`, with settings from that shared module |
 
 Where your project differs, Claude follows these names anyway, so check what it writes. The general standards, such as testing and security, apply to any project.
 
@@ -38,10 +42,10 @@ Where your project differs, Claude follows these names anyway, so check what it 
 Besides adding instructions, installing changes how Claude works wherever you installed it:
 
 - 💬 **Replies:** Claude offers options before big changes. It also uses British spelling and a scannable reply format, both [preferences](../../src/claude/README.md#-preferences).
-- 🗺️ **Plans:** a long plan must say what you want and how to check it's done, and work of 3 or more stages pauses after each one for your go-ahead.
+- 🗺️ **Plans:** a long plan must say what you want and how to check it's done, and work of 3 or more stages pauses after each one for your go-ahead. Claude saves your plans and notes outside your repos, another preference.
 - 🔍 **Plan Review:** a separate Claude scores a long plan's intent, spec, plan, writing style and decisions, and sends it back up to twice if decisions is below 10/10 or intent, spec or plan is below 8/10. Writing style never sends it back. It also reads what you said in the session, to catch a decision listed as agreed that you never made. You see each result, in the conversation if it's sent back and in the approval dialog if not, and a failed review lets the plan through.
-- 🪝 **Automatic Checks:** hooks enforce parts of this, such as blocking long plans that skip those sections, as the [hooks README](../../src/claude/hooks/README.md) lists.
-- 🔒 **Files:** Claude's file tools can't read `.env` files. Claude saves your plans and notes outside your repos, another preference.
+- 🪝 **Automatic Checks:** hooks enforce parts of this, such as blocking long plans that skip those sections, as the [hooks README](../../src/claude/hooks/README.md) lists. Claude's file tools can't read `.env` files.
+- 📬 **PR Reviews:** an "Everywhere" install has Claude review each PR it raises, fix what it finds and post the review without showing you first, another preference. A one-repo install, or `PREFERENCES=0`, leaves this out.
 
 ## ▶️ 3. Run It
 

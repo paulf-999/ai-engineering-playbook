@@ -49,6 +49,18 @@ Besides adding instructions, installing changes how Claude works wherever you in
 - 🪝 **Automatic Checks:** hooks enforce parts of this, such as blocking long plans that skip those sections, as the [hooks README](../../src/claude/hooks/README.md) lists. A blocked list in the settings also stops Claude's file tools reading `.env` files.
 - 📬 **PR Reviews:** an "Everywhere" install has Claude review each PR it raises with `git-create-pr`, make up to one round of fixes and post the review without showing you first, another preference. A one-repo install, or `PREFERENCES=0`, leaves this out.
 
+## 💤 What's Active, and What Waits
+
+An install adds well over 100 files, but most wait until your work needs them:
+
+| Part | When it's active |
+|---|---|
+| 🔁 **Core instructions** | Every session, and a check in this repo keeps them under 4,000 tokens, per the [context cost report](../../maintenance/context_cost.md) |
+| 📂 **Guides for a file type** | Only once Claude works on a matching file, so the Terraform guide never loads in a repo with no `.tf` files |
+| 📚 **Detailed guides** | Only when a rule, skill or hook sends Claude to one |
+| 🛠️ **Skills** | Only a one-line description loads until you ask for one, such as "create a PR" |
+| 🪝 **Hooks and blocked commands** | In the background, and you notice them only when one stops Claude or reviews a plan |
+
 ## ▶️ 3. Run It
 
 Run the command you chose in your own terminal, since the installer asks you to type `install` and refuses to run inside Claude Code. It first says how many files it will install and lists any of your own it will replace, such as a `CLAUDE.md`, and any it will remove. It doesn't list a copy from an earlier install that you've since edited. Nothing changes until you confirm, and any file it replaces is backed up first to `backups/` in your [Claude config directory](#-words-youll-meet).

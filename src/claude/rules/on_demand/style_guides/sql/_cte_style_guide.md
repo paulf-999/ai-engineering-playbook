@@ -13,7 +13,7 @@
 Use four logical grouping layers for all CTEs:
 
 1. **Import CTEs:** base queries referencing source tables
-2. **Logical CTEs:** preparation and transforms on base tables
+2. **Logical CTEs:** preparation and transforms on the import CTEs
 3. **Final CTE:** join together all logical CTEs
 4. **Simple SELECT:** final SELECT statement from the final CTE
 
@@ -32,10 +32,10 @@ Name each CTE for its step in lowercase `snake_case`, such as `remove_duplicates
 
 ## 📥 Import CTEs
 
-Base queries that reference source tables:
+Base queries that reference source tables, which keep the source system's own names:
 
 ```sql
-base_orders AS (
+import_orders AS (
     SELECT
         order_id
         , customer_id
@@ -44,7 +44,7 @@ base_orders AS (
     FROM {{ source('jaffle_shop', 'orders') }}
 ),
 
-base_customers AS (
+import_customers AS (
     SELECT
         customer_id
         , first_name
@@ -57,23 +57,23 @@ base_customers AS (
 
 ## 🧮 Logical CTEs
 
-Perform preparation and transforms on base tables:
+Perform preparation and transforms on the import CTEs:
 
 ```sql
 customers AS (
     SELECT
         customer_id
         , first_name || ' ' || last_name AS customer_name
-    FROM base_customers
+    FROM import_customers
 ),
 
 orders AS (
-    -- perform transforms on base_orders
+    -- perform transforms on import_orders
     SELECT
         order_id
         , customer_id
         , total
-    FROM base_orders
+    FROM import_orders
 ),
 ```
 

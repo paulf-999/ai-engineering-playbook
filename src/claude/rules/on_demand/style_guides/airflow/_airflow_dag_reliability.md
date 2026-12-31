@@ -24,7 +24,7 @@ Every DAG run for a given `logical_date` must produce the same result regardless
 ## 📅 Catchup and Backfilling
 
 - **Central Control:** set `catchup=False` once, centrally, per the team's conventions, not in individual DAG files
-- **Intentional Backfill:** use the Airflow CLI command: `airflow dags backfill -s <start> -e <end> <dag_id>`
+- **Intentional Backfill:** use the Airflow 3 CLI command: `airflow backfill create --dag-id <dag_id> --from-date <start> --to-date <end>`
 
 ---
 

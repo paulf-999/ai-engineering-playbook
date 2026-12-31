@@ -47,7 +47,7 @@ Tick exactly one level, by the harm a failure could do, since CI fails a PR that
 Stay within the limits CI checks:
 
 - 🔢 **Files and Lines:** set in [`git_validate_num_file_changes.sh`](../src/sh/git/git_validate_num_file_changes.sh) and [`git_validate_num_line_changes.sh`](../src/sh/git/git_validate_num_line_changes.sh).
-- 🚫 **Not Counted:** generated files such as lock files, by the patterns in [`_git_pr_size_utils.sh`](../src/sh/git/_git_pr_size_utils.sh), or a change's three [plan files](../docs/decisions/claude_change_plans/README.md).
+- 🚫 **Not Counted:** generated files such as lock files, matched by [`_git_pr_size_utils.sh`](../src/sh/git/_git_pr_size_utils.sh), and a change's three [plan files](../docs/decisions/claude_change_plans/README.md).
 - 🎟️ **Exception:** for one bulk change that must land together, such as a rename, anyone adds the `oversized-pr` label, and the description says why.
 
 ## 🏷️ File Naming

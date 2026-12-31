@@ -1,6 +1,6 @@
 # 🧪 Tests
 
-**Purpose:** where a new test goes, how to run them all, and which to keep, for anyone adding or changing one.
+**Purpose:** [where a new test goes](#-adding-a-test), [how to run every test](#️-running), [which to keep](#️-which-tests-to-keep) and [what's here](#-whats-here), for anyone adding or changing one.
 
 ## ➕ Adding a Test
 
@@ -40,7 +40,7 @@ The [tests checklist](../maintenance/quality/quality_rubrics/_repo.md#-rules-and
 
 ## 📁 What's Here
 
-[`src/claude/`](src/claude/README.md), [`src/py/`](src/py/README.md) and [`src/sh/`](src/sh/README.md) each list their tests and what they check. Tests outside those:
+[`src/claude/`](src/claude/README.md), [`src/py/`](src/py/README.md) and [`src/sh/`](src/sh/README.md) each list their tests and what they check. Some others:
 
 | Test | What it checks |
 |---|---|

@@ -18,12 +18,14 @@ assignees: ''
 
 Delete this comment before posting. -->
 
-> [!IMPORTANT]
+> [!NOTE]
 > **Planned Change:** this issue holds an approved Claude plan for a change to this repo. It isn't a bug report or a feature request.
 
-| 💥 Potential Impact | 🛠️ Required Effort | 🔗 Dependencies |
-|---|---|---|
-| **[S, M, L or XL]:** [who would notice, and how] | **[S, M, L or XL]:** [the work involved] | [Links to what must happen first, or "none"] |
+| At a Glance | Details |
+|---|---|
+| 💥 **Potential Impact** | **[S, M, L or XL]:** [who would notice, and how] |
+| 🛠️ **Required Effort** | **[S, M, L or XL]:** [the work involved] |
+| 🔗 **Dependencies** | [Links to what must happen first, or "none"] |
 
 **Status:** ⏳ Approved, not built
 **Download:** [links to the three gist files, and the gist]

@@ -1,6 +1,6 @@
 # 🛡️ AI Guardrails
 
-**Purpose:** why a repo with AI-written code needs guardrails, which to add first, and which bespoke ones to agree with your team.
+**Purpose:** why a repo with AI-written code needs guardrails, which to add first, and how to add your own.
 
 Guardrails are the practical part of AI governance, which also covers who is accountable and which uses of AI are allowed.
 
@@ -26,13 +26,16 @@ Every repo where AI writes code should have these 6 guardrails. They use standar
 | ⛔ **Block risky deletes and password reads** | One bad command can delete files or expose a login |
 | 🕵️ **Treat web pages as untrusted** | A page can hide instructions meant for Claude |
 
-The [Common Practice page](ai_guardrails/_all_guardrails/_common_practice_guardrails.md) shows how each one is implemented, and 6 more to add when you need them. The [getting-started guide](../getting_started.md) installs this repo's Claude skills, instructions and blocked commands, plus some bespoke guardrails, such as the check on long plans. You set up the GitHub settings, CI/CD jobs and file owners yourself.
+To put them in place:
 
-These lower the risk but don't remove it. Claude can miss instructions, and scripts can get past blocked commands, as [Known Gaps](ai_guardrails/_known_gaps.md) lists, so a person should still approve each PR.
+- 📖 **Learn How:** the [Common Practice page](ai_guardrails/_all_guardrails/_common_practice_guardrails.md) covers each one, plus 6 more for later.
+- 📥 **Install the Claude Parts:** follow the [getting-started guide](../getting_started.md), which also adds some bespoke guardrails.
+- 🛠️ **Set Up the Rest Yourself:** GitHub settings, CI/CD jobs and file owners.
+- 👤 **Keep a Person Approving PRs:** guardrails have [known gaps](ai_guardrails/_known_gaps.md), such as Claude missing an instruction.
 
 ## 🏠 Then Add Bespoke Guardrails
 
-These use this repo's own scripts and instructions. They change how people work, so agree them with your team first:
+Next, create guardrails for your own use cases, such as keeping PRs small enough to review. Here are examples I created for this repo:
 
 | Theme | What this repo does | Your team's part |
 |---|---|---|

@@ -12,6 +12,7 @@
 
 Place each of these in the sections that [Plan layout](../../../always_on/01_standards/ai_sdlc_workflow.md#️-plan-layout) allows, such as rejected options under **Why** in the Spec, rather than adding headings.
 
+- 🍰 **Vertical Slices:** split multi-phase work so each phase works end to end, such as one report from source to dashboard, rather than building one layer at a time.
 - 🔀 **Departures:** when work departs from the plan, update the saved plan, or the [merged one](#-build-from-a-merged-plan) if you're building from it, in the same turn, and ask first if the choice is material.
 - 🧮 **Plan Figures:** before a figure justifies the work, such as a count of past mistakes, run the command that produces it, and show both in the plan.
 - 🕰️ **Old Behaviour:** when a change alters what something does, search the docs for the old behaviour and update them in the same PR.

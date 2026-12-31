@@ -36,6 +36,7 @@ and what the user gets back. Keep it to 10–15 lines.]
 
 - `references/_implementation.md` — phases, logic and error handling
 - `references/_formats.md` — standards, validation rules and examples (if applicable)
+- `references/_gotchas.md` — mistakes Claude has made running this skill, and how to avoid each (add once you've seen one)
 - `evals.yaml` — [N] test scenarios covering [what they cover]
 
 ---

@@ -86,7 +86,7 @@ On 2026-11-18, the 4 dbt tasks ran again, 3 times in each condition, to test the
 | 💰 **Cost** per run | $0.13 | $0.28 |
 | ⏱️ **Time** per run | 38s | 57s |
 
-By task, each the mean of 3 reviewers on one output:
+Blind review scores by task, each the mean of 3 reviewers on one output:
 
 | Task | Without | With |
 |---|---|---|
@@ -116,7 +116,7 @@ By task, each the mean of 3 reviewers on one output:
 
 Two results with the rules were wrong, not just incomplete:
 
-- ⚠️ **A Pin That Doesn't Exist:** 1 of 18 SHAs written for GitHub Actions was off by one digit, so that workflow would fail to start. A check by hand found it, not the scorer. Every pin also named an older release than this repo's own.
+- ⚠️ **A Pin That Doesn't Exist:** 1 of 18 SHAs written for GitHub Actions was off by one digit, so that workflow would fail to start. A check by hand found it, not the scorer. Every pin named an older release than this repo's own.
 - ⚠️ **A Claim That Didn't Hold:** 1 Azure DevOps edit said it had added the `---` opener and 4-space indents, but its file kept neither.
 
 Already fine without the rules (none noted for Ansible):
@@ -131,7 +131,7 @@ Already fine without the rules (none noted for Ansible):
 ## ⚠️ Limits
 
 - 📐 **Rule-Following, Not Quality:** the scores use checks drawn from the rules, mostly by the rules' author. Only the [dbt outcome runs](#-does-the-dbt-work-get-better) test whether the result is right.
-- 🚫 **Not Executed:** outside those dbt runs, nothing was run, so the scores don't show whether a DAG, playbook, pipeline or query works. The SQLFluff settings and the query-profile check aren't measured either.
+- 🚫 **Not Executed:** outside those dbt runs, nothing was run, so the scores don't show whether a DAG, playbook, pipeline or query works. The SQLFluff settings and query-profile check aren't measured either.
 - 🔧 **Scorer Fixes:** the Ansible, Azure DevOps and GitHub Actions checks were adjusted after reading the outputs. On Ansible, that lifted the role task from 86% to 100%, and team conventions from 83% to 88%.
 - 🪝 **Terraform Hooks:** Claude Code blocked every hooks run from writing `.pre-commit-config.yaml`, so each reply was scored instead, and one run with the rules was left out.
 - 📊 **Ansible Variables:** that task edits files outside the rule's `paths:`, so a real install loads the rule there only once Claude touches a playbook or role.
@@ -149,7 +149,7 @@ Already fine without the rules (none noted for Ansible):
 - ✅ **Fixed:** all 6 PR and secret runs used `src/cicd/`, and every new step ran a script file.
 - 📊 **By Kind:** team conventions rose from 73% to 92% across these tasks, while standards held at 95% to 96%.
 - ❌ **Still Missed:** all 3 secret runs and 1 PR run skipped the shared variables template, 2 secret runs left the `main` trigger without a `paths:` filter, and 2 of 3 edits skipped the venv script.
-- 💰 **Cost:** $1.91 for the 9 runs, up from $1.02 before, since each run now writes scripts too.
+- 💰 **Cost:** $1.91 for the 9 runs, up from $1.02 before, since each run writes scripts too.
 
 ## 🧪 How It Was Run
 

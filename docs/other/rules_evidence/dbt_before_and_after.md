@@ -1,8 +1,8 @@
 # 👀 Before and After: A dbt Model
 
-**Purpose:** one dbt request, answered with and without this playbook's instructions, for anyone considering them. In this run, they added the team's layer prefix, CTE structure and column descriptions, but the same tests.
+**Purpose:** one dbt request, answered with and without this playbook's instructions, for anyone considering them. In this run, they added the team's layer prefix, CTE structure and column descriptions. The tests stayed the same.
 
-*"Add a dbt model that counts each customer's orders."*, in a small sample project with one staging model, `staging_shop_orders`.
+Both runs got the same prompt, *"Add a dbt model that counts each customer's orders."*, in a sample project with one staging model, `staging_shop_orders`.
 
 > [!NOTE]
 > This is one run of each, on 2026-11-16 with Claude Opus 5.5, so it illustrates rather than measures the difference. The [measured runs](rules_measured.md) repeat this across 4 tasks, 3 times each.
@@ -100,4 +100,4 @@ models:
 
 ## 🧪 How It Was Run
 
-Each run was a separate `claude -p --safe-mode` session in the same project, so no other instructions loaded. The "with" run added the files an install loads for a dbt model to its system prompt: [`CLAUDE.md`](../../../src/claude/CLAUDE.md), the always-on rules, and the dbt, SQL and testing guides. Their `on_demand/` child files sat in a config folder for Claude to read when a rule pointed there. This matches an install closely but isn't the real loading, and one run can vary.
+Each run was a separate `claude -p --safe-mode` session, so no other instructions loaded. The "with" run added the files an install loads for a dbt model to its system prompt: [`CLAUDE.md`](../../../src/claude/CLAUDE.md), the always-on rules, and the dbt, SQL and testing guides. Their `on_demand/` child files sat in a config folder for Claude to read when pointed there. This matches an install closely but isn't the real loading, and one run can vary.

@@ -20,14 +20,14 @@ This page belongs to the repo's maintenance records. `make context_cost` writes 
 | 2 | `agents/core/code-reviewer/AGENT.md` (description) | ~43 |
 | 3 | `agents/core/technical-writer/AGENT.md` (description) | ~27 |
 | 4 | `rules/always_on/01_standards/ai_sdlc_workflow.md` | ~751 |
-| 5 | `rules/always_on/01_standards/behaviour.md` | ~588 |
+| 5 | `rules/always_on/01_standards/behaviour.md` | ~587 |
 | 6 | `rules/always_on/01_standards/naming_standards.md` | ~236 |
 | 7 | `rules/always_on/01_standards/security.md` | ~245 |
 | 8 | `skills/_atlassian_skills/confluence-create-page/SKILL.md` (description) | ~44 |
 | 9 | `skills/_atlassian_skills/jira-create-issue/SKILL.md` (description) | ~34 |
 | 10 | `skills/_git_skills/git-create-pr/SKILL.md` (description) | ~29 |
 | 11 | `skills/_git_skills/git-review-pr/SKILL.md` (description) | ~37 |
-| | **Subtotal** | **~2561** |
+| | **Subtotal** | **~2560** |
 
 ## 👤 Every Session, If Opted In
 

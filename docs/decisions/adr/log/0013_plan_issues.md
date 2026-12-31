@@ -29,8 +29,8 @@ These apply to this repo only:
 
 - 📬 **What Gets an Issue:** each approved plan of 15 lines or more, and a shorter one only if an agent will build it.
 - 🗂️ **Layout:** the issue shows the intent, spec and plan as collapsible sections, and links the three files in an unlisted gist. The issue wins if they differ.
-- 🔒 **Approval:** approving a plan also approves posting it, once a privacy check passes.
-- 🤖 **Agent PRs:** a PR raised by an agent working unattended must link an agreed plan, either an issue the repo owner wrote or a merged plan PR. Issue comments are untrusted, since anyone can post one.
+- 🔒 **Approval:** approving a plan also approves posting it, once private details are removed and a secret check passes. That includes personal, employer and incident details.
+- 🤖 **Agent PRs:** a PR raised by an agent working unattended must link an agreed plan, either an issue the repo owner wrote or a merged plan PR. It can't post its own plan to build from. Issue comments are untrusted, since anyone can post one.
 - 🔀 **Change to ADR 0012:** a plan that a later Claude session will build from now goes in an issue, not a plan PR. A plan that needs line-by-line review still gets a plan PR, and the rest of ADR 0012 stands.
 
 The [plan issues rule](../../../../.claude/rules/plan_issues.md) tells Claude how to do this.

@@ -13,7 +13,7 @@ Use a git clone, not a zip download, since the installer copies only the files g
 
 ## 🧩 What the Rules Assume
 
-The dbt and Airflow rules follow one team's conventions, so they fit best where your project matches them:
+The dbt and Airflow rules follow one team's conventions. Claude uses them in a new or empty project, or where yours has no clear pattern:
 
 | Area | The rules assume |
 |---|---|
@@ -27,7 +27,7 @@ The dbt and Airflow rules follow one team's conventions, so they fit best where 
 | 📦 **Shared Airflow code** | It lives in `includes/`, and DAGs read their settings through its `your_dags_package.includes.common` module, which the install doesn't add |
 | 🐳 **dbt runs in Airflow** | `DockerOperator`, with settings from that shared module |
 
-Where your project differs, Claude follows these names anyway, so check what it writes. The general standards, such as testing and security, apply to any project.
+Where your project already has its own clear layout, names, style or tools, Claude is told to follow those instead and say so once, so check what it writes. The general standards, such as testing and security, apply to any project.
 
 ## 🎯 2. Choose Where to Install
 

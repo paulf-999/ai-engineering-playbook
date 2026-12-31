@@ -6,6 +6,8 @@ paths:
 
 **Purpose:** this team's own Python choices. Another team can replace them with its own, while the standards stay in `python.md`.
 
+🧭 **Existing Projects First:** where a project already has its own clear layout, names, style or tools, follow those instead of this file and the team conventions it points to, and say so once. Use these conventions in a new or empty project, or where there's no clear pattern.
+
 - 🏷️ **Single Letters:** no single-letter names outside loop counters.
 - 📝 **Docstring Fields:** reST, such as `:param:`.
 - 💬 **Comments:** above the code they describe, never at the end of a line.

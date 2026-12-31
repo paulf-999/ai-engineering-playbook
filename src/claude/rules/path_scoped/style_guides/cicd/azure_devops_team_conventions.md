@@ -11,6 +11,8 @@ paths:
 
 **Purpose:** this team's pipeline layout, triggers, names and values. Another team can replace them with its own, while the standards stay in `azure_devops.md`.
 
+🧭 **Existing Projects First:** where a project already has its own clear layout, names, style or tools, follow those instead of this file and the team conventions it points to, and say so once. Use these conventions in a new or empty project, or where there's no clear pattern.
+
 ## 🧱 Basics
 
 - 📁 **Entry Pipelines:** `src/cicd/azure_pipeline_<purpose>[_<env>].yml`, such as `azure_pipeline_pr.yml` or `azure_pipeline_code_deployment_prod.yml`, never at the repo root, creating `src/cicd/` if the repo has none.

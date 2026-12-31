@@ -497,6 +497,26 @@ def test_mismatched_team_convention_globs_are_reported(tmp_path):
     assert "no paths: list" in globs_problem(team, guide)
 
 
+# the line that makes a team's conventions give way to a project's own, so an install fits a project that differs
+EXISTING_PROJECTS_LINE = (
+    "🧭 **Existing Projects First:** where a project already has its own clear layout, names, style or tools, follow "
+    "those instead of this file and the team conventions it points to, and say so once. Use these conventions in a new "
+    "or empty project, or where there's no clear pattern."
+)
+
+
+def test_team_conventions_give_way_to_an_existing_project():
+    """Each path-scoped team conventions file tells Claude to follow a project's own clear pattern first."""
+    assert_no_problems(
+        dict(team_convention_pairs()),
+        lambda team: (
+            []
+            if EXISTING_PROJECTS_LINE in team.read_text().splitlines()
+            else [f"add this line below its Purpose: {EXISTING_PROJECTS_LINE}"]
+        ),
+    )
+
+
 KINDS = {"01_standards", "02_preferences"}
 # style guides sit in one folder per load time, and a team convention shows its kind by a _team_conventions name
 STYLE_GUIDE_HOMES = {"path_scoped/style_guides", "on_demand/style_guides"}

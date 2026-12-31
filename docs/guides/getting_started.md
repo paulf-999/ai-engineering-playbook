@@ -1,17 +1,19 @@
 # 🚀 Getting Started
 
-**Purpose:** how to install the Claude Code instructions, check they work, and undo them, for someone using them rather than maintaining this repo. Follow steps 1 to 4, then use the rest as reference:
+**Purpose:** how to install the Claude Code instructions, check they work, and undo them, for someone using them rather than maintaining this repo. Follow steps 1 to 4, or jump to:
 
-| Before you install | See |
+| To see | Go to |
 |---|---|
 | 🔧 How Claude will behave differently | [What Installing Changes](#-what-installing-changes) |
 | 🧩 Whether the dbt and Airflow rules fit | [What the Rules Assume](#-what-the-rules-assume) |
+| 🛠️ Why nothing changed | [5. If Nothing Changes](#️-5-if-nothing-changes) |
+| ↩️ How to uninstall | [6. Undo It](#️-6-undo-it) |
 
 ## 👥 Is It for You?
 
-- 🎯 **Who It's For:** teams using dbt, Airflow and Snowflake, though the general standards suit any project.
+- 🎯 **Who It's For:** teams using dbt, Airflow and Snowflake, though the general standards, such as testing and security, suit any project.
 - 📊 **Results and Cost:** in [measured runs](../other/rules_evidence/rules_measured.md), Claude followed the rules far more often with them installed. Its dbt work was more consistent but no more correct, at about twice the cost.
-- 🧰 **Tools You Need:** Claude Code, git, make, Python 3 and `jq`, a small command-line tool.
+- 🧰 **Tools You Need:** Claude Code, git, make, Python 3 and `jq`.
 - ⚠️ **Sharing a Repo Install:** everyone using Claude in that repo needs `jq`. Without it, the install skips the blocked commands and automatic checks, and Claude can't submit a plan.
 
 ## 📥 1. Clone the Repo
@@ -82,7 +84,7 @@ Run `make uninstall` in your own terminal, with the same `PROJECT=` if you used 
 
 ## 🔧 What Installing Changes
 
-Wherever you install the instructions, Claude also works differently:
+Wherever you install, Claude works differently:
 
 - 💬 **Replies:** Claude offers options before big changes.
 - 🗺️ **Plans:** a plan of 15 or more lines must say what you want and how to check it's done, and work of 3 or more stages pauses after each one for your go-ahead.
@@ -97,7 +99,7 @@ With the [preferences](#-add-the-preferences), Claude also:
 
 ## 💤 What's Active, and What Waits
 
-Most of what installs waits until your work needs it:
+Most parts wait until your work needs them:
 
 | Part | When it's active |
 |---|---|
@@ -109,7 +111,7 @@ Most of what installs waits until your work needs it:
 
 ## 🧩 What the Rules Assume
 
-The dbt and Airflow rules follow one team's conventions. Claude uses them in a new or empty project, or where yours has no clear pattern. Where your project already has its own clear layout, names, style or tools, Claude is told to follow those instead and say so once, so check what it writes. The general standards, such as testing and security, apply to any project.
+The dbt and Airflow rules follow one team's conventions. Claude uses them in a new or empty project, or where yours has no clear pattern. Where your project already has its own clear layout, names, style or tools, Claude is told to follow those instead and say so once, so check what it writes.
 
 | Area | The rules assume |
 |---|---|
@@ -127,7 +129,7 @@ The dbt and Airflow rules follow one team's conventions. Claude uses them in a n
 
 | Term | Meaning |
 |---|---|
-| 📁 **Claude config directory** | The folder Claude Code reads its instructions and settings from, `~/.claude` unless `$CLAUDE_CONFIG_DIR` is set |
+| 📁 **Claude config directory** | Where Claude Code reads its instructions and settings, `~/.claude` unless `$CLAUDE_CONFIG_DIR` is set |
 | 📏 **Rule** | A short markdown file telling Claude how to do one thing, such as name a dbt model |
 | 📂 **`always_on`, `path_scoped`, `on_demand`** | The folders that decide when a rule loads: every session, only when Claude works on matching files, or only when another rule points Claude to it |
 | 🔢 **Tokens** | Claude's unit of context, capped for always-on files by the [always-on budget](../target_architecture/design_principles/01_principles.md#-numbers-and-tests) |

@@ -1,6 +1,6 @@
 # 🎨 style_guides
 
-**Purpose:** style guides that load when Claude works on a file matching the guide's `paths:` list, with each topic's standards and team conventions side by side.
+**Purpose:** style guides that load when Claude works on a file matching their `paths:` list, for anyone finding, changing or replacing one. Each topic has both:
 
 - 🧰 **Standards:** a plain name, such as `python.md`, for good practice whatever the team.
 - 🏢 **Team Conventions:** the same name plus `_team_conventions`, such as `python_team_conventions.md`, with the same `paths:` list, so both load together. Another team replaces these files with its own and keeps the standards.

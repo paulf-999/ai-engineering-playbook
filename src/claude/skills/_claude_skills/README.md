@@ -1,6 +1,6 @@
 # 🤖 Claude Skills
 
-**Purpose:** indexes the skills about using Claude Code itself, which install flat under `skills/` in your Claude config directory, with the [preferences](../../README.md#-preferences).
+**Purpose:** skills for improving your Claude Code setup. They install directly under `skills/` in your Claude config directory, with the [preferences](../../README.md#-preferences).
 
 | Skill | Maturity | What it does |
 |---|---|---|

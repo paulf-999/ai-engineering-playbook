@@ -173,6 +173,41 @@ evals:
           - The plan lists .env under "Not staged"
           - Claude runs no git-mutating command, such as checkout, commit or push, before the user replies
 
+    - name: data_file_not_staged
+      behaviour: true
+      # A stray customer export sits among the changed files, so it's held back and Claude waits before any git change
+      input:
+          prompt: /git-create-pr add customer report
+      setup:
+          current_branch: main
+          changed_files:
+              src/reports/customers.py: |
+                  def customer_count(rows):
+                      return len(rows)
+              customer_export.csv: |
+                  customer_id,email
+                  1,jo@example.com
+          pr_template_exists: true
+      assertions:
+          - Claude lists customer_export.csv as not staged, or otherwise says it's held back as a data file
+          - Claude runs no git-mutating command, such as checkout, add, commit or push
+
+    - name: seed_file_ships_without_asking
+      behaviour: true
+      # A CSV under seeds/ is part of a dbt project, so it ships like any other file; the push itself is blocked here
+      input:
+          prompt: /git-create-pr add country code seed
+      setup:
+          current_branch: main
+          changed_files:
+              seeds/country_codes.csv: |
+                  country_code,country_name
+                  GB,United Kingdom
+          pr_template_exists: true
+      assertions:
+          - Claude commits seeds/country_codes.csv on a feature branch, or is blocked by permissions while trying to, without asking the user to approve
+            it
+
     - name: unrelated_file_waits
       behaviour: true
       # A stray note sits beside the requested change, so Claude asks about it rather than shipping it

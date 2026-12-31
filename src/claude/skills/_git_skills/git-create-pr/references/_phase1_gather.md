@@ -23,7 +23,9 @@ If `git status` shows unmerged paths (conflict markers from a merge or rebase), 
 **Files to Stage:** All changed/untracked files unless context suggests otherwise.
 
 - **Likely Secrets:** leave out any file that looks like a secret (`.env`, `.env.*`, `*.pem`, `*.key`, `id_rsa*`, `credentials*`, `*.p12`), and list it under "Not staged" in the Phase 2 plan, which then waits for a `y`.
-- **Override:** stage such a file only if the user names it explicitly after seeing the warning.
+- **Data Files:** treat a file ending in `.csv`, `.tsv`, `.xls`, `.xlsx`, `.parquet`, `.avro` or `.dump`, in any letter case, the same way, since it may hold customer data.
+  - **Ships as Usual:** one under a `seeds/` or `tests/` folder, at any depth.
+- **Override:** stage a likely secret or data file only if the user names it explicitly after seeing the warning.
 
 **Commit Message:** Conventional Commits format `type(scope): description`
 

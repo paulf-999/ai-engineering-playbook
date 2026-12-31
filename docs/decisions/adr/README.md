@@ -1,6 +1,12 @@
 # 📜 Architecture Decision Records (ADRs)
 
-**Purpose:** what an architecture decision record (ADR) is, when to write one and how, for anyone making a lasting decision. The [ADR log](log/README.md) lists every one.
+**Purpose:** what architecture decision records (ADRs) are, for anyone making a lasting decision. The [ADR log](log/README.md) lists all.
+
+| To | See |
+|---|---|
+| ❓ Learn | [What Is an ADR?](#-what-is-an-adr) |
+| 🧭 Decide | [When to Write One](#-when-to-write-one) |
+| ✍️ Write | [How to Add One](#️-how-to-add-one) |
 
 ## ❓ What Is an ADR?
 

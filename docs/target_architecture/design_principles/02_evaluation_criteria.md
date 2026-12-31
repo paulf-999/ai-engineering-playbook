@@ -20,7 +20,7 @@ A new component must pass every check. For a port, the first two inform the deci
 | 🗣️ **Advisory-only control** | Prose for something that must always hold, such as "never commit to main" | Keep the prose, and consider a hook or CI check |
 
 - ♻️ **Ports:** review each old file on its own for bloat, then port it as is, slim it or leave it out. Several can share a PR.
-- 🧮 **Left Out:** Cost and Rule size, which CI checks. See the PR's `maintenance/context_cost.md` diff.
+- 🧮 **Not Listed:** Cost and Rule size, which CI checks. See the PR's `maintenance/context_cost.md` diff.
 - 📖 **Source:** the [review of the old setup](../README.md#-where-complexity-outran-evidence) and the [handover review](../reference_material/core/handover_review.md). The flags cover how a component loads and enforces, not its topic.
 
 ## 🧰 What Shape?

@@ -21,7 +21,7 @@
 - 📜 **Repo Conventions:** read the repo's `CONTRIBUTING.md` before creating a branch, and follow it and CI for branches, commits and PRs.
 - 🪜 **No Stacked PRs:** branch each PR from `main`, never from another open PR's branch, since a squash merge leaves the second behind.
 - 🔍 **Unfamiliar Changes:** if `git status` shows files you didn't touch, ask whose they are, since another session may be working there.
-- 🧹 **Clean Index:** except during a merge, run a plain `git reset`, which only unstages, before staging each commit, so no other files slip in.
+- 🧹 **Staging:** ask before unstaging or committing what you didn't stage, even briefly. Otherwise, unless merging, `git reset` before staging.
 
 ## 📚 Read on Demand
 

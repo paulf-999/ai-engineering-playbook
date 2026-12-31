@@ -1,6 +1,6 @@
 # 🛡️ AI Guardrails
 
-**Purpose:** why a repo with AI-written code needs guardrails, which to add first, and examples of adding your own.
+**Purpose:** why AI-written code needs guardrails, which to add first, and examples of adding your own, for any team setting them up.
 
 Guardrails are the practical part of AI governance, which also covers who is accountable and which uses of AI are allowed.
 
@@ -15,7 +15,7 @@ AI writes code faster than teams can review it, and it can do more than write co
 
 ## 🌍 Start with the Minimum
 
-Every repo where AI writes code should have these 6 guardrails. They use standard tools and built-in features, so any team can set them up:
+Every repo where AI writes code should have these 6 guardrails. They use standard tools and built-in features:
 
 | Guardrail | Why it matters |
 |---|---|

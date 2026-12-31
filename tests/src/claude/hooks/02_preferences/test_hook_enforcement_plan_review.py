@@ -176,18 +176,21 @@ def test_a_plan_scored_10_on_every_theme_is_allowed(tmp_path):
     result = stub(LONG_PLAN, {"scores": ALL_TENS, "findings": []})
     assert not denied(result), f"the plan should be allowed:\n{result.stdout}"
     assert "passed" in dialog_message(result) and "intent 10/10" in dialog_message(result)
+    assert "intent 10/10" in context(result), "Claude needs the scores to save them with the plan"
     prompt = stub.prompt.read_text()
     assert LONG_PLAN.strip() in prompt, "the reviewer should see the plan"
     assert "British Spelling" in prompt, "the reviewer should see the writing style rule"
 
 
 def test_a_plan_at_the_bar_passes_and_shows_its_findings(tmp_path):
-    """Scores of 8 with decisions at 10 allow the plan, and the approval dialog lists what the reviewer found."""
+    """Scores of 8 with decisions at 10 allow the plan, and the user and Claude both get the scores and findings."""
     stub = _make_stub(tmp_path)
     scores = {theme: 8 for theme in ALL_TENS} | {"decisions": 10}
     result = stub(LONG_PLAN, {"scores": scores, "findings": ["plan: step 3 has no check."]})
     assert "passed" in dialog_message(result) and "plan 8/10" in dialog_message(result)
     assert "- plan: step 3 has no check." in dialog_message(result), "the user should see the lower finding"
+    assert "plan 8/10" in context(result), "Claude needs the scores to save them with the plan"
+    assert "- plan: step 3 has no check." in context(result), "Claude needs the findings to save them too"
 
 
 def test_a_plan_weak_only_on_writing_style_passes_and_shows_its_findings(tmp_path):

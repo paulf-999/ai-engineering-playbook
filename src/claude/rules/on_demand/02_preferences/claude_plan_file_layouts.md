@@ -21,6 +21,7 @@ Write `spec.md` in this layout, filling in every field on saving, with "none" fo
 ## Files Changed
 ## Why
 ## Out of Scope
+## Quality Score
 ```
 
 ## 🪜 Plan Layout
@@ -43,6 +44,7 @@ See [intent.md](intent.md) and [spec.md](spec.md).
 ## Decisions Agreed
 ## Assumptions
 ## Plan
+## Quality Score
 ```
 
 ## 📞 Called By

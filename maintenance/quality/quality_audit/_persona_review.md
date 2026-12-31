@@ -22,7 +22,7 @@ No reader uses the word "over-engineered" for the repo, but all three find what 
 
 ## 🎯 Shared Points
 
-"Open" means nobody has decided what to do about it yet:
+"Open" means the maintainer hasn't decided what to do yet. This run only records findings, so no open point has an issue:
 
 | # | Theme | Raised by | Impact | Status |
 |---|---|---|---|---|
@@ -48,13 +48,13 @@ Seven of the 10 points from the last run, on 2026-11-18, came up again, and thre
 | 🧰 **Setup prerequisites and switches** | Yes: DE, DA, EM | Point 6. No reader would stop there for good |
 | 🏷️ **One team's conventions** | Yes: DE, DA, EM | Point 1, now the main blocker |
 | 🔧 **Installing changes behaviour** | Yes: DE, DA, EM | Points 3 and 4 |
-| 🗄️ **Maintainer material outweighs the product** | No | The complaint moved to what's installed. The clones left some of this material out |
+| 🗄️ **Maintainer material outweighs the product** | No, but not a like-for-like test | The clones left some of this material out. The complaint moved to what's installed |
 | 😀 **Emoji density** | No | |
 | 📖 **Jargon** | Yes: DE, DA | Point 10. It's now the README's, and both praise the guide's glossary |
 | 🎯 **No single recommended command** | Yes: DE, EM | Point 11. [#384](https://github.com/paulf-999/ai-engineering-playbook/pull/384) fixed it, then [#418](https://github.com/paulf-999/ai-engineering-playbook/pull/418) reversed the order |
 | 👋 **README doesn't say who it's for** | Yes: DA, EM | Point 9. [#384](https://github.com/paulf-999/ai-engineering-playbook/pull/384) fixed it, then [#404](https://github.com/paulf-999/ai-engineering-playbook/pull/404) removed the line |
 | 📏 **Airflow and infra guides unmeasured** | No | Since measured, and DE cites the Airflow results |
-| 👤 **Preferences read as one person's taste** | Yes: DE | [#411](https://github.com/paulf-999/ai-engineering-playbook/pull/411) made them install by default |
+| 👤 **Preferences read as one person's taste** | Yes: DE | [#411](https://github.com/paulf-999/ai-engineering-playbook/pull/411) made an "Everywhere" install include them by default |
 
 ## 💬 Single-Reader Points
 
@@ -62,10 +62,4 @@ Seven of the 10 points from the last run, on 2026-11-18, came up again, and thre
 - 📊 **DA:** `limit_rows()` can make dev totals wrong, and there's no guide to business requests, dbt releases, Looker or Omni. `dbt.md` asks for `dbt test` before a PR, but not a build.
 - 🧭 **EM:** `git-create-pr` stops in a repo with no PR template, which the install doesn't add. EM also wants a named owner, and a comparison with a one-page `CLAUDE.md`.
 
-## 💪 Shared Strengths
-
-All three readers named the same three:
-
-- 📊 **Honest Evidence:** the measured runs report the weak results too.
-- 🧯 **Careful Installer:** it asks for a typed confirmation, backs up what it replaces and can be undone.
-- 🔒 **Safety Defaults:** `rm -rf` and reads of `.env` and key files are blocked.
+All three readers named the same strengths: measured runs that report the weak results too, a careful installer that backs up and can be undone, and blocked `rm -rf` and secret-file reads.

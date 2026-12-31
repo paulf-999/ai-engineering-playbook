@@ -38,7 +38,7 @@ Use ISO format where dates are machine-readable, sortable, or stored:
 - Changelog and release note dates
 - Log entries and audit outputs
 - Code files and technical documentation
-- Memory files and plan files
+- Memory files
 
 ---
 

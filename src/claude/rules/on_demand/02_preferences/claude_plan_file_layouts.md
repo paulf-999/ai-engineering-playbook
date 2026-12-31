@@ -11,7 +11,7 @@ Write `spec.md` in this layout, filling in every field on saving, with "none" fo
 
 **Source:** <full link, or "none">
 
-**Saved:** <UTC datetime>\
+**Saved:** <YYYY-MM-DD - HH:MM (GMT)>\
 **Approved By:** <role, such as maintainer, never a name>\
 **Edits after Plan:** 0
 
@@ -25,7 +25,7 @@ Write `spec.md` in this layout, filling in every field on saving, with "none" fo
 
 ## 🪜 Plan Layout
 
-Write `plan.md` in this layout, with "none" for an empty section and the steps table under `## Plan`:
+Write `plan.md` in this layout, with "none" for an empty section, and tables under `## Decisions Agreed`, `## Assumptions` and `## Plan`:
 
 ```markdown
 # Plan: <topic>

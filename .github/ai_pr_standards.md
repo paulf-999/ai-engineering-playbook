@@ -25,4 +25,4 @@ They cover PRs only. For data and access, see the [security rule](../src/claude/
 
 ## ⚖️ How Strict Each Rule Is
 
-A "should" is advice, while breaking a "must" makes the Claude review ask for changes.
+The Claude review asks for changes when a PR breaks a "must", and its status fails until each broken rule is fixed or declined with a reason.

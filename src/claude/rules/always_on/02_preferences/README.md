@@ -1,6 +1,6 @@
 # 👤 02_preferences
 
-**Purpose:** one person's taste, loaded in every session, and left out with `make install PREFERENCES=0`.
+**Purpose:** one person's taste, loaded in every session once installed with `make install PREFERENCES=1`.
 
 | File | What it covers |
 |---|---|

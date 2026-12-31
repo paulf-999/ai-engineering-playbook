@@ -6,7 +6,8 @@ set -euo pipefail  # Fail fast, including on unset variables and errors anywhere
 # Usage: [OPTION=value ...] src/sh/claude_install_config.sh, from the repo root (make install and make uninstall call it)
 #        PROJECT=<repo>   use that repo's .claude/ folder instead, without preferences
 #        HOOKS=1          with PROJECT, include the done checks hook
-#        PREFERENCES=0    leave out the preferences: rules and hooks in 02_preferences/ folders, and two skills
+#        PREFERENCES=1    include the preferences: rules and hooks in 02_preferences/ folders, and two skills
+#        PREFERENCES=0    leave them out; with neither, repeat the last install's choice, or leave them out of a first one
 #        UNINSTALL=1      remove what the last install added, restoring the files it replaced
 #        YES=1            skip install's typed confirmation, but never from Claude Code
 #        RENDER_PYTHON=   a Python that has Jinja, if not the repo's .venv
@@ -71,7 +72,7 @@ run_uninstall() {
     rm -f "${DENY_MANIFEST}"
 }
 
-# File saved plans by status and month, and archive old drafts, which is a preference, so it's skipped with PREFERENCES=0 and in a project
+# File saved plans by status and month, and archive old drafts, which is a preference, so it's skipped when preferences don't install
 file_plans() {
     [[ "${PREFERENCES}" == 1 ]] || return 0
     if ! python3 "$(dirname "${BASH_SOURCE[0]}")/../py/claude_manage_plans.py" clean --yes; then

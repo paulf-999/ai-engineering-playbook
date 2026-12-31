@@ -10,7 +10,7 @@ Every rule sits in a load-time folder, then a kind folder: `rules/<always_on|pat
 |---|---|---|---|
 | 🧰 **Standard** | Good practice for anyone using the tool, whatever their team | `01_standards/` | Always |
 | 🏢 **Team convention** | This company's own choice for its shared work: folder layouts, environment names, naming patterns, macros, helper modules, CI and vendor tools, lint skips, required fields, version pins or house writing style | A `_team_conventions` file beside the standard or style guide it extends | By default, since the repo starts the team from its shared conventions |
-| 👤 **Preference** | Something the maintainer has ruled a preference: how Claude lays out its replies and docs, where it keeps one user's own working files, how much review a plan or new PR gets, or how someone tunes their own setup | `02_preferences/`, or named in the installer's [`is_preference()`](../../../../src/sh/claude_install_config/_file_selection.sh) for a skill | Unless `make install PREFERENCES=0`, or a one-repo install |
+| 👤 **Preference** | Something the maintainer has ruled a preference: how Claude lays out its replies and docs, where it keeps one user's own working files, how much review a plan or new PR gets, or how someone tunes their own setup | `02_preferences/`, or named in the installer's [`is_preference()`](../../../../src/sh/claude_install_config/_file_selection.sh) for a skill | Only with `make install PREFERENCES=1`, and never in a one-repo install |
 
 ## ⚖️ Deciding
 

@@ -29,17 +29,19 @@ def test_require_typed_accepts_only_the_exact_word(answer, code):
     ("variables", "reason", "note"),
     [
         ({"PREFERENCES": "1"}, "no longer in the repo", None),
-        ({"PREFERENCES": "0"}, "holds preferences, left out", "rerun with a plain make install"),
+        ({"PREFERENCES": "0"}, "holds preferences, left out", "add them with make install PREFERENCES=1"),
         ({"PREFERENCES": "0", "PROJECT": "/repo"}, "holds preferences, left out", "don't install into a project"),
     ],
 )
-def test_print_removals_says_why_and_how_to_keep_preferences(variables, reason, note):
+def test_removals_say_why_and_how_to_get_preferences(variables, reason, note):
     """Each removed preference gets its reason, and a note that fits the kind of install."""
     path = "rules/always_on/02_preferences/style.md"
-    result = run_library(f"REMOVED_FILES=({path}); print_removals", **variables)
+    result = run_library(f"REMOVED_FILES=({path}); print_removals; print_opt_in_note", **variables)
     assert f"  {path} ({reason})" in result.stdout, result.stdout + result.stderr
     notes = [
-        text for text in ("rerun with a plain make install", "don't install into a project") if text in result.stdout
+        text
+        for text in ("add them with make install PREFERENCES=1", "don't install into a project")
+        if text in result.stdout
     ]
     assert notes == ([note] if note else []), "only the fitting note should print"
 

@@ -32,20 +32,24 @@ select_files() {
     list_removed_files
 }
 
-# Settle PREFERENCES: 0 leaves preferences out, otherwise they install,
-# except into a project, which never gets them, since its .claude/ folder is shared
+# Settle PREFERENCES: 1 installs preferences, 0 leaves them out, and unset repeats the last install's choice, with none in a
+# first install, or ever in a project, since its .claude/ folder is shared
 resolve_preferences() {
-    case "${PREFERENCES}" in
-        0) ;;
-        "")
-            PREFERENCES=1
-            if [[ -n "${PROJECT}" ]]; then PREFERENCES=0; fi
-            ;;
-        *)
-            log_message "${ERROR}" "PREFERENCES can only be 0, not '${PREFERENCES}', since preferences install by default - nothing changed."
+    if [[ -n "${PREFERENCES}" && "${PREFERENCES}" != [01] ]]; then
+        log_message "${ERROR}" "PREFERENCES can only be 1 or 0, not '${PREFERENCES}' - nothing changed."
+        exit 1
+    fi
+    if [[ -n "${PROJECT}" ]]; then
+        if [[ "${PREFERENCES}" == 1 ]]; then
+            log_message "${ERROR}" "${PROJECT_PREFERENCES_NOTE} - nothing changed."
             exit 1
-            ;;
-    esac
+        fi
+        PREFERENCES=0
+    elif [[ -z "${PREFERENCES}" ]]; then
+        PREFERENCES=0
+        # only a 02_preferences/ folder shows the choice, since installs without preferences once included the two skills
+        if grep -qs '/02_preferences/' -- "${MANIFEST}"; then PREFERENCES=1; fi
+    fi
 }
 
 # Succeed if a source or installed path is a preference, by its folder, or by name for a skill, as skills have no kind folders

@@ -1,6 +1,6 @@
 # 🧱 Markdown Style
 
-**Purpose:** how headings, lists and tables are laid out, so every page scans the same way. It's a preference, left out with `make install PREFERENCES=0`.
+**Purpose:** how headings, lists and tables are laid out, so every page scans the same way. It's a preference, installed only with `make install PREFERENCES=1`.
 
 These rules cover markdown docs, while chat replies follow [`claude_output_format.md`](../../always_on/02_preferences/claude_output_format.md).
 

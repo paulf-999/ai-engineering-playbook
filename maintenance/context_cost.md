@@ -8,7 +8,7 @@
 This page belongs to the repo's maintenance records. `make context_cost` writes it from `src/claude/` and prints every file's tokens in the terminal, and a pre-commit hook rewrites and stages it when a commit changes `src/claude/`, so don't edit the tables by hand.
 
 - 🔒 **Every Session:** counts towards the [always-on budget](../docs/target_architecture/architecture/_budget_and_guards.md#-always-on-budget), which also counts this repo's own `CLAUDE.md`.
-- 👤 **Every Session, Unless Opted Out:** preferences, which load in every session unless `make install PREFERENCES=0` leaves them out, and never in a one-repo install. The budget check always counts them, the worst case.
+- 👤 **Every Session, If Opted In:** preferences, which load in every session once `make install PREFERENCES=1` adds them, and never in a one-repo install. The budget check always counts them, the worst case.
 - 📂 **Path-Scoped Rules:** loads only once Claude opens a file that matches one of its globs.
 - 💤 **On Demand:** loads only when Claude follows a pointer to it.
 
@@ -29,7 +29,7 @@ This page belongs to the repo's maintenance records. `make context_cost` writes 
 | 11 | `skills/_git_skills/git-review-pr/SKILL.md` (description) | ~37 |
 | | **Subtotal** | **~2561** |
 
-## 👤 Every Session, Unless Opted Out
+## 👤 Every Session, If Opted In
 
 | # | File | Tokens |
 |---|---|---|
@@ -47,4 +47,4 @@ This page belongs to the repo's maintenance records. `make context_cost` writes 
 | Load type | Files | Tokens |
 |---|---|---|
 | 📂 Path-scoped rules, with matching files | 26 | ~12000 |
-| 💤 On demand, via a pointer | 96 | ~70400 |
+| 💤 On demand, via a pointer | 96 | ~70500 |

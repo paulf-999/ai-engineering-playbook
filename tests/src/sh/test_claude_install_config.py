@@ -24,7 +24,7 @@ SCRIPT = SCRIPTS_DIR / "claude_install_config.sh"
 SOURCE = REPO_ROOT / "src" / "claude"
 
 
-# a preference that PREFERENCES=0 leaves out
+# a preference, which installs only when asked for
 OUTPUT_FORMAT = "rules/always_on/02_preferences/claude_output_format.md"
 
 
@@ -123,10 +123,10 @@ def test_the_prompt_names_only_your_own_files_it_would_replace(tmp_path):
 
 
 @pytest.fixture(scope="module")
-def default_install(tmp_path_factory):
-    """Install once into a fresh config directory, shared by the tests that only read a plain install."""
-    target = tmp_path_factory.mktemp("default_install")
-    result = run_install(target, answer="install", cwd=REPO_ROOT)
+def full_install(tmp_path_factory):
+    """Install everything once, preferences included, shared by the tests that only read an install."""
+    target = tmp_path_factory.mktemp("full_install")
+    result = run_install(target, answer="install", cwd=REPO_ROOT, PREFERENCES="1")
     assert result.returncode == 0, f"install should succeed:\n{result.stdout}{result.stderr}"
     return target
 
@@ -135,35 +135,35 @@ def default_install(tmp_path_factory):
 BOOKKEEPING = {".playbook_install_manifest", ".playbook_install_deny_rules", "settings.json"}
 
 
-def test_install_copies_every_tracked_file(default_install):
+def test_install_copies_every_tracked_file(full_install):
     """Each tracked file, preferences included, and nothing else installs, with on-demand files in _on_demand/ and
     grouped skills flat."""
     sources = tracked_config_files()
     assert sources, "git should list at least one file under src/claude/"
     installed = {installed_path(path): path for path in sources}
-    on_disk = installed_files(default_install)
+    on_disk = installed_files(full_install)
     assert set(installed) <= on_disk, f"missing: {set(installed) - on_disk}"
     expected = {installed_path(path) for path in tracked_config_files(include_preferences=True)}
-    assert on_disk - BOOKKEEPING == expected, "a default install should install everything, preferences included"
-    manifest = (default_install / ".playbook_install_manifest").read_text().splitlines()
+    assert on_disk - BOOKKEEPING == expected, "PREFERENCES=1 should install everything, preferences included"
+    manifest = (full_install / ".playbook_install_manifest").read_text().splitlines()
     assert set(manifest) == expected, "the manifest should list this install"
     for target, source in installed.items():
-        copied, original = (default_install / target).read_bytes(), (SOURCE / source).read_bytes()
+        copied, original = (full_install / target).read_bytes(), (SOURCE / source).read_bytes()
         if target.endswith(".md"):
             # install corrects the paths of relative links, which their own test checks
             copied, original = (re.sub(rb"\]\(\.\./[^)#\s]+", b"](", text) for text in (copied, original))
         assert copied == original, f"{target} should match {source}"
-    assert (default_install / "_on_demand" / "01_standards" / "claude_config" / "guiding_principles.md").is_file(), (
+    assert (full_install / "_on_demand" / "01_standards" / "claude_config" / "guiding_principles.md").is_file(), (
         "on-demand files should install to _on_demand/"
     )
-    assert not (default_install / "rules" / "on_demand").exists(), "no on-demand file should install under rules/"
-    assert not (default_install / "on_demand").exists(), "no on-demand file should install to on_demand/"
+    assert not (full_install / "rules" / "on_demand").exists(), "no on-demand file should install under rules/"
+    assert not (full_install / "on_demand").exists(), "no on-demand file should install to on_demand/"
     assert (SOURCE / "skills" / "_git_skills" / "git-create-pr" / "SKILL.md").is_file(), "the repo should group it"
-    assert (default_install / "skills" / "git-create-pr" / "SKILL.md").is_file(), "the skill should install flat"
-    assert not (default_install / "skills" / "_git_skills").exists(), "no group folder, nor its README, should install"
+    assert (full_install / "skills" / "git-create-pr" / "SKILL.md").is_file(), "the skill should install flat"
+    assert not (full_install / "skills" / "_git_skills").exists(), "no group folder, nor its README, should install"
 
 
-@pytest.mark.parametrize("install", ["default_install", "default_project_install"])
+@pytest.mark.parametrize("install", ["full_install", "default_project_install"])
 def test_no_installed_file_points_at_a_bare_on_demand_path(install, request):
     """Each pointer names _on_demand/, where on-demand files install, never the bare on_demand/ folder."""
     target = request.getfixturevalue(install)
@@ -181,7 +181,7 @@ def climbing_links(path):
     return re.findall(r"\]\((\.\./[^)#\s]+)", path.read_text())
 
 
-@pytest.mark.parametrize("install", ["default_install", "default_project_install"])
+@pytest.mark.parametrize("install", ["full_install", "default_project_install"])
 def test_relative_links_reach_their_targets_once_installed(request, install):
     """Each link that climbs out of its folder leads to where its target installs, whether either file moved or not."""
     target = request.getfixturevalue(install)
@@ -224,7 +224,7 @@ def upgraded_install(tmp_path_factory):
     permissions = {"allow": ["Bash(ls)"], "deny": ["Bash(rm:*)", "Read(old)"]}
     seed_settings(target, target, model="opus", permissions=permissions)
 
-    result = run_install(target, answer="install")
+    result = run_install(target, answer="install", PREFERENCES="1")
 
     assert result.returncode == 0, f"install should succeed:\n{result.stdout}{result.stderr}"
     return target
@@ -707,10 +707,10 @@ def test_yes_is_refused_inside_claude_code(tmp_path):
     assert not any(tmp_path.iterdir()), "nothing should be written"
 
 
-def test_authoring_templates_and_readmes_never_install(default_install):
+def test_authoring_templates_and_readmes_never_install(full_install):
     """Authoring templates and READMEs, which explain folders to people browsing, stay in the repo, while templates
     that rules point to still install."""
-    installed = installed_files(default_install)
+    installed = installed_files(full_install)
     assert not {path for path in installed if path in AUTHORING_TEMPLATES or path.startswith("_templates/skills/")}
     assert "_templates/preferences/TODO.md.template" in installed, "the TODO template a preference points to installs"
     for readme in ("README.md", "hooks/README.md", "rules/always_on/README.md"):
@@ -724,40 +724,66 @@ def preference_files(target):
     return {path for path in installed_files(target) if is_preference(path)}
 
 
-@pytest.mark.parametrize("value", ["1", "yes"])
-def test_a_preferences_value_other_than_0_is_refused(tmp_path, value):
-    """PREFERENCES can only be 0, since preferences install by default, and a refused install changes nothing."""
-    refused = run_install(tmp_path, answer="install", PREFERENCES=value)
+@pytest.mark.parametrize(
+    ("project", "value", "reason"), [(False, "yes", "can only be 1 or 0"), (True, "1", "don't install into a project")]
+)
+def test_a_preferences_value_that_cant_apply_is_refused(tmp_path, project, value, reason):
+    """PREFERENCES can only be 1 or 0, and never 1 in a project, and a refused install changes nothing."""
+    config, repo = tmp_path / "config", tmp_path / "repo"
+    repo.mkdir()
+    refused = run_install(config, answer="install", PREFERENCES=value, **({"PROJECT": str(repo)} if project else {}))
 
     assert refused.returncode == 1, f"PREFERENCES={value} should be refused:\n{refused.stdout}"
-    assert "can only be 0" in refused.stdout + refused.stderr, "it should say which value works"
-    assert not (tmp_path / "CLAUDE.md").exists(), "a refused install should change nothing"
+    assert reason in refused.stdout, "it should say why"
+    assert not config.exists() and not any(repo.iterdir()), "a refused install should change nothing"
 
 
-def test_opting_in_and_out_then_uninstalling_leaves_only_the_users_files(tmp_path):
-    """PREFERENCES=0 removes the preferences, a plain install restores them, and uninstall leaves the user's files."""
+def test_a_first_install_of_the_whole_config_has_no_preferences(tmp_path):
+    """A plain first install adds the standards and the plan sections hook, but no preference or preference's hook."""
+    result = run_install(tmp_path, answer="install", cwd=REPO_ROOT)
+    assert result.returncode == 0, f"install should succeed:\n{result.stdout}{result.stderr}"
+    assert installed_files(tmp_path) - BOOKKEEPING == {installed_path(path) for path in tracked_config_files()}
+    assert preference_files(tmp_path) == set(), "a first install should have no preferences"
+    assert preference_hook_commands(tmp_path) == [] and len(plan_hook_commands(tmp_path)) == 1
+    assert "PREFERENCES=1" in result.stdout, "it should say how to add them"
+
+
+# the skills became preferences later, so an older install without preferences may still list them
+@pytest.mark.parametrize(
+    ("listed", "kept"), [(OUTPUT_FORMAT, True), ("skills/claude-kaizen/SKILL.md", False)], ids=["with", "without"]
+)
+def test_a_plain_install_over_an_older_one_keeps_its_choice(tmp_path, listed, kept):
+    """An install from before preferences were opt-in keeps them if it had them, and isn't opted in by a skill."""
+    (tmp_path / listed).parent.mkdir(parents=True)
+    (tmp_path / listed).write_text("from an earlier install\n")
+    (tmp_path / ".playbook_install_manifest").write_text(f"{listed}\n")
+    result = run_install(tmp_path, answer="install")
+    assert result.returncode == 0, f"install should succeed:\n{result.stdout}{result.stderr}"
+    assert (tmp_path / OUTPUT_FORMAT).exists() is kept, "the earlier choice should be kept"
+    assert len(preference_hook_commands(tmp_path)) == (2 if kept else 0), "the hooks should follow the choice"
+
+
+def test_the_preferences_choice_is_remembered_until_changed_or_uninstalled(tmp_path):
+    """Plain installs repeat the last choice, and uninstall leaves only the user's files, so the next starts afresh."""
     config = tmp_path / "config"
     config.mkdir()
     (config / "CLAUDE.md").write_text("my old config\n")
-    for flag in ("", "0", "", "0"):
+    for flag, expected in (("", False), ("1", True), ("", True), ("0", False), ("", False), ("1", True)):
         result = run_install(config, answer="install", **({"PREFERENCES": flag} if flag else {}))
         assert result.returncode == 0, f"install with PREFERENCES={flag!r} should work:\n{result.stdout}"
-        if flag:
-            assert preference_files(config) == set(), "PREFERENCES=0 should remove every preference"
-            assert preference_hook_commands(config) == [], "PREFERENCES=0 should unregister the preferences' hooks"
-            assert not (config / "rules" / "always_on" / "02_preferences").exists(), (
-                "the empty folder should be removed"
-            )
-            assert "rerun with a plain make install" in result.stdout, "it should say how to keep them"
-        else:
-            assert (config / OUTPUT_FORMAT).exists(), "a plain install should bring the preferences back"
-            assert len(preference_hook_commands(config)) == 2, "a plain install should register the preferences' hooks"
+        assert (config / OUTPUT_FORMAT).exists() is expected, f"wrong preferences after PREFERENCES={flag!r}"
+        assert len(preference_hook_commands(config)) == (2 if expected else 0), "the hooks should follow the choice"
+        if not expected:
+            assert preference_files(config) == set(), "every preference should be left out"
+            assert not (config / "rules" / "always_on" / "02_preferences").exists(), "no empty folder should be left"
 
     result = run_install(config, answer="uninstall", UNINSTALL="1")
 
     assert result.returncode == 0, f"uninstall should succeed:\n{result.stdout}{result.stderr}"
     assert installed_files(config) - {"settings.json"} == {"CLAUDE.md"}, "only the user's own files should remain"
     assert (config / "CLAUDE.md").read_text() == "my old config\n", "the user's CLAUDE.md should be restored"
+    assert run_install(config, answer="install").returncode == 0, "the next install should work"
+    assert preference_files(config) == set(), "an install after an uninstall should start afresh"
 
 
 def seed_plans(tmp_path):
@@ -774,9 +800,9 @@ def seed_plans(tmp_path):
 
 
 def test_a_global_install_files_plans(tmp_path):
-    """A plain install says it files plans, then files saved plans and archives old scratch plans."""
+    """An install with preferences says it files plans, then files saved plans and archives old scratch plans."""
     home, config, plan, scratch = seed_plans(tmp_path)
-    result = run_install(config, answer="install", HOME=str(home))
+    result = run_install(config, answer="install", HOME=str(home), PREFERENCES="1")
     assert result.returncode == 0, f"install should succeed:\n{result.stdout}{result.stderr}"
     assert "files saved plans" in result.stdout, "the confirmation should mention filing"
     assert not plan.exists() and (config / "_plans" / "done" / "x" / "plan.md").is_file()
@@ -792,7 +818,7 @@ def test_other_runs_leave_plans_alone(tmp_path, skip):
         "PROJECT": ("install", 0, {"PROJECT": str(tmp_path / "project")}),
         "PREFERENCES": ("install", 0, {"PREFERENCES": "0"}),
         "UNINSTALL": ("uninstall", 0, {"UNINSTALL": "1"}),
-        "cancelled": ("no", 1, {}),
+        "cancelled": ("no", 1, {"PREFERENCES": "1"}),
     }[skip]
     if skip == "UNINSTALL":
         # a manifest and one installed file give the uninstall something to remove
@@ -813,7 +839,7 @@ def test_a_filing_failure_only_warns(tmp_path, exit_code):
     python.write_text(f"#!/bin/sh\nexit {exit_code}\n")
     python.chmod(0o755)
     path = f"{python.parent}{os.pathsep}{os.environ['PATH']}"
-    result = run_install(config, answer="install", HOME=str(home), PATH=path)
+    result = run_install(config, answer="install", HOME=str(home), PATH=path, PREFERENCES="1")
     assert result.returncode == 0, f"install should still succeed:\n{result.stdout}{result.stderr}"
     assert "plans weren't filed" in result.stdout, "the failure should be reported"
     assert (config / "CLAUDE.md").is_file() and plan.exists()

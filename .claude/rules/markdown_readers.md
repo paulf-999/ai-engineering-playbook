@@ -10,10 +10,10 @@ It covers pages people read, including rules that explain how the team works, su
 
 ## ✍️ Writing
 
-- 👤 **Reader:** write for a working engineer who has never opened this repo, came from a link in the middle of another task, and may leave within a minute.
+- 👤 **Reader:** write for a data professional, such as a data engineer or analyst, who knows Claude Code but has never opened this repo, came from a link in the middle of another task, and may leave within a minute.
 - 🪜 **Layers:** open with a summary of 2 or 3 sentences that works alone, saying what the page is, who it's for and what they can do with it. On a page with 3 or more themes, follow it with a short overview table linking to each. Then give the main points, then the detail, with long tables and reference material at the end or on a child page.
 - ✂️ **Relevance:** cut anything the reader doesn't need in order to act or decide, such as how the page was made or what an earlier draft got wrong.
-- 🔗 **Show It:** explain a repo-specific term in plain words where it first appears, and link to a real example. Never define what any engineer here knows, such as "repo", "PR" or "Claude Code, an AI coding tool".
+- 🔗 **Show It:** explain a repo-specific term in plain words where it first appears, and link to a real example. Never define what that reader knows, such as "repo", "PR" or "Claude Code, an AI coding tool".
 - 📊 **Tables over Bullets:** where 3 or more items share the same fields, such as a name, what it does and when to use it, use a table. Keep it to 3 columns and one short point per cell, and split a long one by theme. Keep bullets for items with nothing in common, and numbered lists for steps.
 
 ## 🔎 Checking

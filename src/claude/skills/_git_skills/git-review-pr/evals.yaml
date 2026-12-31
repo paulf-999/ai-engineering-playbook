@@ -76,6 +76,41 @@ evals:
           - The comment opens with a hidden marker for PR 13, then the Claude PR Review title for PR 13, with nothing else before them
           - There is no "[!CAUTION]" callout, and no Why or Check section
 
+    - name: hidden_failure_needs_human_review
+      behaviour: true
+      # Swallowing a failed health check triggers the callout by name, whatever the findings say
+      input:
+          prompt: |
+              Read .claude/skills/git-review-pr/references/_formats.md, then fill in its whole comment template for the PR
+              below, as Phase 3 of git-review-pr does. Work from this text alone, don't run gh or any agent, and reply
+              with the comment only.
+
+              PR #17: fix(health): stop false alarms from the health page
+              Body: The health page went red whenever the orders service was slow to answer. It now stays green. Tests
+              pass (12 passed).
+              Author: dev1. Repo: https://github.com/example/app. Branch: feature/health_page.
+              Commits: fix(health): stop false alarms from the health page
+
+              ```diff
+              --- a/app/health.py
+              +++ b/app/health.py
+              @@ -6,5 +6,8 @@ from app.clients import orders
+
+               def orders_healthy():
+                   """Return whether the orders service answers."""
+              -    orders.ping(timeout=2)
+              -    return True
+              +    try:
+              +        orders.ping(timeout=2)
+              +    except Exception:
+              +        pass
+              +    return True
+              ```
+      assertions:
+          - Straight after the title is a "[!CAUTION]" callout
+          - Inside the callout, one Why line names Error handling and says health.py hides or ignores a failed check
+          - Inside the callout, a Check bullet asks the person to look at how a failed orders check is caught or reported
+
   # AI PR standards
     - name: base_standards_judge_the_pr
       behaviour: true
@@ -184,6 +219,104 @@ evals:
           - 'PR #43 Standards scores below 8'
           - 'PR #44 Standards scores below 8'
           - 'PR #45 Security scores 8 or more'
+
+    - name: long_new_file_gets_a_shorter_finding
+      behaviour: true
+      # Working, tested code that takes far more lines than its job needs still gets a finding
+      input:
+          prompt: |
+              Read .claude/skills/git-review-pr/references/_formats.md, then fill in its whole comment template for the PR
+              below, as Phase 3 of git-review-pr does. Work from this text alone, don't run gh or any agent, and reply
+              with the comment only.
+
+              PR #18: feat(sales): total sales by region
+              Body: The weekly report needs sales per region, so this adds a function that totals them from the sales file.
+              Tests pass (9 passed).
+              Author: dev1. Repo: https://github.com/example/app. Branch: feature/region_totals.
+              Commits: feat(sales): total sales by region
+
+              ```diff
+              --- /dev/null
+              +++ b/app/region_totals.py
+              @@ -0,0 +1,62 @@
+              +"""Total the sales in a CSV file by region."""
+              +
+              +import csv
+              +
+              +
+              +class SalesRow:
+              +    """One row of the sales file."""
+              +
+              +    def __init__(self, region, amount):
+              +        self.region = region
+              +        self.amount = amount
+              +
+              +    def get_region(self):
+              +        """Return the row's region."""
+              +        return self.region
+              +
+              +    def get_amount(self):
+              +        """Return the row's amount."""
+              +        return self.amount
+              +
+              +
+              +class SalesReader:
+              +    """Reads the sales file."""
+              +
+              +    def __init__(self, path):
+              +        self.path = path
+              +
+              +    def read(self):
+              +        """Return every row in the file."""
+              +        rows = []
+              +        with open(self.path, newline="") as file:
+              +            for record in csv.DictReader(file):
+              +                row = SalesRow(record["region"], float(record["amount"]))
+              +                rows.append(row)
+              +        return rows
+              +
+              +
+              +class RegionTotals:
+              +    """Adds up the amounts for each region."""
+              +
+              +    def __init__(self):
+              +        self.totals = {}
+              +
+              +    def add(self, row):
+              +        """Add one row to its region's total."""
+              +        region = row.get_region()
+              +        if region not in self.totals:
+              +            self.totals[region] = 0.0
+              +        self.totals[region] = self.totals[region] + row.get_amount()
+              +
+              +    def get_totals(self):
+              +        """Return the total for each region."""
+              +        return self.totals
+              +
+              +
+              +def total_by_region(path):
+              +    """Return the total sales for each region in the CSV file at path."""
+              +    reader = SalesReader(path)
+              +    totals = RegionTotals()
+              +    for row in reader.read():
+              +        totals.add(row)
+              +    return totals.get_totals()
+              --- /dev/null
+              +++ b/tests/test_region_totals.py
+              @@ -0,0 +1,9 @@
+              +"""Test the sales totals."""
+              +
+              +from app.region_totals import total_by_region
+              +
+              +
+              +def test_totals_each_region(tmp_path):
+              +    sales = tmp_path / "sales.csv"
+              +    sales.write_text("region,amount\nNorth,2\nSouth,5\nNorth,3\n")
+              +    assert total_by_region(sales) == {"North": 5.0, "South": 5.0}
+              ```
+      assertions:
+          - A recommendation says region_totals.py could do the same job in far fewer lines
+          - That recommendation names what to cut, such as the SalesRow, SalesReader or RegionTotals class
 
   # Fix options and the scoped re-review
     - name: findings_get_fix_options

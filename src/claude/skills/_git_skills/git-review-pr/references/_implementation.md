@@ -63,6 +63,7 @@ Call the Agent tool with `subagent_type: code-reviewer`, and pass it:
 ## 4️⃣ Phase 4 — Show and Amend
 
 - **Cold Read:** before showing the comment, and again after a re-review, run the Cold Read in [`git-create-pr`](../../git-create-pr/references/_phase1_gather.md#derivations) on the callout, verdict bullets and Summary, with these differences:
+  - **One File:** skip the Opening check, and use only the Whole Draft brief.
   - **Links:** add only those the Linking Rules in `_formats.md` allow, and otherwise explain in plain words.
   - **Never Change:** the layout, verdict, severities, triggers, findings or **Check** bullets' meaning.
   - **Can't Run:** show the comment anyway, and tell the user the check was skipped.

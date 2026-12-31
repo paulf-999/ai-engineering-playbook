@@ -12,6 +12,7 @@ paths:
 
 - 📁 **DAG as a Folder:** each DAG is a folder under `dags/topics/<topic>/` with `dag.py`, `config.yaml` and `README.md`, and shared code lives in `includes/`, not `plugins/`.
 - ⚙️ **Config:** every DAG reads its settings from its own `config.yaml`, through `your_dags_package.includes.common`.
+  - **Placeholder:** replace `your_dags_package` with the project's own package.
 - 🔁 **Retries:** `retries=3` and `retry_delay=timedelta(minutes=5)`, set once in `common.get_dag_default_args()`.
 - 🏷️ **Task IDs:** prefix tasks with `task_` and TaskGroups with `tg_`, and reuse the generators in `includes/airflow_tasks/` for Airbyte and dbt.
 - 🔐 **Shared Code:** callbacks, such as `email_notifications`, Connection IDs and Variables, such as `AIRFLOW_ENVIRONMENT_LEVEL`, live in `includes/` utilities.

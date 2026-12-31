@@ -9,14 +9,14 @@ paths:
 🧭 **Existing Projects First:** where a project already has its own clear layout, names, style or tools, follow those instead of this file and the team conventions it points to, and say so once. Use these conventions in a new or empty project, or where there's no clear pattern.
 
 - 🔠 **Case:** UPPERCASE keywords, functions and literals, such as `SELECT`, `COALESCE` and `NULL`.
-- 🏷️ **Singular Names:** `employee` over `employees`.
+- 🏷️ **Singular Table Names:** `employee` over `employees`.
 - 📋 **Leading Commas:** with one column per line, each comma starts its line:
 
 ```sql
 SELECT
-    order_id
-    , customer_id
-FROM orders
+    employee_id
+    , department_id
+FROM employee
 ```
 
 ## 📚 Read on Demand

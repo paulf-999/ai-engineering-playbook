@@ -65,4 +65,4 @@ Reviewing one GitHub PR before merge, when the team wants the same scored format
 - `references/_implementation.md` — the seven phases, the secret check, troubleshooting and FAQ
 - `references/_formats.md` — the comment template, scoring guides and linking rules
 - `scripts/git_review_pr_post.sh` — the secret check, and the only way the skill posts a comment
-- `evals.yaml` — 16 scenarios, 3 run by `make evals` and 13 by `make evals BEHAVIOUR=1`
+- `evals.yaml` — 18 scenarios, 3 run by `make evals` and 15 by `make evals BEHAVIOUR=1`

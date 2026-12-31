@@ -1,44 +1,39 @@
 # 📊 DORA: AI Capabilities Model
 
-**Purpose:** what the AI Capabilities Model from DORA (DevOps Research and Assessment) found, where its limits are, and how far it applies to this repo's design.
+**Purpose:** what DORA's 2025 research links to teams gaining more from AI, for anyone checking or changing this repo's design. Use it to see which findings apply to a personal Claude setup, and how far to trust them.
+
+| Section | What It Answers |
+|---|---|
+| 🎯 [Applicability](#-applicability-to-this-playbook) | Which capabilities matter here? |
+| 🧩 [The seven capabilities](#-the-seven-capabilities) | What is each one? |
+| 🔎 [Findings](#-findings-worth-carrying-forward) | What can the design use? |
+| ⚠️ [Limitations](#️-limitations) | How strong is the evidence? |
 
 ## 📋 Executive Summary
 
-- 📊 **What It Is:** DORA's 2025 research, drawing on nearly 5,000 technology professionals, naming seven capabilities that shape how much teams gain from AI (p. 3).
+- 📊 **What It Is:** research by DORA (DevOps Research and Assessment), drawing on nearly 5,000 technology professionals, naming seven capabilities that shape how much teams gain from AI (p. 3).
 - 🔊 **Core Idea:** "AI's primary role in software development is to amplify", magnifying an organisation's strengths and dysfunctions alike (p. 3).
 - ⚠️ **Caution:** the evidence comes from surveys and shows correlation, so treat each finding as a hypothesis to test.
 - 🎯 **Direct Fit:** curated internal context, strong version control, and small, frequent changes apply directly to a personal setup.
 - 🏢 **Organisational:** the other capabilities depend mainly on an organisation, so they apply here only indirectly or not at all.
 
-## 🔗 Source
+## 🎯 Applicability to This Playbook
 
-The report and how to cite it:
+How far each applies to this repo's personal Claude setup, as decided at the maintainer's review:
 
-- 📄 **Report:** [*DORA AI Capabilities Model*](https://dora.dev/ai/capabilities-model/report/), v. 2025.1, Google LLC, with citations retrieved October 2025 (p. 1).
-- ⚖️ **Licence:** CC BY-NC-SA 4.0, so it can be quoted with attribution for non-commercial use.
-- 🗓️ **Captured:** 2026-11-02, after reading in full the PDF the report page links to.
-- 🔢 **Page Numbers:** "p." means the report's printed page number, which is one less than the PDF page.
-- 🔎 **Reviewed:** 2026-11-11, with each quote, figure and page number checked against the PDF.
-- 🧪 **Methods:** the report defers to [*State of AI-assisted Software Development 2025*](https://dora.dev/research/2025/dora-report/) for how it was run (p. 94).
-
-## 📋 Overview
-
-The evidence behind DORA's AI Capabilities Model, its central claim, and how the report means it to be used.
-
-### 🔑 Key Points
-
-The report rests on these points:
-
-- 👥 **Evidence Base:** survey responses from nearly 5,000 technology professionals, plus over 100 hours of qualitative data (p. 3).
-- 🔊 **Central Claim:** "AI's primary role in software development is to amplify. It magnifies the strengths of high-performing organizations and the dysfunctions of struggling ones" (p. 3).
-- 📈 **Adoption:** 90% of respondents use AI as part of their work (p. 7).
-- 🧩 **Model:** seven capabilities that change how strongly AI adoption is linked to outcomes (p. 7).
-  - **Alongside:** they add to the DORA Core Model, DORA's long-standing model of what drives delivery performance, rather than replacing it (p. 7).
-- 🧪 **Intended Use:** "form hypotheses, run experiments, and measure the results" in your own context (p. 5).
+| Capability | Applies here | Why |
+|---|---|---|
+| 📣 Clear and communicated AI stance | Indirect | `security.md` sets this config's guarded uses, but workplace policy belongs to the employer |
+| 🗄️ Healthy data ecosystems | Out of scope (organisational) | Data quality sits with the organisation, though DataOps, applying software delivery practices to data pipelines, touches it |
+| 🔌 AI-accessible internal data | Direct | `CLAUDE.md` and rules are context engineering at personal scale, curated by the always-on budget and on-demand rules |
+| 🌿 Strong version control practices | Direct | Config and prompts are versioned here, with commit messages checked by a hook, though plans sit outside git in the Claude config directory |
+| 📦 Working in small batches | Direct | The PR size limit in the [contributing guidelines](../../../../.github/CONTRIBUTING.md), and splitting plans into small PRs, already support it |
+| 👤 User-centric focus | Indirect | The maintainer is the main user, and each plan's Intent and Spec sections write requirements first |
+| 🏗️ Quality internal platforms | Indirect | This repo acts as a small golden path, a ready-made, supported way to do a common task, but an organisation's platform is out of reach |
 
 ## 🧩 The Seven Capabilities
 
-What each of DORA's seven capabilities means, what it strengthens, and where the report covers it. Each capability changes how much a team gains from AI:
+Each changes how much a team gains from AI:
 
 | Capability | What it means, paraphrased | Strengthens AI's effect on | Pages |
 |---|---|---|---|
@@ -52,10 +47,6 @@ What each of DORA's seven capabilities means, what it strengthens, and where the
 
 ## 🔎 Findings Worth Carrying Forward
 
-Specific findings from DORA's report that are worth using in this repo's design. This section uses these terms:
-
-- 🥇 **Gold-Standard Code:** the repositories and branches that best show current conventions.
-
 ### 📦 Small Batches and Version Control
 
 The report recommends these habits:
@@ -67,16 +58,12 @@ The report recommends these habits:
 
 ### 🤖 AI Context
 
-These findings cover what to give AI:
-
 - 🧠 **Curate It:** give AI relevant context rather than volume, since irrelevant context degrades its answers (pp. 32–33).
-  - **Code:** index only gold-standard code (p. 32).
+  - **Code:** index only gold-standard code, the repositories and branches that best show current conventions (p. 32).
   - **Size:** "a 20-page standards document is often too much for a model" to attend to while solving a task (p. 32).
 - 📚 **Distil It:** have AI summarise a key source, then have a human expert check the summary (p. 32).
 
 ### 🏢 Stance, Users and Planning
-
-These findings sit beyond the code itself:
 
 - 🚦 **AI Stance:** sort uses into prohibited, permitted with guardrails, and allowed (p. 18).
 - 📝 **Spec-Driven Development:** writing requirements before code, named as an emerging way to keep AI-written code aligned with users (p. 55).
@@ -86,8 +73,6 @@ These findings sit beyond the code itself:
 - 🎯 **Prioritisation:** the report's guide to choosing what to improve first weighs what a team can change by itself (p. 90), which in a one-person repo is almost everything.
 
 ## ⚠️ Limitations
-
-What DORA's evidence can and can't show.
 
 ### 📏 Strength of the Evidence
 
@@ -109,19 +94,22 @@ These limits affect how far the findings transfer here:
 - 👥 **Teams and Organisations:** respondents rate their own work as well as their team's and organisation's, but most capabilities describe a team or organisation, so they don't transfer directly to one person's setup (p. 9).
 - 🏢 **Publisher:** Google Cloud runs DORA, and some examples use its own tools, though it names "GEMINI.md or CLAUDE.md" side by side (p. 40).
 
-## 🎯 Applicability to This Playbook
+## 📋 The Report's Own Claims
 
-How far each of DORA's capabilities applies to this repo's personal Claude setup, as decided at the maintainer's review. The table uses these terms:
+- 👥 **Evidence Base:** survey responses from nearly 5,000 technology professionals, plus over 100 hours of qualitative data (p. 3).
+- 🔊 **Central Claim:** "AI's primary role in software development is to amplify. It magnifies the strengths of high-performing organizations and the dysfunctions of struggling ones" (p. 3).
+- 📈 **Adoption:** 90% of respondents use AI as part of their work (p. 7).
+- 🧩 **Model:** seven capabilities that change how strongly AI adoption is linked to outcomes (p. 7).
+  - **Alongside:** they add to the DORA Core Model, DORA's long-standing model of what drives delivery performance, rather than replacing it (p. 7).
+- 🧪 **Intended Use:** "form hypotheses, run experiments, and measure the results" in your own context (p. 5).
 
-- 🗄️ **DataOps:** applying software delivery practices to data pipelines.
-- 🛤️ **Golden Path:** a ready-made, supported way to do a common task.
+## 🔗 Source
 
-| Capability | Applies here | Why |
-|---|---|---|
-| 📣 Clear and communicated AI stance | Indirect | `security.md` sets this config's guarded uses, but workplace policy belongs to the employer |
-| 🗄️ Healthy data ecosystems | Out of scope (organisational) | Data quality sits with the organisation, though DataOps work touches it |
-| 🔌 AI-accessible internal data | Direct | `CLAUDE.md` and rules are context engineering at personal scale, curated by the always-on budget and on-demand rules |
-| 🌿 Strong version control practices | Direct | Config and prompts are versioned here, with commit messages checked by a hook, though plans sit outside git in the Claude config directory |
-| 📦 Working in small batches | Direct | The PR size limit in the [contributing guidelines](../../../../.github/CONTRIBUTING.md), and splitting plans into small PRs, already support it |
-| 👤 User-centric focus | Indirect | The maintainer is the main user, and each plan's Intent and Spec sections write requirements first |
-| 🏗️ Quality internal platforms | Indirect | This repo acts as a small golden path, but an organisation's platform is out of reach |
+The report and how to cite it:
+
+- 📄 **Report:** [*DORA AI Capabilities Model*](https://dora.dev/ai/capabilities-model/report/), v. 2025.1, Google LLC, with citations retrieved October 2025 (p. 1).
+- ⚖️ **Licence:** CC BY-NC-SA 4.0, so it can be quoted with attribution for non-commercial use.
+- 🗓️ **Captured:** 2026-11-02, after reading in full the PDF the report page links to.
+- 🔢 **Page Numbers:** "p." means the report's printed page number, which is one less than the PDF page.
+- 🔎 **Reviewed:** 2026-11-11, with each quote, figure and page number checked against the PDF.
+- 🧪 **Methods:** the report defers to [*State of AI-assisted Software Development 2025*](https://dora.dev/research/2025/dora-report/) for how it was run (p. 94).

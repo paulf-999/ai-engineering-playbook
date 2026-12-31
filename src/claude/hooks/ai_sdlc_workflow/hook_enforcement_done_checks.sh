@@ -62,11 +62,15 @@ JQ_HELPERS='
 # Functions
 #=======================================================================
 
-# Print the commit the repo at $1 was on when the session in the transcript at $2 started, from git's reflog, or HEAD when
-# that can't be told, so work the session has already committed still counts
+# Print the first timestamp in the transcript at $1, to the second, or nothing if there isn't one
+session_start_time() {
+    jq -nr 'first(inputs | .timestamp? // empty) | sub("\\.[0-9]+Z$"; "Z")' "${1}" 2> /dev/null || true
+}
+
+# Print the commit the repo at $1 was on when the session started, at the time in $2, from git's reflog, or HEAD when that
+# can't be told, so work the session has already committed still counts
 session_start_commit() {
-    local repo="${1}" transcript="${2}" started
-    started="$(jq -nr 'first(inputs | .timestamp? // empty) | sub("\\.[0-9]+Z$"; "Z")' "${transcript}" 2> /dev/null || true)"
+    local repo="${1}" started="${2}"
     [[ -n "${started}" ]] && git -C "${repo}" rev-parse -q --verify "HEAD@{${started}}" 2> /dev/null && return 0
     git -C "${repo}" rev-parse -q --verify HEAD
 }
@@ -89,15 +93,23 @@ session_calls() {
 
 # Print the files in the repo at $1 that differ from the commit in $3, committed or not, plus new untracked ones, keeping
 # only those the calls in $2 show this session editing or naming in a Bash command, as paths from the repo's root
-# A command that only reads a file still names it, since the transcript can't tell reading from editing
+# A command that only reads a file still names it, since the transcript can't tell reading from editing, so a file only named
+# is left out if it last changed before the session started, at the time in $4
+# --no-renames lists a renamed file's old path too, which counts as deleted, since a rename keeps the file's modified time
 # With no readable transcript it prints them all, so the hook falls back to firing on any change
 session_changes() {
-    local root="${1}" calls="${2}" start="${3}" changed
-    changed="$(git -C "${root}" diff "${start}" --name-only; git -C "${root}" ls-files --others --exclude-standard)"
+    local root="${1}" calls="${2}" start="${3}" started="${4}" changed named
+    changed="$(git -C "${root}" diff "${start}" --name-only --no-renames; git -C "${root}" ls-files --others --exclude-standard)"
     [[ -n "${calls}" ]] || { echo "${changed}"; return 0; }
-    jq -r --arg root "${root}" --arg roots "${ROOTS}" --arg changed "${changed}" "${JQ_HELPERS}"'
+    named="$(jq -r --arg root "${root}" --arg roots "${ROOTS}" --arg changed "${changed}" "${JQ_HELPERS}"'
         . as $calls | $changed | split("\n")[] | select(test("[^/]$")) | . as $file
-        | select(any($calls[]; (edit_tool and .path == $root + "/" + $file) or names($file)))' <<< "${calls}" 2> /dev/null || true
+        | select(any($calls[]; (edit_tool and .path == $root + "/" + $file) or names($file)))' <<< "${calls}" 2> /dev/null || true)"
+    [[ -n "${named}" ]] || return 0
+    jq -r --arg root "${root}" --arg named "${named}" --arg started "${started}" \
+        --argjson modified "$(modified_times "${root}" "${named}")" "${JQ_HELPERS}"'
+        . as $calls | ($started | try fromdateiso8601 catch 0) as $started | $named | split("\n")[] | . as $file
+        | select(($modified[$file] // $started) >= $started
+            or any($calls[]; edit_tool and .path == $root + "/" + $file))' <<< "${calls}" 2> /dev/null || true
 }
 
 # Print a fingerprint of the files listed in $2, from the repo at $1, by their content, so committing them changes nothing
@@ -175,9 +187,9 @@ BLOCKS=0
 if [[ "$(jq -r '.stop_hook_active // false' <<< "${INPUT}")" == "true" ]]; then BLOCKS="$(cat "${BLOCKS_FILE}" 2> /dev/null || echo 0)"; fi
 
 TRANSCRIPT="$(jq -r '.transcript_path // empty' <<< "${INPUT}" 2> /dev/null || true)"
-CALLS="" UNCHECKED=""
+CALLS="" STARTED="" UNCHECKED=""
 # a transcript that can't be parsed says nothing about what this session changed
-if [[ -r "${TRANSCRIPT}" ]]; then CALLS="$(session_calls "${TRANSCRIPT}")" || exit 0; fi
+if [[ -r "${TRANSCRIPT}" ]]; then CALLS="$(session_calls "${TRANSCRIPT}")" || exit 0; STARTED="$(session_start_time "${TRANSCRIPT}")"; fi
 # git's list leaves out the current folder in a submodule
 ROOTS="$({ echo "${ROOT}"; git -C "${ROOT}" worktree list --porcelain | sed -n 's/^worktree //p'; } | sort -u)"
 while IFS= read -r WORKTREE; do
@@ -186,12 +198,12 @@ while IFS= read -r WORKTREE; do
     # a repo with no CLAUDE.md names no done checks, so sending Claude back would only ask it to guess
     [[ -f "${WORKTREE}/CLAUDE.md" || -f "${WORKTREE}/.claude/CLAUDE.md" ]] || continue
     # a repo with no commits yet has nothing to compare with
-    START="$(session_start_commit "${WORKTREE}" "${TRANSCRIPT}")" || continue
+    START="$(session_start_commit "${WORKTREE}" "${STARTED}")" || continue
     # work pulled from origin's main branch has already been merged, so start after it
     MERGED="$(git -C "${WORKTREE}" merge-base HEAD origin/HEAD 2> /dev/null || true)"
     [[ -z "${MERGED}" ]] || git -C "${WORKTREE}" merge-base --is-ancestor "${MERGED}" "${START}" || START="${MERGED}"
     # changes another session made aren't this session's to check
-    CHANGES="$(session_changes "${WORKTREE}" "${CALLS}" "${START}")"
+    CHANGES="$(session_changes "${WORKTREE}" "${CALLS}" "${START}" "${STARTED}")"
     [[ -n "${CHANGES}" ]] || continue
     FINGERPRINT="$(fingerprint "${WORKTREE}" "${CHANGES}")"
     STATE_FILE="${STATE_DIR}/${SESSION}_$(git hash-object --stdin <<< "${WORKTREE}")"

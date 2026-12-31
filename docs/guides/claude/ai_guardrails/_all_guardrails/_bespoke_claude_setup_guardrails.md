@@ -1,6 +1,6 @@
 # 🪶 Bespoke Guardrails for the Claude Setup
 
-How this repo keeps its Claude instructions short, and limits what Claude can do when it runs commands or works unattended. These 9 are part of the [bespoke guardrails](_bespoke_guardrails.md), which explains the **Kind** column. The most needed come first in each theme.
+How this repo keeps its Claude instructions short, and guides what Claude does when it runs commands or works unattended. These 9 are part of the [bespoke guardrails](_bespoke_guardrails.md), which explains the **Kind** column. The most needed come first in each theme.
 
 ## 🪶 Lean Claude Setup
 

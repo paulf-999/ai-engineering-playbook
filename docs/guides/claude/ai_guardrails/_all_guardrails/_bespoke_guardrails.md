@@ -39,6 +39,6 @@ Each guardrail links to the file behind it, with the most needed first. **Kind**
 |---|---|---|
 | 🙋 **[Approve each PR review before it posts](../../../../../src/claude/skills/_git_skills/git-review-pr/SKILL.md)** | Skill, unless the optional PR review preference is installed | It goes out under your name |
 | 📬 **Approve pages and tickets before they're created** | Skills for [Confluence](../../../../../src/claude/skills/_atlassian_skills/confluence-create-page/SKILL.md) and [Jira](../../../../../src/claude/skills/_atlassian_skills/jira-create-issue/SKILL.md) | Colleagues act on what they read there |
-| 🔒 **[Check PR reviews for secrets](../../../../../src/claude/skills/_git_skills/git-review-pr/scripts/git_review_pr_post.sh)** | Script | A review can quote a password straight from the code |
-| 🙈 **[Hide secrets in reports of your prompts](../../../../../src/claude/skills/_claude_skills/claude-capture-session-prompts/scripts/capture_session_prompts.py)** | Script, optional | People paste passwords into prompts |
+| 🔒 **[Check PR reviews for secrets](../../../../../src/claude/skills/_git_skills/git-review-pr/scripts/git_review_pr_post.sh)** | Script in a skill | A review can quote a password straight from the code |
+| 🙈 **[Hide secrets in reports of your prompts](../../../../../src/claude/skills/_claude_skills/claude-capture-session-prompts/scripts/capture_session_prompts.py)** | Script in a skill, optional | People paste passwords into prompts |
 | ✍️ **[Use a writer that can't publish](../../../../../src/claude/agents/core/technical-writer/AGENT.md)** | Agent | Writing a draft shouldn't include sending it |

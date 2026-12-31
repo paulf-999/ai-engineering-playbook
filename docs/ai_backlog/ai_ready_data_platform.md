@@ -49,7 +49,7 @@
 | Put Off | Until |
 |---|---|
 | 🧰 Buying a vector database or agent framework | A use case needs it |
-| ⚠️ Hard-to-undo agent actions without approval | Each one has a person's approval |
+| ⚠️ Letting agents take hard-to-undo actions on their own | No end date: a person approves each one |
 | 🌍 Covering every domain | One domain is proven, so you can repeat its pattern |
 
 ## 👣 First Steps

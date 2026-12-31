@@ -15,8 +15,13 @@
 
 ## 2️⃣ Add When You Need Them
 
+The last 3 need an admin to set them up, and this repo doesn't run them yet:
+
 | Guardrail | Implemented with | Why it matters |
 |---|---|---|
 | 👤 **Name an owner for each high-risk file** | [`CODEOWNERS`](../../../../../.github/CODEOWNERS) file | With several owners, the right one is asked to review |
 | ✂️ **Ask for less code** | [`CLAUDE.md`](../../../../../src/claude/CLAUDE.md) instructions | Worth adding once AI builds more than you asked for |
 | 🩺 **Scan packages every week** | [`pip_audit.yml`](../../../../../.github/workflows/pip_audit.yml) (pip-audit) | If you use open-source packages, a safe one can turn unsafe later |
+| 🗄️ **Give Claude read-only access to data** | A separate database login for Claude, limited to the data it needs | Claude can ignore an instruction, but not a permission it doesn't have |
+| 🏢 **Enforce settings across the company** | Claude Code's [managed settings](https://code.claude.com/docs/en/managed-settings) | Anyone can loosen settings on their own machine, but not these |
+| 📈 **Track what Claude does and costs** | Claude Code's [OpenTelemetry monitoring](https://code.claude.com/docs/en/monitoring-usage) | You can't spot misuse or rising costs that nobody records |

@@ -17,7 +17,7 @@
 
 ## ✅ Decision
 
-- 📏 **Line Cap:** a PR changes at most 200 lines, checked by [`git_validate_num_line_changes.sh`](../../../../src/sh/git/git_validate_num_line_changes.sh) in the `pr_lines` job. 200 is the low end of SmartBear's 200–400 lines-per-review range.
+- 📏 **Line Cap:** a PR changes at most 200 lines, checked by [`git_validate_num_line_changes.sh`](../../../../src/sh/git/git_validate_num_line_changes.sh) in the `pr_rules` job. 200 is the low end of SmartBear's 200–400 lines-per-review range.
 - 📁 **File Cap:** a PR changes at most 20 files, checked by [`git_validate_num_file_changes.sh`](../../../../src/sh/git/git_validate_num_file_changes.sh) in the `pr_size` job.
 - ⚙️ **Generated Files:** lock files, minified files and `vendor/` or `dist/` folders don't count, since tools write them; one list in [`_git_pr_size_utils.sh`](../../../../src/sh/git/_git_pr_size_utils.sh) serves both checks.
 - 🏷️ **Only Exemption:** anyone who can label PRs on the repo, which GitHub limits to triage access or higher, adds the `oversized-pr` label for one bulk change that must land together, and the description says why.

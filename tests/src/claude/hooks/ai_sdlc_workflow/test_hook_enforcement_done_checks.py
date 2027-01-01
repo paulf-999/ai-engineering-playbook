@@ -108,6 +108,20 @@ def test_a_stop_after_changes_is_blocked_with_the_reason(tmp_path, repo):
     assert "CLAUDE.md" in result.stderr, "the reason should point to the checks CLAUDE.md names"
 
 
+def test_markdown_edits_dont_ask_for_checks(tmp_path, repo):
+    """A new or changed markdown file alone allows the stop, and so does one edited after the code's checks passed."""
+    (repo / "CLAUDE.md").write_text("Done means `make test` passes. Edited.\n")
+    (repo / "notes.md").write_text("notes\n")
+    assert run_hook(tmp_path, repo).returncode == 0, "markdown alone shouldn't ask for the checks"
+    (repo / "app.py").write_text("print('changed')\n")
+    transcript = write_transcript(tmp_path, repo / "app.py", repo / "notes.md")
+    result = run_hook(tmp_path, repo, transcript=transcript)
+    assert result.returncode == BLOCKED, "code changed with markdown should still ask"
+    assert "changed: app.py\n" in result.stderr, "the reason should name only the file that triggered it"
+    transcript = write_transcript(tmp_path, repo / "app.py", "make test", repo / "notes.md")
+    assert run_hook(tmp_path, repo, transcript=transcript).returncode == 0, "passed checks should still count"
+
+
 @pytest.mark.parametrize("where", ["root", ".claude"])
 def test_a_repo_without_a_claude_md_is_left_alone_unless_one_is_added(tmp_path, repo, where):
     """With CLAUDE.md removed, a stop after changes is allowed, and one in .claude/ counts like one at the root."""
@@ -280,7 +294,8 @@ def test_a_new_file_is_blocked_and_committing_it_starts_nothing_new(tmp_path, re
 def test_a_failed_or_skipped_check_is_blocked_until_all_pass(tmp_path, repo, runs, failed, expected):
     """Every check Done means names must pass on its latest run, or Claude is sent back."""
     (repo / "CLAUDE.md").write_text("Done means `make test` and `pre-commit run --all-files` pass.\n")
-    transcript = write_transcript(tmp_path, repo / "CLAUDE.md", *runs, failed=failed)
+    (repo / "app.py").write_text("print('changed')\n")
+    transcript = write_transcript(tmp_path, repo / "app.py", *runs, failed=failed)
     result = run_hook(tmp_path, repo, transcript=transcript)
     assert result.returncode == expected, f"{runs} with {failed} failing should exit {expected}:\n{result.stderr}"
 
@@ -331,7 +346,8 @@ def test_a_check_counts_only_if_it_ran_and_nothing_can_hide_its_failure(tmp_path
 def test_work_already_checked_is_not_asked_about_after_an_edit_elsewhere(tmp_path, repo):
     """Once a stop has seen the checks pass, editing a file outside the repo doesn't send Claude back for them."""
     (repo / "CLAUDE.md").write_text("Done means `make test` passes.\n")
-    calls = [repo / "CLAUDE.md", "make test"]
+    (repo / "app.py").write_text("print('changed')\n")
+    calls = [repo / "app.py", "make test"]
     assert run_hook(tmp_path, repo, transcript=write_transcript(tmp_path, *calls)).returncode == 0
     transcript = write_transcript(tmp_path, *calls, tmp_path / "note.md")
     assert run_hook(tmp_path, repo, transcript=transcript).returncode == 0, "the repo's files haven't changed since"
@@ -340,7 +356,8 @@ def test_work_already_checked_is_not_asked_about_after_an_edit_elsewhere(tmp_pat
 def test_only_the_done_means_commands_count_as_checks(tmp_path, repo):
     """Another command CLAUDE.md names, such as its install step, doesn't count as the checks having run."""
     (repo / "CLAUDE.md").write_text("Install with `make deps`.\n\nDone means `make test` passes.\n")
-    calls = [repo / "CLAUDE.md", "make deps"]
+    (repo / "app.py").write_text("print('changed')\n")
+    calls = [repo / "app.py", "make deps"]
     result = run_hook(tmp_path, repo, transcript=write_transcript(tmp_path, *calls))
     assert result.returncode == BLOCKED, f"running only make deps shouldn't allow the stop:\n{result.stderr}"
 
@@ -348,9 +365,10 @@ def test_only_the_done_means_commands_count_as_checks(tmp_path, repo):
 def test_a_one_word_name_on_the_done_means_line_is_skipped(tmp_path, repo):
     """A one-word name, which may be a file, isn't needed as a check, and the longer command after it still is."""
     (repo / "CLAUDE.md").write_text("Done means `pytest` and `make lint` pass.\n")
-    transcript = write_transcript(tmp_path, repo / "CLAUDE.md", "make lint")
+    (repo / "app.py").write_text("print('changed')\n")
+    transcript = write_transcript(tmp_path, repo / "app.py", "make lint")
     assert run_hook(tmp_path, repo, transcript=transcript).returncode == 0, "make lint is the only check it can ask for"
-    transcript = write_transcript(tmp_path, repo / "CLAUDE.md", "pytest")
+    transcript = write_transcript(tmp_path, repo / "app.py", "pytest")
     result = run_hook(tmp_path, repo, session="s2", transcript=transcript)
     assert result.returncode == BLOCKED, "make lint didn't run"
 
@@ -398,6 +416,7 @@ def test_each_unchecked_worktree_is_named_per_change(tmp_path, repo, worktree):
 def test_a_claude_md_naming_no_check_command_sends_claude_back_only_once(tmp_path, repo):
     """With no command to look for, no run could satisfy the hook, so one reminder is enough."""
     (repo / "CLAUDE.md").write_text("Done means `pytest` passes.\n")
+    (repo / "app.py").write_text("print('changed')\n")
     codes = [result.returncode for result in stop_until_allowed(tmp_path, repo)]
     assert codes == [BLOCKED, 0], f"Claude should be sent back once, not {len(codes) - 1} times"
 

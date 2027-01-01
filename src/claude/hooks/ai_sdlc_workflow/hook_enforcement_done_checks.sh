@@ -4,6 +4,7 @@ set -euo pipefail  # Fail fast, including on unset variables and errors anywhere
 # Description: Stop hook that sends Claude back, up to 3 times a turn, to run the repo's done checks when files it edited
 #              this session, committed or not, have changed since the session started, unless every command CLAUDE.md's
 #              Done means line names has already passed since its last edit
+#              Markdown edits don't count, since they rarely break a check, and a repo's CI can still catch one
 #              It stays quiet in a repo with no CLAUDE.md, since only a CLAUDE.md says which checks define done
 # Usage: registered in settings.json by make install; Claude Code pipes the hook's JSON input to stdin
 
@@ -112,6 +113,11 @@ session_changes() {
             or any($calls[]; edit_tool and .path == $root + "/" + $file))' <<< "${calls}" 2> /dev/null || true
 }
 
+# Print the first 3 files listed in $1, and how many more there are, so the user can see why the checks are asked for
+name_files() {
+    awk 'NR <= 3 {names = names (NR > 1 ? ", " : "") $0} END {print names (NR > 3 ? " and " NR - 3 " more" : "")}' <<< "${1}"
+}
+
 # Print a fingerprint of the files listed in $2, from the repo at $1, by their content, so committing them changes nothing
 fingerprint() {
     local root="${1}" file
@@ -155,7 +161,7 @@ checks_passed_since_last_edit() {
         --argjson modified "$(modified_times "${root}" "${3}")" "${JQ_HELPERS}"'
         def seconds: sub("\\.[0-9]+Z$"; "Z") | fromdateiso8601;
         to_entries as $calls
-        | ([$calls[] | select(.value | edit_tool and (.path | in_root)) | .key] | max // -1) as $last_edit
+        | ([$calls[] | select(.value | edit_tool and (.path | in_root) and (.path | endswith(".md") | not)) | .key] | max // -1) as $last_edit
         | ([$calls[] | select(.value.start != null and .value.end != null) | .value as $call
             | select(any($modified | to_entries[]; .key as $file | .value >= ($call.start | seconds)
                 and .value <= ($call.end | seconds) and ($call | names($file)))) | .key] | max // -1) as $last_shell_edit
@@ -203,13 +209,13 @@ while IFS= read -r WORKTREE; do
     MERGED="$(git -C "${WORKTREE}" merge-base HEAD origin/HEAD 2> /dev/null || true)"
     [[ -z "${MERGED}" ]] || git -C "${WORKTREE}" merge-base --is-ancestor "${MERGED}" "${START}" || START="${MERGED}"
     # changes another session made aren't this session's to check
-    CHANGES="$(session_changes "${WORKTREE}" "${CALLS}" "${START}" "${STARTED}")"
+    CHANGES="$(session_changes "${WORKTREE}" "${CALLS}" "${START}" "${STARTED}" | grep -v '\.md$' || true)"
     [[ -n "${CHANGES}" ]] || continue
     FINGERPRINT="$(fingerprint "${WORKTREE}" "${CHANGES}")"
     STATE_FILE="${STATE_DIR}/${SESSION}_$(git hash-object --stdin <<< "${WORKTREE}")"
     [[ "$(cat "${STATE_FILE}" 2> /dev/null || true)" == "${FINGERPRINT}" ]] && continue
     if ! checks_passed_since_last_edit "${WORKTREE}" "${CALLS}" "${CHANGES}"; then
-        UNCHECKED+="${WORKTREE}"$'\n'
+        UNCHECKED+="${WORKTREE}"$'\n'"  changed: $(name_files "$(sort -u <<< "${CHANGES}")")"$'\n'
         # with no command to look for, no run could satisfy this hook, so one block is enough
         [[ "${BLOCKS}" -ge "${MAX_BLOCKS}" || -z "$(done_commands "${WORKTREE}")" ]] || continue
     fi

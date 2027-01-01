@@ -21,6 +21,7 @@ python3 "${CLAUDE_SKILL_DIR}/scripts/daily_focus.py" idea quick <<'DAILY_FOCUS_T
 DAILY_FOCUS_TEXT
 ```
 
+- **Marker in the Text:** if a line of the text is exactly `DAILY_FOCUS_TEXT`, use a different marker, since that line would end the heredoc and the shell would run the rest.
 - **Minutes:** pass only a whole number, working it out from a time such as `1h`, and ask if it's missing.
 - **After `setup`:** give the folder's path.
 - **Several Open:** `timebox done` closes the latest one.

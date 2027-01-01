@@ -20,9 +20,11 @@ import argparse
 import os
 import re
 import sys
-from datetime import UTC, date, datetime
+from datetime import date, datetime, timezone
 from pathlib import Path
 
+# datetime.UTC, which the linter prefers, needs Python 3.11, and the skill supports 3.10
+UTC = timezone.utc  # noqa: UP017
 STAMP = "%Y-%m-%dT%H:%M:%SZ"
 
 CONFIG_TEMPLATE = """\
@@ -148,7 +150,8 @@ def close_timebox(path: Path) -> str | None:
         try:
             start, budget = datetime.strptime(cells[0], STAMP).replace(tzinfo=UTC), int(cells[1])
         except ValueError:
-            continue  # a heading, or a row edited by hand into another format
+            # a heading, or a row edited by hand into another format
+            continue
         end = datetime.now(UTC)
         lines[index] = f"| {cells[0]} | {budget} | {end.strftime(STAMP)} | {cells[3]} |"
         path.write_text("\n".join(lines) + "\n", encoding="utf-8")

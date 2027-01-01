@@ -8,7 +8,7 @@ disable-model-invocation: true
 ## 🤖 Instructions for Claude
 
 - **First Line:** open `setup` with "🧪 Experimental until two weeks of use show it helps. Review due 2027-01-31."
-- **Pre-check:** confirm `python3 --version` is 3.11 or newer, and if not tell the user and stop.
+- **Pre-check:** confirm `python3 --version` is 3.10 or newer, and if not tell the user and stop.
 - **Read First:** read `references/_implementation.md` for each action's command, the folder and the errors.
 - **Always:** run only the action typed, and for anything else list the four in the table there and stop.
 - **Always:** pass the user's text on stdin through a quoted heredoc, as shown there, never as a command argument.
@@ -30,7 +30,9 @@ Logs ideas and time spent on urgent work in one short command:
 ```text
 $ /daily-focus setup
 🧪 Experimental until two weeks of use show it helps. Review due 2027-01-31.
-Created /Users/you/.claude/_daily_focus/ideas.md (and 2 more files)
+Created /Users/you/.claude/_daily_focus/config.ini
+Created /Users/you/.claude/_daily_focus/ideas.md
+Created /Users/you/.claude/_daily_focus/timebox_log.md
 
 $ /daily-focus idea a dashboard for slow builds
 Logged a deep idea: a dashboard for slow builds

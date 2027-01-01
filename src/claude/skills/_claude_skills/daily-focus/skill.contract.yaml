@@ -19,7 +19,7 @@ dispatch:
 
 requires:
     tools: [Bash, Read]
-    resources: [Python 3.11 or newer]
+    resources: [Python 3.10 or newer]
     mcp_servers: []
 
 output:

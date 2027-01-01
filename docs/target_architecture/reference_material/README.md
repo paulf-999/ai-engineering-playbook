@@ -25,6 +25,15 @@ These back specific limits and naming rules, so recheck the live page before rel
 | 🧪 [Demystifying Evals for AI Agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) | Designing the rule, trigger and behaviour evals |
 | 🔁 [How Warp Builds Self-Improving Agents on Claude](https://claude.com/resources/articles/how-warp-builds-self-improving-agents-on-claude) | The feedback loop behind /claude-kaizen, and writing skills as principles with their reasons |
 
+## 🏛️ AI Governance
+
+These give the background to the [AI guardrails guide](../../guides/claude/ai_guardrails.md), and the design doesn't build on them:
+
+| Source | Used For |
+|---|---|
+| ⚖️ [AI Governance Laws and Standards](further_reading/ai_governance.md) | The key points of the EU AI Act, GDPR, NIS2, DORA, ISO/IEC 42001 and NIST's AI framework |
+| 💬 [Luís Rodrigues' LinkedIn post on AI governance](https://www.linkedin.com/posts/lfrodrigues_ai-governance-sounds-harder-than-it-is-you-share-7544741759092912129-d7X1/) | The prompt for that page |
+
 ## 🔖 To Revisit
 
 The design doesn't build on this source yet. Come back to it at the time given:

@@ -1,6 +1,15 @@
 # 🤖 AI-Operable Data Platform
 
-**Purpose:** general guidance for data platform engineers who want their platform to be AI-operable. **AI-operable** means AI agents can run and change the platform, with a person approving what they do, not just write code for it. Use the page's [test](#-the-test), [three blockers](#-three-blockers-to-clear) and [four needs](#-four-things-an-agent-needs) to see what's stopping an agent, and build a backlog from it. For making the data itself ready for AI, see the [AI-ready data platform](ai_ready_data_platform.md).
+**Purpose:** general guidance for data platform engineers who want their platform to be AI-operable. **AI-operable** means AI agents can run and change the platform, with a person approving what they do, not just write code for it. Use this page to see what's stopping an agent, and build a backlog from it.
+
+| Section | What It Gives You |
+|---|---|
+| 🎯 [The Test](#-the-test) | One question to ask of each type of change |
+| 🚧 [Three Blockers](#-three-blockers-to-clear) | What slows people and agents down: knowledge, process and access |
+| 🧰 [Four Needs](#-four-things-an-agent-needs) | What an agent needs: meaning, safe places to fail, a way in and feedback |
+| 👣 [First Steps](#-first-steps) | How to try it on one change |
+
+For making the data itself ready for AI, see the [AI-ready data platform](ai_ready_data_platform.md).
 
 ## 🎯 The Test
 
@@ -31,8 +40,9 @@ Access is easy to overlook: a shared runbook or Claude skill is no use to someon
 
 ## ⚠️ Keep It Safe
 
-- 🪪 **Audit:** give each agent its own identity and log what it does, so you can widen its access as trust grows.
-- 🛑 **Hard-to-Undo Actions:** have a person approve each one.
+Start with the [Governed Agents](ai_ready_data_platform.md#-governed-agents) advice on identity, access and hard-to-undo actions, then add these:
+
+- 🪪 **Widen Slowly:** use each agent's audit trail to decide when to give it more access.
 - 👀 **Real Approval:** keep changes small enough for the approver to understand.
 - 🎭 **Cloned Data:** mask personal data in clones, since they hold the same data as the original.
 

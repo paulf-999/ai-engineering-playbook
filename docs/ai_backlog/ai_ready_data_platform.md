@@ -1,8 +1,10 @@
 # 🧠 AI-Ready Data Platform
 
-**Purpose:** a one-page strategy for data platform engineers who want to make their platform AI-ready. **AI-ready** means people and AI agents can find, understand, trust and safely use the data without asking the platform team. The page covers five principles, [what to put off](#-not-yet) and the [first steps](#-first-steps), whichever tools you use. For letting agents change the platform itself, see the [AI-operable data platform](ai_operable_data_platform.md).
+**Purpose:** a one-page strategy for data platform engineers who want to make their platform AI-ready. **AI-ready** means people and AI agents can find, understand, trust and safely use the data without asking the platform team. The page covers five principles, [what to put off](#-not-yet) and the [first steps](#-first-steps), whichever tools you use.
 
 **Most Important Principle:** put context and trust before tooling. A person may notice an odd table or ask a colleague, while an agent is more likely to give a confident wrong answer.
+
+For letting agents change the platform itself, see the [AI-operable data platform](ai_operable_data_platform.md).
 
 ## 🧭 Five Principles
 

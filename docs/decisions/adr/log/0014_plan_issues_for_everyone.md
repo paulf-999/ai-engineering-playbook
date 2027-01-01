@@ -22,10 +22,12 @@ These change ADR 0013, and the rest of it stands:
 
 - 🌍 **Where It Applies:** the [plan issues rule](../../../../src/claude/rules/on_demand/01_standards/plan_issues.md) is a standard, so every install gets it. Claude follows it only in a repo with `.github/ISSUE_TEMPLATE/claude_plan.md`.
 - 🔒 **Private Repos:** the issue holds the plan, with no gist, since anyone with a gist's link can open it.
+- 📣 **Say So First:** approving a plan still approves posting it, so the plan must say that first, as people may not know their repo opted in.
+- 🤖 **Organisation Repos:** an organisation can't write an issue, so an unattended agent can also build from one by a maintainer the user named.
 - 🧾 **No Saved Files:** if the plan's intent, spec and plan files weren't saved, Claude builds them from the approved plan.
 
 ## ⚖️ Consequences
 
-- ➕ **Easier:** another repo turns this on by copying the [plan template](../../../../.github/ISSUE_TEMPLATE/claude_plan.md) and creating a `claude-plan` label.
+- ➕ **Easier:** another repo turns this on by copying the [plan template](../../../../.github/ISSUE_TEMPLATE/claude_plan.md) and rewording its size guide, which describes this repo. Claude creates the `claude-plan` label if it's missing.
 - ➖ **Harder:** the rule must suit any repo, and plans in private repos can't be downloaded as separate files.
 - 🔁 **To Change It:** supersede this ADR. A repo opts out by deleting its plan template.

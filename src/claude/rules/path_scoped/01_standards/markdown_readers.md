@@ -6,7 +6,7 @@ paths:
 
 **Purpose:** how to write a repo's markdown for readers who don't know the repo.
 
-It covers pages people read, including rules that explain how a team works. Skip skills, agents, templates and decision records, which have their own layouts. Where this differs from a markdown style guide, follow this.
+It covers pages people read, including rules that explain how a team works. Skip skills, agents, templates and decision records, which have their own layouts. Where this differs from your config's markdown style guide, follow this, but a repo's own style guide wins.
 
 ## ✍️ Writing
 

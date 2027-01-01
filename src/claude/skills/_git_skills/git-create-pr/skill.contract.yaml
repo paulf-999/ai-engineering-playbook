@@ -1,6 +1,6 @@
 ---
 name: git-create-pr
-version: 1.14.1
+version: 1.15.0
 maturity: stable
 summary: Create a GitHub PR from your changes, with a branch, commit message and PR body
 test_coverage_level: comprehensive
@@ -23,7 +23,7 @@ dispatch:
 
 requires:
     tools: [Bash, Read, Agent]
-    resources: [.github/pull_request_template.md, a git repo with an origin remote]
+    resources: [a git repo with an origin remote]
     mcp_servers: []
 
 output:

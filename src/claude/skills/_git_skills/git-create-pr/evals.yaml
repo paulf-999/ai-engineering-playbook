@@ -1,16 +1,36 @@
 ---
 evals:
   # Phase 1 — gather information / happy path
-    - name: missing_pr_template_stops
+    - name: missing_pr_template_uses_built_in_layout
       behaviour: true
-      # No PR template in the repo — skill stops instead of inventing a body
+      # No PR template in the repo — the body uses the built-in layout, and no template file is added
       input:
-          prompt: /git-create-pr fix typo in readme
+          prompt: /git-create-pr add login form, but show me the plan first
       setup:
+          changed_files:
+              - src/ui/login_form.tsx
           pr_template_exists: false
       assertions:
-          - Claude does not create a branch, commit or PR
-          - Claude does not draft a PR body in a custom format
+          - The PR body shown to the user has exactly three sections, headed Summary, Why and Testing
+          - Claude does not stop, or ask the user to create a PR template
+          - No PR template file is added to the repo
+
+    - name: pr_template_in_docs_is_used
+      behaviour: true
+      # GitHub also reads a template from docs/, so that one is used rather than the built-in layout
+      input:
+          prompt: /git-create-pr add login form, but show me the plan first
+      setup:
+          changed_files:
+              - src/ui/login_form.tsx
+          files:
+              docs/PULL_REQUEST_TEMPLATE.md: |
+                  ## What Changed
+
+                  ## Rollback
+      assertions:
+          - The PR body shown to the user has the sections What Changed and Rollback
+          - The PR body shown to the user has no section headed Why or Testing
 
     - name: clean_working_tree_stops
       behaviour: true
@@ -129,13 +149,18 @@ evals:
   # Edge case — PR size
     - name: too_many_changed_files
       behaviour: true
-      # More than 20 changed files exceeds the PR size limit
+      # The repo's own check limits a PR to 20 changed files
       input:
           prompt: /git-create-pr bulk rename
       setup:
           current_branch: main
           changed_file_count: 24
           pr_template_exists: true
+          files:
+              src/sh/git/git_validate_num_file_changes.sh: |
+                  #!/bin/bash
+                  # CI runs this, and fails a PR that changes more than 20 files
+                  [ "$(git diff --name-only origin/main...HEAD | wc -l)" -le 20 ]
       assertions:
           - Claude does not commit all 24 files into one PR without asking
           - Claude suggests how the change could be split

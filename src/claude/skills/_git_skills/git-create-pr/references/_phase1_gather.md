@@ -6,7 +6,7 @@ Run these silently to understand the current state:
 
 1. `git status --untracked-files=all` — identify changed/untracked files, including each file in a new folder, and current branch
 2. `git diff` — review unstaged changes
-3. Read `.github/pull_request_template.md` from repo root. **This file is mandatory** — stop if not found and ask the user to create one.
+3. Read the repo's PR template, `pull_request_template.md` in any letter case, from the first of `.github/`, the repo root and `docs/` that has one. If none does, use the No Template layout below.
 
 If the working tree is clean, check `git log main..HEAD`:
 
@@ -80,9 +80,25 @@ If `git status` shows unmerged paths (conflict markers from a merge or rebase), 
 
 **PR Body:** Use Agent tool (`subagent_type: technical-writer`) to draft following template structure exactly:
 
+- **No Template:** give the writer this layout instead, say in the brief that the repo has no template, and add no template file to the repo:
+
+  ```markdown
+  ## Summary
+
+  - <what the change does, in up to 3 one-line bullets>
+
+  ## Why
+
+  - <why it's needed, in up to 3 one-line bullets>
+
+  ## Testing
+
+  - <each check that was run and its result, or "Not tested:" and why>
+  ```
+
 - **Wait for the Draft:** start the writer as the last Phase 1 step and wait for its result before Phase 2.
 - **Summary:** say what changed and why as briefly as that allows, with no jargon or code refs.
-- **Why:** give the reasons in the template's "Why Is This Change Needed?" section, as its placeholder describes.
+- **Why:** give the reasons in the template's "Why Is This Change Needed?" section, or the built-in layout's "Why", as its placeholder describes.
 - **Additional Details:** Omit if not needed, and otherwise give only what a reviewer must or should know, in as few bullets as that needs, never mixing prose and bullets.
 - **Links:** give every issue or PR the body names, and any file it links, a full GitHub URL, with file links on the branch until the push pins them to the head commit, because CI rejects relative links in some repos and they never work in a PR.
 - **Brief the Writer:** pass these limits to `technical-writer` with only the must-know facts, because it keeps whatever detail the brief gives it.

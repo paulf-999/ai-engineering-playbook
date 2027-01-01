@@ -12,7 +12,7 @@
 
 ## 🚨 Error Handling
 
-- **Missing Prerequisite:** stop before Phase 1 if `gh auth status` fails or `.github/pull_request_template.md` is missing.
+- **Missing Prerequisite:** stop before Phase 1 if `gh auth status` fails. A missing PR template isn't one, since `_phase1_gather.md` → No Template covers it.
 - **Nothing to Commit:** stop in Phase 1 when the working tree is clean, unless `_phase1_gather.md` finds commits or a plan PR to ship.
 - **Rejected Push or Failed `gh` Call:** follow `_phase2_execute.md` → Error recovery, which never force-pushes.
 - **Over the PR Size Limit:** flag it, suggest a split and wait for the user's decision.

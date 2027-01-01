@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 from _paths import SCRIPTS_DIR
+from _stubs import write_stub
 
 SCRIPT = SCRIPTS_DIR / "claude_run_kaizen_nightly.sh"
 VERDICT = "kaizen_case (always_on/example.md): without 0/5, with 5/5, {} (p = 0.0040)"
@@ -45,8 +46,7 @@ def _make_env(tmp_path):
         (memory / f"feedback_{n}.md").write_text("note\n")
     stubs.mkdir()
     for name, text in {"claude": CLAUDE_STUB, "make": MAKE_STUB, "gh": GH_STUB}.items():
-        (stubs / name).write_text(text)
-        (stubs / name).chmod(0o755)
+        write_stub(stubs / name, text)
     return {
         **os.environ,
         "PATH": f"{stubs}:{os.environ['PATH']}",

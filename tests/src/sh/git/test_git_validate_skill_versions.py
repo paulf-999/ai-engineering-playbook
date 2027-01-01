@@ -5,6 +5,7 @@ import subprocess
 
 import pytest
 from _paths import REPO_ROOT, SCRIPTS_DIR
+from _stubs import write_stub
 
 SCRIPT = SCRIPTS_DIR / "git" / "git_validate_skill_versions.sh"
 SKILL = "src/claude/skills/_git_skills/demo-skill"
@@ -14,11 +15,11 @@ STUB_GH = """#!/bin/bash
 case "$2" in
     */compare/*) echo merge_base ;;
     */contents/*)
-        [[ -f "{root}/fail" ]] && {{ echo "HTTP 500" >&2; exit 1; }}
-        path="${{2#*/contents/}}"
-        file="{root}/commits/${{path#*ref=}}/${{path%%\\?ref=*}}"
-        [[ -f "${{file}}" ]] || {{ echo "gh: Not Found (HTTP 404)" >&2; exit 1; }}
-        cat "${{file}}" ;;
+        [[ -f "${STUB_DIR}/fail" ]] && { echo "HTTP 500" >&2; exit 1; }
+        path="${2#*/contents/}"
+        file="${STUB_DIR}/commits/${path#*ref=}/${path%%\\?ref=*}"
+        [[ -f "${file}" ]] || { echo "gh: Not Found (HTTP 404)" >&2; exit 1; }
+        cat "${file}" ;;
 esac
 """
 
@@ -32,10 +33,8 @@ def _make_contract(tmp_path, commit, version):
 
 def run_check(tmp_path, changed_files):
     """Run the version check with the stub gh on the PR's changed files, and return the full result."""
-    stub = tmp_path / "gh"
-    stub.write_text(STUB_GH.format(root=tmp_path))
-    stub.chmod(0o755)
-    env = {**os.environ, "PATH": f"{tmp_path}:{os.environ['PATH']}"}
+    write_stub(tmp_path / "gh", STUB_GH)
+    env = {**os.environ, "PATH": f"{tmp_path}:{os.environ['PATH']}", "STUB_DIR": str(tmp_path)}
     return subprocess.run(
         ["bash", str(SCRIPT), "org/repo", "base_sha", "head_sha", changed_files],
         cwd=REPO_ROOT,

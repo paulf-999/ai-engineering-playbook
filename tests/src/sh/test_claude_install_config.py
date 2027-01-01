@@ -15,6 +15,7 @@ import pytest
 from _config_files import AUTHORING_TEMPLATES, GIT_ENV, is_preference, tracked_config_files
 from _git_repo import isolated_git_repo
 from _paths import REPO_ROOT, SCRIPTS_DIR
+from _stubs import write_stub
 
 sys.path.insert(0, str(REPO_ROOT / "src" / "py"))
 
@@ -836,8 +837,7 @@ def test_a_filing_failure_only_warns(tmp_path, exit_code):
     home, config, plan, _ = seed_plans(tmp_path)
     python = tmp_path / "bin" / "python3"
     python.parent.mkdir()
-    python.write_text(f"#!/bin/sh\nexit {exit_code}\n")
-    python.chmod(0o755)
+    write_stub(python, f"#!/bin/sh\nexit {exit_code}\n")
     path = f"{python.parent}{os.pathsep}{os.environ['PATH']}"
     result = run_install(config, answer="install", HOME=str(home), PATH=path, PREFERENCES="1")
     assert result.returncode == 0, f"install should still succeed:\n{result.stdout}{result.stderr}"

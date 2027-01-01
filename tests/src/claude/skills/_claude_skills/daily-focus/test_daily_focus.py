@@ -294,3 +294,29 @@ def test_brief_names_a_setting_it_cannot_read(logs, capsys, old, new):
     config.write_text(config.read_text(encoding="utf-8").replace(old, new), encoding="utf-8")
     assert daily_focus.main(["brief"]) == 1
     assert "config.ini has a setting that can't be read" in capsys.readouterr().err
+
+
+def test_brief_leaves_out_an_author_whose_name_contains_yours(workspace, capsys):
+    """Names and emails match whole, in any case, so Megan's commits aren't counted as Me's."""
+    _, commit = workspace
+    commit("mine", 1, author="ME")
+    commit("hers", 1, author="Megan")
+    assert run_brief(capsys)["Commits that day, oldest first"] == ["app: mine"]
+
+
+def test_brief_carries_on_past_what_it_cannot_read(workspace, config_dir, capsys):
+    """A locked folder, a file that isn't text and a to-do row cut short don't stop the brief."""
+    folder, commit = workspace
+    commit("mine", 1)
+    (folder / "ideas.md").write_bytes(b"\xff\xfe")
+    (config_dir / "TODO.md").write_text("## Pending Items\n\n| # | Item |\n| 5 |\n| 6 | Kept |\n", encoding="utf-8")
+    locked = config_dir / "code/locked"
+    locked.mkdir()
+    locked.chmod(0)
+    try:
+        facts = run_brief(capsys)
+    finally:
+        locked.chmod(0o700)
+    assert facts["Couldn't read"] == [f"{folder / 'ideas.md'} couldn't be read", f"{locked} couldn't be opened"]
+    assert facts["Pending to-dos"] == ["#6 Kept (no effort set)"]
+    assert facts["Commits that day, oldest first"] == ["app: mine"]

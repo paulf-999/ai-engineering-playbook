@@ -244,20 +244,23 @@ def load_config(path: Path) -> configparser.ConfigParser:
 
 
 def read_lines(path: Path, problems: list[str]) -> list[str]:
-    """Return a file's lines, or none and a note in problems when it's missing."""
-    if path.exists():
+    """Return a file's lines, or none and a note in problems when it's missing or can't be read."""
+    try:
         return path.read_text(encoding="utf-8").splitlines()
-    problems.append(f"{path} is missing")
+    except FileNotFoundError:
+        problems.append(f"{path} is missing")
+    except (OSError, UnicodeDecodeError):
+        problems.append(f"{path} couldn't be read")
     return []
 
 
 def find_repos(folder: Path, problems: list[str], depth: int = REPO_DEPTH) -> list[Path]:
     """Return the folder if it's a Git repo, or the repos below it, skipping hidden folders."""
-    if (folder / ".git").exists():
-        return [folder]
-    if depth == 0:
-        return []
     try:
+        if (folder / ".git").exists():
+            return [folder]
+        if depth == 0:
+            return []
         children = [child for child in sorted(folder.iterdir()) if child.is_dir() and not child.name.startswith(".")]
     except OSError:
         # such as a folder macOS protects, or one that's gone
@@ -268,24 +271,28 @@ def find_repos(folder: Path, problems: list[str], depth: int = REPO_DEPTH) -> li
 
 def run_git(repo: Path, *arguments: str) -> subprocess.CompletedProcess:
     """Run a git command in a repo, and return its result."""
-    return subprocess.run(["git", "-C", str(repo), *arguments], capture_output=True, text=True, check=False)
+    return subprocess.run(
+        ["git", "-C", str(repo), *arguments], capture_output=True, encoding="utf-8", errors="replace", check=False
+    )
 
 
 def read_commits(repo: Path, authors: list[str], problems: list[str]) -> set[tuple[str, str]]:
     """Return the local time, and the repo and subject, of each of the user's recent commits on any branch."""
     own = [run_git(repo, "config", key).stdout.strip() for key in ("user.name", "user.email")]
-    # an empty name would match every author
-    names = [f"--author={name}" for name in [*own, *authors] if name]
-    if not names:
-        return set()
-    options = ["--branches", "--remotes", "--no-merges", "--no-show-signature", "--fixed-strings"]
-    options += [f"--since={COMMIT_DAYS}.days", "--date=format-local:%Y-%m-%d %H:%M", "--format=%cd%x09%s"]
-    result = run_git(repo, "log", *options, *names)
+    names = {name.casefold() for name in [*own, *authors] if name}
+    options = ["--branches", "--remotes", "--no-merges", "--no-show-signature", f"--since={COMMIT_DAYS}.days"]
+    options += ["--date=format-local:%Y-%m-%d %H:%M", "--format=%an%x09%ae%x09%cd%x09%s"]
+    result = run_git(repo, "log", *options)
     if result.returncode:
         problems.append(f"{repo}'s commits couldn't be read")
+    rows = [line.split("\t", 3) for line in result.stdout.split("\n") if line]
+    # whole names and emails, since git's own --author would count Samantha's commits as Sam's
     # a set, since a commit can be on a branch here and on GitHub
-    rows = [line.split("\t", 1) for line in result.stdout.splitlines()]
-    return {(time, f"{repo.name}: {subject}") for time, subject in rows}
+    return {
+        (time, f"{repo.name}: {subject}")
+        for name, email, time, subject in rows
+        if names & {name.casefold(), email.casefold()}
+    }
 
 
 def gather_commits(paths: configparser.SectionProxy, problems: list[str]) -> set[tuple[str, str]]:
@@ -318,7 +325,7 @@ def read_todo(lines: list[str]) -> tuple[list[tuple[str, date | None]], list[str
             cells = split_row(line)
             if "Item" in cells:
                 columns = cells
-            elif (row := dict(zip(columns, cells))).get("#", "").isdigit():
+            elif (row := dict(zip(columns, cells))).get("#", "").isdigit() and row.get("Item"):
                 pending.append(f"#{row['#']} {row['Item']} ({row.get('Effort') or 'no effort set'})")
     return top_3, pending
 

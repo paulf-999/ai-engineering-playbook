@@ -24,6 +24,7 @@
 | 📤 [claude_saved_plans.md](../../../src/claude/rules/on_demand/02_preferences/claude_saved_plans.md) | When writing a plan |
 | 📐 [claude_plan_file_layouts.md](../../../src/claude/rules/on_demand/02_preferences/claude_plan_file_layouts.md) | Before saving `spec.md` or `plan.md`, or working out the measures |
 | 🗂️ [claude_working_files.md](../../../src/claude/rules/always_on/02_preferences/claude_working_files.md) | Every session, if installed with `PREFERENCES=1` |
+| 📌 [plan_issues.md](../../../src/claude/rules/on_demand/01_standards/plan_issues.md) | Once a plan is approved or before building unattended, in a repo with `.github/ISSUE_TEMPLATE/claude_plan.md` |
 | ✅ [claude_task_reporting.md](../../../src/claude/rules/on_demand/01_standards/conduct/claude_task_reporting.md) | Before saying a task is done |
 | 🧰 [claude_working_habits.md](../../../src/claude/rules/always_on/02_preferences/claude_working_habits.md) | Every session, if installed with `PREFERENCES=1` |
 | 🤖 [claude_loops_and_batches.md](../../../src/claude/rules/on_demand/02_preferences/claude_loops_and_batches.md) | Before proposing a loop, unattended run or trial of a change |
@@ -69,6 +70,7 @@
 | ✏️ [claude_writing_style.md](../../../src/claude/rules/always_on/02_preferences/claude_writing_style.md) | Every session, if installed with `PREFERENCES=1` |
 | 📝 [claude_output_format.md](../../../src/claude/rules/always_on/02_preferences/claude_output_format.md) | Every session, if installed with `PREFERENCES=1` |
 | 🧱 [claude_markdown_style.md](../../../src/claude/rules/on_demand/02_preferences/claude_markdown_style.md) | Before writing or restructuring a markdown doc |
+| 👤 [markdown_readers.md](../../../src/claude/rules/path_scoped/01_standards/markdown_readers.md) | Reading `.md` files |
 | 👥 [audience_and_depth.md](../../../src/claude/rules/on_demand/01_standards/conduct/audience_and_depth.md) | Before writing for people outside the repo, such as a Confluence page, ticket or email |
 | 👥 [audience_and_depth_team_conventions.md](../../../src/claude/rules/on_demand/01_standards/conduct/audience_and_depth_team_conventions.md) | Before setting a page's depth for this team's audiences |
 

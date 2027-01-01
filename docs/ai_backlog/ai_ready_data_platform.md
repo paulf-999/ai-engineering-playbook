@@ -4,6 +4,8 @@
 
 **Most Important Principle:** put context and trust before tooling. A person may notice an odd table or ask a colleague, while an agent is more likely to give a confident wrong answer.
 
+For letting agents change the platform itself, see the [AI-operable data platform](ai_operable_data_platform.md).
+
 ## 🧭 Five Principles
 
 | Principle | What to Do | Why |

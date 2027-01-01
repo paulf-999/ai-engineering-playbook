@@ -1,6 +1,6 @@
 ---
 name: daily-focus
-description: "Experimental: set up a private folder for logging ideas and time boxes — run /daily-focus setup"
+description: "Experimental: log ideas and time boxes in a private folder — run /daily-focus"
 # slash-only, so its description costs no always-on context
 disable-model-invocation: true
 ---
@@ -9,17 +9,21 @@ disable-model-invocation: true
 
 - **First Line:** open `setup` with "🧪 Experimental until two weeks of use show it helps. Review due 2027-01-31."
 - **Pre-check:** confirm `python3 --version` is 3.10 or newer, and if not tell the user and stop.
-- **Read First:** read `references/_implementation.md` for the folder, the settings and the errors.
-- **Always:** run `python3 "${CLAUDE_SKILL_DIR}/scripts/daily_focus.py" setup` when the action is `setup`, and for anything else say `setup` is the only action and stop.
-- **Always:** after `setup`, give the folder's path, and say its files are filled in by hand for now.
+- **Read First:** read `references/_implementation.md` for each action's command, the folder and the errors.
+- **Always:** run only the action typed, and for anything else list the four in the table there and stop.
+- **Always:** pass the user's text on stdin through a quoted heredoc, as shown there, never as a command argument.
+- **Always:** for `idea`, pick `quick` (a short sitting) or `deep` (needs time set aside) yourself, without asking.
+- **Always:** reply to `idea` and `timebox` with only the line the script prints, so logging never interrupts the user's work.
+- **Never:** start on a logged idea or task, or offer a reminder or alert.
 - **Never:** copy an idea, task or to-do into a Git repo, commit, issue or pull request.
 
 ## 🎯 Purpose
 
-Sets up a private place to log ideas and time spent on urgent work:
+Logs ideas and time spent on urgent work in one short command:
 
-- **One Folder** — settings, ideas and time boxes sit together, outside any Git repo.
-- **Safe to Repeat** — running it again adds only what's missing, and never changes your files.
+- **Ideas** — each gets a date and a size, so you can come back to it later.
+- **Time Boxes** — closing one says how long it took, and how far over its budget it ran.
+- **Private** — everything stays in one folder on your computer, outside any Git repo.
 
 ## 💡 Example Usage
 
@@ -29,7 +33,15 @@ $ /daily-focus setup
 Created /Users/you/.claude/_daily_focus/config.ini
 Created /Users/you/.claude/_daily_focus/ideas.md
 Created /Users/you/.claude/_daily_focus/timebox_log.md
-Your files are in /Users/you/.claude/_daily_focus. Fill them in by hand for now.
+
+$ /daily-focus idea a dashboard for slow builds
+Logged a deep idea: a dashboard for slow builds
+
+$ /daily-focus timebox 60 fix the failed data load
+Started a 60-minute time box: fix the failed data load
+
+$ /daily-focus timebox done
+Closed after 85 min, 25 over its 60-minute budget: fix the failed data load
 ```
 
 ## ✨ Best For
@@ -38,8 +50,10 @@ Anyone who plans a day, then loses track of it to urgent work and new ideas.
 
 **Caveats:** each computer keeps its own data, since nothing is synced.
 
+- **No Alerts:** nothing interrupts you when a time box's budget runs out.
+
 ## 📚 References
 
 - `scripts/daily_focus.py` — the script the skill runs
-- `references/_implementation.md` — the data folder, its files, the settings and errors
+- `references/_implementation.md` — each action's command, the data folder, the settings and errors
 - `evals.yaml` — 3 scenarios, each run by `make evals`

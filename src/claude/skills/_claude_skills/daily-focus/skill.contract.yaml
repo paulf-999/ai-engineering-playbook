@@ -1,8 +1,8 @@
 ---
 name: daily-focus
-version: 1.0.0
+version: 1.1.0
 maturity: experimental  # until two weeks of use show its logs are kept up; review due 2027-01-31
-summary: Set up a private folder, outside Git, for logging ideas and time boxes
+summary: Log ideas and time boxes in a private folder, outside Git
 test_coverage_level: basic
 
 dispatch:
@@ -14,6 +14,7 @@ dispatch:
     not_for:
         - starting from a plain request, since it's slash-only to keep its description out of every session
         - adding or completing a to-do, which the TODO logging rule covers
+        - alerting the user when a time box runs out
         - syncing data between computers
 
 requires:
@@ -25,7 +26,7 @@ output:
     type: file
     confirmation_required: false
     reversible: true
-    returns: [path of each file created or kept]
+    returns: [path of each file created or kept, the idea or time box logged, time taken and overrun]
 
 dependencies:
     external: []

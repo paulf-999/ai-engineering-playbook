@@ -1,6 +1,6 @@
 # 📝 Plan Stage
 
-**Purpose:** rules Claude follows, and engineers can consult, to [turn an idea](#-steps) into an [`intent.md`](#-example), the short statement of what's wanted and why, that the [Design stage](_02_design_stage.md) can act on.
+**Purpose:** rules Claude follows, and engineers can consult, to [turn an idea](#-steps) into an [`intent.md`](#-example). This short statement of what's wanted and why is what the [Design stage](_02_design_stage.md) acts on.
 
 ## 🚪 How an Idea Arrives
 

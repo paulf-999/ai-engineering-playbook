@@ -1,6 +1,6 @@
 # 🩺 Maintain Stage
 
-**Purpose:** rules Claude follows, and engineers can consult, to handle [alerts](#️-triggers-and-tiers), [incidents](#-chat-raised-incidents) and [scheduled scans](#-scheduled-scans), so what they find goes back through the [normal stages](../ai_sdlc_stages.md).
+**Purpose:** rules Claude follows, and engineers can consult, to handle [alerts](#️-triggers-and-tiers), [incidents](#-chat-raised-incidents) and [scheduled scans](#-scheduled-scans). What they find goes back through the [normal stages](../ai_sdlc_stages.md).
 
 ## 🪜 Steps
 

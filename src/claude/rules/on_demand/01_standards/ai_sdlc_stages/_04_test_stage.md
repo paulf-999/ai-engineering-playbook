@@ -1,6 +1,6 @@
 # 🧪 Test Stage
 
-**Purpose:** rules Claude follows, and engineers can consult, to check Claude's work before a person sees it, [prove a bug is fixed](#-bug-fixes), [protect tests](#-protecting-the-checks) and run [evals](#-evals).
+**Purpose:** rules Claude follows, and engineers can consult, to check Claude's work before a person sees it. They cover [bug fixes](#-bug-fixes), [protecting tests](#-protecting-the-checks) and [evals](#-evals).
 
 For test design, see the [testing rules](../testing.md).
 

@@ -1,6 +1,6 @@
 # 📐 Design Stage
 
-**Purpose:** rules Claude follows, and engineers can consult, to [turn](#-steps) an accepted [intent](_01_plan_stage.md) into a spec an engineer can plan against, applying policy and [flagging concerns](#-flagging-concerns) while drafting, not in late review.
+**Purpose:** rules Claude follows, and engineers can consult, to [turn](#-steps) an accepted [intent](_01_plan_stage.md) into a spec an engineer can plan against. Apply policy and [flag concerns](#-flagging-concerns) while drafting, not in late review.
 
 ## 🪜 Steps
 

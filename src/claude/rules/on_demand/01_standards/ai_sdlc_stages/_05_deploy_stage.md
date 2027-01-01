@@ -1,6 +1,6 @@
 # 🚀 Deploy Stage
 
-**Purpose:** rules Claude follows, and engineers can consult, to [review a change](#-review-passes), hold it at [approval gates](#-approval-gates), [release it safely](#-credentials-and-autonomy) and [roll it back](#️-rollback), with Claude acting up to the production gate and never past it.
+**Purpose:** rules Claude follows, and engineers can consult, to [review a change](#-review-passes), hold it at [approval gates](#-approval-gates), [release it safely](#-credentials-and-autonomy) and [roll it back](#️-rollback). Claude acts up to the production gate and never past it.
 
 ## 👀 Review Passes
 

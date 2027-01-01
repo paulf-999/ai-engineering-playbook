@@ -1,6 +1,6 @@
 # 🔨 Build Stage
 
-**Purpose:** rules Claude follows, and engineers can consult, to [plan a change](#️-implementation-plan), build it, [build from a merged plan](#-build-from-a-merged-plan), keep the plan true, [steer Claude](#-guidance-and-guardrails), and [work in parallel](#-parallel-work).
+**Purpose:** rules Claude follows, and engineers can consult, to [plan a change](#️-implementation-plan), build it and keep the plan true. They also cover [merged plans](#-build-from-a-merged-plan), [steering Claude](#-guidance-and-guardrails) and [parallel work](#-parallel-work).
 
 ## 🗺️ Implementation Plan
 
@@ -14,7 +14,7 @@ Add no headings for these. Place each in a section [Plan layout](../../../always
 
 - 🍰 **Vertical Slices:** split multi-phase work so each phase works end to end, such as one report from source to dashboard, rather than one layer at a time.
 - 🔀 **Departures:** when work departs from the plan, update the plan in the same turn.
-  - **Which Copy:** the saved plan, or the merged one if you're building from it.
+  - **Which Copy:** the saved plan, or the [merged one](#-build-from-a-merged-plan) if you're building from it.
   - **Material Choice:** ask before departing.
 - 🧮 **Plan Figures:** before a figure justifies the work, such as a count of past mistakes, run the command that produces it, and show both in the plan.
 - 🕰️ **Old Behaviour:** when a change alters what something does, search the docs for the old behaviour and update them in the same PR.

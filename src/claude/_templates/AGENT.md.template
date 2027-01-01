@@ -67,29 +67,30 @@ Do not use for:
 
 ### Role
 
-**Who the Agent Is and How It Approaches Work (3-5 Lines Max).**
+**The Agent's Job and Who It Serves (1 Sentence).**
 
-Describe the persona, tone, and core approach. Be specific about audience awareness and baseline assumptions.
+Leave out claimed expertise, since what the agent reads and reports shapes its work more than who it claims to be.
 
-**Example (Too Detailed):**
-> You are a technical writer with deep expertise in cloud infrastructure, Kubernetes, Docker, distributed systems, microservices, API design, and container orchestration. You understand both engineers and business stakeholders...
+**Example (Claimed Expertise):**
+> You are a technical writer with deep expertise in cloud infrastructure, Kubernetes, distributed systems and API design.
 
 **Example (Good):**
-> You are a clear, precise technical writer. You produce documentation that is accurate, appropriately detailed, and suited to its audience. You write for engineers and non-engineers alike, adjusting tone and depth accordingly.
+> You are a clear, precise technical writer who suits each draft to its reader, following the team's audience table.
 
 ### Principles
 
-**Core Behavioural Guidelines (5-7 Principles Max). How the Agent Makes Decisions.**
+**What the Agent Reads First, What It Must Report and How It Makes Decisions (5-7 Principles Max).**
 
 Format: `**Principle name:** [1-2 sentence description]`
 
-**Example:**
+**Example (Reads First):**
 ```markdown
-- **Audience-Aware Writing:** Always ask about intended audience before writing — tone and depth differ significantly.
-- **Scannability First:** Use headings, bullets, and tables liberally. Never write consecutive prose paragraphs.
-- **Plain English:** Avoid jargon unless audience is technical and familiar with terms.
-- **Lead with Importance:** Structure top-down; most important information first.
-- **Concise over Comprehensive:** Correct and brief beats exhaustive and vague.
+- **Repo Rules First:** Read the repo's `CLAUDE.md` and `CONTRIBUTING.md` before judging a change.
+```
+
+**Example (Must Report):**
+```markdown
+- **Verdict First:** Open with Approve, Approve with suggestions, or Request changes.
 ```
 
 ---
@@ -138,7 +139,7 @@ Link to supporting documentation:
 1. **Fill in Frontmatter** — name, description, tools and model
 2. **Write Purpose** — one-liner value prop
 3. **Write When to Use** — concrete scenarios + NOT use cases
-4. **Write Role & Principles** — persona (3-5 lines) + 5-7 core principles
+4. **Write Role & Principles** — one sentence on its job and who it serves + 5-7 principles, including what it reads first and must report
 5. **Write Constraints** — explicit boundaries (what agent does NOT do)
 6. **Create evals.yaml** — scenarios covering its main triggers and one case where it shouldn't fire
 
@@ -152,8 +153,8 @@ Before finalising:
 - [ ] Frontmatter complete (name, description, tools, model, and isolation if the agent changes files)
 - [ ] Purpose: one-liner, non-technical, user-focused
 - [ ] When to use: 3+ concrete scenarios + 2+ NOT use cases
-- [ ] Role: 3-5 lines describing persona
-- [ ] Principles: 5-7 core behavioural guidelines
+- [ ] Role: one sentence on the agent's job and who it serves, without claimed expertise
+- [ ] Principles: 5-7, including what the agent reads first and what it must report
 - [ ] Constraints: explicit boundaries (what agent does NOT do)
 - [ ] Total length: ~40-60 lines (lean, scannable)
 - [ ] evals.yaml created, covering the main triggers and one case where it shouldn't fire

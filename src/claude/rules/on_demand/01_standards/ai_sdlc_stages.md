@@ -1,8 +1,8 @@
 # 🔄 SDLC Stages
 
-**Purpose:** one index of how to work in each stage of the software development lifecycle (SDLC), with the page to read for each.
+**Purpose:** for Claude and engineers, which page to read before work on each stage of the software development lifecycle (SDLC).
 
-The pages distil Anthropic's [AI-native SDLC article](https://claude.com/resources/articles/the-ai-native-sdlc-playbook) and [course](https://academy.claude.com/courses/ai-native-sdlc-playbook). Where they differ from another rule, that rule wins. Governance and Measures sections guide people, and nothing enforces or collects them.
+The pages distil Anthropic's [AI-native SDLC article](https://claude.com/resources/articles/the-ai-native-sdlc-playbook) and [course](https://academy.claude.com/courses/ai-native-sdlc-playbook). Where they differ from another rule, that rule wins. Each page's Governance and Measures sections guide people, and nothing enforces or collects them.
 
 ## 📚 Read on Demand
 

@@ -1,23 +1,24 @@
 # 🧪 Test Stage
 
-**Purpose:** how Claude checks its own work before a person sees it, and proves that a bug is fixed.
+**Purpose:** rules Claude follows, and engineers can consult, to check Claude's work before a person sees it. They cover [bug fixes](#-bug-fixes), [protecting tests](#-protecting-the-checks) and [evals](#-evals).
 
-Test design lives in the [testing rules](../testing.md), so this page covers how checks fit a change.
+For test design, see the [testing rules](../testing.md).
 
 ## 🪜 Steps
 
 1. Find the repo's one-command checks, such as `make test`, that exit non-zero on failure, and propose one if a check needs several commands.
 2. Set a measurable target before starting, such as "all tests in `test_status.py` pass" or "the endpoint returns 200 with the new field".
 3. Make the change, run the check, and fix the code until it passes.
-4. Paste the output, rather than a claim that it passed, when reporting the task done.
+4. When reporting the task done, paste the output, not a claim that it passed.
 
 ## ⏱️ Keeping Checks Quick
 
 These keep slow checks from delaying the user or tying up their machine:
 
-- 🎯 **Affected Evals Only:** run the evals a change affects, by name where the runner allows it, and a full run only when the user asks or a shared part changes, such as the runner.
+- 🎯 **Affected Evals Only:** run the [evals](#-evals) (tasks that test Claude) a change affects, by name where the runner allows it. Do a full run only when the user asks or a shared part changes, such as the runner.
 - 🎲 **Flaky Tests:** save a failing run's full output, rerun that test alone, and never repeat the whole suite to chase it.
-- 🖥️ **Busy Machine:** before a long run, check whether other sessions are running tests or evals, such as with `pgrep -f '/[p]ytest( |$)|^claude -p'`, which lists the process ID of each `pytest` or `claude -p` run it spots, and if so tell the user and offer to wait.
+- 🖥️ **Busy Machine:** before a long run, check whether other sessions are running tests or evals, and if so tell the user and offer to wait.
+  - **Example Check:** `pgrep -f '/[p]ytest( |$)|^claude -p'` lists the process ID of each `pytest` or `claude -p` run it spots.
 - ⏳ **Long Runs:** before a check likely to take over 2 minutes, say roughly how long and why it's needed.
 
 ## 🐞 Bug Fixes
@@ -44,11 +45,11 @@ For UI work, where a browser or screenshot tool is available:
 
 1. Implement the change, and take a screenshot.
 2. Compare it with the agreed mock-up, and list the differences.
-3. Adjust and repeat, with two or three rounds being normal.
+3. Adjust and repeat; two or three rounds is normal.
 
 ## 🧑‍⚖️ Fresh Verifier
 
-- 👁️ **Final Check:** for risky work, ask a subagent with a fresh context to run the change, so the author's assumptions don't colour the verdict.
+- 👁️ **Final Check:** for risky work, ask a fresh-context subagent to run the change, so the author's assumptions don't colour the verdict.
 - 📋 **Report Only:** have it exercise the change and its nearest neighbours, then list what differs from the plan, without fixing anything.
 - 🔁 **Not a Substitute:** it follows the checks above, which run throughout the task.
 
@@ -64,7 +65,7 @@ An eval is a real task with checks that define an acceptable result.
 ## ⚖️ Governance
 
 - 🗃️ **Evidence:** test output, build logs and screenshots come from the tools, in the session and the PR.
-- ✍️ **Approval:** the code owner reviews intent and risk, and the config's owning team approves eval-gated changes.
+- ✍️ **Approval:** the code owner reviews intent and risk, and the Claude config's owning team approves changes gated by evals.
 
 ## 📏 Measures
 

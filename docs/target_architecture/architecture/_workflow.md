@@ -18,7 +18,7 @@ The design adopts these from Anthropic's [course on AI-native development](../re
 
 - 📐 **Layout:** a plan past the size [`ai_sdlc_workflow.md`](../../../src/claude/rules/always_on/01_standards/ai_sdlc_workflow.md) sets opens with an Executive Summary of the material decisions, then Intent and Spec sections.
 - 💾 **Saved Files:** the [saved-plans preference](../../../src/claude/README.md#-preferences) gives each approved plan a folder, by year and month, in the Claude config directory's `_plans/active/`. Intent and Spec become `intent.md` and `spec.md`, whose self-reported fields supply the Intent and spec measures.
-- 🔀 **Copy in the Repo:** where a [`docs/decisions/claude_change_plans/`](../../decisions/claude_change_plans/README.md) folder exists, `git-create-pr` commits a cleaned copy only when the plan needs line-by-line review or a later Claude session will build from it, in its own PR before the build ([ADR 0012](../../decisions/adr/log/0012_selective_change_plans.md)).
+- 🔀 **Copy in the Repo:** where a [`docs/decisions/claude_change_plans/`](../../decisions/claude_change_plans/README.md) folder exists, `git-create-pr` commits a cleaned copy only when the plan needs line-by-line review or a later Claude session will build from it, in its own PR before the build ([ADR 0012](../../decisions/adr/log/0012_selective_change_plans.md)). In this repo, a plan for a later session goes in a GitHub issue instead ([ADR 0013](../../decisions/adr/log/0013_plan_issues.md)).
 
 ## 🪜 Adoption Order
 

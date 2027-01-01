@@ -1,19 +1,21 @@
 # 🔨 Build Stage
 
-**Purpose:** how to plan an implementation, build it and keep the plan true, with guidance on the files and checks that steer Claude.
+**Purpose:** rules Claude follows, and engineers can consult, to [plan a change](#️-implementation-plan), build it, [build from a merged plan](#-build-from-a-merged-plan), keep the plan true, [steer Claude](#-guidance-and-guardrails), and [work in parallel](#-parallel-work).
 
 ## 🗺️ Implementation Plan
 
-1. Work in plan mode, from the approved intent and spec.
+1. Work in plan mode, from the approved [intent](_01_plan_stage.md) and [spec](_02_design_stage.md).
 2. Name the files that change, the order of work, the risks, and the proof each step worked.
 3. Challenge it: what could break, which step is riskiest, and which options were rejected and why?
-4. Refine it until a stranger to the conversation could build from the plan alone.
+4. Refine it until a stranger to the conversation could build from it alone.
 5. Get the plan approved before editing, then keep it outside every repo, unless it [merges first](#-build-from-a-merged-plan).
 
-Place each of these in the sections that [Plan layout](../../../always_on/01_standards/ai_sdlc_workflow.md#️-plan-layout) allows, such as rejected options under **Why** in the Spec, rather than adding headings.
+Add no headings for these. Place each in a section [Plan layout](../../../always_on/01_standards/ai_sdlc_workflow.md#️-plan-layout) allows, such as rejected options under **Why** in the Spec.
 
-- 🍰 **Vertical Slices:** split multi-phase work so each phase works end to end, such as one report from source to dashboard, rather than building one layer at a time.
-- 🔀 **Departures:** when work departs from the plan, update the saved plan, or the [merged one](#-build-from-a-merged-plan) if you're building from it, in the same turn, and ask first if the choice is material.
+- 🍰 **Vertical Slices:** split multi-phase work so each phase works end to end, such as one report from source to dashboard, rather than one layer at a time.
+- 🔀 **Departures:** when work departs from the plan, update the plan in the same turn.
+  - **Which Copy:** the saved plan, or the merged one if you're building from it.
+  - **Material Choice:** ask before departing.
 - 🧮 **Plan Figures:** before a figure justifies the work, such as a count of past mistakes, run the command that produces it, and show both in the plan.
 - 🕰️ **Old Behaviour:** when a change alters what something does, search the docs for the old behaviour and update them in the same PR.
 
@@ -29,7 +31,7 @@ A plan that needs line-by-line review, or that a later session will build from, 
 
 ## ✋ When to Edit without per-Edit Prompts
 
-The user chooses the permission mode. Suggest accepting edits automatically only when all of these hold:
+The user chooses the permission mode. Suggest accepting edits automatically only when all these hold:
 
 - 📐 **Tight Spec:** the approved plan leaves no material choice open.
 - 💥 **Small Blast Radius:** a mistake is contained and easy to reverse.
@@ -56,13 +58,13 @@ For each artefact, such as a requirement or design, name one authoritative syste
 - ⚡ **Hook Speed:** keep them fast and scoped to the changed file, leaving full test runs to the commit or PR.
 - 🚦 **Approval Prompts:** keep these for [Deploy stage](_05_deploy_stage.md#-approval-gates) gates, so parallel sessions aren't held up.
 
-Read the [guiding principles](../claude_config/guiding_principles.md) before changing any of these.
+Read the [guiding principles](../claude_config/guiding_principles.md) before changing these.
 
 ## 🔀 Parallel Work
 
-- 🧩 **Split:** run tasks in parallel only when they touch different files, and run the rest in order.
+- 🧩 **Split:** run tasks in parallel only when they touch different files, and the rest in order.
 - 🌳 **Isolate:** give each session its own worktree, as [`git.md`](../git.md) sets out.
-- 👀 **Limit:** start with two or three, and add sessions only while review keeps up.
+- 👀 **Limit:** start with two or three, adding sessions only while review keeps up.
 - 🤖 **Subagents:** use one for a repeated, scoped job, such as research or a final check, with only the tools it needs.
 
 ## ⚖️ Governance

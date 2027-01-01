@@ -14,14 +14,16 @@ Each guardrail links to the file behind it, with the most needed first. **Kind**
 
 ## 📬 Reviewable PRs
 
+[Design Guards](../../../../target_architecture/architecture/_budget_and_guards.md#️-design-guards) gives the line and open-PR limits.
+
 | Guardrail | Kind | Why it matters |
 |---|---|---|
 | 📦 **[Block PRs of over 20 files](../../../../../src/sh/git/git_validate_num_file_changes.sh)** | Script | Nobody reads a huge PR properly |
 | ✅ **[Remind Claude to run the tests before it finishes](../../../../../src/claude/hooks/ai_sdlc_workflow/hook_enforcement_done_checks.sh)** | Hook | Claude can say it's done when the tests never ran |
 | 👓 **[Use a reviewer that can't edit code](../../../../../src/claude/agents/core/code-reviewer/AGENT.md)** | Agent | A reviewer shouldn't change what it's judging |
-| 📏 **[Warn on PRs of over 200 lines](../../../../../src/sh/git/git_validate_num_line_changes.sh)** | Script | Small PRs get a real review, and long ones get skimmed |
+| 📏 **[Warn on PRs that change too many lines](../../../../../src/sh/git/git_validate_num_line_changes.sh)** | Script | Small PRs get a real review, and long ones get skimmed |
 | 🚥 **[Ask authors to rate each PR's risk](../../../../../src/sh/git/git_validate_risk_level.sh)** | Script | Reviewers know where to look hardest |
-| 🚶 **[Warn when someone has over 6 PRs ready for review](../../../../../src/sh/git/git_validate_open_prs.sh)** | Script | AI opens PRs faster than people can review them |
+| 🚶 **[Warn when someone has too many PRs ready for review](../../../../../src/sh/git/git_validate_open_prs.sh)** | Script | AI opens PRs faster than people can review them |
 
 ## 🗺️ Clear Plans and Right-Sized Code
 

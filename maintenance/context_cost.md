@@ -40,6 +40,7 @@ This page belongs to the repo's maintenance records. `make context_cost` writes 
 | 5 | `rules/always_on/02_preferences/claude_writing_style.md` | ~271 |
 | 6 | `skills/_claude_skills/claude-capture-session-prompts/SKILL.md` (description) | ~39 |
 | 7 | `skills/_claude_skills/claude-kaizen/SKILL.md` (description) | ~0 |
+| 8 | `skills/_claude_skills/daily-focus/SKILL.md` (description) | ~0 |
 | | **Subtotal** | **~955** |
 
 ## 💤 Only When Needed
@@ -47,4 +48,4 @@ This page belongs to the repo's maintenance records. `make context_cost` writes 
 | Load type | Files | Tokens |
 |---|---|---|
 | 📂 Path-scoped rules, with matching files | 26 | ~12900 |
-| 💤 On demand, via a pointer | 96 | ~72800 |
+| 💤 On demand, via a pointer | 98 | ~73700 |

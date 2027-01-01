@@ -47,7 +47,7 @@ resolve_preferences() {
         PREFERENCES=0
     elif [[ -z "${PREFERENCES}" ]]; then
         PREFERENCES=0
-        # only a 02_preferences/ folder shows the choice, since installs without preferences once included the two skills
+        # only a 02_preferences/ folder shows the choice, since installs without preferences once included some preference skills
         if grep -qs '/02_preferences/' -- "${MANIFEST}"; then PREFERENCES=1; fi
     fi
 }
@@ -55,7 +55,8 @@ resolve_preferences() {
 # Succeed if a source or installed path is a preference, by its folder, or by name for a skill, as skills have no kind folders
 is_preference() {
     [[ "/${1}" == */preferences/* || "/${1}" == */02_preferences/* \
-        || "/${1}" == */claude-kaizen/* || "/${1}" == */claude-capture-session-prompts/* ]]
+        || "/${1}" == */claude-kaizen/* || "/${1}" == */claude-capture-session-prompts/* \
+        || "/${1}" == */daily-focus/* ]]
 }
 
 # Succeed if a tracked file under SOURCE_DIR should install

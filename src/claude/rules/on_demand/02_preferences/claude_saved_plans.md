@@ -11,7 +11,8 @@
 - 🔹 **Bullets:** in all three files, turn a paragraph of more than one sentence into a list, with a bullet for each sentence and its wording unchanged.
 - 🔗 **Links:** in all three files, hyperlink each file, decision record, issue and PR they mention, adding links without changing the approved wording. Use the full GitHub URL on `main` for a repo file, and a relative link for the plan's own files, such as `[spec.md](spec.md)`, so a move keeps the links working. Leave a file that doesn't exist yet as plain text until it's merged.
 - 🔠 **Headings:** in `spec.md` and `plan.md`, turn each top-level bold bullet into the level 2 heading its layout gives, start its text with a capital, and move its child bullets up a level. Leave out the **spec.md** link bullet.
-- 🎯 **Intent Table:** in `intent.md`, write the Intent section as the table its layout gives, with a numbered row per problem, keeping the wording and putting any child bullets in the same cell. Put text introducing the problems as a whole in a **Background** row above them, or leave the row out if there's none. Below the table, list the Success checks under **How We'll Know It's Fixed**, with a bullet per problem and its checks as child bullets. Repeat a check that answers several problems, write "none" under a problem with no check, and put a check with no problem under its own **Other Check** bullet. Put any text introducing Success directly under the heading.
+- 🎯 **Intent Table:** in `intent.md`, write the Intent section as the table its layout gives, keeping the wording and putting any child bullets in the same cell. Put text introducing the problem in a **Background** row above it, or leave the row out if there's none. Below the table, list the Success checks under **How We'll Know It's Fixed**, with any text introducing them directly under the heading.
+- 🧩 **One Problem:** before submitting a plan for approval, split separate problems into a plan each, and save each in its own change folder.
 - 🤝 **Decisions and Assumptions:** in `plan.md`, write each as a table, with the columns `#` and `Decision`, or `#` and `Assumption`. Give each item a row, keeping its wording and putting any child bullets in the same cell.
 - 📋 **Steps Table:** in `plan.md`, write the Plan section's numbered steps as a table with the columns `#`, `Step`, `Check` and `Status`, keeping each step's and check's wording. Apart from links, bullets and "Replaced by" markers, the headings and the tables these rules describe are the only changes of form allowed, and only in the saved files, since the plan shown in plan mode keeps its bold bullets and numbered steps. Start each step at ⬜ To do, set it to 🔄 In progress when work on it starts, then ✅ Done when its check passes or ❌ Failed when it fails.
 - 🔁 **Replaced Items:** in `spec.md` and `plan.md`, when something later replaces an item, such as a design, decision or step, open the old item with "Replaced by" and its replacement, such as "Replaced by decision 5:", and keep its wording after that. A replaced step keeps the status it had.
@@ -69,8 +70,8 @@ Write `intent.md` in this layout, with one to three lines per cell, and "none" f
 
 | Section | Content |
 |---|---|
-| 📖 **Background** | <text introducing the problems> |
-| 🧩 **Problem 1** | <problem> |
+| 📖 **Background** | <text introducing the problem> |
+| 🧩 **Problem** | <problem> |
 | 🎯 **Proposed Outcome** | <outcome> |
 | 🚧 **Constraints** | <constraints> |
 | ❓ **Open Questions** | <questions> |
@@ -79,8 +80,7 @@ Write `intent.md` in this layout, with one to three lines per cell, and "none" f
 
 <text introducing Success>
 
-- 🧩 **Problem 1:**
-  - <success check, or "none">
+- <success check>
 ```
 
 - ✍️ **Recording:** fill in every field on saving, with **Started** as the time of the first conversation, taken from its transcript, or "unknown" when there isn't one.

@@ -7,8 +7,7 @@ the diff, and each failed assertion's reason is printed.
 
 The test is staged. Stage 1 runs `RUNS` runs per condition, 5 by default, and stops when its counts already settle the
 case. Otherwise stage 2 runs as many again, and a one-sided Fisher exact test on the combined counts decides. `CASE`
-runs only the case with that name. `RULE_EVALS_FILE` and `RULES_DIR` point the runner at another cases file and rules
-folder, as the claude-kaizen plugin does outside this repo.
+runs only the case with that name.
 """
 
 import math
@@ -60,7 +59,7 @@ def prepare_repo(repo_dir, case, with_rule):
         git(repo_dir, "add", "-A")
         git(repo_dir, "commit", "-q", "-m", "chore: add case files")
     if with_rule:
-        rule = Path(os.environ.get("RULES_DIR", RULES_DIR)) / case["rule"]
+        rule = RULES_DIR / case["rule"]
         (repo_dir / ".claude/rules").mkdir(parents=True)
         shutil.copy(rule, repo_dir / ".claude/rules" / rule.name)
 
@@ -138,7 +137,7 @@ def main():
     if shutil.which("claude") is None:
         sys.exit("claude isn't on PATH - install Claude Code and log in first.")
     runs = int(os.environ.get("RUNS", "5"))
-    cases = select_cases(load_cases(Path(os.environ.get("RULE_EVALS_FILE", CASES_FILE))), os.environ.get("CASE", ""))
+    cases = select_cases(load_cases(CASES_FILE), os.environ.get("CASE", ""))
     with tempfile.TemporaryDirectory(prefix="rule_evals_") as scratch:
         scratch = Path(scratch).resolve()
         passes = count_passes(cases, runs, scratch)

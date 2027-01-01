@@ -1,6 +1,6 @@
 """Every scripted claude -p run sets a turn or time limit, so no unattended run can loop or overspend.
 
-It reads the calls out of the shell and Python scripts in src/ and plugins/, so a new script is covered as soon as it's
+It reads the calls out of the shell and Python scripts in src/, so a new script is covered as soon as it's
 added.
 """
 
@@ -10,7 +10,7 @@ import re
 from _paths import REPO_ROOT
 from _problems import assert_no_problems
 
-FOLDERS = [REPO_ROOT / "src", REPO_ROOT / "plugins"]
+FOLDER = REPO_ROOT / "src"
 SHELL_LIMIT = re.compile(r"--max-turns|\balarm\b|\btimeout \d")
 PYTHON_LIMIT = re.compile(r"--max-turns|\btimeout=")
 
@@ -33,7 +33,7 @@ def python_calls(text):
 def scripted_calls():
     """Return each scripted claude -p call by file and number, as its source and the pattern of a limit."""
     calls = {}
-    for path in sorted(path for folder in FOLDERS for path in folder.rglob("*") if path.suffix in {".sh", ".py"}):
+    for path in sorted(path for path in FOLDER.rglob("*") if path.suffix in {".sh", ".py"}):
         find, limit = (shell_calls, SHELL_LIMIT) if path.suffix == ".sh" else (python_calls, PYTHON_LIMIT)
         name = str(path.relative_to(REPO_ROOT))
         calls |= {f"{name}-{n}": (call, limit) for n, call in enumerate(find(path.read_text()))}

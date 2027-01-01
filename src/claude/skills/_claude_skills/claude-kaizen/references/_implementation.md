@@ -10,7 +10,7 @@
 | **2 — Select** | Group notes that make the same correction, and keep a group only if it has 2 or more notes or applies beyond this repo |
 | **3 — Draft** | For each kept group, draft one rule bullet and one case, then show both as a diff and wait for a yes |
 | **4 — Check** | Write the approved drafts, run each case, and keep or undo it by its verdict |
-| **5 — Report** | List each case's counts and verdict, and the files left changed for `/git-create-pr` in the playbook flow, then log each rejection, and the run to `_claude_kaizen/runs.log` |
+| **5 — Report** | List each case's counts and verdict, and the files left changed for `/git-create-pr`, then log each rejection, and the run to `_claude_kaizen/runs.log` |
 
 ## 🔍 Selecting Notes
 
@@ -23,13 +23,13 @@
 
 - **Rule:** one bullet in the existing file it fits, following that file's format and the [naming standards](https://github.com/paulf-999/ai-engineering-playbook/blob/main/src/claude/rules/always_on/01_standards/naming_standards.md), rather than a new file.
 - **Principles over Rules:** reword an existing bullet if one nearly covers the correction; otherwise draft one principle with its reason, not a narrow rule, as [Warp's article](https://claude.com/resources/articles/how-warp-builds-self-improving-agents-on-claude) advises.
-- **Case:** add it to the flow's cases file, `src/claude/rules/evals.yaml` or `${CLAUDE_PLUGIN_DATA}/evals.yaml`, with `name`, `rule`, `prompt`, optional `setup` and `assertions`, as the existing cases do. Create the plugin's file with a top-level `evals:` list if it's missing, and give `rule` as a path inside the flow's rules folder.
+- **Case:** add it to `src/claude/rules/evals.yaml`, with `name`, `rule`, `prompt`, optional `setup` and `assertions`, as the existing cases do. Give `rule` as a path inside `src/claude/rules/`.
 - **No Priming:** the prompt mustn't hint at the answer the rule gives, such as using British spelling in a spelling case.
 - **No Questions:** end a prompt that would make Claude ask something with "don't ask me questions", since the run can't answer.
 
 ## 📏 Always-On Budget
 
-For a rule in `rules/always_on/` in the playbook flow, run `bash src/sh/claude_validate_always_on_budget.sh`; the plugin flow has no budget check, so skip it there. If it fails, propose rewording or a trim of at least the overrun in the same diff, and don't drop a point another rule relies on.
+For a rule in `rules/always_on/`, run `bash src/sh/claude_validate_always_on_budget.sh`. If it fails, propose rewording or a trim of at least the overrun in the same diff, and don't drop a point another rule relies on.
 
 ## ⚖️ Verdicts
 
@@ -44,7 +44,7 @@ The runner tests in two stages of 5 runs per condition. Stage 1 settles a case e
 
 A run that fails, such as the runner crashing, is also undone and never logged.
 
-Undo only your own edits, checking `git diff` first in the playbook flow, or restoring the copy you took before editing in the plugin flow, and stop if another change sits in the same file.
+Undo only your own edits, checking `git diff` first, and stop if another change sits in the same file.
 
 ## 🗒️ Rejections
 
@@ -58,7 +58,6 @@ After undoing a rule for **no effect** or **hurts**, append one line to `_claude
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| `No rule eval case is named` | The case name doesn't match the one written | Check the `name:` in the flow's cases file |
+| `No rule eval case is named` | The case name doesn't match the one written | Check the `name:` in `src/claude/rules/evals.yaml` |
 | `claude isn't on PATH` | Claude Code isn't installed or logged in where `make` runs | Install it and log in, then rerun |
 | No feedback notes | Memory is off, or this project has none yet | Tell the user, and stop |
-| The plugin's `venv/bin/python` is missing | The plugin's setup hook hasn't run yet, or `python3` isn't on PATH | Start a new session, or install Python 3, then rerun |

@@ -7,7 +7,7 @@ What to fix next in this repo, a shared Claude Code setup, from its latest revie
 
 | Section | What it tells you |
 |---|---|
-| 🎯 [Current Findings](#-current-findings) | The 3 fixes to consider, most-raised first |
+| 🎯 [Current Findings](#-current-findings) | The 2 fixes to consider, most-raised first |
 | 📊 [Scores](#-scores) | Each theme's score, and what it rests on |
 | 💬 [Component Feedback](#-component-feedback) | Which rules, hooks, skills and checks helped or went unused |
 
@@ -17,11 +17,10 @@ Three independent AI reviewers, called readers here, scored the repo. Findings a
 
 | Finding | Raised by | Where |
 |---|---|---|
-| 1️⃣ **Drop the plugin version of `/claude-kaizen`**, the skill that turns repeated corrections into rules. It ships copies of 4 repo files | All 3 | [`plugins/claude-kaizen/`](../../../plugins/claude-kaizen/), [`marketplace.json`](../../../.claude-plugin/marketplace.json) |
-| 2️⃣ **Slim the table of test verdicts**, which covers 19 of 46 test files | All 3 | [`governance_audit.md`](../governance_audit.md) |
-| 3️⃣ **Delete files nothing needs**: a script only its test uses, and three `.gitkeep` files in folders with other content | All 3 | [`find_missed_rules.py`](../../../src/py/find_missed_rules.py), `.claude/`, `docs/other/`, `plugins/` |
+| 1️⃣ **Slim the table of test verdicts**, which covers 19 of 46 test files | All 3 | [`governance_audit.md`](../governance_audit.md) |
+| 2️⃣ **Delete files nothing needs**: a script only its test uses, and two `.gitkeep` files in folders with other content | All 3 | [`find_missed_rules.py`](../../../src/py/find_missed_rules.py), `.claude/`, `docs/other/` |
 
-**Left Out:** all three readers proposed deleting `governance_audit.md`, which the maintainer has declined, so finding 2 only slims it. One proposed fewer themes or rounds for the plan review hook, which has a second Claude score each plan, but [its latest results](#-component-feedback) support keeping both.
+**Left Out:** all three readers proposed deleting `governance_audit.md`, which the maintainer has declined, so finding 1 only slims it. One proposed fewer themes or rounds for the plan review hook, which has a second Claude score each plan, but [its latest results](#-component-feedback) support keeping both.
 
 ## 📊 Scores
 
@@ -32,8 +31,8 @@ Each theme scores ✅ 2, 🟡 1 or ❌ 0, as the [repo rubric](../quality_rubric
 | Theme | Score | What it rests on |
 |---|---|---|
 | ⚖️ **Proportionality** | ✅ 2 | 103 support files against 197 product files |
-| 🧾 **Evidence of need** | 🟡 1 | 4 files nothing needs, in finding 3 |
-| 🎯 **Single source** | 🟡 1 | 4 repeated facts (3 to 6 across readers), led by finding 1 |
+| 🧾 **Evidence of need** | 🟡 1 | 4 files nothing needed, led by finding 2 |
+| 🎯 **Single source** | 🟡 1 | 4 repeated facts (3 to 6 across readers), led by the plugin version of `/claude-kaizen`, since removed |
 | 📦 **Always-on headroom** | 🟡 1 | About 3,997 tokens loaded in every session, against a 4,000 limit |
 | 🚧 **Placeholders** | ✅ 2 | None |
 
@@ -44,8 +43,8 @@ Each theme scores ✅ 2, 🟡 1 or ❌ 0, as the [repo rubric](../quality_rubric
 | 🔗 **Cross-file consistency** | ✅ 2 | 1 or 2 contradictions, within the 2 allowed |
 | 🔁 **Upkeep cost** | ✅ 2 | 6 of the last 50 commits (12%) went on upkeep |
 | 🗃️ **Process weight** | ✅ 2 | 14 `maintenance/` files, 7% of product files |
-| 🪜 **Simplest mechanism** | 🟡 1 | 3 checks heavier than they need to be (2 to 4 across readers), led by finding 2 |
-| 🔮 **Built for today** | 🟡 1 | 3 features built before they're needed (2 or 3 across readers), such as the plugin marketplace and check settings for other repos |
+| 🪜 **Simplest mechanism** | 🟡 1 | 3 checks heavier than they need to be (2 to 4 across readers), led by finding 1 |
+| 🔮 **Built for today** | 🟡 1 | 3 features built before they're needed (2 or 3 across readers), such as the plugin marketplace, since removed, and check settings for other repos |
 
 ## 💬 Component Feedback
 

@@ -17,18 +17,17 @@
 
 ## 🎯 Shared Points
 
-Ranked by number of readers, then impact. No issue tracks the open ones yet:
+Ranked by number of readers, then impact. Points fixed since the run are left out, and no issue tracks the open ones yet:
 
 | Point | Raised by | Status |
 |---|---|---|
 | 🔀 **`git-create-pr`, the skill that raises PRs, assumes this repo's setup:** it needs GitHub's `gh` tool and a PR template, and names size-check scripts that don't install | All three | Open |
-| 🧪 **The [getting-started guide](../../../docs/guides/getting_started.md)'s first prompt can look broken:** it promises names such as `mart_`, but Claude follows an existing project's own | All three | Open since [#860](https://github.com/paulf-999/ai-engineering-playbook/pull/860) let those names win |
 | 📦 **No smaller install**, such as dbt and Airflow only | All three | Open |
-| 🧰 **The getting-started guide's tools list has gaps:** `gh`, a Python package download, and WSL on Windows | All three | Partly fixed: [#871](https://github.com/paulf-999/ai-engineering-playbook/pull/871) added the list, without these |
 | 📬 **`git-create-pr` opens a PR without asking first** | All three | Kept by choice, as asking for a PR is the approval. The skill holds back data files ([#859](https://github.com/paulf-999/ai-engineering-playbook/pull/859)) |
 | 📖 **README jargon:** "AI-SDLC" and "Selective Context Loading" | All three | Kept by choice, as each has an explanation beside it |
 | 📅 **The incremental dbt example can miss rows:** it reloads only the last 3 days, so a longer outage leaves a gap | Engineer, analyst | Open |
 | 📂 **Rules may not load when expected:** SQL rules need a `.sql` file, and dbt rules skip `snapshots/` and `macros/` | Engineer, analyst | Open |
+| 🪝 **A one-repo install leaves out the check that tests ran**, unless you add `HOOKS=1` | Engineer, analyst | Open, though the [getting-started guide](../../../docs/guides/getting_started.md#-add-the-test-check-to-one-repo) says how to add it |
 | 🔧 **No one place to swap in your own conventions:** a reinstall overwrites edits | Engineer, manager | Open |
 | 🗺️ **Planning and pauses feel heavy** for small changes | Engineer, manager | Kept by choice: the [plan sections hook](../../protected_files.md#-never-removed) stays on for everyone |
 
@@ -42,7 +41,7 @@ Wants help with dbt models and Airflow DAGs.
   - Claude can't read `~/.dbt/profiles.yml`, but the getting-started guide mentions only `.env`.
   - `limit_rows()` makes dev and CI totals wrong by design, and the macro isn't included.
   - The Airflow rules say CI enforces DAG attributes, but the install adds no CI.
-- 🛑 **Would Give Up At:** the first new Airflow DAG, whose template imports a shared module that the install doesn't add.
+- 🛑 **Would Give Up At:** the first new Airflow DAG in a project without a clear pattern, whose template imports a shared module that the install doesn't add.
 - ✏️ **Would Change First:** ship that module or use plain Airflow without it, then fix the incremental example.
 
 ## 📊 Data Analyst

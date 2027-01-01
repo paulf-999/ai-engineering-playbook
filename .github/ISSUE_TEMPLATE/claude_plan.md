@@ -26,6 +26,8 @@ Delete this comment before posting. -->
 
 > [!NOTE]
 > This issue contains a generated Claude plan for a change to this repo.
+>
+> **Goal:** [One line on what the plan is for]
 
 | At a Glance | Size | Details |
 |---|---|---|

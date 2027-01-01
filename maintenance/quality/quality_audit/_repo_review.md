@@ -3,11 +3,11 @@
 > [!NOTE]
 > **For Repo Maintainers Only:** you don't need this page to install or use the Claude Code instructions.
 
-What to fix next in this repo, a shared Claude Code setup, from its latest review on 2026-11-22. Scored so that 10 means none of the problem, it got **9/10 for bloat** and **9/10 for over-engineering**. It lost one point for facts repeated across files and one for files that contradict each other.
+What to fix next in this repo, a shared Claude Code setup, from its latest review on 2027-01-01. Scored out of 10, where 10 is best, it got **7/10 for bloat** and **8/10 for over-engineering**. Bloat would be 6/10 under the scoring page's old [token limit](#-how-it-was-scored).
 
 | Section | What it tells you |
 |---|---|
-| 🎯 [Current Findings](#-current-findings) | The 3 fixes to make, most-raised first |
+| 🎯 [Current Findings](#-current-findings) | The 3 fixes to consider, most-raised first |
 | 📊 [Scores](#-scores) | Each theme's score, and what it rests on |
 | 💬 [Component Feedback](#-component-feedback) | Which rules, hooks, skills and checks helped or went unused |
 
@@ -17,58 +17,54 @@ Three independent AI reviewers, called readers here, scored the repo. Findings a
 
 | Finding | Raised by | Where |
 |---|---|---|
-| 1️⃣ **Keep the checks for changing Claude's config in one file**, not restated in 3 | All 3 | [`guiding_principles.md`](../../../src/claude/rules/on_demand/01_standards/claude_config/guiding_principles.md), [`01_principles.md`](../../../docs/target_architecture/design_principles/01_principles.md), [`02_evaluation_criteria.md`](../../../docs/target_architecture/design_principles/02_evaluation_criteria.md) |
-| 2️⃣ **Drop `YES=1`**, which skips the install's confirmation. Readers found it serves provisioning scripts the repo doesn't have | 2 | [`claude_install_config.sh`](../../../src/sh/claude_install_config.sh), the [`Makefile`](../../../Makefile) and 2 tests |
-| 3️⃣ **State `PREFERENCES=0` once**, the install option that leaves out personal preferences | 2 | [`_rule_classification.md`](../../../docs/guides/claude/authoring_guide/_rule_classification.md) and the rules READMEs |
+| 1️⃣ **Drop the plugin version of `/claude-kaizen`**, the skill that turns repeated corrections into rules. It ships copies of 4 repo files | All 3 | [`plugins/claude-kaizen/`](../../../plugins/claude-kaizen/), [`marketplace.json`](../../../.claude-plugin/marketplace.json) |
+| 2️⃣ **Slim the table of test verdicts**, which covers 19 of 46 test files | All 3 | [`governance_audit.md`](../governance_audit.md) |
+| 3️⃣ **Delete files nothing needs**: a script only its test uses, and three `.gitkeep` files in folders with other content | All 3 | [`find_missed_rules.py`](../../../src/py/find_missed_rules.py), `.claude/`, `docs/other/`, `plugins/` |
 
-**Declined:** all three also proposed cutting or folding [`governance_audit.md`](../governance_audit.md). It stays, though slimming its hand-kept Tests table is still open.
+**Left Out:** all three readers proposed deleting `governance_audit.md`, which the maintainer has declined, so finding 2 only slims it. One proposed fewer themes or rounds for the plan review hook, which has a second Claude score each plan, but [its latest results](#-component-feedback) support keeping both.
 
 ## 📊 Scores
 
 Each theme scores ✅ 2, 🟡 1 or ❌ 0, as the [repo rubric](../quality_rubrics/_repo.md) defines.
 
-### 🎈 Bloat: 9/10
+### 🎈 Bloat: 7/10
 
 | Theme | Score | What it rests on |
 |---|---|---|
-| ⚖️ **Proportionality** | ✅ 2 | 55 support files against 178 product files |
-| 🧾 **Evidence of need** | ✅ 2 | No count recorded, but it met the rubric's pass mark |
-| 🎯 **Single source** | 🟡 1 | 4 to 7 repeated facts, led by findings 1 and 3 |
-| 📦 **Always-on headroom** | ✅ 2 | About 2,890 tokens loaded in every session, under the 2,900 ceiling |
+| ⚖️ **Proportionality** | ✅ 2 | 103 support files against 197 product files |
+| 🧾 **Evidence of need** | 🟡 1 | 4 files nothing needs, in finding 3 |
+| 🎯 **Single source** | 🟡 1 | 4 repeated facts (3 to 6 across readers), led by finding 1 |
+| 📦 **Always-on headroom** | 🟡 1 | About 3,997 tokens loaded in every session, against a 4,000 limit |
 | 🚧 **Placeholders** | ✅ 2 | None |
 
-### 🏗️ Over-Engineering: 9/10
+### 🏗️ Over-Engineering: 8/10
 
 | Theme | Score | What it rests on |
 |---|---|---|
-| 🔗 **Cross-file consistency** | 🟡 1 | 2 to 4 contradictions, with examples below |
-| 🔁 **Upkeep cost** | ✅ 2 | 8 of the last 50 commits (16%) went on upkeep |
-| 🗃️ **Process weight** | ✅ 2 | 7 `maintenance/` files besides the audit |
-| 🪜 **Simplest mechanism** | ✅ 2 | No count recorded, but it met the rubric's pass mark |
-| 🔮 **Built for today** | ✅ 2 | No count recorded, but it met the rubric's pass mark |
-
-Examples include:
-
-- 📄 **`protected_files.md`:** its further-reading row.
-- 🔢 **`governance_audit.md`:** its test counts.
-- ⚖️ **`02_evaluation_criteria.md`:** its trial rule, against "unused isn't a reason to cut".
+| 🔗 **Cross-file consistency** | ✅ 2 | 1 or 2 contradictions, within the 2 allowed |
+| 🔁 **Upkeep cost** | ✅ 2 | 6 of the last 50 commits (12%) went on upkeep |
+| 🗃️ **Process weight** | ✅ 2 | 14 `maintenance/` files, 7% of product files |
+| 🪜 **Simplest mechanism** | 🟡 1 | 3 checks heavier than they need to be (2 to 4 across readers), led by finding 2 |
+| 🔮 **Built for today** | 🟡 1 | 3 features built before they're needed (2 or 3 across readers), such as the plugin marketplace and check settings for other repos |
 
 ## 💬 Component Feedback
 
 A component is one part of the setup, such as a rule, hook, skill or check. Those that helped are listed, with their evidence, in [Components That Helped](_components_that_helped.md).
 
-The latest feedback, from [#489](https://github.com/paulf-999/ai-engineering-playbook/pull/489), lists two areas going unused and none that got in the way. Both were kept, since the [protected files](../../protected_files.md) page says unused isn't a reason to cut:
+The skills result covers every session since 2026-11-22, and the hook's comes from its log. Unused parts stay, as the [protected files](../../protected_files.md) page explains:
 
-| Unused | Evidence |
-|---|---|
-| 📚 [`rules/on_demand/`](../../../src/claude/rules/on_demand/) | Installed copies were read mainly when a hook pointed to them |
-| 🧰 [`skills/`](../../../src/claude/skills/) | `claude-capture-session-prompts`, `jira-create-issue` and `confluence-create-page` never ran, and `git-review-pr` ran 1 to 3 times |
+| Component | Result | Evidence |
+|---|---|---|
+| 🧰 [`skills/`](../../../src/claude/skills/) | Unused | `claude-capture-session-prompts`, `jira-create-issue` and `confluence-create-page` never ran |
+| 🔍 [Plan review hook](../../../src/claude/hooks/02_preferences/hook_enforcement_plan_review.sh) | Helped and hindered | Up to 2026-12-29, 71 of 99 plans ran out of rounds. Since its pass mark was eased on 2026-12-30, none of the 15 from 2026-12-31 has |
 
 ## 🧮 How It Was Scored
 
-- 📍 **Version:** `main` at `acebd07`, after the fixes in [#481](https://github.com/paulf-999/ai-engineering-playbook/pull/481) to [#486](https://github.com/paulf-999/ai-engineering-playbook/pull/486).
+- 📍 **Version:** `main` at `b24014a`.
 - 🧊 **Readers:** each ran as `claude -p --safe-mode` in its own fresh clone.
-- 📐 **Median:** each theme takes the middle score, since single readers swung from 5 to 10 contradictions between runs. Their totals were 9, 8 and 9 for bloat, and 10, 9 and 9 for over-engineering.
+- 📦 **Token Limit:** always-on headroom was scored against today's 4,000-token limit, with full marks up to 3,900. The rubric still says 3,000.
+- 📐 **Median:** each theme takes the middle score, since single readers differ. Two couldn't measure upkeep, so that score comes from the third and a separate run of the rubric's commands.
+- 🎫 **Not Covered:** the separate check of each rule and test.
 
 ## 🔄 Updating This Page
 

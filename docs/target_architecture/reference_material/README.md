@@ -25,6 +25,14 @@ These back specific limits and naming rules, so recheck the live page before rel
 | 🧪 [Demystifying Evals for AI Agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) | Designing the rule, trigger and behaviour evals |
 | 🔁 [How Warp Builds Self-Improving Agents on Claude](https://claude.com/resources/articles/how-warp-builds-self-improving-agents-on-claude) | The feedback loop behind /claude-kaizen, and writing skills as principles with their reasons |
 
+## 🔖 To Revisit
+
+The design doesn't build on this source yet. Come back to it at the time given:
+
+| Source | Return When | Look For |
+|---|---|---|
+| 🏗️ [How Anthropic's Engineers Turn Ideas into AI Agents](https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents) (7 December 2026, read 2027-01-01) | The Claude model changes, or the evals are next reworked | Rerunning evals on each model upgrade, several trials per case, and test cases held back from tuning |
+
 ## 🧭 Weighing Them
 
 - 🛠️ **Guidance and Standards:** the SDLC course, Claude Code docs, handover review and Agent Skills specification say what to do, but none shows a practice works.

@@ -54,7 +54,7 @@ Each theme scores ✅ 2, 🟡 1 or ❌ 0, as the [repo rubric](../quality_rubric
 
 A component is one part of the setup, such as a rule, hook, skill or check. Those that helped are listed, with their evidence, in [Components That Helped](_components_that_helped.md).
 
-Counts cover every session in this repo since 2026-11-22, and the plan review hook's come from its log. Unused parts stay, as the [protected files](../../protected_files.md) page explains:
+The skills count covers every session in this repo since 2026-11-22. The worktree edits hook's is a sample of 7 sessions, and the plan review hook's comes from its log. Unused parts stay, as the [protected files](../../protected_files.md) page explains:
 
 | Component | Result | Evidence |
 |---|---|---|
@@ -62,7 +62,7 @@ Counts cover every session in this repo since 2026-11-22, and the plan review ho
 | 🌳 [Worktree edits hook](../../../src/claude/hooks/02_preferences/hook_enforcement_worktree_edits.sh) | Helped and hindered | Of 7 sessions checked, it protected another session's changes in 1. In at least 4 it flagged the session's own edits or personal settings |
 | 🔍 [Plan review hook](../../../src/claude/hooks/02_preferences/hook_enforcement_plan_review.sh) | Helped and hindered | Sent 25 drafts back since 2026-12-31, but none of the 21 plans ran out of rounds, and 20 then passed |
 
-**Missed Rules:** [`find_missed_rules.py`](../../../src/py/find_missed_rules.py) found no rule failing to load since the last review. Its one miss, `markdown_readers.md`, was installed after that session had opened its files.
+**Missed Rules:** [`find_missed_rules.py`](../../../src/py/find_missed_rules.py) reported one miss since the last review, for `markdown_readers.md`. It wasn't a real failure, as the rule was installed after that session had opened its files.
 
 ## 🧮 How It Was Scored
 

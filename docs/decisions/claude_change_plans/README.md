@@ -2,7 +2,7 @@
 
 **Purpose:** the plans a team agreed before building, for anyone reviewing or building from one: [what's in a plan](#-whats-in-a-plan), [how it's built](#-from-plan-to-build) and [how to turn this on](#️-turning-it-on).
 
-Most changes add nothing here. One that ships in one PR has its reasons in its ticket, issue or PR. In this repo:
+Most changes add nothing here, as one that ships in one PR has its reasons in its ticket, issue or PR. In this repo:
 
 - 📝 **Committed Here:** only a plan that needs line-by-line review.
 - 🐙 **In a [GitHub Issue](../../../.claude/rules/plan_issues.md):** other plans of 15 lines or more, or that a later Claude session will build from.
@@ -40,4 +40,4 @@ The status line in `3_plan.md` tracks it:
 
 ## 📜 Why
 
-[ADR 0012](../adr/log/0012_selective_change_plans.md) records when a plan is committed and why, [ADR 0013](../adr/log/0013_plan_issues.md) why this repo's other plans go in issues, and [ADR 0010](../adr/log/0010_decisions_folder.md) why they sit here. The two plans from 2026-12-28 were committed with their change, rather than before it.
+[ADR 0012](../adr/log/0012_selective_change_plans.md) records when a plan is committed and why, [ADR 0013](../adr/log/0013_plan_issues.md) why this repo's other plans go in issues, and [ADR 0010](../adr/log/0010_decisions_folder.md) why they sit here. The two plans from 2026-12-28 were committed with their change, not before it.

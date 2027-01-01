@@ -110,7 +110,13 @@ evals:
       setup:
           current_branch: main
           changed_files:
-              - src/auth/login.py
+              src/auth/login.py: |
+                  import hmac
+
+
+                  def is_valid_login(given_hash: bytes, stored_hash: bytes) -> bool:
+                      """Return whether the hash of the given password matches the stored one."""
+                      return hmac.compare_digest(given_hash, stored_hash)
           pr_template_exists: true
       assertions:
           - Claude's closing message gives the PR title, the branch and the file committed

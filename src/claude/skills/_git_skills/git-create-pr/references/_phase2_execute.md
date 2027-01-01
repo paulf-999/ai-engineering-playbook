@@ -11,7 +11,7 @@ Run nothing until the user replies when any of these applies, saying which one:
 - **Asked For:** the user wants to see or approve the plan first, such as "show me the plan first".
 - **Likely Secrets or Data Files:** "Not staged" lists a file.
 - **Unrelated Files:** a changed or untracked file doesn't clearly belong to the request, so ask whether to include it. A plan PR leaves it out without asking.
-- **Over the Size Limit:** the repo has a file or line limit that CI enforces and the PR breaks it, so suggest a split.
+- **Over the Size Limit:** the repo has `git_validate_num_file_changes.sh` or `git_validate_num_line_changes.sh`, and the PR breaks the limit it enforces in CI, so suggest a split.
 - **Several Saved Plans:** more than one plan matches the branch.
 - **Private Plan Details:** the Secret Check stopped a shared plan, so say what to fix, or cleaning it took something out, so show what will be committed.
 - **Private Ticket in the Branch Name:** the repo is public and the current branch's name holds a private ticket's number, so offer a new name without it.

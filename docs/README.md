@@ -8,7 +8,7 @@ Start with the first folder, the one most readers want:
 |---|---|---|
 | 🏗️ [`target_architecture/`](target_architecture/) | How the Claude Code setup works, and why | [Design principles](target_architecture/design_principles.md) |
 | 📜 [`decisions/`](decisions/) | [Decision records](decisions/adr/README.md) and [change plans](decisions/claude_change_plans/README.md) | [The PR size cap](decisions/adr/log/0001_pr_size_cap.md) |
-| 👥 [`guides/`](guides/) | How-to guides for contributors | [Git branching strategy](guides/git_branching_strategy.md) |
+| 👥 [`guides/`](guides/) | How-to guides for contributors, and for data platform tasks | [Git branching strategy](guides/git_branching_strategy.md) |
 | 💡 [`ai_backlog/`](ai_backlog/) | AI ideas worth trying, in priority order | [Snowflake ideas](ai_backlog/ai_recommendations_snowflake.md) |
 | 🗄️ [`other/`](other/) | Background most readers can skip | [Measured runs](other/rules_evidence/rules_measured.md) |
 

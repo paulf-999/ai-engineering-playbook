@@ -10,3 +10,4 @@
 | 🛡️ [claude/ai_guardrails.md](claude/ai_guardrails.md) | How this repo keeps AI-written code easy to review and maintain, with child pages ranking the guardrails and listing the known gaps |
 | 🌿 [git_branching_strategy.md](git_branching_strategy.md) | Which branches to use in this repo, and how to name them |
 | 🐍 [virtualenv_setup.md](virtualenv_setup.md) | How to create the Python virtual environment this repo needs, so its packages stay separate from your system Python |
+| 🕶️ [snowflake_data_masking.md](snowflake_data_masking.md) | How to hide sensitive Snowflake columns while approved roles can still query them |

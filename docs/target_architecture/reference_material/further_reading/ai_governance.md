@@ -28,12 +28,12 @@ Work through these before your team relies on an AI coding assistant. The action
 | 🔏 **Could personal data reach the assistant?** | Keep customer records out of prompts, logs and test files, and block the assistant from files that hold them | GDPR (Art. 5) |
 | 🤝 **Have we vetted the supplier?** | Check the contract, where your data is held and how it's protected | GDPR (Art. 28), NIS2 (Art. 21), DORA (Arts. 28 and 30) |
 | 🎓 **Do people know its limits?** | Give staff short guidance on risks such as made-up answers, and note who has had it | EU AI Act (Art. 4) |
-| ✅ **Who approves AI-written changes?** | Test every change, and have someone other than its author approve it | DORA (Art. 9) |
+| ✅ **Who approves AI-written changes?** | Test every change, and have someone other than its author approve it | DORA (Art. 9, and Art. 17 of its technical standards) |
 | 🛑 **Who can switch it off?** | Name one person with the access and authority to do it quickly | NIST (Manage 2.4) |
 | 🚦 **Are we using it for anything riskier?** | Get advice before using it to evaluate staff or handle sensitive personal data | EU AI Act (Annex III), GDPR (Art. 35) |
-| 🚨 **What if it leaks data or causes an incident?** | Agree who reports it, as the first deadline can be 24 hours | NIS2 (Art. 23), GDPR (Art. 33) |
+| 🚨 **What if it leaks data or causes an incident?** | Agree who reports it, as the first deadline can be a few hours | DORA (Art. 19), NIS2 (Art. 23), GDPR (Art. 33) |
 
-To put these in place, see the [AI guardrails guide](../../../guides/claude/ai_guardrails.md). The sections below say what each source asks for.
+For change approval, access limits and a named owner, see the [AI guardrails guide](../../../guides/claude/ai_guardrails.md). The sections below cover each source's main points.
 
 ## 🤖 EU AI Act
 
@@ -77,6 +77,7 @@ This is the EU's Digital Operational Resilience Act. It's unrelated to the DORA 
 - 🚧 **Control Every Change:** changes must be "recorded, tested, assessed, approved, implemented and verified" (Art. 9).
   - **Separate Approval:** in most firms, whoever approves a change must be independent of those who request or make it ([technical standards](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R1774), Art. 17).
 - 🧪 **Test Every Year:** most firms must test the systems behind critical or important functions at least yearly (Art. 24).
+- ⏱️ **Report Major Incidents:** the first report is due within 4 hours of classing an incident as major, and 24 hours of becoming aware of it ([reporting standards](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32025R0301)).
 - 🤝 **Outsourcing Keeps Responsibility:** a firm stays "fully responsible" when a supplier provides the technology (Art. 28).
 
 **For AI Coding:** in most firms it covers, AI-written code goes through the same testing and independent approval as any other change. Some small firms follow simpler rules (Art. 16).

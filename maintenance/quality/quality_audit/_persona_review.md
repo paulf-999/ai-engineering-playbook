@@ -24,7 +24,7 @@ Ranked by number of readers, then impact. Points fixed since the run are left ou
 | 📦 **No smaller install**, such as dbt and Airflow only | All three | Open |
 | 📬 **`git-create-pr`, the skill that raises PRs, opens one without asking first** | All three | Kept by choice, as asking for a PR is the approval. The skill holds back data files ([#859](https://github.com/paulf-999/ai-engineering-playbook/pull/859)) |
 | 📖 **README jargon:** "AI-SDLC" and "Selective Context Loading" | All three | Kept by choice, as each has an explanation beside it |
-| 📂 **Rules may not load when expected:** SQL rules need a `.sql` file, and dbt rules skip `snapshots/` and `macros/` | Engineer, analyst | Open |
+| 📂 **Rules may not load when expected:** SQL rules need a `.sql` file, and Airflow rules skip a DAG's `config.yaml` and `includes/` | Engineer, analyst | Open |
 | 🪝 **A one-repo install leaves out the check that tests ran**, unless you add `HOOKS=1` | Engineer, analyst | Open, though the [getting-started guide](../../../docs/guides/getting_started.md#-add-the-test-check-to-one-repo) says how to add it |
 | 🔧 **No one place to swap in your own conventions:** a reinstall overwrites edits | Engineer, manager | Open |
 | 🗺️ **Planning and pauses feel heavy** for small changes | Engineer, manager | Kept by choice: the [plan sections hook](../../protected_files.md#-never-removed) stays on for everyone |

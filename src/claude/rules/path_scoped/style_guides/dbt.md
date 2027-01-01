@@ -2,6 +2,10 @@
 paths:
   - "**/models/**/*.sql"
   - "**/models/**/*.yml"
+  - "**/snapshots/**/*.sql"
+  - "**/snapshots/**/*.yml"
+  - "**/macros/**/*.sql"
+  - "**/macros/**/*.yml"
   - "**/dbt_project.yml"
 ---
 # 🔵 dbt Style Guide & Standards

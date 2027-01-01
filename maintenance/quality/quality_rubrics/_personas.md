@@ -69,14 +69,14 @@ wait; rm -rf "${WORK}"; echo "Reviews are in ${OUT}"
 
 ## 🎯 Shared Feedback
 
-Record the shared feedback in the [persona review](../quality_audit/_persona_review.md), replacing the last run, with a table of each point two or more readers raised:
+Record the feedback in the [persona review](../quality_audit/_persona_review.md), replacing the last run, with these parts in order:
 
-1. Rank the points by how many readers raised them, 3 before 2.
-2. Break ties by impact on adoption: blocks use, then confuses, then polish.
-3. Give each row its theme, who raised it, the impact, and a status: its issue or fix PR, or why it stays open. If every point shares an impact, state it once instead.
+1. **Summary:** say who would adopt it, whether the readers found the repo over-engineered and on what evidence, and the strengths all of them share.
+2. **Shared Points:** one table of each point two or more readers raised, with who raised it and its status: open, partly fixed or kept by choice, with any issue or PR.
+   - **Order:** rank by how many readers raised it, 3 before 2, then by impact on adoption: blocks use, then confuses, then polish.
    - **Fixed Points:** leave out any fixed since the run, since git history keeps them.
-4. Mark any fix that clashes with a [kept-by-choice](_repo.md#-how-to-score) decision, so it isn't argued again.
-5. List the strengths all readers share, and the points only one reader raised, under the table.
-6. Above the table, sum up whether the readers found the repo over-engineered and, if so, where, with who raised each area, its evidence and any kept-by-choice clash.
+   - **Kept by Choice:** mark any fix that clashes with a [kept-by-choice](_repo.md#-how-to-score) decision, so it isn't argued again.
+3. **A Section per Reader:** give the verdict, what they valued, what put them off, where they'd stop and what they'd change first, plus what would convince the manager. Points only one reader raised go here.
+4. **How It Was Run:** the commit, the readers, the blind setup and the limits.
 
-Turn the top rows into GitHub issues or fix PRs, as with the [checklists](_repo.md#-where-findings-go), with the evidence and suggested fix in each. The verbatim reviews stay out of the repo.
+Check each claim against the saved reviews, and each status against its PR. Turn the top rows into GitHub issues or fix PRs, as with the [checklists](_repo.md#-where-findings-go), with the evidence and suggested fix in each. The verbatim reviews stay out of the repo.

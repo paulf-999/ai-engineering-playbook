@@ -1,7 +1,7 @@
 ---
 # Script tests: tests/src/claude/skills/_claude_skills/daily-focus/test_daily_focus.py checks the files setup creates,
-# that a second run changes nothing, and the folders it refuses.
-# Not covered: running /daily-focus setup itself, which would write to the real Claude config directory.
+# the folders it refuses, and what logging an idea or time box writes.
+# Not covered: running the actions through Claude, which would write to the real Claude config directory.
 
 evals:
   # Triggering

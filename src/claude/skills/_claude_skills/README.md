@@ -6,4 +6,4 @@
 |---|---|---|
 | 🔁 [`/claude-kaizen`](claude-kaizen/SKILL.md) | Experimental | Turns recurring corrections in your feedback notes into rules, keeping only those that pass an A/B check |
 | 📊 [`/claude-capture-session-prompts`](claude-capture-session-prompts/SKILL.md) | Stable | Writes one day's prompts to a markdown table, with secrets masked, for review and planning |
-| 🎯 [`/daily-focus`](daily-focus/SKILL.md) | Experimental | Sets up a private folder, outside Git, for logging ideas and time boxes |
+| 🎯 [`/daily-focus`](daily-focus/SKILL.md) | Experimental | Logs ideas and time boxes in a private folder, outside Git, and says how far over budget each time box ran |

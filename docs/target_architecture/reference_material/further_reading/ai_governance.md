@@ -1,6 +1,6 @@
 # 🏛️ AI Governance Laws and Standards
 
-**Purpose:** the key points of four EU laws and two voluntary frameworks, for teams deciding how to govern an AI coding assistant such as Claude Code.
+**Purpose:** the key points of four EU laws and two voluntary frameworks, and what to consider because of them, for teams deciding how to govern an AI coding assistant such as Claude Code.
 
 > [!IMPORTANT]
 > This is a reading summary, not legal advice, and this repo doesn't claim to comply with any of these. Check what applies to you with your legal or compliance team.
@@ -17,6 +17,23 @@
 | 🧭 [NIST AI RMF](#-nist-ai-rmf) | A US framework for managing AI risks | Any organisation that builds or uses AI | Voluntary |
 
 Each section's **For AI Coding** line is this repo's own reading, as none of the official pages read sets rules for AI coding assistants specifically.
+
+## 🤔 What to Consider
+
+Work through these before your team relies on an AI coding assistant. The actions are this repo's suggestions, and the first question decides which are duties for you and which are good practice:
+
+| Ask yourself | What to do | Prompted by |
+|---|---|---|
+| ⚖️ **Which of these apply to us?** | Check your sector, size and links to the EU with your legal team | All six |
+| 🔏 **Could personal data reach the assistant?** | Keep customer records out of prompts, logs and test files, and block the assistant from files that hold them | GDPR (Art. 5) |
+| 🤝 **Have we vetted the supplier?** | Check the contract, where your data is held and how it's protected | GDPR (Art. 28), NIS2 (Art. 21), DORA (Arts. 28 and 30) |
+| 🎓 **Do people know its limits?** | Give staff short guidance on risks such as made-up answers, and note who has had it | EU AI Act (Art. 4) |
+| ✅ **Who approves AI-written changes?** | Test every change, and have someone other than its author approve it | DORA (Art. 9) |
+| 🛑 **Who can switch it off?** | Name one person with the access and authority to do it quickly | NIST (Manage 2.4) |
+| 🚦 **Are we using it for anything riskier?** | Get advice before using it to evaluate staff or handle sensitive personal data | EU AI Act (Annex III), GDPR (Art. 35) |
+| 🚨 **What if it leaks data or causes an incident?** | Agree who reports it, as the first deadline can be 24 hours | NIS2 (Art. 23), GDPR (Art. 33) |
+
+To put these in place, see the [AI guardrails guide](../../../guides/claude/ai_guardrails.md). The sections below say what each source asks for.
 
 ## 🤖 EU AI Act
 

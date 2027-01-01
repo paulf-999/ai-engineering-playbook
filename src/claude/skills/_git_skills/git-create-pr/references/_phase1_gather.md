@@ -80,6 +80,7 @@ If `git status` shows unmerged paths (conflict markers from a merge or rebase), 
 
 **PR Body:** Use Agent tool (`subagent_type: technical-writer`) to draft following template structure exactly:
 
+- **Template Path:** give the writer the path of the template found in step 3 above, since on its own it looks only in `.github/`.
 - **No Template:** give the writer this layout instead, say in the brief that the repo has no template, and add no template file to the repo:
 
   ```markdown

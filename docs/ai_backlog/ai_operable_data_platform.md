@@ -7,6 +7,7 @@
 | 🎯 [The Test](#-the-test) | One question to ask of each type of change |
 | 🚧 [Three Blockers](#-three-blockers-to-clear) | What slows people and agents down: knowledge, process and access |
 | 🧰 [Four Needs](#-four-things-an-agent-needs) | What an agent needs: meaning, safe places to fail, a way in and feedback |
+| ⚠️ [Keep It Safe](#️-keep-it-safe) | How to limit what an agent can do, and the harm it could cause |
 | 👣 [First Steps](#-first-steps) | How to try it on one change |
 
 For making the data itself ready for AI, see the [AI-ready data platform](ai_ready_data_platform.md).
@@ -42,6 +43,7 @@ Access is easy to overlook: a shared runbook or Claude skill is no use to someon
 
 Start with the [Governed Agents](ai_ready_data_platform.md#-governed-agents) advice on identity, access and hard-to-undo actions, then add these:
 
+- 🔒 **Read-Only First:** this applies to production, so an agent can make changes in non-production from the start.
 - 🪪 **Widen Slowly:** use each agent's audit trail to decide when to give it more access.
 - 👀 **Real Approval:** keep changes small enough for the approver to understand.
 - 🎭 **Cloned Data:** mask personal data in clones, since they hold the same data as the original.

@@ -1,19 +1,24 @@
 # TODO
 
+## 🎯 Top 3
+
+1. #1 Item to finish first (since YYYY-MM-DD)
+
 ## 📋 Pending Items
 
-| # | Created | Item | Priority | Description |
-|---|---------|------|----------|-------------|
-|   |         |      |          | Start by adding items here, in the format `_on_demand/02_preferences/claude_working_files/_todo_logging.md` sets. |
+| # | Created | Item | Effort | Description |
+|---|---------|------|--------|-------------|
+|   |         |      |        | Start by adding items here, in the format `_on_demand/02_preferences/claude_working_files/_todo_logging.md` sets. |
 
 ## ✅ Completed Items
 
-| # | Created | Item | Priority | Description |
-|---|---------|------|----------|-------------|
-|   |         |      |          | Move items here once done, with strikethrough (`~~text~~`) on every column. |
+| # | Created | Item | Effort | Description |
+|---|---------|------|--------|-------------|
+|   |         |      |        | Move items here once done, with strikethrough (`~~text~~`) on every column. |
 
 ## How to Use This Template
 
 1. **Create Your TODO List:** `cp "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/_templates/preferences/TODO.md.template" "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/TODO.md"`
 2. **Add Items:** fill in pending items as they emerge.
-3. **Mark as Done:** move items to the Completed table and apply strikethrough.
+3. **Pick a Top 3:** list up to 3 pending items by number and name, each with the date it joined.
+4. **Mark as Done:** move items to the Completed table and apply strikethrough.

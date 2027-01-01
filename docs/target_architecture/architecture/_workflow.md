@@ -8,7 +8,7 @@
 |---|---|
 | 🗺️ **Plan first** | Claude works in plan mode, and [saves each approved plan](#️-what-a-plan-holds-and-where-its-saved) if preferences are installed |
 | 📝 **Intent and spec** | Claude settles material decisions with the user first, and longer plans open with them |
-| 🔁 **Feedback loop** | A [Stop hook](../../../src/claude/hooks/README.md#-done-checks) sends Claude back to run the checks that define done in [`CLAUDE.md`](../../../CLAUDE.md) |
+| 🔁 **Feedback loop** | After files other than markdown change, a [Stop hook](../../../src/claude/hooks/README.md#-done-checks) sends Claude back to run the checks that define done in [`CLAUDE.md`](../../../CLAUDE.md) |
 | ✍️ **Commit** | Claude commits once per task, when it's done and its checks pass, per [`git.md`](../../../src/claude/rules/on_demand/01_standards/git.md). A pre-commit hook blocks commits to `main` |
 | 👀 **PR review loop** | Claude reviews each PR with `git-review-pr`, checks its diff against any saved Spec, and fixes what it finds in one round |
 

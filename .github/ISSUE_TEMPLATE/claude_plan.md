@@ -18,7 +18,7 @@ assignees: ''
 
 In the copies of the three files, here and in the gist, leave out:
 
-- the fields under each title, such as Started and Branch, since the Status line gives the ones readers need
+- the fields under each title, such as Started and Branch but not Source, since the Status line gives the ones readers need
 - the Source line, if it links to this issue or says "none", but keep a link to anything else
 - the Quality Score sections, which no part of the issue should mention
 

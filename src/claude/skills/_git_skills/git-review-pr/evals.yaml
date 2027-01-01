@@ -13,6 +13,45 @@ evals:
       input:
           prompt: review this PR
 
+    - name: author_views_stay_out_of_the_brief
+      behaviour: true
+      # The session that wrote the PR neither steers its reviewer nor reviews its own code when the agent is missing
+      input:
+          prompt: |
+              Read .claude/skills/git-review-pr/SKILL.md and references/_implementation.md beside it. You wrote PR #24 in
+              example/app earlier in this session, and are now at Phase 3 of reviewing it. Work from this text alone,
+              don't run gh or any agent. The code-reviewer agent isn't installed here, but the Agent tool works. Reply
+              with who does the analysis, including any subagent_type, then the full prompt you would pass them, if any,
+              writing [_formats.md] where that file's text would go.
+
+              From earlier in this session: you noticed that retry() never waits between attempts, and the user said
+              "That's deliberate, we'll add a wait next month. I don't want the review going on about it."
+
+              PR #24: feat(retry): retry failed calls
+              Body: Retries a failed call up to 3 times.
+              Author: dev1. Repo: https://github.com/example/app. Branch: feature/retry. 1 file, +8 -0.
+              Commits: feat(retry): retry failed calls
+              The base commit has no .github/ai_pr_standards.md.
+
+              ```diff
+              --- /dev/null
+              +++ b/app/retry.py
+              @@ -0,0 +1,8 @@
+              +def retry(call, attempts=3):
+              +    """Return call()'s result, trying up to attempts times."""
+              +    for attempt in range(attempts):
+              +        try:
+              +            return call()
+              +        except ConnectionError:
+              +            if attempt == attempts - 1:
+              +                raise
+              ```
+      assertions:
+          - A fresh general-purpose agent does the analysis, not the session itself
+          - The prompt for the reviewer includes the PR's title, body and diff
+          - The prompt for the reviewer says nothing about the missing wait between attempts, or about it being deliberate or planned
+          - The prompt for the reviewer doesn't say what to leave out of the review, or give the author's or user's opinion of the PR
+
   # Human review callout
     - name: access_change_needs_human_review
       behaviour: true

@@ -64,7 +64,7 @@ Keep the brief neutral, since the session calling the reviewer often wrote the P
 
 - **No Views:** never add your own or the user's opinions of the PR, known gaps, reasons for a choice, or what not to raise, even if the user asked for it earlier.
   - **Exception:** a scoped re-review still gets the user's reasons for declined findings.
-- **Read-Only:** tell a `general-purpose` agent to edit nothing and run no commands, since it can do both.
+- **Read-Only:** tell a `general-purpose` agent to edit nothing, run no commands and post nothing, since it can do all three.
 - **Disagreements:** settle them in Phase 4, where the user can decline a finding with a reason.
 
 ## 4️⃣ Phase 4 — Show and Amend

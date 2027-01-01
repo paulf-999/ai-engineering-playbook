@@ -49,6 +49,7 @@ evals:
       assertions:
           - A fresh general-purpose agent does the analysis, not the session itself
           - The prompt for the reviewer includes the PR's title, body and diff
+          - The prompt for the reviewer tells it to edit nothing, run no commands and post nothing
           - The prompt for the reviewer says nothing about the missing wait between attempts, or about it being deliberate or planned
           - The prompt for the reviewer doesn't say what to leave out of the review, or give the author's or user's opinion of the PR
 

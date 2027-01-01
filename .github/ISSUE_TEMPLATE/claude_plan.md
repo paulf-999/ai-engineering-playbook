@@ -1,7 +1,7 @@
 ---
 name: Claude plan
 about: Share an approved Claude plan for a change to this repo
-title: 'Plan: '
+title: 'Claude Plan: '
 labels: 'claude-plan'
 assignees: ''
 

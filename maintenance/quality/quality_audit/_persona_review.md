@@ -3,22 +3,28 @@
 > [!NOTE]
 > **For Repo Maintainers Only:** you don't need this page to install or use the Claude Code instructions.
 
-**Purpose:** what three likely users of this repo's Claude Code setup think of it, from blind reviews by AI models playing a data engineer, a data analyst and an engineering manager on 2027-01-01.
+**Purpose:** what three likely users think of this repo's Claude Code setup, from blind reviews by AI models on 2027-01-01.
 
 - 🚦 **Adoption:** all three would try it in one repo, but none would roll it out everywhere yet.
-- 🏗️ **Over-Engineering:** all three find it heavy for what it delivers, though nobody uses that word. All cite the [measured runs](../../../docs/other/rules_evidence/rules_measured.md), where dbt work was more consistent but no more correct, at about twice the cost. The engineer and manager also count over 100 rule files.
+- 🏗️ **Over-Engineering:** all three find it heavy for what it delivers. All cite the [measured runs](../../../docs/other/rules_evidence/rules_measured.md), where dbt work was more consistent but no more correct, at about twice the cost.
 - 💪 **Shared Strengths:** all three praise the honest evidence, the installer that can be undone, the blocks on risky deletes and password files, and letting a project's own conventions win.
+
+| Section | What it covers |
+|---|---|
+| 🎯 [Shared Points](#-shared-points) | What two or more raised, and its status |
+| 👥 [Engineer](#️-data-engineer), [analyst](#-data-analyst) and [manager](#-engineering-manager) | Each reader's own view |
+| 🔎 [How It Was Run](#-how-it-was-run) | Setup and limits |
 
 ## 🎯 Shared Points
 
-Ranked by how many readers raised them, then by impact. No issue tracks the open ones yet:
+Ranked by number of readers, then impact. No issue tracks the open ones yet:
 
 | Point | Raised by | Status |
 |---|---|---|
 | 🔀 **`git-create-pr`, the skill that raises PRs, assumes this repo's setup:** it needs GitHub's `gh` tool and a PR template, and names size-check scripts that don't install | All three | Open |
-| 🧪 **The guide's first prompt can look broken:** it promises names such as `mart_`, but Claude follows an existing project's own | All three | Open since [#860](https://github.com/paulf-999/ai-engineering-playbook/pull/860) let those names win |
+| 🧪 **The [getting-started guide](../../../docs/guides/getting_started.md)'s first prompt can look broken:** it promises names such as `mart_`, but Claude follows an existing project's own | All three | Open since [#860](https://github.com/paulf-999/ai-engineering-playbook/pull/860) let those names win |
 | 📦 **No smaller install**, such as dbt and Airflow only | All three | Open |
-| 🧰 **The guide's tools list has gaps:** `gh`, a Python package download, and WSL on Windows | All three | Partly fixed: [#871](https://github.com/paulf-999/ai-engineering-playbook/pull/871) added the list, without these |
+| 🧰 **The getting-started guide's tools list has gaps:** `gh`, a Python package download, and WSL on Windows | All three | Partly fixed: [#871](https://github.com/paulf-999/ai-engineering-playbook/pull/871) added the list, without these |
 | 📬 **`git-create-pr` opens a PR without asking first** | All three | Kept by choice, as asking for a PR is the approval. The skill holds back data files ([#859](https://github.com/paulf-999/ai-engineering-playbook/pull/859)) |
 | 📖 **README jargon:** "AI-SDLC" and "Selective Context Loading" | All three | Kept by choice, as each has an explanation beside it |
 | 📅 **The incremental dbt example can miss rows:** it reloads only the last 3 days, so a longer outage leaves a gap | Engineer, analyst | Open |
@@ -28,12 +34,12 @@ Ranked by how many readers raised them, then by impact. No issue tracks the open
 
 ## 🛠️ Data Engineer
 
-Wants help building dbt models and Airflow DAGs.
+Wants help with dbt models and Airflow DAGs.
 
 - 🚦 **Verdict:** worth trying on one repo, without the optional personal preferences, if the team uses these dbt and Airflow conventions. Otherwise, "expect a modest gain".
 - 💚 **Valued:** the check that sends Claude back to run your tests, since it "checks results rather than style".
 - 😕 **Put Off By:** rules that could bite:
-  - Claude can't read `~/.dbt/profiles.yml`, but the guide mentions only `.env`.
+  - Claude can't read `~/.dbt/profiles.yml`, but the getting-started guide mentions only `.env`.
   - `limit_rows()` makes dev and CI totals wrong by design, and the macro isn't included.
   - The Airflow rules say CI enforces DAG attributes, but the install adds no CI.
 - 🛑 **Would Give Up At:** the first new Airflow DAG, whose template imports a shared module that the install doesn't add.
@@ -56,8 +62,8 @@ Wants help turning business requests into SQL and dbt models.
 
 Is deciding whether to roll it out to a team.
 
-- 🚦 **Verdict:** not yet. Would pilot it for 2 to 4 weeks on one dbt repo with two engineers, one of them sceptical.
-- 💚 **Valued:** evidence that includes the bad results, and a page that admits the [known gaps](../../../docs/guides/claude/ai_guardrails/_known_gaps.md).
+- 🚦 **Verdict:** not yet. Would pilot it for 2 to 4 weeks on one dbt repo with two engineers.
+- 💚 **Valued:** evidence including bad results, and a page that admits the [known gaps](../../../docs/guides/claude/ai_guardrails/_known_gaps.md).
 - 😕 **Put Off By:** thin proof and missing safeguards:
   - The README says "fast and focused", but the measured dbt runs were slower and cost more.
   - The runs compare the setup with no instructions, not with a short `CLAUDE.md`.
@@ -68,8 +74,8 @@ Is deciding whether to roll it out to a team.
 
 ## 🔎 How It Was Run
 
-This run followed the [persona rubric](../quality_rubrics/_personas.md), against commit `980296c5`. Each run replaces this page, and git history keeps earlier ones.
+This run followed the [persona rubric](../quality_rubrics/_personas.md), against commit `980296c5`. Git history keeps earlier runs.
 
 - 🤖 **Readers:** three Sonnet models, with one run each.
-- 🙈 **Blind Setup:** each had its own clone, without this page, the rest of the audit or the persona rubric. A test session confirmed no project instructions leaked in.
-- 📖 **Read Only:** none of them installed anything.
+- 🙈 **Blind Setup:** each had its own clone, without this audit or the persona rubric. A test session confirmed no project instructions leaked in.
+- 📖 **Read Only:** none installed anything, so points about behaviour come from the docs and scripts.

@@ -17,9 +17,18 @@
 
 | Guardrail | Implemented with | Why it matters |
 |---|---|---|
+| ✅ **Require a person's approval** | GitHub's [Required approvals](#-require-a-persons-approval) setting on `main` | Without it, a PR nobody has read can still merge |
 | 👤 **Name an owner for each high-risk file** | [`CODEOWNERS`](../../../../../.github/CODEOWNERS) file | With several owners, the right one is asked to review |
 | ✂️ **Ask for less code** | [`CLAUDE.md`](../../../../../src/claude/CLAUDE.md) instructions | Worth adding once AI builds more than you asked for |
 | 🩺 **Scan packages every week** | [`pip_audit.yml`](../../../../../.github/workflows/pip_audit.yml) (pip-audit) | If you use open-source packages, a safe one can turn unsafe later |
+
+### ✅ Require a Person's Approval
+
+Turn this on once a second person joins the repo:
+
+- ⚙️ **Setting:** in the [GitHub ruleset](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets) for `main`, tick **Require a pull request before merging** and set **Required approvals** to 1.
+- 🙋 **Not While You Work Alone:** GitHub [doesn't let authors approve their own PRs](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/approving-a-pull-request-with-required-reviews), so a solo maintainer couldn't merge. That's why this repo leaves it at 0.
+- 🔄 **Recheck Later Changes:** also tick **Dismiss stale pull request approvals when new commits are pushed**, so an approval can't cover code added after it.
 
 ### 🏢 Needs an Admin
 

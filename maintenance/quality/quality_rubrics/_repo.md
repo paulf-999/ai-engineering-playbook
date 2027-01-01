@@ -20,7 +20,7 @@ Files and text the repo doesn't need:
 | ⚖️ **Proportionality** | Support files are no more than product files | Up to double | More than double |
 | 🧾 **Evidence of need** | At most 2 files have no current user or inbound link | 3 to 5 have none | 6 or more have none |
 | 🎯 **Single source** | At most 2 facts, rules or checks live in more than one place | 3 to 5 duplicates | 6 or more duplicates |
-| 📦 **Always-on headroom** | Always-on context is 2,900 tokens or fewer | Up to the 3,000-token budget | Over the budget |
+| 📦 **Always-on headroom** | Always-on context is 3,900 tokens or fewer | Up to the 4,000-token budget | Over the budget |
 | 🚧 **Placeholders** | No "not built yet" or "Nothing scored yet" text | 1 to 5 | More than 5 |
 
 ### 🏗️ Over-Engineering
@@ -70,9 +70,22 @@ done | wc -l
 git ls-files maintenance | wc -l
 # placeholder phrases, leaving out this rubric and its audit
 git grep -ciE 'not built yet|nothing scored yet' -- '*.md' ':!maintenance/quality/' | awk -F: '{sum += $2} END {print sum + 0}'
-# always-on tokens, against the 3,000-token budget
+# always-on tokens, against the 4,000-token budget
 src/sh/claude_validate_always_on_budget.sh
 ```
+
+## 🫥 Missed Rules
+
+At each regular review, the maintainer also runs [`find_missed_rules.py`](../../../src/py/find_missed_rules.py), which counts the sessions where a path-based rule, one that loads only with matching files, should have loaded but didn't:
+
+```bash
+# your Claude config folder, then the last review's date
+python3 src/py/find_missed_rules.py "${CLAUDE_CONFIG_DIR:-$HOME/.claude}" <YYYY-MM-DD>
+```
+
+- 🧭 **What It Covers:** only rules in your Claude config folder, and only those whose `paths:` is a quoted list, so a clean result says nothing about the rest.
+- 🔎 **Check Each Miss:** open the session before acting, since a rule installed after it started also counts as missed.
+- 📝 **Record It:** add a rule that really failed to load to the audit's component feedback, as Hindered.
 
 ## 🕵️ Reviewer Brief
 

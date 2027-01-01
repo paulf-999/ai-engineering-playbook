@@ -15,4 +15,3 @@
 
 - 👤 **Working Alone:** the person who merges a PR is also the one who answers for it, so their merge is the approval.
 - 👥 **In a Team:** anyone can merge a PR that nobody else has read, and each person may assume someone else checked it.
-- ✅ **The Fix:** [require one approval](_all_guardrails/_common_practice_guardrails.md#-require-a-persons-approval) as soon as a second person joins.

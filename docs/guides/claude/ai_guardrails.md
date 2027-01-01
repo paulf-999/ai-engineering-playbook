@@ -19,8 +19,8 @@ If you remember only four things from this guide, make it these. The first two a
 
 | Control | Why it matters most | Similar idea in |
 |---|---|---|
-| 🧪 **Tests before merge** | It stops broken code even when nobody reads the PR closely | DORA, the EU's finance law: test every change |
-| ⛔ **Limits on what Claude can do** | Claude can miss an instruction, but it can't run a command that's blocked | GDPR: use only the personal data you need |
+| 🧪 **Tests before merge** | It stops breakage the tests cover, even when nobody reads the PR closely | DORA, the EU's finance law: test every change |
+| ⛔ **Limits on what Claude can do** | Claude can miss an instruction, but not a block, though [scripts can get round some](ai_guardrails/_known_gaps.md) | GDPR: use only the personal data you need |
 | 🚦 **A risk rating on each PR** | Reviewers' time goes to the changes that could do the most harm | EU AI Act: stricter rules for riskier uses |
 | 👤 **One named owner per PR** | When ownership is shared, often nobody acts | NIST's AI framework: clear responsibility for AI risks |
 

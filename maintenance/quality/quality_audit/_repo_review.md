@@ -33,7 +33,7 @@ Each theme scores ✅ 2, 🟡 1 or ❌ 0, as the [repo rubric](../quality_rubric
 |---|---|---|
 | ⚖️ **Proportionality** | ✅ 2 | 103 support files against 197 product files |
 | 🧾 **Evidence of need** | 🟡 1 | 4 files nothing needs, in finding 3 |
-| 🎯 **Single source** | 🟡 1 | 3 to 6 repeated facts, led by finding 1 |
+| 🎯 **Single source** | 🟡 1 | 4 repeated facts (3 to 6 across readers), led by finding 1 |
 | 📦 **Always-on headroom** | 🟡 1 | About 3,997 tokens loaded in every session, against a 4,000 limit |
 | 🚧 **Placeholders** | ✅ 2 | None |
 
@@ -44,18 +44,18 @@ Each theme scores ✅ 2, 🟡 1 or ❌ 0, as the [repo rubric](../quality_rubric
 | 🔗 **Cross-file consistency** | ✅ 2 | 1 or 2 contradictions, within the 2 allowed |
 | 🔁 **Upkeep cost** | ✅ 2 | 6 of the last 50 commits (12%) went on upkeep |
 | 🗃️ **Process weight** | ✅ 2 | 14 `maintenance/` files, 7% of product files |
-| 🪜 **Simplest mechanism** | 🟡 1 | 2 to 4 checks heavier than they need to be, led by finding 2 |
-| 🔮 **Built for today** | 🟡 1 | 2 or 3 features built before they're needed, such as the plugin marketplace and check settings for other repos |
+| 🪜 **Simplest mechanism** | 🟡 1 | 3 checks heavier than they need to be (2 to 4 across readers), led by finding 2 |
+| 🔮 **Built for today** | 🟡 1 | 3 features built before they're needed (2 or 3 across readers), such as the plugin marketplace and check settings for other repos |
 
 ## 💬 Component Feedback
 
 A component is one part of the setup, such as a rule, hook, skill or check. Those that helped are listed, with their evidence, in [Components That Helped](_components_that_helped.md).
 
-The skills count comes from 279 sessions since 2026-11-22 that didn't name this audit, and the hook's from its log. Unused parts stay, as the [protected files](../../protected_files.md) page explains:
+The skills result covers every session since 2026-11-22, and the hook's comes from its log. Unused parts stay, as the [protected files](../../protected_files.md) page explains:
 
 | Component | Result | Evidence |
 |---|---|---|
-| 🧰 [`skills/`](../../../src/claude/skills/) | Unused | `claude-kaizen`, `claude-capture-session-prompts`, `jira-create-issue` and `confluence-create-page` never ran |
+| 🧰 [`skills/`](../../../src/claude/skills/) | Unused | `claude-capture-session-prompts`, `jira-create-issue` and `confluence-create-page` never ran |
 | 🔍 [Plan review hook](../../../src/claude/hooks/02_preferences/hook_enforcement_plan_review.sh) | Helped and hindered | Up to 2026-12-29, 71 of 99 plans ran out of rounds. Since its pass mark was eased on 2026-12-30, none of the 15 from 2026-12-31 has |
 
 ## 🧮 How It Was Scored

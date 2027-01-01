@@ -54,7 +54,7 @@ Next, create guardrails for your own use cases, such as keeping PRs small enough
 
 | Theme | What this repo does | Your team's part |
 |---|---|---|
-| 📬 **Reviewable PRs** | Blocks PRs of over 20 files, unless labelled `oversized-pr` | Split big changes, and rate each PR's risk |
+| 📬 **Reviewable PRs** | Blocks PRs that change too many files, unless labelled `oversized-pr` | Split big changes, and rate each PR's risk |
 | 🗺️ **Clear Plans** | Sends back long plans with no why or what | Read each plan before approving it |
 | 📣 **Safe Publishing** | Tells Claude to show you tickets and pages before posting | Read each draft before saying yes |
 

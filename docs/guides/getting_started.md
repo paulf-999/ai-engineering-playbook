@@ -93,15 +93,15 @@ Run `make uninstall` in your own terminal, with the same `PROJECT=` if you used 
 Wherever you install, Claude works differently:
 
 - 💬 **Replies:** Claude offers options before big changes.
-- 🗺️ **Plans:** a plan of 15 or more lines must say what you want and how to check it's done, and work of 3 or more stages pauses after each one for your go-ahead.
+- 🗺️ **Plans:** a longer plan must say what you want and how to check it's done, and work of 3 or more stages pauses after each one for your go-ahead.
 - 🪝 **Automatic Checks:** hooks enforce parts of this, such as blocking long plans that skip those sections, as the [hooks README](../../src/claude/hooks/README.md) lists. A blocked list in the settings also stops Claude's file tools reading `.env` files.
 
 With the [preferences](#-add-the-preferences), Claude also:
 
 - 💬 **Changes Its Style:** it uses British spelling and a scannable reply format.
 - 🗂️ **Saves Files:** it keeps your plans and notes outside your repos.
-- 🔍 **Reviews Plans:** a separate Claude [scores each plan of 30 or more lines](../../src/claude/hooks/README.md#-plan-review), and sends a weak one back up to twice. It also reads what you said in the session, to catch a decision listed as agreed that you never made. You see each result, and a failed review lets the plan through.
-- 📬 **Reviews PRs:** Claude reviews each PR it raises with `git-create-pr`, makes up to one round of fixes and posts the review without showing you first.
+- 🔍 **Reviews Plans:** a separate Claude [scores longer plans](../../src/claude/hooks/README.md#-plan-review) and sends weak ones back. It also reads what you said in the session.
+- 📬 **Reviews PRs:** Claude [reviews each PR it raises](../../src/claude/README.md#-preferences), and posts the review without showing you first.
 
 ## 💤 What's Active, and What Waits
 

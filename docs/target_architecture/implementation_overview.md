@@ -19,7 +19,7 @@
 Three kinds keep AI-written code reviewable and maintainable (see the [AI guardrails guide](../guides/claude/ai_guardrails.md)):
 
 - 📁 **Repo-Wide:** the [PR template](../../.github/pull_request_template.md) asks every PR for testing and risk, and [decision records](../decisions/adr/README.md) keep reasons for big choices.
-- ⚙️ **CI Checks:** [`pr_governance.yml`](../../.github/workflows/pr_governance.yml) checks PR size, growth and risk level, though only the 20-file limit blocks merging.
+- ⚙️ **CI Checks:** [`pr_governance.yml`](../../.github/workflows/pr_governance.yml) checks PR size, growth and risk level, though only the file limit blocks merging.
 - 🤝 **Process:** the [AI PR standards](../../.github/ai_pr_standards.md) ask for a named human author on every PR.
 
 ## 🔄 AI-SDLC

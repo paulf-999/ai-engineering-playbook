@@ -4,7 +4,7 @@ The checks and instructions this repo adds to the [common practice guardrails](_
 
 | Theme | What can go wrong | Most needed guardrail |
 |---|---|---|
-| 📬 [Reviewable PRs](#-reviewable-prs) | PRs get too big or too many to review | Block PRs of over 20 files |
+| 📬 [Reviewable PRs](#-reviewable-prs) | PRs get too big or too many to review | Block PRs that change too many files |
 | 🗺️ [Clear Plans and Right-Sized Code](#️-clear-plans-and-right-sized-code) | Claude builds the wrong thing, or too much | Make Claude ask before big changes |
 | 🪶 [Lean Claude Setup](_bespoke_claude_setup_guardrails.md#-lean-claude-setup) | Claude misses rules because there are too many | Cap Claude's standing instructions |
 | 🌙 [Safe Automation](_bespoke_claude_setup_guardrails.md#-safe-automation) | Claude does damage while nobody is watching | Limit the unattended run that improves Claude's instructions |
@@ -31,7 +31,7 @@ Each guardrail links to the file behind it, with the most needed first. **Kind**
 |---|---|---|
 | 🚦 **[Make Claude ask before big changes](../../../../../src/claude/rules/always_on/01_standards/behaviour.md)** | Instructions | You steer the change before it spreads across files |
 | 📋 **[Send back long plans with no why or what](../../../../../src/claude/hooks/ai_sdlc_workflow/hook_enforcement_plan_sections.sh)** | Hook | You can't judge a plan that hides its reason or scope |
-| 🔍 **[Have a second AI check plans of 30 or more lines](../../../../../src/claude/hooks/02_preferences/hook_enforcement_plan_review.sh)** | Hook, optional | A plan can claim you agreed to something you didn't |
+| 🔍 **[Have a second AI check long plans](../../../../../src/claude/hooks/02_preferences/hook_enforcement_plan_review.sh)** | Hook, optional | A plan can claim you agreed to something you didn't |
 | 🧰 **[Match the fix to the size of the problem](../../../../../src/claude/rules/on_demand/01_standards/conduct/proportionality_test.md)** | Instructions | AI makes it easy to build a tool nobody needed |
 | 🎈 **[Warn when a rewrite makes code much longer](../../../../../src/sh/git/git_validate_pr_growth.sh)** | Script | A rewrite should rarely double the code |
 

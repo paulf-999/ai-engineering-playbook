@@ -64,7 +64,7 @@ These are optional, and the [getting-started guide](../../docs/guides/getting_st
 | ✏️ **Writing style** | Keeps prose brief, with one idea per sentence, says what something does before how it works, and uses British spelling |
 | 🧱 **Markdown style** | Gives headings, bullets and table rows an emoji, caps lists at 5 items, and opens each list with a lead-in |
 | 🔍 **PR review** | Reviews each new PR it raises, with up to one round of fixes, and posts the review without showing you first. It merges only with your go-ahead, and asks you again if any scored theme is below 8 out of 10 |
-| 🗺️ **Plan review** | Has a separate Claude score each plan of 30 or more lines, and sends a weak one back before you see it |
+| 🗺️ **Plan review** | Has a separate Claude [score longer plans](hooks/README.md#-plan-review), and sends a weak one back before you see it |
 | 🌳 **Worktree edits** | Blocks a session's first edit in a repo's main folder once, so Claude moves into its own copy when another session may share it |
 | 🧰 **Working habits** | Shares a first version early, offers slimming beside removal, and deletes merged branches without asking |
 | 🙈 **Blind reviews, loops and batches** | Sets how to get an unprimed review, and how to run work unattended |

@@ -8,7 +8,7 @@
 |---|---|
 | 🗺️ **Plan first** | Claude works in plan mode, and [saves each approved plan](#️-what-a-plan-holds-and-where-its-saved) if preferences are installed |
 | 📝 **Intent and spec** | Claude settles material decisions with the user first, and longer plans open with them |
-| 🔁 **Feedback loop** | After files other than markdown change, a [Stop hook](../../../src/claude/hooks/ai_sdlc_workflow/hook_enforcement_done_checks.sh) sends Claude back, up to 3 times a turn, to run the checks that define done in [`CLAUDE.md`](../../../CLAUDE.md): `make test` and `pre-commit run --all-files` |
+| 🔁 **Feedback loop** | A [Stop hook](../../../src/claude/hooks/README.md#-done-checks) sends Claude back to run the checks that define done in [`CLAUDE.md`](../../../CLAUDE.md) |
 | ✍️ **Commit** | Claude commits once per task, when it's done and its checks pass, per [`git.md`](../../../src/claude/rules/on_demand/01_standards/git.md). A pre-commit hook blocks commits to `main` |
 | 👀 **PR review loop** | Claude reviews each PR with `git-review-pr`, checks its diff against any saved Spec, and fixes what it finds in one round |
 
@@ -18,7 +18,7 @@ The design adopts these from Anthropic's [course on AI-native development](../re
 
 - 📐 **Layout:** a plan past the size [`ai_sdlc_workflow.md`](../../../src/claude/rules/always_on/01_standards/ai_sdlc_workflow.md) sets opens with an Executive Summary of the material decisions, then Intent and Spec sections.
 - 💾 **Saved Files:** the [saved-plans preference](../../../src/claude/README.md#-preferences) gives each approved plan a folder, by year and month, in the Claude config directory's `_plans/active/`. Intent and Spec become `intent.md` and `spec.md`, whose self-reported fields supply the Intent and spec measures.
-- 🔀 **Copy in the Repo:** where a [`docs/decisions/claude_change_plans/`](../../decisions/claude_change_plans/README.md) folder exists, `git-create-pr` commits a cleaned copy only when the plan needs line-by-line review or a later Claude session will build from it, in its own PR before the build ([ADR 0012](../../decisions/adr/log/0012_selective_change_plans.md)). In this repo, a plan for a later session goes in a GitHub issue instead ([ADR 0013](../../decisions/adr/log/0013_plan_issues.md)).
+- 🔀 **Copy in the Repo:** where a [`docs/decisions/claude_change_plans/`](../../decisions/claude_change_plans/README.md) folder exists, `git-create-pr` commits a cleaned copy of some plans before they're built. That folder's README says which.
 
 ## 🪜 Adoption Order
 

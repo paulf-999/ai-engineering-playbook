@@ -25,7 +25,6 @@ Ranked by number of readers, then impact. Points fixed since the run are left ou
 | 📦 **No smaller install**, such as dbt and Airflow only | All three | Open |
 | 📬 **`git-create-pr` opens a PR without asking first** | All three | Kept by choice, as asking for a PR is the approval. The skill holds back data files ([#859](https://github.com/paulf-999/ai-engineering-playbook/pull/859)) |
 | 📖 **README jargon:** "AI-SDLC" and "Selective Context Loading" | All three | Kept by choice, as each has an explanation beside it |
-| 📅 **The incremental dbt example can miss rows:** it reloads only the last 3 days, so a longer outage leaves a gap | Engineer, analyst | Open |
 | 📂 **Rules may not load when expected:** SQL rules need a `.sql` file, and dbt rules skip `snapshots/` and `macros/` | Engineer, analyst | Open |
 | 🪝 **A one-repo install leaves out the check that tests ran**, unless you add `HOOKS=1` | Engineer, analyst | Open, though the [getting-started guide](../../../docs/guides/getting_started.md#-add-the-test-check-to-one-repo) says how to add it |
 | 🔧 **No one place to swap in your own conventions:** a reinstall overwrites edits | Engineer, manager | Open |
@@ -42,7 +41,7 @@ Wants help with dbt models and Airflow DAGs.
   - `limit_rows()` makes dev and CI totals wrong by design, and the macro isn't included.
   - The Airflow rules say CI enforces DAG attributes, but the install adds no CI.
 - 🛑 **Would Give Up At:** the first new Airflow DAG in a project without a clear pattern, whose template imports a shared module that the install doesn't add.
-- ✏️ **Would Change First:** ship that module or use plain Airflow without it, then fix the incremental example.
+- ✏️ **Would Change First:** ship that module, or use plain Airflow without it.
 
 ## 📊 Data Analyst
 

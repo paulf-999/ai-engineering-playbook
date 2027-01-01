@@ -5,6 +5,7 @@ import subprocess
 
 import pytest
 from _paths import REPO_ROOT, SCRIPTS_DIR
+from _stubs import write_stub
 
 SCRIPT = SCRIPTS_DIR / "git" / "git_validate_open_prs.sh"
 
@@ -14,9 +15,7 @@ def run_check(tmp_path, author, open_prs, pr_number=100, gh_exit=0):
     (tmp_path / "authors").write_text(
         "".join(f"{name} {number} {str(draft).lower()}\n" for name, number, draft in open_prs)
     )
-    stub = tmp_path / "gh"
-    stub.write_text(f'#!/bin/bash\ncat "{tmp_path}/authors"\nexit {gh_exit}\n')
-    stub.chmod(0o755)
+    write_stub(tmp_path / "gh", f'#!/bin/bash\ncat "${{0%/*}}/authors"\nexit {gh_exit}\n')
     env = {**os.environ, "PATH": f"{tmp_path}:{os.environ['PATH']}"}
     return subprocess.run(
         [str(SCRIPT), author, "org/repo", str(pr_number)],

@@ -8,6 +8,7 @@
 - 🏷️ **Name:** `test_<what it checks>.py`, whose prefix a pre-commit hook enforces.
 - 🤝 **Shared Helpers:** put code several tests share in a module starting with `_`, such as `_paths.py`, which isn't a test itself.
   - **Importable:** `pythonpath = ["tests"]` in `pyproject.toml` lets any test import them by name.
+  - **Stand-In Commands:** write a fake `gh` or `claude` with [`_stubs.py`](_stubs.py), since macOS can take seconds to scan each new executable.
 - 🍂 **Same PR:** when a PR changes a script, also:
   - Update its tests, and delete those for removed behaviour.
   - Keep names describing what the code does now.

@@ -4,6 +4,7 @@ import os
 import subprocess
 
 from _paths import REPO_ROOT, SCRIPTS_DIR
+from _stubs import write_stub
 
 SCRIPT = SCRIPTS_DIR / "git" / "git_validate_secret_scan.sh"
 
@@ -11,14 +12,13 @@ SCRIPT = SCRIPTS_DIR / "git" / "git_validate_secret_scan.sh"
 def run_scan(tmp_path, gitleaks_exit=0, head_sha="HEAD"):
     """Run the scan with stubs for go and gitleaks that log their arguments, and return the result and log."""
     log = tmp_path / "log"
-    stub = tmp_path / "go"
-    stub.write_text(
-        f'#!/bin/bash\necho "go $*" >> "{log}"\n'
-        f'printf \'#!/bin/bash\\necho "gitleaks $*" >> "{log}"\\nexit {gitleaks_exit}\\n\' > "$GOBIN/gitleaks"\n'
-        'chmod +x "$GOBIN/gitleaks"\n'
-    )
-    stub.chmod(0o755)
-    env = {**os.environ, "PATH": f"{tmp_path}:{os.environ['PATH']}"}
+    # the stub gitleaks starts off PATH, so the scan fails unless it runs the one the stub go installs
+    (tmp_path / "installed").mkdir()
+    go_stub = '#!/bin/bash\necho "go $*" >> "$STUB_LOG"\nln -s "${0%/*}/installed/gitleaks" "$GOBIN/gitleaks"\n'
+    write_stub(tmp_path / "go", go_stub)
+    gitleaks_stub = f'#!/bin/bash\necho "gitleaks $*" >> "$STUB_LOG"\nexit {gitleaks_exit}\n'
+    write_stub(tmp_path / "installed" / "gitleaks", gitleaks_stub)
+    env = {**os.environ, "PATH": f"{tmp_path}:{os.environ['PATH']}", "STUB_LOG": str(log)}
     result = subprocess.run(
         [str(SCRIPT), head_sha], cwd=REPO_ROOT, env=env, capture_output=True, text=True, check=False
     )

@@ -6,6 +6,7 @@ import subprocess
 
 import pytest
 from _paths import REPO_ROOT
+from _stubs import write_stub
 
 
 def fake_python(tmp_path):
@@ -14,9 +15,9 @@ def fake_python(tmp_path):
     log = tmp_path / "calls.log"
     python = tmp_path / "bin" / "python"
     python.parent.mkdir()
-    python.write_text(f'#!/bin/sh\necho "$*" >> "{log}"\n')
-    python.chmod(0o755)
-    return {**os.environ, "PATH": f"{python.parent}{os.pathsep}{os.environ['PATH']}"}, log
+    write_stub(python, '#!/bin/sh\necho "$*" >> "$STUB_LOG"\n')
+    path = f"{python.parent}{os.pathsep}{os.environ['PATH']}"
+    return {**os.environ, "PATH": path, "STUB_LOG": str(log)}, log
 
 
 def run_deps(env):
@@ -77,14 +78,12 @@ def test_a_target_creates_its_virtualenv_once_and_runs_with_its_python(tmp_path,
     assert run.format(venv=venv) in ready, "it should still run with the virtualenv's python"
 
 
-def stub_python(folder, log, has_pytest=True):
-    """Write a stand-in python in folder that logs its path when it runs the tests, with or without pytest."""
+def stub_python(folder, has_pytest=True):
+    """Put a stand-in python in folder that logs its path when it runs the tests, with or without pytest."""
     folder.mkdir(parents=True)
-    python = folder / "python"
     option = "echo --numprocesses" if has_pytest else "exit 1"
-    python.write_text(f'#!/bin/sh\ncase "$*" in *--help) {option} ;; "-m pytest") echo "$0" >> "{log}" ;; esac\n')
-    python.chmod(0o755)
-    return python
+    text = f'#!/bin/sh\ncase "$*" in *--help) {option} ;; "-m pytest") echo "$0" >> "$STUB_LOG" ;; esac\n'
+    return write_stub(folder / "python", text)
 
 
 @pytest.mark.parametrize("active_has_pytest", [True, False], ids=["active_python", "main_checkout_venv"])
@@ -97,9 +96,10 @@ def test_test_in_a_worktree_finds_a_python_with_pytest(tmp_path, active_has_pyte
     for args in (["init", "-q"], ["add", "Makefile"], [*identity, "commit", "-qm", "x"]):
         subprocess.run(["git", *args], cwd=main, check=True)
     subprocess.run(["git", "worktree", "add", "-q", str(worktree)], cwd=main, check=True)
-    active = stub_python(tmp_path / "bin", log, has_pytest=active_has_pytest)
-    shared = stub_python(main.resolve() / ".venv" / "bin", log)
-    env = {**os.environ, "PATH": f"{active.parent}{os.pathsep}{os.environ['PATH']}"}
+    active = stub_python(tmp_path / "bin", has_pytest=active_has_pytest)
+    shared = stub_python(main.resolve() / ".venv" / "bin")
+    path = f"{active.parent}{os.pathsep}{os.environ['PATH']}"
+    env = {**os.environ, "PATH": path, "STUB_LOG": str(log)}
 
     result = subprocess.run(["make", "test"], cwd=worktree, env=env, capture_output=True, text=True, check=False)
 

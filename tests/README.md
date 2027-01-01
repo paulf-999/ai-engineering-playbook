@@ -44,6 +44,5 @@ The [tests checklist](../maintenance/quality/quality_rubrics/_repo.md#-rules-and
 
 | Test | What it checks |
 |---|---|
-| 🔌 [`test_claude_kaizen_plugin.py`](plugins/claude-kaizen/test_claude_kaizen_plugin.py) | The claude-kaizen plugin's copies match the repo's, its manifests agree, and its setup hook builds the venv quietly |
 | 🔠 [`test_markdown_title_case.py`](test_markdown_title_case.py) | Headings and opening bold labels use Title Case, in the paths its `CHECKED_PATHS` lists |
-| ⏱️ [`test_claude_run_limits.py`](src/test_claude_run_limits.py) | Every scripted `claude -p` run in `src/` and `plugins/` sets a turn or time limit |
+| ⏱️ [`test_claude_run_limits.py`](src/test_claude_run_limits.py) | Every scripted `claude -p` run in `src/` sets a turn or time limit |

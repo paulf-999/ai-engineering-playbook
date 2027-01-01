@@ -121,7 +121,7 @@ USE ROLE SECURITYADMIN;
 SHOW GRANTS OF ROLE PII_READER;
 ```
 
-Then list what protects the table, where each row's `POLICY_STATUS` should be `ACTIVE`:
+Then list what protects the table. Check that every column you meant to mask has a row, since a column with no policy isn't listed, and that each row's `POLICY_STATUS` is `ACTIVE`:
 
 ```sql
 USE ROLE MASKING_ADMIN;

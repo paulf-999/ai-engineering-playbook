@@ -19,7 +19,7 @@ Run every pass on each PR, and tag findings by pass:
 ## 🔁 After Review
 
 1. Address each comment, push the fix if authorised, and record what changed in the PR thread.
-2. Repeat until checks are green and no findings are open.
+2. Repeat until checks are green and no Important findings are open.
 3. For a finding flagged twice, propose a correction to `CLAUDE.md` or the relevant rule.
 4. Say when the change has made `CLAUDE.md` or that rule out of date.
 
@@ -28,7 +28,7 @@ Run every pass on each PR, and tag findings by pass:
 
 ## ✍️ Separate Approval
 
-- 🙅 **No Self-Approval:** the agent that wrote a change never approves it, and a finding neither approves nor blocks by itself. Each is still fixed, or declined with a reason, before merge.
+- 🙅 **No Self-Approval:** the agent that wrote a change never approves it, and a finding neither approves nor blocks by itself. Each Important one is still fixed, or declined with a reason, before merge.
 - 🙋 **Person:** a human approves, through branch protection where the repo has it.
 - 👤 **Solo Maintainer:** follow the repo's own merge rules, and use an independent review where separation isn't possible.
 

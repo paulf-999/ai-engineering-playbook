@@ -4,7 +4,7 @@ The checks and instructions this repo adds to the [common practice guardrails](_
 
 | Theme | What can go wrong | Most needed guardrail |
 |---|---|---|
-| 📬 [Reviewable PRs](#-reviewable-prs) | PRs get too big or too many to review | Block PRs with too many files |
+| 📬 [Reviewable PRs](#-reviewable-prs) | PRs get too big or too many to review | Block PRs of over 20 files |
 | 🗺️ [Clear Plans and Right-Sized Code](#️-clear-plans-and-right-sized-code) | Claude builds the wrong thing, or too much | Make Claude ask before big changes |
 | 🪶 [Lean Claude Setup](_bespoke_claude_setup_guardrails.md#-lean-claude-setup) | Claude misses rules because there are too many | Cap Claude's standing instructions |
 | 🌙 [Safe Automation](_bespoke_claude_setup_guardrails.md#-safe-automation) | Claude does damage while nobody is watching | Limit the unattended run that improves Claude's instructions |
@@ -14,11 +14,11 @@ Each guardrail links to the file behind it, with the most needed first. **Kind**
 
 ## 📬 Reviewable PRs
 
-[Design Guards](../../../../target_architecture/architecture/_budget_and_guards.md#️-design-guards) lists the limit each script checks.
+[Design Guards](../../../../target_architecture/architecture/_budget_and_guards.md#️-design-guards) gives the line and open-PR limits.
 
 | Guardrail | Kind | Why it matters |
 |---|---|---|
-| 📦 **[Block PRs with too many files](../../../../../src/sh/git/git_validate_num_file_changes.sh)** | Script | Nobody reads a huge PR properly |
+| 📦 **[Block PRs of over 20 files](../../../../../src/sh/git/git_validate_num_file_changes.sh)** | Script | Nobody reads a huge PR properly |
 | ✅ **[Remind Claude to run the tests before it finishes](../../../../../src/claude/hooks/ai_sdlc_workflow/hook_enforcement_done_checks.sh)** | Hook | Claude can say it's done when the tests never ran |
 | 👓 **[Use a reviewer that can't edit code](../../../../../src/claude/agents/core/code-reviewer/AGENT.md)** | Agent | A reviewer shouldn't change what it's judging |
 | 📏 **[Warn on PRs that change too many lines](../../../../../src/sh/git/git_validate_num_line_changes.sh)** | Script | Small PRs get a real review, and long ones get skimmed |

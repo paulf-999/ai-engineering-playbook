@@ -43,11 +43,14 @@ When a model uses `materialized='incremental'`, configure these properties expli
 
 ```sql
 {% if is_incremental() %}
-  WHERE event_date >= DATEADD('day', -3, CURRENT_DATE)
+  WHERE event_date >= (
+      SELECT COALESCE(DATEADD('day', -3, MAX(event_date)), '1900-01-01')
+      FROM {{ this }}
+  )
 {% endif %}
 ```
 
-The lookback window (3 days above) must accommodate late-arriving data. Document the chosen window in a model comment if it deviates from the team default.
+Count the window back from the newest loaded row, never from `CURRENT_DATE`, which silently skips rows after an outage longer than the window. The lookback (3 days above) must accommodate late-arriving data, and rows arriving later than that need a `--full-refresh`. If the source can hold wrongly future-dated rows, cap the newest date at today. Document the chosen window in a model comment if it deviates from the team default.
 
 ## 📞 Called By
 

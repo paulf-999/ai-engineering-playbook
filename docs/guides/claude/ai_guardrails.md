@@ -13,6 +13,22 @@ AI writes code faster than teams can review it, and it can do more than write co
 - 🧟 **Nobody Understands the Code:** code gets merged that nobody has really read, so nobody can support it later.
 - 🤖 **AI Acts in Your Name:** it can run commands, open files and post messages as you.
 
+## 🎯 The Four Controls That Matter Most
+
+If you remember only four things from this guide, make it these. The first two are also in the minimum below, and the other two are habits for your team:
+
+| Control | Why it matters most | Similar idea in |
+|---|---|---|
+| 🧪 **Tests before merge** | It stops broken code even when nobody reads the PR closely | DORA, the EU's finance law: test every change |
+| ⛔ **Limits on what Claude can do** | Claude can miss an instruction, but it can't run a command that's blocked | GDPR: use only the personal data you need |
+| 🚦 **A risk rating on each PR** | Reviewers' time goes to the changes that could do the most harm | EU AI Act: stricter rules for riskier uses |
+| 👤 **One named owner per PR** | When ownership is shared, often nobody acts | NIST's AI framework: clear responsibility for AI risks |
+
+- 🛑 **Test the Owner:** if the change goes wrong, could they quickly suspend the system it runs in, without a committee? If not, give them the access and authority to.
+- ⚖️ **Laws and Standards:** the last column is this repo's own reading, not a claim of compliance. See [what each one says](../../target_architecture/reference_material/further_reading/ai_governance.md).
+
+To set them up, see the minimum below for tests and limits, [how to rate a PR's risk](#-how-to-rate-a-prs-risk), and the [AI PR standards](../../../.github/ai_pr_standards.md) for naming an owner.
+
 ## 🌍 Start with the Minimum
 
 Every repo where AI writes code should have these 6 guardrails. They use standard tools and built-in features:
@@ -28,10 +44,10 @@ Every repo where AI writes code should have these 6 guardrails. They use standar
 
 To put them in place:
 
-- 📖 **Learn How:** the [Common Practice page](ai_guardrails/_all_guardrails/_common_practice_guardrails.md) covers each one, plus 6 more for later.
+- 📖 **Learn How:** the [Common Practice page](ai_guardrails/_all_guardrails/_common_practice_guardrails.md) covers each one, plus 7 more for later.
 - 📥 **Install the Claude Parts:** follow the [getting-started guide](../getting_started.md), which also adds some bespoke guardrails.
 - 🛠️ **Set Up the Rest Yourself:** GitHub settings and CI/CD jobs.
-- 👤 **Keep a Person Approving PRs:** guardrails have [known gaps](ai_guardrails/_known_gaps.md), such as Claude missing an instruction.
+- 👤 **Keep a Person Approving PRs:** guardrails have [known gaps](ai_guardrails/_known_gaps.md), such as Claude missing an instruction. Once a second person joins, [make GitHub require it](ai_guardrails/_all_guardrails/_common_practice_guardrails.md#-require-a-persons-approval).
 
 ## 🏠 Then Add Bespoke Guardrails
 
@@ -65,3 +81,4 @@ A [decision record](../../decisions/adr/README.md) notes what was decided and wh
 | 🏠 [Bespoke guardrails](ai_guardrails/_all_guardrails/_bespoke_guardrails.md) | The guardrails specific to this repo, grouped by theme |
 | 🙋 [AI PR standards](../../../.github/ai_pr_standards.md) | Six rules for PRs that use AI, such as naming a person who owns each one |
 | 🕳️ [Known gaps](ai_guardrails/_known_gaps.md) | What the guardrails are known to miss |
+| 🏛️ [AI governance laws and standards](../../target_architecture/reference_material/further_reading/ai_governance.md) | The key points of six outside sources, such as the EU AI Act |

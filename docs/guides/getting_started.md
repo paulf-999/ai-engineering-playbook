@@ -14,6 +14,9 @@
 - 🎯 **Who It's For:** teams using dbt, Airflow and Snowflake, though the general standards, such as testing and security, suit any project.
 - 📊 **Results and Cost:** in [measured runs](../other/rules_evidence/rules_measured.md), Claude followed the rules far more often with them installed. Its dbt work was more consistent but no more correct, at about twice the cost.
 - 🧰 **Tools You Need:** Claude Code, git, make, Python 3 and `jq`.
+  - **Windows:** run everything in [WSL](https://learn.microsoft.com/windows/wsl/), since the install needs a bash shell.
+  - **Download:** the first install fetches Jinja, a small Python package, so it needs internet access.
+  - **PR Skills:** creating or reviewing PRs also needs GitHub's `gh` tool, logged in.
 - ⚠️ **Sharing a Repo Install:** everyone using Claude in that repo needs `jq`. Without it, the install skips the blocked commands and automatic checks, and Claude can't submit a plan.
 
 ## 📥 1. Clone the Repo
@@ -64,11 +67,13 @@ Open Claude Code in your dbt repo and ask:
 
 > Add a dbt model that counts each customer's orders.
 
-You should see Claude:
+In a new dbt project, or one with no clear pattern, you should see Claude:
 
 - 🏷️ name the model with its layer prefix, such as `mart_`, and put it in that layer's folder;
 - 🧱 build it from CTEs, ending in a `final` CTE;
 - 📝 write a YAML file describing the model and every column, with `unique` and `not_null` tests.
+
+In a project with its own clear style, Claude should follow that instead, and say so once. You may not see the `mart_` prefix, those folders or a `final` CTE, and that doesn't mean the install failed.
 
 The [before-and-after example](../other/rules_evidence/dbt_before_and_after.md) shows one such run, next to the same request without the instructions.
 
@@ -77,6 +82,7 @@ The [before-and-after example](../other/rules_evidence/dbt_before_and_after.md) 
 - 📂 **Check the Files Landed:** look for `.claude/rules/` and `.claude/.playbook_install_manifest` in the repo, or the same in `~/.claude` for an "Everywhere" install.
 - 🔄 **Start a New Session:** Claude Code reads the instructions when a session starts.
 - 📄 **Open a Matching File:** dbt rules load only once Claude works on a file under `models/`, so ask about a specific model.
+- 🏛️ **Check for Your Own Style:** in a project with a clear style of its own, [Claude follows that](#-what-the-rules-assume), so its dbt and Airflow work may look much the same as before.
 
 ## ↩️ 6. Undo It
 

@@ -122,6 +122,13 @@ def test_markdown_edits_dont_ask_for_checks(tmp_path, repo):
     assert run_hook(tmp_path, repo, transcript=transcript).returncode == 0, "passed checks should still count"
 
 
+def test_a_long_list_of_changed_files_is_cut_short(tmp_path, repo):
+    """With more than 3 changed files, the reason names 3 and counts the rest."""
+    for name in "abcde":
+        (repo / f"{name}.py").write_text("new\n")
+    assert "changed: a.py, b.py, c.py and 2 more\n" in run_hook(tmp_path, repo).stderr
+
+
 @pytest.mark.parametrize("where", ["root", ".claude"])
 def test_a_repo_without_a_claude_md_is_left_alone_unless_one_is_added(tmp_path, repo, where):
     """With CLAUDE.md removed, a stop after changes is allowed, and one in .claude/ counts like one at the root."""

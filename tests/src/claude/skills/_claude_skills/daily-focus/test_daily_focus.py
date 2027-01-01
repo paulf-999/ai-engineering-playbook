@@ -1,9 +1,10 @@
-"""daily-focus' script sets up its data folder once, stays out of Git repos, and logs ideas and time boxes."""
+"""daily-focus' script sets up its data folder outside Git repos, logs ideas and time boxes, and gathers the brief."""
 
 import configparser
 import importlib.util
 import io
-from datetime import UTC, date, datetime, timedelta
+import subprocess
+from datetime import date, datetime, timedelta
 
 import pytest
 from _paths import REPO_ROOT
@@ -99,7 +100,7 @@ def logs(config_dir, monkeypatch):
 
 def stamp(minutes_ago):
     """Return a time in the log's format."""
-    return (datetime.now(UTC) - timedelta(minutes=minutes_ago)).strftime(daily_focus.STAMP)
+    return (datetime.now(daily_focus.UTC) - timedelta(minutes=minutes_ago)).strftime(daily_focus.STAMP)
 
 
 def test_idea_adds_a_dated_row_with_its_text_unchanged(logs):
@@ -165,3 +166,157 @@ def test_time_box_needs_whole_minutes(logs, minutes):
     """A budget that isn't a whole number above 0 is rejected before anything is logged."""
     with pytest.raises(SystemExit):
         logs[1]("timebox", minutes, text="x")
+
+
+# --- brief tests ---
+
+
+def noon(days_ago):
+    """Return midday, local time, a number of days ago."""
+    return datetime.combine(date.today() - timedelta(days=days_ago), datetime.min.time()).astimezone() + timedelta(
+        hours=12
+    )
+
+
+def box_row(days_ago, budget, minutes, task):
+    """Return a time box's row, left open when minutes is None."""
+    start = noon(days_ago).astimezone(daily_focus.UTC)
+    end = (start + timedelta(minutes=minutes)).strftime(daily_focus.STAMP) if minutes is not None else ""
+    return f"| {start.strftime(daily_focus.STAMP)} | {budget} | {end} | {task} |\n"
+
+
+@pytest.fixture
+def workspace(logs, config_dir, monkeypatch):
+    """A data folder whose settings name a folder of repos, and a function that commits to one of them."""
+    folder, _ = logs
+    repo = config_dir / "code/team/app"
+    repo.mkdir(parents=True)
+    monkeypatch.setenv("GIT_CONFIG_GLOBAL", "/dev/null")
+
+    def git(*arguments, **variables):
+        for name, value in variables.items():
+            monkeypatch.setenv(name, value)
+        subprocess.run(["git", "-C", str(repo), *arguments], check=True, capture_output=True)
+
+    def commit(subject, days_ago, author="Me"):
+        when = noon(days_ago).isoformat()
+        author = f"{author} <{author.lower()}@example.invalid>"
+        git("commit", "--allow-empty", "-m", subject, "--author", author, GIT_COMMITTER_DATE=when)
+
+    git("init", "-q")
+    git("config", "user.name", "Me")
+    git("config", "user.email", "me@example.invalid")
+    config = folder / "config.ini"
+    text = config.read_text(encoding="utf-8").replace("repo_folders =", f"repo_folders =\n    {config_dir / 'code'}")
+    config.write_text(text.replace("git_authors =", "git_authors =\n    my-login"), encoding="utf-8")
+    return folder, commit
+
+
+def run_brief(capsys):
+    """Run the brief and return each section's items by heading."""
+    capsys.readouterr()
+    assert daily_focus.main(["brief"]) == 0
+    sections = [section.split(":\n- ", 1) for section in capsys.readouterr().out.strip().split("\n\n")[1:]]
+    return {heading: items.split("\n- ") for heading, items in sections}
+
+
+def test_brief_uses_the_last_active_day_before_today(workspace, capsys):
+    """A gap is skipped, today is left out, and only the user's own commits count, under any of their names."""
+    _, commit = workspace
+    commit("too old", 5)
+    commit("mine", 3)
+    commit("merged on GitHub", 3, author="my-login")
+    commit("a teammate's", 2, author="Other")
+    commit("today's", 0)
+    facts = run_brief(capsys)
+    assert facts["Last active day"] == [(date.today() - timedelta(days=3)).isoformat()]
+    assert facts["Commits that day, oldest first"] == ["app: merged on GitHub", "app: mine"]
+
+
+def test_brief_reads_the_to_do_list_and_changes_nothing(workspace, config_dir, capsys):
+    """The Top 3 has its dates and pending items their effort, finished ones are left out, and no file changes."""
+    folder, _ = workspace
+    table = "| # | Created | Item | Effort | Description |\n|---|---|---|---|---|\n"
+    (config_dir / "TODO.md").write_text(
+        "## 🎯 Top 3\n\n1. #4 Write a guide (since 2026-01-02)\n2. #5 No date\n\n"
+        f"## 📋 Pending Items\n\n{table}| 4 | 2026-01-02 | Write a guide | 🟢 Low | a \\| b |\n"
+        "|  |  |  |  | empty |\n\n"
+        f"## ✅ Completed Items\n\n{table}| 1 | 2026-01-01 | Finished | 🟢 Low | x |\n",
+        encoding="utf-8",
+    )
+    before = read_files(folder)
+    facts = run_brief(capsys)
+    assert facts["Top 3"] == ["#4 Write a guide, since 2026-01-02", "#5 No date, no date"]
+    assert facts["Pending to-dos"] == ["#4 Write a guide (🟢 Low)"]
+    assert read_files(folder) == before, "the brief changed a file"
+
+
+def test_brief_names_each_missing_file_and_still_works(config_dir, capsys):
+    """With nothing set up, the brief runs on default settings and says what it couldn't read."""
+    problems = run_brief(capsys)["Couldn't read"]
+    expected = ["TODO.md is missing", "ideas.md is missing", "timebox_log.md is missing", "repo_folders is empty"]
+    assert len(problems) == len(expected)
+    for problem, text in zip(problems, expected):
+        assert text in problem
+
+
+def test_extra_line_is_the_first_that_applies(workspace, config_dir, capsys):
+    """An overrun comes before an old Top 3 item, which comes before an old idea, each only from its limit up."""
+    folder, _ = workspace
+    log, todo, ideas = folder / "timebox_log.md", config_dir / "TODO.md", folder / "ideas.md"
+    config = folder / "config.ini"
+    today = date.today()
+    config.write_text(config.read_text(encoding="utf-8").replace("Monday", today.strftime("%A")), encoding="utf-8")
+
+    def extra(minutes, top_3_age, idea_age):
+        log.write_text(box_row(1, 60, None, "open") + box_row(1, 60, minutes, "fix"), encoding="utf-8")
+        todo.write_text(f"## Top 3\n\n1. #4 Guide (since {today - timedelta(days=top_3_age)})\n", encoding="utf-8")
+        ideas.write_text(f"| {today - timedelta(days=idea_age)} | deep | Dashboard |\n", encoding="utf-8")
+        facts = run_brief(capsys)
+        assert facts["Time boxes since that day began"][0] == "open: not closed"
+        return facts["Extra line"][0]
+
+    assert extra(90, 10, 30).endswith("fix, 90 min, 30 over its 60-minute budget")
+    assert extra(89, 10, 30).startswith("10 days in the Top 3")
+    assert extra(89, 9, 30).endswith("Dashboard")
+    assert extra(89, 9, 29) == "none"
+    config.write_text(
+        config.read_text(encoding="utf-8").replace(today.strftime("%A"), (today + timedelta(days=1)).strftime("%A")),
+        encoding="utf-8",
+    )
+    assert extra(89, 9, 30) == "none", "an old idea was raised on the wrong day"
+
+
+@pytest.mark.parametrize(("old", "new"), [("Monday", "Mon"), ("= 50", "= half")])
+def test_brief_names_a_setting_it_cannot_read(logs, capsys, old, new):
+    """An unknown day or a limit that isn't a number stops the brief, naming the file."""
+    config = logs[0] / "config.ini"
+    config.write_text(config.read_text(encoding="utf-8").replace(old, new), encoding="utf-8")
+    assert daily_focus.main(["brief"]) == 1
+    assert "config.ini has a setting that can't be read" in capsys.readouterr().err
+
+
+def test_brief_leaves_out_an_author_whose_name_contains_yours(workspace, capsys):
+    """Names and emails match whole, in any case, so Megan's commits aren't counted as Me's."""
+    _, commit = workspace
+    commit("mine", 1, author="ME")
+    commit("hers", 1, author="Megan")
+    assert run_brief(capsys)["Commits that day, oldest first"] == ["app: mine"]
+
+
+def test_brief_carries_on_past_what_it_cannot_read(workspace, config_dir, capsys):
+    """A locked folder, a file that isn't text and a to-do row cut short don't stop the brief."""
+    folder, commit = workspace
+    commit("mine", 1)
+    (folder / "ideas.md").write_bytes(b"\xff\xfe")
+    (config_dir / "TODO.md").write_text("## Pending Items\n\n| # | Item |\n| 5 |\n| 6 | Kept |\n", encoding="utf-8")
+    locked = config_dir / "code/locked"
+    locked.mkdir()
+    locked.chmod(0)
+    try:
+        facts = run_brief(capsys)
+    finally:
+        locked.chmod(0o700)
+    assert facts["Couldn't read"] == [f"{folder / 'ideas.md'} couldn't be read", f"{locked} couldn't be opened"]
+    assert facts["Pending to-dos"] == ["#6 Kept (no effort set)"]
+    assert facts["Commits that day, oldest first"] == ["app: mine"]

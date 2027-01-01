@@ -55,7 +55,7 @@ When one guide holds both kinds, split it rather than mixing them:
 - 🧰 **Working Habits:** such as deleting merged branches without asking, loops and batches, and moving into a worktree before editing.
 - 🗂️ **Saved Files:** where Claude saves plans, TODOs, drafts, error write-ups and session notes.
 - 🔁 **Setup Tuning:** how someone tunes their own setup, with the `claude-kaizen` and `claude-capture-session-prompts` skills.
-- 🎯 **Daily Planning:** logging ideas and time boxes, with the `daily-focus` skill.
+- 🎯 **Daily Planning:** logging ideas and time boxes, and a daily brief, with the `daily-focus` skill.
 
 ## 📖 Style References
 

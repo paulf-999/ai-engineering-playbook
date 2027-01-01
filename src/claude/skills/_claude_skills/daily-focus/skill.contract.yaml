@@ -1,8 +1,8 @@
 ---
 name: daily-focus
-version: 1.1.0
+version: 1.2.0
 maturity: experimental  # until two weeks of use show its logs are kept up; review due 2027-01-31
-summary: Log ideas and time boxes in a private folder, outside Git
+summary: Log ideas and time boxes in a private folder, outside Git, and get a short daily brief
 test_coverage_level: basic
 
 dispatch:
@@ -19,15 +19,15 @@ dispatch:
 
 requires:
     tools: [Bash, Read]
-    resources: [Python 3.10 or newer]
+    resources: [Python 3.10 or newer, git]
     mcp_servers: []
 
 output:
     type: file
     confirmation_required: false
     reversible: true
-    returns: [path of each file created or kept, the idea or time box logged, time taken and overrun]
+    returns: [path of each file created or kept, the idea or time box logged, time taken and overrun, a 3 or 4 line brief]
 
 dependencies:
     external: []
-    permissions: [write access to the data folder]
+    permissions: [write access to the data folder, read access to the to-do list and repos config.ini names]

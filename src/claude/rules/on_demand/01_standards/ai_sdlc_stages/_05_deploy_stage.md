@@ -28,7 +28,7 @@ Run every pass on each PR, and tag findings by pass:
 
 ## ✍️ Separate Approval
 
-- 🙅 **No Self-Approval:** the agent that wrote a change never approves it, and a finding neither approves nor blocks by itself.
+- 🙅 **No Self-Approval:** the agent that wrote a change never approves it, and a finding neither approves nor blocks by itself. Each is still fixed, or declined with a reason, before merge.
 - 🙋 **Person:** a human approves, through branch protection where the repo has it.
 - 👤 **Solo Maintainer:** follow the repo's own merge rules, and use an independent review where separation isn't possible.
 

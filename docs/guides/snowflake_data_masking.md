@@ -17,13 +17,13 @@
 
 ## 🎭 Choose How to Mask
 
-| Method | Use It When | Example Result |
+| Method | Use It When | Example `ELSE` Value |
 |---|---|---|
-| 🚫 Null or fixed text | Nobody else needs the value, which is the safest default | `***MASKED***` |
-| ✂️ Partial | Part of the value is useful, such as an email's domain | `*****@example.com` |
-| #️⃣ Hash | People need to count or match values without seeing them | `SHA2(val)` output |
+| 🚫 Null or fixed text | Nobody else needs the value, which is the safest default | `'***MASKED***'` or `NULL` |
+| ✂️ Partial | Part of the value is useful, such as an email's domain | `'*****@' \|\| SPLIT_PART(val, '@', 2)` |
+| #️⃣ Hash | People need to count or match values without seeing them | `SHA2(val)` |
 
-The steps below use fixed text or null. For another method, change the value after `ELSE` in the policy.
+The steps below use fixed text or null. To use another method, change the `ELSE` value in the text policy, which then applies to every text column with the tag. Number and date policies must return their own type, so keep those as `NULL`.
 
 Hashing is the weakest for guessable values, such as phone numbers, since anyone can hash a list of guesses and compare.
 
@@ -36,7 +36,7 @@ Hashing is the weakest for guessable values, such as phone numbers, since anyone
 
 ## 👣 Steps
 
-You need the `ACCOUNTADMIN`, `USERADMIN` and `SECURITYADMIN` roles. The names are examples, and the databases, `ADMIN_WH` warehouse and both analyst roles must already exist.
+You need the `ACCOUNTADMIN`, `USERADMIN` and `SECURITYADMIN` roles. The names are examples, and the databases, table, `ADMIN_WH` and `ANALYST_WH` warehouses and both analyst roles must already exist.
 
 1. **Create the Roles and Grants:**
 
@@ -75,6 +75,7 @@ You need the `ACCOUNTADMIN`, `USERADMIN` and `SECURITYADMIN` roles. The names ar
 3. **Attach the Policies to a Tag.** Run the `ALTER` once only, since a tag holds one policy per data type:
 
    ```sql
+   USE ROLE MASKING_ADMIN;
    CREATE TAG IF NOT EXISTS GOVERNANCE.MASKING.PII;
 
    ALTER TAG GOVERNANCE.MASKING.PII SET
@@ -86,6 +87,7 @@ You need the `ACCOUNTADMIN`, `USERADMIN` and `SECURITYADMIN` roles. The names ar
 4. **Tag Each Sensitive Column**, which masks it straight away:
 
    ```sql
+   USE ROLE MASKING_ADMIN;
    ALTER TABLE ANALYTICS.MART.CUSTOMER MODIFY COLUMN EMAIL SET TAG GOVERNANCE.MASKING.PII = 'email';
    ```
 
@@ -98,15 +100,17 @@ You need the `ACCOUNTADMIN`, `USERADMIN` and `SECURITYADMIN` roles. The names ar
 
 ## ✅ Check It Works
 
-Query as both kinds of role, which you need to hold and which both need access to the table and a warehouse. Turn secondary roles off first, since a user's other roles can also unmask data:
+Query as both kinds of role, which you need to hold and which both need access to the table and `ANALYST_WH`. Turn secondary roles off first, since a user's other roles can also unmask data:
 
 ```sql
 USE SECONDARY ROLES NONE;
 
 USE ROLE REPORTING_ANALYST;
+USE WAREHOUSE ANALYST_WH;
 SELECT EMAIL FROM ANALYTICS.MART.CUSTOMER LIMIT 5;  -- expect ***MASKED***
 
 USE ROLE FRAUD_ANALYST;
+USE WAREHOUSE ANALYST_WH;
 SELECT EMAIL FROM ANALYTICS.MART.CUSTOMER LIMIT 5;  -- expect real values
 ```
 
@@ -121,6 +125,7 @@ Then list what protects the table, where each row's `POLICY_STATUS` should be `A
 
 ```sql
 USE ROLE MASKING_ADMIN;
+USE WAREHOUSE ADMIN_WH;
 SELECT *
 FROM TABLE(ANALYTICS.INFORMATION_SCHEMA.POLICY_REFERENCES(
     REF_ENTITY_NAME => 'ANALYTICS.MART.CUSTOMER'
@@ -132,9 +137,11 @@ FROM TABLE(ANALYTICS.INFORMATION_SCHEMA.POLICY_REFERENCES(
 
 - 🪜 **Inherited Access:** any role above `PII_READER` sees real values too, so check who inherits it before granting it.
 - 🔢 **Unmatched Types:** a tagged column with no policy for its type, such as a timestamp, stays unmasked. Test any column with decimals too, since plain `NUMBER` has no decimal places.
-- 🔁 **Rebuilt Tables:** add `COPY TAGS` to `CREATE OR REPLACE TABLE` to keep its column tags. It doesn't keep them on a column you rename or change the type of, so otherwise reapply them in the same job, such as in a dbt post-hook.
+- 🔁 **Rebuilt Tables:** add `COPY TAGS` to `CREATE OR REPLACE TABLE` to keep its column tags. A column you rename or change the type of still loses its tag, so reapply it in the same job, such as in a dbt post-hook.
+  - **Access:** the job's role needs `GRANT APPLY ON TAG GOVERNANCE.MASKING.PII`, plus `USAGE` on the `GOVERNANCE` database and `MASKING` schema.
+  - **Risk:** the column is unmasked until the hook runs, and a table owner with that grant can also remove the tag.
 - 📋 **Copies:** a role that sees masked values also writes masked values, while one that sees real values can create an unmasked copy, so tag the new table too.
-- ✏️ **Policy Changes:** use `ALTER MASKING POLICY ... SET BODY`, since removing and re-adding a policy leaves a gap with no masking.
+- ✏️ **Policy Changes:** use `ALTER MASKING POLICY ... SET BODY`, since rerunning `CREATE ... IF NOT EXISTS` changes nothing, and removing and re-adding a policy leaves a gap with no masking.
 
 ## 📚 Snowflake Docs
 

@@ -72,8 +72,9 @@ def run_install(target, answer=None, cwd=None, **extra_env):
                 timeout=120,
             )
         finally:
-            os.close(terminal)
+            # controller first, since macOS waits over half a second to close a terminal whose echo is still unread
             os.close(controller)
+            os.close(terminal)
 
 
 def installed_path(source):

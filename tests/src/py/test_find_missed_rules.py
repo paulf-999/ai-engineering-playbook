@@ -47,6 +47,13 @@ def test_counts_a_miss_only_when_the_rule_never_loaded(tmp_path, loads, expected
     assert (applied[rule], missed[rule]) == (1, expected)
 
 
+def test_counts_a_file_in_a_folder_the_session_moved_to(tmp_path):
+    """A session that moves, such as into a git worktree, still counts files there."""
+    rule = write_rule(tmp_path)
+    write_session(tmp_path, {"cwd": "/worktree"}, edit("/worktree/app.py"))
+    assert script.count_misses(tmp_path, START)[0][rule] == 1
+
+
 @pytest.mark.parametrize(
     ("path", "session"),
     [

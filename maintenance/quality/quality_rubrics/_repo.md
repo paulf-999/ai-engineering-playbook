@@ -83,6 +83,7 @@ At each regular review, the maintainer also runs [`find_missed_rules.py`](../../
 python3 src/py/find_missed_rules.py "${CLAUDE_CONFIG_DIR:-$HOME/.claude}" <YYYY-MM-DD>
 ```
 
+- 🧭 **What It Covers:** only rules in your Claude config folder, and only those whose `paths:` is a quoted list, so a clean result says nothing about the rest.
 - 🔎 **Check Each Miss:** open the session before acting, since a rule installed after it started also counts as missed.
 - 📝 **Record It:** add a rule that really failed to load to the audit's component feedback, as Hindered.
 

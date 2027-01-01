@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 CONFIG_TEMPLATE = """\
-# Settings for /daily-focus. Lines starting with # are notes.
+# Settings for /daily-focus brief, which not every version of the skill has yet. Lines starting with # are notes.
 
 [paths]
 # the to-do list the brief reads
@@ -57,7 +57,7 @@ def config_dir() -> Path:
 
 def data_dir() -> Path:
     """Return the folder that holds the config and logs, whether or not it exists yet."""
-    return Path(os.environ.get("DAILY_FOCUS_DIR") or config_dir() / "_daily_focus").expanduser().resolve()
+    return Path(os.environ.get("DAILY_FOCUS_DIR") or config_dir() / "_daily_focus").expanduser()
 
 
 def enclosing_repo(folder: Path) -> Path | None:
@@ -66,16 +66,25 @@ def enclosing_repo(folder: Path) -> Path | None:
     return next((path for path in (folder, *folder.parents) if (path / ".git").exists()), None)
 
 
-def setup() -> int:
-    """Create any missing config and data files, returning 1 without writing when the folder is inside a Git repo."""
-    folder = data_dir()
-    repo = enclosing_repo(folder)
+def folder_problem(folder: Path) -> str | None:
+    """Return why a folder can't hold the data, or None if it can."""
+    if not folder.is_absolute():
+        return f"{folder} is a relative path, so it would change with the current folder."
+    if folder.exists() and not folder.is_dir():
+        return f"{folder} is a file, not a folder."
+    repo = enclosing_repo(folder.resolve())
     if repo:
-        print(
-            f"{folder} is inside the Git repo {repo}, so your notes could be committed. "
-            "Set DAILY_FOCUS_DIR to a folder outside any repo; nothing was created.",
-            file=sys.stderr,
-        )
+        return f"{folder} is inside the Git repo {repo}, so your notes could be committed."
+    return None
+
+
+def setup() -> int:
+    """Create any missing config and data files, returning 1 without writing when the folder can't hold them."""
+    folder = data_dir()
+    problem = folder_problem(folder)
+    if problem:
+        advice = "Set DAILY_FOCUS_DIR to the full path of a folder outside any repo; nothing was created."
+        print(f"{problem} {advice}", file=sys.stderr)
         return 1
     folder.mkdir(parents=True, exist_ok=True)
     files = {

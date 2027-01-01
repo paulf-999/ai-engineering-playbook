@@ -14,6 +14,8 @@ The folder is `DAILY_FOCUS_DIR`, or `_daily_focus/` in the Claude config directo
 
 ## ⚙️ Settings
 
+Nothing reads these yet. They're for a daily brief, which a later version adds.
+
 | Setting | Default | What it sets |
 |---|---|---|
 | 📝 `todo_file` | `TODO.md` in the Claude config directory | The to-do list to read |
@@ -28,4 +30,5 @@ The folder is `DAILY_FOCUS_DIR`, or `_daily_focus/` in the Claude config directo
 | Symptom | Cause | Fix |
 |---|---|---|
 | `is inside the Git repo` | The data folder, or one above it, is a repo | Ask the user for a folder outside any repo, and have them set `DAILY_FOCUS_DIR` to it in their shell profile |
+| `is a relative path`, or `is a file` | `DAILY_FOCUS_DIR` isn't the full path of a folder | Have them set it to one |
 | Permission denied | The data folder isn't writable | Have them set `DAILY_FOCUS_DIR` to one that is |

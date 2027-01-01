@@ -11,7 +11,7 @@ disable-model-invocation: true
 - **Pre-check:** confirm `python3 --version` is 3.10 or newer, and if not tell the user and stop.
 - **Read First:** read `references/_implementation.md` for the folder, the settings and the errors.
 - **Always:** run `python3 "${CLAUDE_SKILL_DIR}/scripts/daily_focus.py" setup` when the action is `setup`, and for anything else say `setup` is the only action and stop.
-- **Always:** after `setup`, give the path of `config.ini` and ask the user to fill in `repo_folders` if it's empty.
+- **Always:** after `setup`, give the folder's path, and say its files are filled in by hand for now.
 - **Never:** copy an idea, task or to-do into a Git repo, commit, issue or pull request.
 
 ## 🎯 Purpose
@@ -29,7 +29,7 @@ $ /daily-focus setup
 Created /Users/you/.claude/_daily_focus/config.ini
 Created /Users/you/.claude/_daily_focus/ideas.md
 Created /Users/you/.claude/_daily_focus/timebox_log.md
-Next: list the folders that hold your repos under repo_folders in config.ini.
+Your files are in /Users/you/.claude/_daily_focus. Fill them in by hand for now.
 ```
 
 ## ✨ Best For
@@ -42,3 +42,4 @@ Anyone who plans a day, then loses track of it to urgent work and new ideas.
 
 - `scripts/daily_focus.py` — the script the skill runs
 - `references/_implementation.md` — the data folder, its files, the settings and errors
+- `evals.yaml` — 3 scenarios, each run by `make evals`

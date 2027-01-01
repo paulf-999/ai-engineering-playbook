@@ -1,0 +1,25 @@
+---
+# Script tests: tests/src/claude/skills/_claude_skills/daily-focus/test_daily_focus.py checks the files setup creates,
+# that a second run changes nothing, and the folders it refuses.
+# Not covered: running /daily-focus setup itself, which would write to the real Claude config directory.
+
+evals:
+  # Triggering
+    - name: plain_setup_request_doesnt_fire
+      trigger: none
+      # The skill is slash-only, so a plain request to plan the day doesn't start it
+      input:
+          prompt: help me plan my day and keep track of urgent work
+
+  # Not for
+    - name: idea_in_conversation_doesnt_fire
+      trigger: none
+      # An idea mentioned in passing isn't logged unasked
+      input:
+          prompt: I've had an idea for a dashboard that tracks our build times, what do you think?
+
+    - name: todo_goes_to_the_todo_rule
+      trigger: none
+      # To-dos belong to the TODO logging rule
+      input:
+          prompt: add renewing my passport to my TODOs

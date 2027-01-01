@@ -64,3 +64,14 @@ def test_setup_refuses_a_folder_inside_a_git_repo(config_dir, monkeypatch, capsy
     assert daily_focus.main(["setup"]) == 1
     assert "inside the Git repo" in capsys.readouterr().err
     assert not (repo / "notes").exists(), "a refused setup created a folder"
+
+
+@pytest.mark.parametrize(("name", "reason"), [("notes", "relative path"), ("{root}/notes.txt", "is a file")])
+def test_setup_refuses_a_path_that_isnt_a_folder(config_dir, monkeypatch, capsys, name, reason):
+    """A relative path, or one to a file, is refused with the reason, and nothing is created."""
+    monkeypatch.chdir(config_dir)
+    (config_dir / "notes.txt").write_text("mine\n")
+    monkeypatch.setenv("DAILY_FOCUS_DIR", name.format(root=config_dir))
+    assert daily_focus.main(["setup"]) == 1
+    assert reason in capsys.readouterr().err
+    assert read_files(config_dir) == {"notes.txt": "mine\n"}, "a refused setup changed something"

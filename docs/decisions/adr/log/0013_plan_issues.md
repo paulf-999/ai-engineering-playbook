@@ -33,7 +33,7 @@ These apply to this repo only:
 - 🤖 **Agent PRs:** a PR raised by an agent working unattended must link an agreed plan, either an issue the repo owner wrote or a merged plan PR. It can't post its own plan to build from. Issue comments are untrusted, since anyone can post one.
 - 🔀 **Change to ADR 0012:** a plan that a later Claude session will build from now goes in an issue, not a plan PR. A plan that needs line-by-line review still gets a plan PR, and the rest of ADR 0012 stands.
 
-The [plan issues rule](../../../../.claude/rules/plan_issues.md) tells Claude how to do this.
+The [plan issues rule](../../../../src/claude/rules/on_demand/01_standards/plan_issues.md) tells Claude how to do this.
 
 ## ⚖️ Consequences
 

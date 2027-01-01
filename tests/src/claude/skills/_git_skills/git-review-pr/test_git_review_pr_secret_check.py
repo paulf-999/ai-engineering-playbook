@@ -11,6 +11,7 @@ import subprocess
 
 import pytest
 from _paths import REPO_ROOT
+from _stubs import write_stub
 
 SCRIPT = REPO_ROOT / "src/claude/skills/_git_skills/git-review-pr/scripts/git_review_pr_post.sh"
 
@@ -50,8 +51,7 @@ def run_script(tmp_path):
     """Return a function that writes a comment, runs the script on it, and gives the result and the fake gh's log."""
     gh = tmp_path / "bin/gh"
     gh.parent.mkdir()
-    gh.write_text(FAKE_GH)
-    gh.chmod(0o755)
+    write_stub(gh, FAKE_GH)
     comment, log = tmp_path / "comment.md", tmp_path / "gh.log"
 
     def run(text, *args, gh_exit=0):
@@ -97,9 +97,7 @@ def test_checking_a_clean_comment_posts_nothing(run_script):
 
 def test_a_grep_that_fails_posts_nothing(run_script, tmp_path):
     """When grep itself errors, the script exits 2, so an unread comment is never taken as clean."""
-    grep = tmp_path / "bin/grep"
-    grep.write_text("#!/bin/bash\nexit 2\n")
-    grep.chmod(0o755)
+    write_stub(tmp_path / "bin/grep", "#!/bin/bash\nexit 2\n")
     result, log = run_script("Looks good.", *POST)
     assert result.returncode == 2 and not log.exists(), "a failed grep should exit 2 and post nothing"
 

@@ -8,6 +8,7 @@
 - 🏷️ **Name:** `test_<what it checks>.py`, whose prefix a pre-commit hook enforces.
 - 🤝 **Shared Helpers:** put code several tests share in a module starting with `_`, such as `_paths.py`, which isn't a test itself.
   - **Importable:** `pythonpath = ["tests"]` in `pyproject.toml` lets any test import them by name.
+  - **Stand-In Commands:** write a fake `gh` or `claude` with [`_stubs.py`](_stubs.py), since macOS can take seconds to scan each new executable.
 - 🍂 **Same PR:** when a PR changes a script, also:
   - Update its tests, and delete those for removed behaviour.
   - Keep names describing what the code does now.
@@ -44,6 +45,5 @@ The [tests checklist](../maintenance/quality/quality_rubrics/_repo.md#-rules-and
 
 | Test | What it checks |
 |---|---|
-| 🔌 [`test_claude_kaizen_plugin.py`](plugins/claude-kaizen/test_claude_kaizen_plugin.py) | The claude-kaizen plugin's copies match the repo's, its manifests agree, and its setup hook builds the venv quietly |
 | 🔠 [`test_markdown_title_case.py`](test_markdown_title_case.py) | Headings and opening bold labels use Title Case, in the paths its `CHECKED_PATHS` lists |
-| ⏱️ [`test_claude_run_limits.py`](src/test_claude_run_limits.py) | Every scripted `claude -p` run in `src/` and `plugins/` sets a turn or time limit |
+| ⏱️ [`test_claude_run_limits.py`](src/test_claude_run_limits.py) | Every scripted `claude -p` run in `src/` sets a turn or time limit |

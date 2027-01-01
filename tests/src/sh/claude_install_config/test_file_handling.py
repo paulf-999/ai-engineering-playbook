@@ -54,6 +54,7 @@ def test_target_path_moves_on_demand_files_and_flattens_skill_groups(source, tar
         ("rules/always_on/02_preferences/style.md", {"PREFERENCES": "0"}, False),
         ("skills/_claude_skills/claude-kaizen/SKILL.md", {"PREFERENCES": "0"}, False),
         ("skills/_claude_skills/claude-capture-session-prompts/SKILL.md", {"PREFERENCES": "0"}, False),
+        ("skills/_claude_skills/daily-focus/SKILL.md", {"PREFERENCES": "0"}, False),
         ("skills/_git_skills/git-create-pr/SKILL.md", {"PREFERENCES": "0"}, True),
         ("_templates/rule.md.template", {}, False),
         ("hooks/README.md", {}, False),

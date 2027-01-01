@@ -8,6 +8,7 @@ import subprocess
 import pytest
 from _paths import REPO_ROOT
 from _plan_hook_input import exit_plan_input, steps
+from _stubs import write_stub
 
 HOOK = REPO_ROOT / "src" / "claude" / "hooks" / "02_preferences" / "hook_enforcement_plan_review.sh"
 RULES = REPO_ROOT / "src" / "claude" / "rules"
@@ -82,9 +83,7 @@ def _make_stub(tmp_path):
     """Put a stub claude first on PATH, with a memory folder beside the transcript, and return a hook runner."""
     (tmp_path / "bin").mkdir()
     (tmp_path / "memory").mkdir()
-    claude = tmp_path / "bin" / "claude"
-    claude.write_text(STUB_CLAUDE)
-    claude.chmod(0o755)
+    write_stub(tmp_path / "bin" / "claude", STUB_CLAUDE)
 
     def run(plan, verdict=None, raw=None, stub_exit=0, session="s1"):
         """Run the hook on plan, with the stub replying verdict as claude -p JSON, or raw text if given."""
@@ -301,9 +300,7 @@ def test_the_next_plan_in_a_session_gets_its_own_two_rounds(tmp_path, ending):
 def test_the_reviewer_is_given_60_seconds(tmp_path):
     """The hook limits the reviewer to 60 seconds."""
     stub = _make_stub(tmp_path)
-    perl = tmp_path / "bin" / "perl"
-    perl.write_text(STUB_PERL)
-    perl.chmod(0o755)
+    write_stub(tmp_path / "bin" / "perl", STUB_PERL)
     stub(LONG_PLAN, {"scores": ALL_TENS, "findings": []})
     assert (tmp_path / "limit.txt").read_text().strip() == "60"
 

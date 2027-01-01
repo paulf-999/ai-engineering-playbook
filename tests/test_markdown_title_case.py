@@ -34,9 +34,9 @@ FENCE = re.compile(r"^\s*(```+|~~~+)\s*([\w-]*)")
 
 
 def skill_and_agent_names():
-    """Return the names of the repo's skills, agents and plugins, which stay lowercase in a title."""
+    """Return the names of the repo's skills and agents, which stay lowercase in a title."""
     folders = [*REPO_ROOT.glob("src/claude/**/SKILL.md"), *REPO_ROOT.glob("src/claude/**/AGENT.md")]
-    return {folder.parent.name for folder in folders} | {path.name for path in (REPO_ROOT / "plugins").iterdir()}
+    return {folder.parent.name for folder in folders}
 
 
 NAMES = ALLOWLIST | skill_and_agent_names()

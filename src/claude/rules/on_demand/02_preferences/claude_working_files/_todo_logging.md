@@ -6,8 +6,9 @@ This is a bespoke list of the user's own tasks. Claude Code's built-in [todo tra
 
 - 📂 **Where:** add a row to the pending items table in `TODO.md` in your Claude config directory, unless the user names another place, and ask before creating the file if it doesn't exist.
 - 🔢 **Number:** give it the next number after the highest anywhere in that file, including completed items.
-- 🧱 **Columns:** match the existing table's columns and their emoji values, such as `🔴 High` for the priority.
+- 🧱 **Columns:** match the existing table's columns and their emoji values, such as `🟢 Low`, `🟡 Medium` or `🔴 High` for the effort.
 - 📝 **Description:** bullet the context and what "done" means, joining bullets with `<br>` inside the cell.
+- 🎯 **Top 3:** if the file has this list, change it only when the user picks or finishes an item, writing each as `1. #12 Item name (since YYYY-MM-DD)`, with the date it joined the list.
 - ✅ **Done:** when the user finishes an item, move its row to the completed items table, keep its number, match that table's columns and strike through each cell (`~~text~~`).
 
 ## 📚 Read on Demand

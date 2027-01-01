@@ -1,1 +1,0 @@
-pyyaml==6.0.3        # YAML parsing, for the rule eval cases

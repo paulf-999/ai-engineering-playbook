@@ -11,11 +11,12 @@
 | 🌱 [test_skill_maturity.py](skills/test_skill_maturity.py) | Every skill's contract states a valid maturity, and its group's index shows the same one |
 | 🔎 [test_git_review_pr_comment_lookup.py](skills/_git_skills/git-review-pr/test_git_review_pr_comment_lookup.py) | `git-review-pr` finds only the user's own earlier review of the same PR, in the current or older comment format |
 | 🔐 [test_git_review_pr_secret_check.py](skills/_git_skills/git-review-pr/test_git_review_pr_secret_check.py) | `git-review-pr`'s posting script stops a comment holding a known secret shape, naming only its line number, and posts ordinary review text |
+| 🎯 [test_daily_focus.py](skills/_claude_skills/daily-focus/test_daily_focus.py) | `daily-focus`'s script creates only missing files, and refuses a data folder inside a Git repo |
 
 ## 🔎 Longer Tests
 
 - ✅ [hooks/ai_sdlc_workflow/test_hook_enforcement_done_checks.py](hooks/ai_sdlc_workflow/test_hook_enforcement_done_checks.py), the done checks hook:
-  - Stops Claude once after it changes files, by edit tool or shell command, until every check the repo names has passed in each worktree it changed.
+  - Stops Claude once after it changes files other than markdown, by edit tool or shell command, until every check the repo names has passed in each worktree it changed.
 - 🔍 [hooks/02_preferences/test_hook_enforcement_plan_review.py](hooks/02_preferences/test_hook_enforcement_plan_review.py), the plan review hook:
   - Blocks a long plan under 10/10 on decisions, or under 8/10 on any other theme but writing style.
   - Passes each plan after 2 blocks, with the findings, or if the reviewer fails.

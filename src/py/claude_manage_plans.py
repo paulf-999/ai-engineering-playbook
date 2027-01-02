@@ -1,7 +1,8 @@
 """List saved plans by status, file them by status and month, and archive old drafts.
 
-Saved plans live in <Claude config>/_plans/<status>/YYYY/MM/, one folder each. The status comes from the plan's status
-line, and the month from the date its folder name starts with; a plan with no date sits straight in its status folder.
+Saved plans live in <Claude config>/_plans/<status folder>/YYYY/MM/, one folder each. The status comes from the plan's
+status line, and the month from the date its folder name starts with; a plan with no date sits straight in its status
+folder.
 Plan mode's own scratch plans live in <Claude config>/plans/, and drafts in <Claude config>/_drafts/, where
 <Claude config> is $CLAUDE_CONFIG_DIR, or ~/.claude when unset. No file is deleted or overwritten: anything that can't
 be moved safely is reported and left in place.
@@ -15,7 +16,14 @@ import re
 from datetime import date
 from pathlib import Path
 
-STATUSES = ["Draft", "Active", "Parked", "Done", "Dropped"]
+# Each status and its folder, numbered so the folders sort in the order a plan moves through them
+STATUSES = {
+    "Draft": "01_draft",
+    "Active": "02_active",
+    "Parked": "03_parked",
+    "Done": "04_done",
+    "Dropped": "05_dropped",
+}
 MAX_AGE_DAYS = 14
 STATUS_LINE = re.compile(r"^\*\*Plan status:\*\*(.*)$", re.MULTILINE | re.IGNORECASE)
 # The emoji before the status word is optional
@@ -68,7 +76,7 @@ def days_since_changed(path, today):
 
 def status_folders():
     """Return the folder for each status."""
-    return [saved_plans_dir() / status.lower() for status in STATUSES]
+    return [saved_plans_dir() / folder for folder in STATUSES.values()]
 
 
 def saved_plans():
@@ -87,7 +95,7 @@ def saved_plans():
 def filed_path(plan, status):
     """Return where a plan belongs: its status folder, then the year and month if its name has a date."""
     dated = DATED_NAME.match(plan.name)
-    return (saved_plans_dir() / status.lower()).joinpath(*(dated.groups() if dated else ()), plan.name)
+    return (saved_plans_dir() / STATUSES[status]).joinpath(*(dated.groups() if dated else ()), plan.name)
 
 
 def read_plan(folder, today):
@@ -116,8 +124,9 @@ def label(path):
 
 def single_file_moves():
     """Return the moves that put older plans, each a single file, in their month under the status folder they're in."""
+    statuses = {folder: status for status, folder in STATUSES.items()}
     files = sorted(path for folder in status_folders() for path in folder.glob("*.md") if path.is_file())
-    moves = [(path, filed_path(path, path.parent.name)) for path in files]
+    moves = [(path, filed_path(path, statuses[path.parent.name])) for path in files]
     return [(source, target) for source, target in moves if source != target]
 
 

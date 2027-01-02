@@ -17,7 +17,7 @@ The design adopts these from Anthropic's [course on AI-native development](../re
 ## 🗂️ What a Plan Holds, and Where It's Saved
 
 - 📐 **Layout:** a plan past the size [`ai_sdlc_workflow.md`](../../../src/claude/rules/always_on/01_standards/ai_sdlc_workflow.md) sets opens with an Executive Summary of the material decisions, then Intent and Spec sections.
-- 💾 **Saved Files:** the [saved-plans preference](../../../src/claude/README.md#-preferences) gives each approved plan a folder, by year and month, in the Claude config directory's `_plans/active/`. Intent and Spec become `intent.md` and `spec.md`, whose self-reported fields supply the Intent and spec measures.
+- 💾 **Saved Files:** the [saved-plans preference](../../../src/claude/README.md#-preferences) gives each approved plan a folder, by year and month, in the Claude config directory's `_plans/02_active/`. Intent and Spec become `intent.md` and `spec.md`, whose self-reported fields supply the Intent and spec measures.
 - 🔀 **Copy in the Repo:** where a [`docs/decisions/claude_change_plans/`](../../decisions/claude_change_plans/README.md) folder exists, `git-create-pr` commits a cleaned copy of some plans before they're built. That folder's README says which.
 
 ## 🪜 Adoption Order

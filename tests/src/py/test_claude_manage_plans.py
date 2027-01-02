@@ -14,11 +14,11 @@ manage_plans = importlib.import_module("claude_manage_plans")
 
 TODAY = date(2026, 11, 24)
 STATUS_FOLDERS = [
-    ("📝 Draft", "draft"),
-    ("🟢 Active", "active"),
-    ("⏸️ Parked", "parked"),
-    ("✅ Done", "done"),
-    ("🗑️ Dropped", "dropped"),
+    ("📝 Draft", "01_draft"),
+    ("🟢 Active", "02_active"),
+    ("⏸️ Parked", "03_parked"),
+    ("✅ Done", "04_done"),
+    ("🗑️ Dropped", "05_dropped"),
 ]
 
 
@@ -62,7 +62,7 @@ def run(*args):
 @pytest.mark.parametrize(("status", "folder"), STATUS_FOLDERS)
 def test_clean_files_the_whole_folder_by_status(home, status, folder):
     """A plan in another folder moves, with all its files, to the one its status names."""
-    start = "parked" if folder == "active" else "active"
+    start = "03_parked" if folder == "02_active" else "02_active"
     old = make_plan(home, start, "x", status_line(status))
     run("clean", "--yes")
     new = home / "config/_plans" / folder / "x"
@@ -74,24 +74,24 @@ def test_clean_files_a_plan_outside_every_status_folder(home):
     """A plan saved straight into _plans/ is filed too."""
     make_plan(home, ".", "x", status_line("✅ Done"))
     run("clean", "--yes")
-    assert (home / "config/_plans/done/x/plan.md").exists()
+    assert (home / "config/_plans/04_done/x/plan.md").exists()
 
 
-@pytest.mark.parametrize("start", [".", "done", "active", "active/2026/11", "done/2026/10", "done/2026"])
+@pytest.mark.parametrize("start", [".", "04_done", "02_active", "02_active/2026/11", "04_done/2026/10", "04_done/2026"])
 def test_clean_files_a_dated_plan_by_its_names_month(home, start):
     """A dated plan moves from anywhere in _plans/ to its status folder's year and month, taken from its name."""
     name = "2026_11_02_x"
     make_plan(home, start, name, status_line("✅ Done", date(2026, 12, 1)))
     run("clean", "--yes")
     plans = home / "config/_plans"
-    assert [path.parent for path in plans.rglob("plan.md")] == [plans / "done/2026/11" / name]
-    assert (plans / "done/2026/11" / name / "spec.md").read_text() == name
+    assert [path.parent for path in plans.rglob("plan.md")] == [plans / "04_done/2026/11" / name]
+    assert (plans / "04_done/2026/11" / name / "spec.md").read_text() == name
 
 
 @pytest.mark.parametrize("name", ["x", "2026_11_x", "2026_13_01_x"])
 def test_plan_without_a_date_stays_in_its_status_folder(home, capsys, name):
     """A plan whose name doesn't open with a date isn't put in a month."""
-    plan = make_plan(home, "done", name, status_line("✅ Done"))
+    plan = make_plan(home, "04_done", name, status_line("✅ Done"))
     run("clean", "--yes")
     assert "Nothing to move" in capsys.readouterr().out
     assert plan.exists()
@@ -99,7 +99,7 @@ def test_plan_without_a_date_stays_in_its_status_folder(home, capsys, name):
 
 def test_clean_files_a_dated_single_file_plan_by_month(home):
     """A plan kept as one file moves to its month under the same status, while an undated file stays."""
-    done = home / "config/_plans/done"
+    done = home / "config/_plans/04_done"
     done.mkdir(parents=True)
     for name in ["2026_10_06_x.md", "x.md"]:
         (done / name).write_text(name)
@@ -109,46 +109,46 @@ def test_clean_files_a_dated_single_file_plan_by_month(home):
 
 def test_filing_plans_removes_only_emptied_month_folders(home):
     """A month left empty goes, with its year, while a month still in use and the status folder stay."""
-    make_plan(home, "active/2025/12", "2025_12_01_x", status_line("✅ Done"))
-    make_plan(home, "active/2026/11", "2026_11_01_x", status_line("✅ Done"))
-    kept = make_plan(home, "active/2026/11", "2026_11_02_x", status_line("🟢 Active"))
-    make_plan(home, "parked/2026/11", "2026_11_03_x", status_line("✅ Done"))
+    make_plan(home, "02_active/2025/12", "2025_12_01_x", status_line("✅ Done"))
+    make_plan(home, "02_active/2026/11", "2026_11_01_x", status_line("✅ Done"))
+    kept = make_plan(home, "02_active/2026/11", "2026_11_02_x", status_line("🟢 Active"))
+    make_plan(home, "03_parked/2026/11", "2026_11_03_x", status_line("✅ Done"))
     run("clean", "--yes")
     plans = home / "config/_plans"
     assert kept.exists()
-    assert [path.name for path in (plans / "active").iterdir()] == ["2026"]
-    assert list((plans / "parked").iterdir()) == []
+    assert [path.name for path in (plans / "02_active").iterdir()] == ["2026"]
+    assert list((plans / "03_parked").iterdir()) == []
 
 
 @pytest.mark.parametrize("line", ["", "**Plan status:** 🟣 Waiting · updated 2026-11-24"])
 def test_unknown_status_is_reported_and_left(home, capsys, line):
     """Both commands name a plan with a missing or unrecognised status, and clean leaves it."""
-    plan = make_plan(home, "active", "x", line)
+    plan = make_plan(home, "02_active", "x", line)
     run("list")
-    assert "active/x" in capsys.readouterr().out
+    assert "02_active/x" in capsys.readouterr().out
     run("clean", "--yes")
-    assert "active/x" in capsys.readouterr().out
+    assert "02_active/x" in capsys.readouterr().out
     assert plan.exists()
 
 
-@pytest.mark.parametrize(("name", "target"), [("x", "done"), ("2026_11_02_x", "done/2026/11")])
+@pytest.mark.parametrize(("name", "target"), [("x", "04_done"), ("2026_11_02_x", "04_done/2026/11")])
 def test_plan_name_clash_is_reported_and_left(home, capsys, name, target):
     """A plan whose name is taken in the target folder stays, and neither copy changes."""
-    plan = make_plan(home, "active", name, status_line("✅ Done"))
+    plan = make_plan(home, "02_active", name, status_line("✅ Done"))
     taken = make_plan(home, target, name, status_line("✅ Done"))
     (taken / "spec.md").write_text("original")
     run("clean", "--yes")
-    assert f"active/{name}" in capsys.readouterr().out
+    assert f"02_active/{name}" in capsys.readouterr().out
     assert plan.exists() and (taken / "spec.md").read_text() == "original"
 
 
 def test_two_plans_bound_for_one_name_do_not_merge(home):
     """When two folders would land on one name, only the first moves."""
-    make_plan(home, "active", "x", status_line("✅ Done"))
-    second = make_plan(home, "parked", "x", status_line("✅ Done"))
+    make_plan(home, "02_active", "x", status_line("✅ Done"))
+    second = make_plan(home, "03_parked", "x", status_line("✅ Done"))
     run("clean", "--yes")
     assert second.exists()
-    assert sorted(p.name for p in (home / "config/_plans/done/x").iterdir()) == ["plan.md", "spec.md"]
+    assert sorted(p.name for p in (home / "config/_plans/04_done/x").iterdir()) == ["plan.md", "spec.md"]
 
 
 @pytest.mark.parametrize(("age", "archived"), [(13, False), (14, True)])
@@ -214,28 +214,28 @@ def test_config_folder_defaults_to_dot_claude(home, monkeypatch):
     """With CLAUDE_CONFIG_DIR unset, saved and scratch plans are read from ~/.claude."""
     monkeypatch.delenv("CLAUDE_CONFIG_DIR")
     make_scratch(home / ".claude", "x.md", 14)
-    plan = home / ".claude/_plans/active/x/plan.md"
+    plan = home / ".claude/_plans/02_active/x/plan.md"
     plan.parent.mkdir(parents=True)
     plan.write_text(status_line("✅ Done"), encoding="utf-8")
     run("clean", "--yes")
     assert (home / ".claude/plans/archive/x.md").exists()
-    assert (home / ".claude/_plans/done/x/plan.md").exists()
+    assert (home / ".claude/_plans/04_done/x/plan.md").exists()
 
 
 @pytest.mark.parametrize(("answer", "moved"), [("y", True), ("n", False), ("", False)])
 def test_clean_previews_then_asks(home, monkeypatch, capsys, answer, moved):
     """Without --yes, clean shows the moves first and makes them only on a y."""
-    plan = make_plan(home, "active", "x", status_line("✅ Done"))
+    plan = make_plan(home, "02_active", "x", status_line("✅ Done"))
     seen = []
     monkeypatch.setattr("builtins.input", lambda _prompt: seen.append(capsys.readouterr().out) or answer)
     run("clean")
-    assert "active/x" in seen[0] and "done" in seen[0]
+    assert "02_active/x" in seen[0] and "04_done" in seen[0]
     assert plan.exists() is not moved
 
 
 def test_clean_without_input_moves_nothing(home, monkeypatch):
     """A closed stdin counts as a no."""
-    plan = make_plan(home, "active", "x", status_line("✅ Done"))
+    plan = make_plan(home, "02_active", "x", status_line("✅ Done"))
 
     def closed(_prompt):
         raise EOFError
@@ -247,7 +247,7 @@ def test_clean_without_input_moves_nothing(home, monkeypatch):
 
 def test_second_clean_finds_nothing_and_asks_nothing(home, monkeypatch, capsys):
     """Once filed, a plan isn't moved again."""
-    make_plan(home, "active", "x", status_line("✅ Done"))
+    make_plan(home, "02_active", "x", status_line("✅ Done"))
     run("clean", "--yes")
     capsys.readouterr()
     monkeypatch.setattr("builtins.input", lambda _prompt: pytest.fail("asked with nothing to move"))
@@ -259,24 +259,24 @@ def test_list_groups_by_status_and_moves_nothing(home, capsys):
     """Each plan is listed under its status with the group's count, and a misfiled one is flagged."""
     for status, folder in STATUS_FOLDERS:
         make_plan(home, folder, f"{folder}_plan", status_line(status))
-    misfiled = make_plan(home, "active", "finished", status_line("✅ Done"))
+    misfiled = make_plan(home, "02_active", "finished", status_line("✅ Done"))
     run("list")
     out = capsys.readouterr().out
     headings = ["Draft (1)", "Active (1)", "Parked (1)", "Done (2)", "Dropped (1)"]
     positions = [out.index(heading) for heading in headings]
     assert positions == sorted(positions)
     assert out.index("Done (2)") < out.index("finished") < out.index("Dropped (1)")
-    assert "misfiled in _plans/active/" in out
+    assert "misfiled in _plans/02_active/" in out
     assert out.count("misfiled") == 1
     assert misfiled.exists()
 
 
 def test_list_finds_plans_in_month_folders(home, capsys):
     """A plan in its month is listed unflagged, and one outside its month is flagged with where it is."""
-    make_plan(home, "done/2026/11", "2026_11_02_x", status_line("✅ Done"))
-    make_plan(home, "done/2026/10", "2026_11_03_x", status_line("✅ Done"))
+    make_plan(home, "04_done/2026/11", "2026_11_02_x", status_line("✅ Done"))
+    make_plan(home, "04_done/2026/10", "2026_11_03_x", status_line("✅ Done"))
     run("list")
-    assert capsys.readouterr().out == "Done (2)\n  2026_11_03_x — misfiled in _plans/done/2026/10/\n  2026_11_02_x\n"
+    assert capsys.readouterr().out == "Done (2)\n  2026_11_03_x — misfiled in _plans/04_done/2026/10/\n  2026_11_02_x\n"
 
 
 @pytest.mark.parametrize(
@@ -293,14 +293,14 @@ def test_list_flags_draft_and_active_plans_not_updated_for_14_days(home, capsys,
 
 def test_list_reads_the_date_on_an_older_plans_status_line(home, capsys):
     """An older plan, whose status line ends with its date, is still flagged as stale."""
-    make_plan(home, "active", "x", f"**Plan Status:** 🟢 Active · updated {TODAY - timedelta(days=14)}")
+    make_plan(home, "02_active", "x", f"**Plan Status:** 🟢 Active · updated {TODAY - timedelta(days=14)}")
     run("list")
     assert "not updated for 14 days" in capsys.readouterr().out
 
 
 def test_list_dates_a_plan_without_a_date_by_its_file(home, capsys):
     """An Active plan with no updated date falls back to when its plan.md last changed."""
-    plan = make_plan(home, "active", "x", "**Plan status:** 🟢 Active")
+    plan = make_plan(home, "02_active", "x", "**Plan status:** 🟢 Active")
     changed = datetime(TODAY.year, TODAY.month, TODAY.day, 12) - timedelta(days=14)
     os.utime(plan / "plan.md", (changed.timestamp(), changed.timestamp()))
     run("list")
@@ -316,7 +316,7 @@ def test_no_plan_folders_is_not_an_error(home, args):
 
 def test_clean_with_yes_prints_only_the_count(home, capsys):
     """With --yes there's nothing to approve, so clean gives one line however many plans it moves."""
-    make_plan(home, "active", "finished", status_line("✅ Done"))
+    make_plan(home, "02_active", "finished", status_line("✅ Done"))
     for name in ("a.md", "b.md"):
         make_scratch(home / "config", name, 14)
     run("clean", "--yes")

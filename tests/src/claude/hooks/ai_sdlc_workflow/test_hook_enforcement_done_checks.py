@@ -56,8 +56,10 @@ def commit(repo, message, **env):
 def write_transcript(tmp_path, *calls, failed=(), started=None, cwd=None):
     """Write a session transcript of an Edit call per path and a Bash call per string or input, and return its path.
 
+    An input with no command is a Read call's.
+
     A Bash call listed in failed gets an error result, and started is the session's first timestamp. Call number n runs
-    for 5 seconds from 10 * n seconds after CALLS_START.
+    for 5 seconds from 10 * n seconds after CALLS_START, and a file an Edit call names is dated 3 seconds into it.
     """
     path = tmp_path / "transcript.jsonl"
     lines = [{"type": "user", "message": {"content": "change the app"}}]
@@ -67,9 +69,12 @@ def write_transcript(tmp_path, *calls, failed=(), started=None, cwd=None):
         if isinstance(call_for, str):
             call = {"type": "tool_use", "name": "Bash", "input": {"command": call_for}}
         elif isinstance(call_for, dict):
-            call = {"type": "tool_use", "name": "Bash", "input": call_for}
+            call = {"type": "tool_use", "name": "Bash" if "command" in call_for else "Read", "input": call_for}
         else:
             call = {"type": "tool_use", "name": "Edit", "input": {"file_path": str(call_for)}}
+            # date the file to when this call edited it, unless the test has already given it an older date
+            if call_for.exists() and call_for.stat().st_mtime > CALLS_START:
+                os.utime(call_for, (CALLS_START + 10 * number + 3,) * 2)
         call["id"] = f"call_{number}"
         times = [f"2001-09-09T02:00:{10 * number + seconds:02}.500Z" for seconds in (0, 5)]
         folder = str(cwd or tmp_path / "repo")
@@ -171,10 +176,12 @@ def test_a_further_change_is_blocked_again(tmp_path, repo):
     assert result.returncode == BLOCKED, f"a further change should be blocked:\n{result.stderr}"
 
 
-def test_changes_this_session_didnt_make_are_left_alone(tmp_path, repo):
-    """With a transcript showing no edit to a changed file, such as another session's change, the stop is allowed."""
+@pytest.mark.parametrize("call", ["edit_elsewhere", "read_it"])
+def test_changes_this_session_didnt_make_are_left_alone(tmp_path, repo, call):
+    """With a transcript showing no edit to a changed file, or only a Read of it, the stop is allowed."""
     (repo / "app.py").write_text("print('changed elsewhere')\n")
-    result = run_hook(tmp_path, repo, transcript=write_transcript(tmp_path, tmp_path / "elsewhere.py"))
+    made = {"edit_elsewhere": tmp_path / "elsewhere.py", "read_it": {"file_path": str(repo / "app.py")}}[call]
+    result = run_hook(tmp_path, repo, transcript=write_transcript(tmp_path, made))
     assert result.returncode == 0, f"another session's change shouldn't block this one:\n{result.stderr}"
 
 
@@ -198,11 +205,11 @@ def test_checks_run_after_the_last_edit_are_not_asked_for_again(tmp_path, repo, 
         (["sed -i s/hi/bye/ app.py && make test"], 0, 0),
         (["make test", "sed -i s/hi/bye/ ./app.py"], 1, BLOCKED),
         (["sed -i s/hi/bye/ app.py", "make test", "git add app.py && git commit -m bye"], 0, 0),
-        (["sed -i s/hi/bye/ app.py", "make test", "git add app.py", "git pull"], 3, 0),
-        (["make test", "cat app.py"], 3, 0),
+        (["sed -i s/hi/bye/ app.py", "make test", "git add app.py", "git pull"], 3, BLOCKED),
+        (["make test", "cat app.py"], 3, BLOCKED),
         (["cat app.py"], 3, BLOCKED),
         (["cat app.py"], -1, 0),
-        (["cat my_app.py lib/app.py app.py.bak"], 0, 0),
+        (["cat my_app.py lib/app.py app.py.bak"], 0, BLOCKED),
     ],
     ids=[
         "no_check",
@@ -212,14 +219,14 @@ def test_checks_run_after_the_last_edit_are_not_asked_for_again(tmp_path, repo, 
         "after_the_check",
         "committed_after_the_check",
         "pulled_after_the_check",
-        "read_after_the_check",
+        "changed_after_the_check",
         "read_and_changed_this_session",
         "read_but_changed_before_the_session",
-        "another_file_named",
+        "another_file_with_the_same_name",
     ],
 )
 def test_a_file_a_shell_command_names_counts_as_edited(tmp_path, repo, calls, edited_by, expected):
-    """A changed file a Bash call names needs a check, and a new one only if the file changed during a later call."""
+    """A changed file whose name a Bash call contains needs a check, and a new one if it changes after that check."""
     (repo / "app.py").write_text("print('bye')\n")
     edited_at = CALLS_START + 10 * edited_by + 3
     os.utime(repo / "app.py", (edited_at, edited_at))
@@ -228,17 +235,13 @@ def test_a_file_a_shell_command_names_counts_as_edited(tmp_path, repo, calls, ed
     assert result.returncode == expected, f"{calls} should exit {expected}:\n{result.stderr}"
 
 
-@pytest.mark.parametrize("change", ["edit_tool", "deleted", "renamed"])
-def test_an_old_modified_time_doesnt_hide_a_real_change(tmp_path, repo, change):
-    """A file edited with an edit tool, deleted or renamed needs a check, even if its time predates the session."""
-    call = {"edit_tool": repo / "app.py", "deleted": "rm app.py", "renamed": "git mv app.py main.py"}[change]
-    if change == "edit_tool":
-        (repo / "app.py").write_text("print('changed')\n")
+@pytest.mark.parametrize("call", ["rm app.py", "git mv app.py main.py"])
+def test_an_old_modified_time_doesnt_hide_a_real_change(tmp_path, repo, call):
+    """A file deleted or renamed needs a check, even if its time predates the session."""
     os.utime(repo / "app.py", (CALLS_START - 60, CALLS_START - 60))
-    if change != "edit_tool":
-        subprocess.run(call.split(), cwd=repo, check=True)
+    subprocess.run(call.split(), cwd=repo, check=True)
     result = run_hook(tmp_path, repo, transcript=write_transcript(tmp_path, call))
-    assert result.returncode == BLOCKED, f"a file that was {change} should be blocked:\n{result.stderr}"
+    assert result.returncode == BLOCKED, f"{call} should be blocked:\n{result.stderr}"
 
 
 def test_work_committed_this_session_is_blocked(tmp_path, repo):
@@ -269,7 +272,7 @@ def test_work_pulled_from_the_remotes_main_is_not_asked_about(tmp_path, repo):
 def test_a_new_file_is_blocked_and_committing_it_starts_nothing_new(tmp_path, repo):
     """An untracked file the session made sends Claude back, and committing it unchanged doesn't do so again."""
     (repo / "new.py").write_text("print('new')\n")
-    transcript = write_transcript(tmp_path, repo / "new.py", started="2001-09-09T02:46:40Z")
+    transcript = write_transcript(tmp_path, repo / "new.py", started="2001-09-09T02:00:00Z")
     assert stop_until_allowed(tmp_path, repo, transcript)[0].returncode == BLOCKED, "a new file should be blocked"
     commit(repo, "add a file")
     assert run_hook(tmp_path, repo, transcript=transcript).returncode == 0, "committing it changes nothing to check"
@@ -284,7 +287,6 @@ def test_a_new_file_is_blocked_and_committing_it_starts_nothing_new(tmp_path, re
         (["make test", "pre-commit run --all-files"], [], 0),
         (["pre-commit run --all-files", "make test", "make test -j1"], ["make test"], 0),
         (["pre-commit run --all-files", "make test", "make test -j1"], ["make test -j1"], BLOCKED),
-        (["pre-commit run --all-files", "make test", "env CI=1 make test"], ["env CI=1 make test"], BLOCKED),
         ([{"command": "make test", "run_in_background": True}], [], BLOCKED),
     ],
     ids=[
@@ -294,7 +296,6 @@ def test_a_new_file_is_blocked_and_committing_it_starts_nothing_new(tmp_path, re
         "both_passed",
         "passed_on_a_rerun",
         "failed_on_a_rerun",
-        "failed_on_a_wrapped_rerun",
         "still_in_the_background",
     ],
 )
@@ -314,6 +315,7 @@ def test_a_failed_or_skipped_check_is_blocked_until_all_pass(tmp_path, repo, run
         ("(make test; git status) |& tail -1", BLOCKED),
         ("make test | tail -1; echo 'set -o pipefail'", BLOCKED),
         ("make test | tail -1; set -o pipefail", BLOCKED),
+        ("make test | tail -1 && echo pipefail", BLOCKED),
         ("set -o pipefail; make test 2>&1 | tail -1 && git status", 0),
         ("set -euo pipefail\nmake test | tail -1", 0),
         ("git status | head -1; make test", 0),
@@ -326,24 +328,25 @@ def test_a_failed_or_skipped_check_is_blocked_until_all_pass(tmp_path, repo, run
         ("make test; (git status)", BLOCKED),
         ("make test || (echo failed)", BLOCKED),
         ("make test; git status; make test", 0),
+        ('make test; echo "make test: $?"', BLOCKED),
         ("make test > out.log 2>&1 && git status", 0),
         ("make test &> out.log;\n", 0),
         ("make test \\\n  && git status &&\n  git log", 0),
-        ("make test && echo $(git status; git log)", 0),
+        ("make test && echo $(git status; git log)", BLOCKED),
+        ("make test && git commit -m \"$(cat <<'EOF'\nfix: a; b\nEOF\n)\"", 0),
+        ("make test; git commit -m 'fix: a'", BLOCKED),
         ('grep "make test" README.md', BLOCKED),
         ("grep -rn make test .", BLOCKED),
-        ("git commit -m 'fix it; make test passes'", BLOCKED),
         ("cat > notes.md <<'EOF'\nmake test\nEOF", BLOCKED),
         ("make test-unit", BLOCKED),
         ("cat > notes.md <<'EOF'\nit's done\nEOF\nmake test", 0),
         ("cd sub && CI=1 make test", 0),
-        ("cd .claude/worktrees/removed && make test", BLOCKED),
-        ("timeout -s KILL 60 /usr/bin/make test", 0),
-        ("env CI=1 uv run make test", 0),
+        ("timeout -s KILL 60 /usr/bin/make test", BLOCKED),
+        ("env CI=1 uv run make test", BLOCKED),
     ],
 )
 def test_a_check_counts_only_if_it_ran_and_nothing_can_hide_its_failure(tmp_path, repo, command, expected):
-    """A check that a pipe or later command could hide, or that a command only mentions, still sends Claude back."""
+    """A check a pipe or later command could hide, that is only mentioned or is in a wrapper still sends Claude back."""
     (repo / "app.py").write_text("print('changed')\n")
     result = run_hook(tmp_path, repo, transcript=write_transcript(tmp_path, repo / "app.py", command))
     assert result.returncode == expected, f"{command} should exit {expected}:\n{result.stderr}"
@@ -389,18 +392,21 @@ def test_a_one_word_name_on_the_done_means_line_is_skipped(tmp_path, repo):
         ("repo", ["edit", "cd {worktree} && make test"], 0),
         ("repo", ["edit", "cd .claude/worktrees/other/lib/.. && make test"], 0),
         ("repo", ["edit", 'R={repo}; W="$R/.claude/worktrees/other"\ncd "$W" && make test'], 0),
+        ("repo", ["edit", "W={repo}/.claude/worktrees; cd $W/other && make test"], 0),
+        ("repo", ["edit", "cd {worktree} && make test && ls {repo}"], 0),
         ("repo", ["edit", "cd {worktree} && cd {repo} && make test"], BLOCKED),
-        ("repo", ["edit", "(cd {worktree} && git status); make test"], BLOCKED),
+        ("repo", ["edit", "cd {worktree} && PATH={repo}/.venv/bin:$PATH make test"], 0),
         ("repo", ["edit", "cd {worktree} && make test; cd {repo} && make test"], BLOCKED),
         ("repo", ["edit", "N=1; cd $(git rev-parse --show-toplevel) && make test"], BLOCKED),
         ("repo", ["cd {worktree} && sed -i s/hi/bye/ app.py"], BLOCKED),
         ("worktree", ["cd ~/unclear && sed -i s/hi/bye/ app.py"], BLOCKED),
-        ("repo", ["cd ~/unclear && sed -i s/hi/bye/ app.py", "ls {worktree}"], 0),
-        ("repo", ["sed -i s/hi/bye/ app.py", "ls {worktree}"], 0),
+        ("repo", ["cd ~/unclear && sed -i s/hi/bye/ app.py", "ls {worktree}"], BLOCKED),
+        ("repo", ["sed -i s/hi/bye/ app.py", "ls {worktree}"], BLOCKED),
+        ("repo", ["sed -i s/hi/bye/ app.py"], 0),
     ],
 )
 def test_a_worktree_this_session_edited_needs_checks_run_in_it(tmp_path, repo, worktree, folder, calls, expected):
-    """From the main folder, an edit in a worktree is blocked, unless another session made it or checks ran there."""
+    """From the main folder, an edit in a worktree the session names is blocked, unless checks ran there."""
     places = {"repo": repo, "worktree": worktree}
     calls = [worktree / "app.py" if call == "edit" else call.format(**places) for call in calls]
     result = run_hook(tmp_path, repo, transcript=write_transcript(tmp_path, *calls, cwd=places[folder]))

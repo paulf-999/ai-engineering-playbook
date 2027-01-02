@@ -10,4 +10,4 @@
 
 ## 📚 Read on Demand
 
-[`_on_demand/01_standards/claude_config/permission_recommendations.md`](../../on_demand/01_standards/claude_config/permission_recommendations.md), in your Claude config directory, before recommending a permission or allowlist change.
+[`_rules_on_demand/01_standards/claude_config/permission_recommendations.md`](../../on_demand/01_standards/claude_config/permission_recommendations.md), in your Claude config directory, before recommending a permission or allowlist change.

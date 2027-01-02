@@ -17,9 +17,9 @@
 
 ## 📚 Read on Demand
 
-- [`_on_demand/style_guides/python/testing/_naming_structure.md`](testing/_naming_structure.md), in your Claude config directory, for test naming & structure.
-- [`_on_demand/style_guides/python/testing/_fixtures_mocking.md`](testing/_fixtures_mocking.md), in your Claude config directory, for pytest fixtures & mocking.
-- [`_on_demand/style_guides/python/testing/_assertions.md`](testing/_assertions.md), in your Claude config directory, for assertions & exception testing.
+- [`_rules_on_demand/style_guides/python/testing/_naming_structure.md`](testing/_naming_structure.md), in your Claude config directory, for test naming & structure.
+- [`_rules_on_demand/style_guides/python/testing/_fixtures_mocking.md`](testing/_fixtures_mocking.md), in your Claude config directory, for pytest fixtures & mocking.
+- [`_rules_on_demand/style_guides/python/testing/_assertions.md`](testing/_assertions.md), in your Claude config directory, for assertions & exception testing.
 
 ## 📞 Called By
 

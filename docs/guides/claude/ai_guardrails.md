@@ -43,7 +43,7 @@ Every repo where AI writes code should have these 6 guardrails. They use standar
 
 To put them in place:
 
-- 📖 **Learn How:** the [Common Practice page](ai_guardrails/_all_guardrails/_common_practice_guardrails.md) covers each one, plus 7 more for later.
+- 📖 **Learn How:** the [Common Practice page](ai_guardrails/_all_guardrails/_common_practice_guardrails.md) covers each one, plus 8 more for later.
 - 📥 **Install the Claude Parts:** follow the [getting-started guide](../getting_started.md), which also adds some bespoke guardrails.
 - 🛠️ **Set Up the Rest Yourself:** GitHub settings and CI/CD jobs.
 - 👤 **Keep a Person Approving PRs:** guardrails have [known gaps](ai_guardrails/_known_gaps.md), such as Claude missing an instruction. Once a second person joins, [make GitHub require it](ai_guardrails/_all_guardrails/_common_practice_guardrails.md#-require-a-persons-approval).

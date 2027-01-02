@@ -59,7 +59,7 @@ These are the maintainer's own habits, such as the scannable reply format, autom
 - ➕ **Add Them:** run `make install PREFERENCES=1`, and later installs keep them.
 - ➖ **Remove Them:** run `make install PREFERENCES=0`, and later installs leave them out.
 
-With saved plans, each install also moves every saved plan into the folder for its status and month, and archives drafts and plan mode's own plans unchanged for 14 days.
+With saved plans, each install also creates any missing status folders, moves every saved plan into the folder for its status and month, and archives drafts and plan mode's own plans unchanged for 14 days.
 
 ## 🧪 4. Try It
 

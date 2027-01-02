@@ -1,6 +1,6 @@
 ---
-name: daily-focus
-description: "Experimental: log ideas and time boxes privately, and get a daily brief — run /daily-focus"
+name: claude-daily-focus
+description: "Experimental: log ideas and time boxes privately, and get a daily brief — run /claude-daily-focus"
 # slash-only, so its description costs no always-on context
 disable-model-invocation: true
 ---
@@ -31,22 +31,22 @@ Logs ideas and urgent work in one short command, and starts your day with anothe
 ## 💡 Example Usage
 
 ```text
-$ /daily-focus setup
+$ /claude-daily-focus setup
 🧪 Experimental until two weeks of use show it helps. Review due 2027-01-31.
-Created /Users/you/.claude/_skill_data/daily_focus/config.ini
-Created /Users/you/.claude/_skill_data/daily_focus/ideas.md
-Created /Users/you/.claude/_skill_data/daily_focus/timebox_log.md
+Created /Users/you/.claude/_skill_data/claude_daily_focus/config.ini
+Created /Users/you/.claude/_skill_data/claude_daily_focus/ideas.md
+Created /Users/you/.claude/_skill_data/claude_daily_focus/timebox_log.md
 
-$ /daily-focus idea a dashboard for slow builds
+$ /claude-daily-focus idea a dashboard for slow builds
 Logged a deep idea: a dashboard for slow builds
 
-$ /daily-focus timebox 60 fix the failed data load
+$ /claude-daily-focus timebox 60 fix the failed data load
 Started a 60-minute time box: fix the failed data load
 
-$ /daily-focus timebox done
+$ /claude-daily-focus timebox done
 Closed after 85 min, 25 over its 60-minute budget: fix the failed data load
 
-$ /daily-focus brief
+$ /claude-daily-focus brief
 Last on:    the login page (3 commits on Thursday), then the failed data load
 Slipped:    #12 Write the onboarding guide, displaced by the failed data load
 Start with: #12, as it's the oldest of your Top 3

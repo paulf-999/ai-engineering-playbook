@@ -24,23 +24,34 @@ update_files() {
     move_skill_data
 }
 
-# Print the name of each skill's data folder still at its old place, such as _daily_focus/, not in _skill_data/
-old_skill_data() {
-    local name
-    for name in daily_focus claude_kaizen; do
-        if [[ -d "${TARGET_DIR}/_${name}" ]]; then echo "${name}"; fi
-    done
+# Print "move" or "leave", the old path and the new one for each skill's data folder at an old place, leaving any whose
+# new place exists or is taken by an earlier row, so nothing is overwritten
+skill_data_moves() {
+    local old new action taken=" "
+    while read -r old new; do
+        [[ -d "${TARGET_DIR}/${old}" ]] || continue
+        action=move
+        if [[ -e "${TARGET_DIR}/${new}" || "${taken}" == *" ${new} "* ]]; then action=leave; fi
+        taken+="${new} "
+        echo "${action} ${old} ${new}"
+    done << 'EOF'
+_skill_data/daily_focus _skill_data/claude_daily_focus
+_daily_focus _skill_data/claude_daily_focus
+_claude_kaizen _skill_data/claude_kaizen
+EOF
 }
 
-# Move each skill's data folder into _skill_data/, leaving any whose new place exists, so nothing is overwritten
+# Move each skill's data folder to its new place, unless skill_data_moves says to leave it
 move_skill_data() {
-    local name
-    while IFS= read -r name; do
-        [[ -e "${TARGET_DIR}/_skill_data/${name}" ]] && continue
+    local action old new moves
+    # list every move before making any, since each one changes what the list would say
+    moves="$(skill_data_moves)"
+    while read -r action old new; do
+        [[ "${action}" == move ]] || continue
         mkdir -p "${TARGET_DIR}/_skill_data"
-        mv "${TARGET_DIR}/_${name}" "${TARGET_DIR}/_skill_data/${name}"
-        log_message "${INFO}" "Moved _${name} to _skill_data/${name}." false
-    done < <(old_skill_data)
+        mv "${TARGET_DIR}/${old}" "${TARGET_DIR}/${new}"
+        log_message "${INFO}" "Moved ${old} to ${new}." false
+    done <<< "${moves}"
 }
 
 # Create the folder a file path sits in, skipping mkdir when it's already there, since most files share a folder

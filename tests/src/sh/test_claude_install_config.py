@@ -255,53 +255,81 @@ def test_files_the_repo_removed_are_backed_up_then_removed_and_outside_paths_lef
     assert (target / "CLAUDE.md").is_file(), "the config should be installed"
 
 
-def old_layout(target):
-    """Write a config from before skills shared _skill_data/, and return its skills' data by new path."""
-    data = {"daily_focus/ideas.md": "an idea\n", "claude_kaizen/locks/nightly": "", "claude_kaizen/runs.log": "a run\n"}
-    files = {f"_{path}": text for path, text in data.items()}
+# each old data folder, and where an install moves it
+DATA_MOVES = {
+    "_daily_focus": "_skill_data/claude_daily_focus",
+    "_skill_data/daily_focus": "_skill_data/claude_daily_focus",
+    "_claude_kaizen": "_skill_data/claude_kaizen",
+}
+
+
+def old_layout(target, daily_focus="_daily_focus"):
+    """Write an old config, with daily focus data in the folder given, and return its skills' data by new path."""
+    data = {
+        daily_focus: {"ideas.md": "an idea\n", "brief_job/logs/job.log": ""},
+        "_claude_kaizen": {"locks/nightly": "", "runs.log": "a run\n"},
+    }
+    files = {f"{old}/{path}": text for old, texts in data.items() for path, text in texts.items()}
     files |= {"_on_demand/old.md": "old rule\n", ".playbook_install_manifest": "_on_demand/old.md\n"}
     for path, text in files.items():
         (target / path).parent.mkdir(parents=True, exist_ok=True)
         (target / path).write_text(text)
-    return {f"_skill_data/{path}": text for path, text in data.items()}
+    return {f"{DATA_MOVES[old]}/{path}": text for old, texts in data.items() for path, text in texts.items()}
 
 
-def test_an_upgrade_ends_with_a_new_installs_layout_and_keeps_skill_data(tmp_path):
-    """Upgrading an old layout gives a new install's files, plus each skill's data, moved into _skill_data/."""
+@pytest.mark.parametrize("daily_focus", ["_daily_focus", "_skill_data/daily_focus"])
+def test_an_upgrade_ends_with_a_new_installs_layout_and_keeps_skill_data(tmp_path, daily_focus):
+    """Upgrading an old layout gives a new install's files, plus each skill's data, moved to its new folder."""
     new, upgraded = tmp_path / "new", tmp_path / "upgraded"
     new.mkdir()
-    data = old_layout(upgraded)
+    data = old_layout(upgraded, daily_focus)
     for target in (new, upgraded):
         result = run_install(target, answer="install")
         assert result.returncode == 0, f"install should succeed:\n{result.stdout}{result.stderr}"
     assert installed_files(upgraded) == installed_files(new) | set(data), "only the skills' data should differ"
     assert {path: (upgraded / path).read_text() for path in data} == data, "the data should move unchanged"
-    left = [name for name in ("_on_demand", "_daily_focus", "_claude_kaizen") if (upgraded / name).exists()]
+    left = [name for name in ("_on_demand", *DATA_MOVES) if (upgraded / name).exists()]
     assert not left, f"no old folder should stay: {left}"
 
 
-def test_skill_data_moves_are_listed_before_you_confirm(tmp_path):
+@pytest.mark.parametrize("daily_focus", ["_daily_focus", "_skill_data/daily_focus"])
+def test_skill_data_moves_are_listed_before_you_confirm(tmp_path, daily_focus):
     """The prompt names each data folder it would move, and cancelling moves nothing."""
-    old_layout(tmp_path)
+    old_layout(tmp_path, daily_focus)
     result = run_install(tmp_path, answer="no")
-    for name in ("daily_focus", "claude_kaizen"):
-        assert f"  _{name} to _skill_data/{name}\n" in result.stdout, result.stdout
-        assert (tmp_path / f"_{name}").is_dir(), "nothing should move before you confirm"
-    assert not (tmp_path / "_skill_data").exists(), "cancelling should create nothing"
+    for old in (daily_focus, "_claude_kaizen"):
+        assert f"  {old} to {DATA_MOVES[old]}\n" in result.stdout, result.stdout
+        assert (tmp_path / old).is_dir(), "nothing should move before you confirm"
+        assert not (tmp_path / DATA_MOVES[old]).exists(), "cancelling should create nothing"
 
 
-def test_moving_skill_data_never_overwrites(tmp_path):
+@pytest.mark.parametrize("daily_focus", ["_daily_focus", "_skill_data/daily_focus"])
+def test_moving_skill_data_never_overwrites(tmp_path, daily_focus):
     """A data folder whose new place exists stays where it is, with a warning, and the other still moves."""
+    old_layout(tmp_path, daily_focus)
+    newer = tmp_path / "_skill_data" / "claude_daily_focus" / "ideas.md"
+    newer.parent.mkdir(parents=True)
+    newer.write_text("a newer idea\n")
+    result = run_install(tmp_path, answer="install")
+    assert result.returncode == 0, f"install should succeed:\n{result.stdout}{result.stderr}"
+    assert f"Leaving {daily_focus} where it is" in result.stdout, result.stdout
+    assert newer.read_text() == "a newer idea\n", "the data at the new place should be untouched"
+    assert (tmp_path / daily_focus / "ideas.md").read_text() == "an idea\n", "the old data should stay"
+    assert (tmp_path / "_skill_data" / "claude_kaizen" / "runs.log").is_file(), "the other folder should still move"
+
+
+def test_only_the_newer_of_two_old_data_folders_moves(tmp_path):
+    """With data in both old places, the newer place's moves, and the prompt says the older one stays."""
     old_layout(tmp_path)
     newer = tmp_path / "_skill_data" / "daily_focus" / "ideas.md"
     newer.parent.mkdir(parents=True)
     newer.write_text("a newer idea\n")
     result = run_install(tmp_path, answer="install")
     assert result.returncode == 0, f"install should succeed:\n{result.stdout}{result.stderr}"
+    assert "  _skill_data/daily_focus to _skill_data/claude_daily_focus\n" in result.stdout, result.stdout
     assert "Leaving _daily_focus where it is" in result.stdout, result.stdout
-    assert newer.read_text() == "a newer idea\n", "the data at the new place should be untouched"
-    assert (tmp_path / "_daily_focus" / "ideas.md").read_text() == "an idea\n", "the old data should stay"
-    assert (tmp_path / "_skill_data" / "claude_kaizen" / "runs.log").is_file(), "the other folder should still move"
+    assert (tmp_path / "_skill_data" / "claude_daily_focus" / "ideas.md").read_text() == "a newer idea\n"
+    assert (tmp_path / "_daily_focus" / "ideas.md").read_text() == "an idea\n", "the older data should stay"
 
 
 def plan_hook_commands(target, hook_file="hook_enforcement_plan_sections.sh"):

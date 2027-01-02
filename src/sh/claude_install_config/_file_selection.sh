@@ -56,7 +56,7 @@ resolve_preferences() {
 is_preference() {
     [[ "/${1}" == */preferences/* || "/${1}" == */02_preferences/* \
         || "/${1}" == */claude-kaizen/* || "/${1}" == */claude-capture-session-prompts/* \
-        || "/${1}" == */daily-focus/* ]]
+        || "/${1}" == */claude-daily-focus/* ]]
 }
 
 # Succeed if a tracked file under SOURCE_DIR should install

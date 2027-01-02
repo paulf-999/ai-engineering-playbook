@@ -69,7 +69,7 @@ These are optional, and the [getting-started guide](../../docs/guides/getting_st
 | 🧰 **Working habits** | Shares a first version early, offers slimming beside removal, and deletes merged branches without asking |
 | 🙈 **Blind reviews, loops and batches** | Sets how to get an unprimed review, and how to run work unattended |
 | 🔁 **Setup-tuning skills** | Adds `/claude-kaizen` and `/claude-capture-session-prompts`, for improving your own setup |
-| 🎯 **Daily focus** | Adds `/daily-focus`, for logging ideas and timing urgent work in a private folder, and a 3 or 4 line brief to start your day |
+| 🎯 **Daily focus** | Adds `/claude-daily-focus`, for logging ideas and timing urgent work in a private folder, and a 3 or 4 line brief to start your day |
 | 📄 **Drafts, errors and session notes** | Saves drafts to your config's `_drafts/`, error write-ups to `_drafts/errors/`, and long-task notes to `_sessions/` |
 
 - 💰 **Cost:** the reply, writing style (including bold-keyword bullets), PR review, working-files and working-habits rules load in every session. Their detail, saved plans and Markdown style load on demand, and the plan review and worktree checks run as [hooks](hooks/README.md). The [context cost report](../../maintenance/context_cost.md) gives each one's tokens.

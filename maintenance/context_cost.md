@@ -39,8 +39,8 @@ This page belongs to the repo's maintenance records. `make context_cost` writes 
 | 4 | `rules/always_on/02_preferences/claude_working_habits.md` | ~166 |
 | 5 | `rules/always_on/02_preferences/claude_writing_style.md` | ~273 |
 | 6 | `skills/_claude_skills/claude-capture-session-prompts/SKILL.md` (description) | ~39 |
-| 7 | `skills/_claude_skills/claude-kaizen/SKILL.md` (description) | ~0 |
-| 8 | `skills/_claude_skills/daily-focus/SKILL.md` (description) | ~0 |
+| 7 | `skills/_claude_skills/claude-daily-focus/SKILL.md` (description) | ~0 |
+| 8 | `skills/_claude_skills/claude-kaizen/SKILL.md` (description) | ~0 |
 | | **Subtotal** | **~1009** |
 
 ## 💤 Only When Needed

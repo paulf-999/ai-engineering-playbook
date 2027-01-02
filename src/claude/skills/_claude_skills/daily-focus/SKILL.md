@@ -33,9 +33,9 @@ Logs ideas and urgent work in one short command, and starts your day with anothe
 ```text
 $ /daily-focus setup
 🧪 Experimental until two weeks of use show it helps. Review due 2027-01-31.
-Created /Users/you/.claude/_daily_focus/config.ini
-Created /Users/you/.claude/_daily_focus/ideas.md
-Created /Users/you/.claude/_daily_focus/timebox_log.md
+Created /Users/you/.claude/_skill_data/daily_focus/config.ini
+Created /Users/you/.claude/_skill_data/daily_focus/ideas.md
+Created /Users/you/.claude/_skill_data/daily_focus/timebox_log.md
 
 $ /daily-focus idea a dashboard for slow builds
 Logged a deep idea: a dashboard for slow builds

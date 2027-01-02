@@ -70,8 +70,8 @@ def _run(env, **overrides):
 
 
 def _read(env, name):
-    """Return a _claude_kaizen file's text, or "" when it's missing."""
-    path = Path(env["CLAUDE_CONFIG_DIR"]) / "_claude_kaizen" / name
+    """Return a _skill_data/claude_kaizen file's text, or "" when it's missing."""
+    path = Path(env["CLAUDE_CONFIG_DIR"]) / "_skill_data" / "claude_kaizen" / name
     return path.read_text() if path.exists() else ""
 
 

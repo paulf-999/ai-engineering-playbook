@@ -14,10 +14,30 @@
 # Functions
 #=======================================================================
 
-# Install the selected files, then remove the ones the repo no longer has
+# Install the selected files, then remove the ones the repo no longer has, and move skills' data
 update_files() {
     install_files
     remove_old_files
+    move_skill_data
+}
+
+# Print the name of each skill's data folder still at its old place, such as _daily_focus/, not in _skill_data/
+old_skill_data() {
+    local name
+    for name in daily_focus claude_kaizen; do
+        if [[ -d "${TARGET_DIR}/_${name}" ]]; then echo "${name}"; fi
+    done
+}
+
+# Move each skill's data folder into _skill_data/, leaving any whose new place exists, so nothing is overwritten
+move_skill_data() {
+    local name
+    while IFS= read -r name; do
+        [[ -e "${TARGET_DIR}/_skill_data/${name}" ]] && continue
+        mkdir -p "${TARGET_DIR}/_skill_data"
+        mv "${TARGET_DIR}/_${name}" "${TARGET_DIR}/_skill_data/${name}"
+        log_message "${INFO}" "Moved _${name} to _skill_data/${name}." false
+    done < <(old_skill_data)
 }
 
 # Create the folder a file path sits in, skipping mkdir when it's already there, since most files share a folder

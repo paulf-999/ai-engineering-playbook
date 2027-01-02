@@ -47,7 +47,7 @@ Start with: <one Top 3 item, or a pending to-do if there's no Top 3, and why>
 
 ## 📁 Data Folder
 
-The folder is `DAILY_FOCUS_DIR`, or `_daily_focus/` in the Claude config directory (`$CLAUDE_CONFIG_DIR`, or `~/.claude` when unset). The script refuses one inside a Git repo, so private notes can't be committed.
+The folder is `DAILY_FOCUS_DIR`, or `_skill_data/daily_focus/` in the Claude config directory (`$CLAUDE_CONFIG_DIR`, or `~/.claude` when unset). The script refuses one inside a Git repo, so private notes can't be committed.
 
 | File | What it holds |
 |---|---|

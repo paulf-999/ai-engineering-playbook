@@ -68,22 +68,22 @@ done_commands() {
 }
 
 # Succeed when the calls in $2 show the latest run of every done command in the repo at $1 passed, and ended after $3
-# A run belongs to the last worktree whose folder name its command gives, or else to the one it started in, where a path
-# inside the main folder, such as its .venv, doesn't name the main folder
+# A run belongs to the last worktree whose folder name comes before it in its command, or else to the one it started in,
+# where a path inside the main folder, such as its .venv, doesn't name the main folder
 # Outside a commit message, only && may follow the check, or a pipe if the command sets pipefail, as others can hide it
 checks_passed() {
-    local commands; commands="$(done_commands "${1}")"
-    [[ -n "${2}" && -n "${commands}" ]] || return 1
+    local commands; commands="$(done_commands "${1}")"; [[ -n "${2}" && -n "${commands}" ]] || return 1
     jq -e --arg root "${1}" --arg roots "${ROOTS}" --arg commands "${commands}" --argjson newest "${3}" '
         ($roots | split("\n")) as $roots
-        | def place: (.cwd // "") as $cwd | (.text | split($roots[0] + "/") | join("")) as $text
+        | def place($run): (.cwd // "") as $cwd
+            | (.text[:.text | [match($run; "g").offset] | last] | split($roots[0] + "/") | join("")) as $text
             | ([$roots[] | {path: ., at: (if . == $roots[0] then . else "/" + (split("/") | last) end)}
                 | .at |= (. as $name | $text | rindex($name)) | select(.at)] | max_by([.at, (.path | length)]) | .path)
             // ([$roots[] | select(. as $path | $cwd + "/" | startswith($path + "/"))] | max_by(length));
         def after($run): .[[match($run; "g") | .offset + .length] | last:];
         . as $calls | all($commands | split("\n")[]; . as $check
             | ("(^|[;&|(\n])\\s*(\\w+=\\S*\\s+)*" + gsub("(?<c>[^\\w ])"; "\\\(.c)") + "(?![\\w-])") as $run
-            | [$calls[] | select((.text | test($run)) and place == $root)] | last
+            | [$calls[] | select((.text | test($run)) and place($run) == $root)] | last
             | . != null and .passed and .end >= $newest and (.text | contains("pipefail") as $pipes | after($run)
                 | gsub("-m\\s+(\"[^\"]*\"|\u0027[^\u0027]*\u0027)|\\\\\n|\\d?>&\\d|&>|&&\\s*"; " ")
                 | if $pipes then gsub("\\|(?!\\|)"; " ") else . end

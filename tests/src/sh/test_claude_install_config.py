@@ -332,6 +332,34 @@ def test_only_the_newer_of_two_old_data_folders_moves(tmp_path):
     assert (tmp_path / "_daily_focus" / "ideas.md").read_text() == "an idea\n", "the older data should stay"
 
 
+NEW_TODO = "_skill_data/claude_daily_focus/TODO.md"
+
+
+@pytest.mark.parametrize(
+    ("preferences", "answer", "moves"), [("1", "install", True), ("1", "no", False), ("0", "install", False)]
+)
+def test_the_todo_list_moves_only_when_preferences_install(tmp_path, preferences, answer, moves):
+    """An install with preferences lists the TODO list's move, then makes it, and any other run leaves it alone."""
+    (tmp_path / "TODO.md").write_text("my list\n")
+    result = run_install(tmp_path, answer=answer, PREFERENCES=preferences)
+    assert (f"  TODO.md to {NEW_TODO}\n" in result.stdout) is (preferences == "1"), result.stdout
+    place, other = (NEW_TODO, "TODO.md") if moves else ("TODO.md", NEW_TODO)
+    assert (tmp_path / place).read_text() == "my list\n", "the list should be unchanged"
+    assert not (tmp_path / other).exists(), "there should be one list"
+
+
+@pytest.mark.parametrize("folder", ["_skill_data/claude_daily_focus", "_skill_data/daily_focus"])
+def test_moving_the_todo_list_never_overwrites(tmp_path, folder):
+    """A list already in the data folder, or in an old one that moves there, stays, and so does the old list."""
+    (tmp_path / "TODO.md").write_text("old list\n")
+    (tmp_path / folder).mkdir(parents=True)
+    (tmp_path / folder / "TODO.md").write_text("newer list\n")
+    result = run_install(tmp_path, answer="install", PREFERENCES="1")
+    assert result.returncode == 0, f"install should succeed:\n{result.stdout}{result.stderr}"
+    assert (tmp_path / NEW_TODO).read_text() == "newer list\n", "the newer list should be untouched"
+    assert (tmp_path / "TODO.md").read_text() == "old list\n", "the old list should stay"
+
+
 def plan_hook_commands(target, hook_file="hook_enforcement_plan_sections.sh"):
     """Return the ExitPlanMode hook commands in the target's settings.json that run hook_file, default plan sections."""
     settings = json.loads((target / "settings.json").read_text())

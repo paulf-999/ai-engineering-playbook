@@ -77,14 +77,14 @@ print_removals() {
     done
 }
 
-# List the skills' data folders an install moves, and any it leaves, as its new place is taken
+# List the skills' data an install moves, and any it leaves, as its new place is taken
 print_skill_data_moves() {
     local action old new
     while read -r action old new; do
         if [[ "${action}" == leave ]]; then
             log_message "${WARNING}" "Leaving ${old} where it is, as ${new} is taken: move over by hand any data you want to keep."
         else
-            log_message "${INFO}" "Moving a skill's data folder:"
+            log_message "${INFO}" "Moving a skill's data:"
             echo "  ${old} to ${new}"
         fi
     done < <(skill_data_moves)

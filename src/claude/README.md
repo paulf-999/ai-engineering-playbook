@@ -60,7 +60,7 @@ These are optional, and the [getting-started guide](../../docs/guides/getting_st
 | 📤 **Reply format** | Gives each reply its own context, ends with a clear question when a decision is needed, and gives longer replies a bold Summary, short themed bullets and numbered next steps |
 | 🔑 **Bold-keyword bullets** | Starts each rule or definition bullet with its key term in bold, in replies, docs, tickets and commits |
 | 🗂️ **Saved plans** | Saves each approved plan, with its intent and spec, to your config's `_plans/`, in a folder for its status, year and month |
-| 📝 **TODO list** | Adds "add to my TODOs" items to a table in your config's `TODO.md`, and moves finished ones to its completed table |
+| 📝 **TODO list** | Adds "add to my TODOs" items to a table in your config's `_skill_data/claude_daily_focus/TODO.md`, and moves finished ones to its completed table |
 | ✏️ **Writing style** | Keeps prose brief, with one idea per sentence, says what something does before how it works, and uses British spelling |
 | 🧱 **Markdown style** | Gives headings, bullets and table rows an emoji, caps lists at 5 items, and opens each list with a lead-in |
 | 🔍 **PR review** | Reviews each new PR it raises, with up to one round of fixes, and posts the review without showing you first. It merges only with your go-ahead, and asks you again if any scored theme is below 8 out of 10 |

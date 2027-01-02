@@ -108,6 +108,11 @@ def data_dir() -> Path:
     return Path(os.environ.get("DAILY_FOCUS_DIR") or config_dir() / "_skill_data" / "claude_daily_focus").expanduser()
 
 
+def default_todo_file() -> Path:
+    """Return where the TODO list preference keeps the list, which DAILY_FOCUS_DIR doesn't change."""
+    return config_dir() / "_skill_data" / "claude_daily_focus" / "TODO.md"
+
+
 def enclosing_repo(folder: Path) -> Path | None:
     """Return the Git repo a folder is in, or None."""
     # .git is a folder in a repo, and a file in a worktree
@@ -138,7 +143,7 @@ def setup() -> int:
         return 1
     folder.mkdir(parents=True, exist_ok=True)
     files = {
-        "config.ini": CONFIG_TEMPLATE.format(todo_file=config_dir() / "TODO.md"),
+        "config.ini": CONFIG_TEMPLATE.format(todo_file=default_todo_file()),
         "ideas.md": IDEAS_TEMPLATE,
         "timebox_log.md": TIMEBOX_TEMPLATE,
     }
@@ -236,8 +241,12 @@ def log(args: argparse.Namespace) -> int:
 def load_config(path: Path) -> configparser.ConfigParser:
     """Return the settings, with the default for any the file lacks, or raise an error for one that can't be used."""
     config = configparser.ConfigParser(interpolation=None)
-    config.read_string(CONFIG_TEMPLATE.format(todo_file=config_dir() / "TODO.md"))
+    config.read_string(CONFIG_TEMPLATE.format(todo_file=default_todo_file()))
     config.read(path, encoding="utf-8")
+    # an older config.ini names the list's old place, which an install moves it from
+    old_todo_file = config_dir() / "TODO.md"
+    if config["paths"]["todo_file"] == str(old_todo_file) and not old_todo_file.exists():
+        config["paths"]["todo_file"] = str(default_todo_file())
     if config["brief"]["idea_day"] not in calendar.day_name:
         raise ValueError(f"idea_day is {config['brief']['idea_day']!r}, not a day such as Monday")
     for name in ("overrun_percent", "top_3_days", "old_idea_days"):

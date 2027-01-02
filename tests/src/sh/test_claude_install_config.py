@@ -862,9 +862,9 @@ def test_the_preferences_choice_is_remembered_until_changed_or_uninstalled(tmp_p
 
 
 def seed_plans(tmp_path):
-    """Save a finished plan in active/ and an old scratch plan, returning (home, config, plan, scratch plan)."""
+    """Save a finished plan in 02_active/ and an old scratch plan, returning (home, config, plan, scratch plan)."""
     home, config = tmp_path / "home", tmp_path / "config"
-    plan = config / "_plans" / "active" / "x"
+    plan = config / "_plans" / "02_active" / "x"
     plan.mkdir(parents=True)
     (plan / "plan.md").write_text("# Plan\n\n**Plan Status:** ✅ Done · updated 2026-01-01\n", encoding="utf-8")
     scratch = config / "plans" / "x.md"
@@ -880,7 +880,7 @@ def test_a_global_install_files_plans(tmp_path):
     result = run_install(config, answer="install", HOME=str(home), PREFERENCES="1")
     assert result.returncode == 0, f"install should succeed:\n{result.stdout}{result.stderr}"
     assert "files saved plans" in result.stdout, "the confirmation should mention filing"
-    assert not plan.exists() and (config / "_plans" / "done" / "x" / "plan.md").is_file()
+    assert not plan.exists() and (config / "_plans" / "04_done" / "x" / "plan.md").is_file()
     assert not scratch.exists() and (config / "plans" / "archive" / "x.md").is_file()
 
 

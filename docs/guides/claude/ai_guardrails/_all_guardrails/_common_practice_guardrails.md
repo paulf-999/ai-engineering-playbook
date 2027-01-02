@@ -21,7 +21,7 @@
 | 👤 **Name an owner for each high-risk file** | [`CODEOWNERS`](../../../../../.github/CODEOWNERS) file | With several owners, the right one is asked to review |
 | ✂️ **Ask for less code** | [`CLAUDE.md`](../../../../../src/claude/CLAUDE.md) instructions | Worth adding once AI builds more than you asked for |
 | 🩺 **Scan packages every week** | [`pip_audit.yml`](../../../../../.github/workflows/pip_audit.yml) (pip-audit) | If you use open-source packages, a safe one can turn unsafe later |
-| 🔌 **Check an MCP server before connecting it** | Your own check of who runs it and what it can reach, as [Claude Code's docs](https://code.claude.com/docs/en/mcp#find-and-build-mcp-servers) advise | It can open files Claude is blocked from, or bring in hidden instructions |
+| 🔌 **Check an MCP server before connecting it** | Your own check of who runs it and what it can reach, since [Claude Code's docs](https://code.claude.com/docs/en/mcp#find-and-build-mcp-servers) say to trust each server first | It can [open files Claude is blocked from](https://code.claude.com/docs/en/permissions#limit-file-access-through-mcp-servers), or bring in hidden instructions |
 
 ### ✅ Require a Person's Approval
 

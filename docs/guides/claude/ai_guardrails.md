@@ -20,7 +20,7 @@ If you remember only four things from this guide, make it these. The first two a
 | Control | Why it matters most | How this repo does it |
 |---|---|---|
 | 🧪 **Tests before merge** | It stops breakage the tests cover, even when nobody reads the PR closely | **CI/CD job:** [`ci.yml`](../../../.github/workflows/ci.yml), which [GitHub branch rules](../../target_architecture/architecture/_budget_and_guards.md#-github-settings) require to pass |
-| ⛔ **Limits on what Claude can do** | Claude can miss an instruction, but not a block, though [scripts can get round some](ai_guardrails/_known_gaps.md) | **Claude Code setting:** blocked list in [`settings.json`](../../../src/sh/claude_install_config/settings.json.j2) |
+| ⛔ **Limits on what Claude can do** | Claude can miss an instruction, but not a block, though [scripts and MCP servers can get round some](ai_guardrails/_known_gaps.md) | **Claude Code setting:** blocked list in [`settings.json`](../../../src/sh/claude_install_config/settings.json.j2) |
 | 🚦 **A risk rating on each PR** | Reviewers' time goes to the changes that could do the most harm | **PR template:** [risk tick boxes](../../../.github/pull_request_template.md), which a **CI/CD job**, [`pr_governance.yml`](../../../.github/workflows/pr_governance.yml), checks but doesn't block on |
 | 👤 **One named owner per PR** | When ownership is shared, often nobody acts | **Team standard:** [AI PR standards](../../../.github/ai_pr_standards.md), plus [`CODEOWNERS`](../../../.github/CODEOWNERS) to show who to ask about high-risk files |
 

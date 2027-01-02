@@ -54,6 +54,7 @@ The folder is `DAILY_FOCUS_DIR`, or `_skill_data/claude_daily_focus/` in the Cla
 | ⚙️ `config.ini` | The settings below |
 | 💡 `ideas.md` | A row per idea, with its date and size |
 | ⏱️ `timebox_log.md` | A row per time box, with its start, budget in minutes, end and task, in UTC, and a blank end while it's open |
+| 📝 `TODO.md` | The to-do list, which the TODO logging rule adds to and the brief only reads. It stays in the default folder if `DAILY_FOCUS_DIR` is set |
 
 ## ⚙️ Settings
 
@@ -61,7 +62,7 @@ The brief reads these, and uses the default for any that `config.ini` lacks.
 
 | Setting | Default | What it sets |
 |---|---|---|
-| 📝 `todo_file` | `TODO.md` in the Claude config directory | The to-do list to read |
+| 📝 `todo_file` | `_skill_data/claude_daily_focus/TODO.md` in the Claude config directory | The to-do list to read |
 | 🌿 `repo_folders` | Empty | The folders that hold the user's Git repos, up to 3 levels down, one per indented line |
 | 👤 `git_authors` | Empty | Other names or emails on the user's commits, one per indented line, such as the GitHub username on merges, added to each repo's own `user.name` and `user.email` |
 | 📅 `idea_day` | `Monday` | The day to raise an old idea |

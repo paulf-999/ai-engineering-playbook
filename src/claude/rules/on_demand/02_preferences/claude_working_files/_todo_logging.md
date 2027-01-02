@@ -4,7 +4,7 @@
 
 This is a bespoke list of the user's own tasks. Claude Code's built-in [todo tracking](https://code.claude.com/docs/en/agent-sdk/todo-tracking) is separate, and follows Claude's own steps as it works.
 
-- 📂 **Where:** add a row to the pending items table in `TODO.md` in your Claude config directory, unless the user names another place, and ask before creating the file if it doesn't exist.
+- 📂 **Where:** add a row to the pending items table in `_skill_data/claude_daily_focus/TODO.md` in your Claude config directory (`$CLAUDE_CONFIG_DIR`, or `~/.claude` when unset), unless the user names another place, and ask before creating the file if it doesn't exist.
 - 🔢 **Number:** give it the next number after the highest anywhere in that file, including completed items.
 - 🧱 **Columns:** match the existing table's columns and their emoji values, such as `🟢 Low`, `🟡 Medium` or `🔴 High` for the effort.
 - 📝 **Description:** bullet the context and what "done" means, joining bullets with `<br>` inside the cell.

@@ -13,6 +13,8 @@ SCRIPT = REPO_ROOT / "src/claude/skills/_claude_skills/claude-daily-focus/script
 spec = importlib.util.spec_from_file_location("daily_focus", SCRIPT)
 daily_focus = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(daily_focus)
+# the to-do list's place in the Claude config directory
+TODO_FILE = "_skill_data/claude_daily_focus/TODO.md"
 
 
 @pytest.fixture
@@ -35,7 +37,7 @@ def test_setup_creates_the_config_and_logs(config_dir):
     assert set(read_files(folder)) == {"config.ini", "ideas.md", "timebox_log.md"}
     config = configparser.ConfigParser(interpolation=None)
     config.read(folder / "config.ini", encoding="utf-8")
-    assert config["paths"]["todo_file"] == str(config_dir.resolve() / "TODO.md")
+    assert config["paths"]["todo_file"] == str(config_dir.resolve() / TODO_FILE)
     assert config.getint("brief", "overrun_percent") == 50
 
 
@@ -237,7 +239,7 @@ def test_brief_reads_the_to_do_list_and_changes_nothing(workspace, config_dir, c
     """The Top 3 has its dates and pending items their effort, finished ones are left out, and no file changes."""
     folder, _ = workspace
     table = "| # | Created | Item | Effort | Description |\n|---|---|---|---|---|\n"
-    (config_dir / "TODO.md").write_text(
+    (config_dir / TODO_FILE).write_text(
         "## 🎯 Top 3\n\n1. #4 Write a guide (since 2026-01-02)\n2. #5 No date\n\n"
         f"## 📋 Pending Items\n\n{table}| 4 | 2026-01-02 | Write a guide | 🟢 Low | a \\| b |\n"
         "|  |  |  |  | empty |\n\n"
@@ -249,6 +251,17 @@ def test_brief_reads_the_to_do_list_and_changes_nothing(workspace, config_dir, c
     assert facts["Top 3"] == ["#4 Write a guide, since 2026-01-02", "#5 No date, no date"]
     assert facts["Pending to-dos"] == ["#4 Write a guide (🟢 Low)"]
     assert read_files(folder) == before, "the brief changed a file"
+
+
+@pytest.mark.parametrize(("place", "item"), [("TODO.md", "#1 Old"), (TODO_FILE, "#2 New")], ids=["left", "moved"])
+def test_brief_finds_a_list_an_install_moved(workspace, config_dir, capsys, place, item):
+    """A config naming the list's old place reads it there, or at its new place once an install has moved it."""
+    config = workspace[0] / "config.ini"
+    root = config_dir.resolve()
+    text = config.read_text(encoding="utf-8").replace(str(root / TODO_FILE), str(root / "TODO.md"))
+    config.write_text(text, encoding="utf-8")
+    (config_dir / place).write_text(f"## Top 3\n\n1. {item}\n", encoding="utf-8")
+    assert run_brief(capsys)["Top 3"] == [f"{item}, no date"]
 
 
 def test_brief_names_each_missing_file_and_still_works(config_dir, capsys):
@@ -263,7 +276,7 @@ def test_brief_names_each_missing_file_and_still_works(config_dir, capsys):
 def test_extra_line_is_the_first_that_applies(workspace, config_dir, capsys):
     """An overrun comes before an old Top 3 item, which comes before an old idea, each only from its limit up."""
     folder, _ = workspace
-    log, todo, ideas = folder / "timebox_log.md", config_dir / "TODO.md", folder / "ideas.md"
+    log, todo, ideas = folder / "timebox_log.md", config_dir / TODO_FILE, folder / "ideas.md"
     config = folder / "config.ini"
     today = date.today()
     config.write_text(config.read_text(encoding="utf-8").replace("Monday", today.strftime("%A")), encoding="utf-8")
@@ -309,7 +322,7 @@ def test_brief_carries_on_past_what_it_cannot_read(workspace, config_dir, capsys
     folder, commit = workspace
     commit("mine", 1)
     (folder / "ideas.md").write_bytes(b"\xff\xfe")
-    (config_dir / "TODO.md").write_text("## Pending Items\n\n| # | Item |\n| 5 |\n| 6 | Kept |\n", encoding="utf-8")
+    (config_dir / TODO_FILE).write_text("## Pending Items\n\n| # | Item |\n| 5 |\n| 6 | Kept |\n", encoding="utf-8")
     locked = config_dir / "code/locked"
     locked.mkdir()
     locked.chmod(0)

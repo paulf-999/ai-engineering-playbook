@@ -51,7 +51,7 @@ These limits cover trying out a change to see if it works, such as redrafting a 
 3. **Narrow It:** cut the units, tighten the condition or ask the missed decision.
 4. **Restart Only Once Fixed:** confirm the new spec won't repeat the problem.
 
-- **Turn Caps for Other Unattended Runs:** read `_on_demand/01_standards/claude_config/claude_turn_limits.md`, in your Claude config directory.
+- **Turn Caps for Other Unattended Runs:** read `_rules_on_demand/01_standards/claude_config/claude_turn_limits.md`, in your Claude config directory.
 
 ## 📞 Called By
 

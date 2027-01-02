@@ -60,5 +60,5 @@ Both files are auto-imported by `common.get_default_dag_params()` if they exist 
 
 ## 📚 Read on Demand
 
-- [`_on_demand/style_guides/airflow/_dag_design_team_conventions.md`](../../on_demand/style_guides/airflow/_dag_design_team_conventions.md), in your Claude config directory, when creating a DAG folder or naming a DAG.
-- [`_on_demand/style_guides/airflow/_dag_configuration_team_conventions.md`](../../on_demand/style_guides/airflow/_dag_configuration_team_conventions.md), when editing a DAG's `config.yaml`, schedule, tags or default args.
+- [`_rules_on_demand/style_guides/airflow/_dag_design_team_conventions.md`](../../on_demand/style_guides/airflow/_dag_design_team_conventions.md), in your Claude config directory, when creating a DAG folder or naming a DAG.
+- [`_rules_on_demand/style_guides/airflow/_dag_configuration_team_conventions.md`](../../on_demand/style_guides/airflow/_dag_configuration_team_conventions.md), when editing a DAG's `config.yaml`, schedule, tags or default args.

@@ -11,7 +11,7 @@
 - 🗂️ **Group Related Rules:** put rules for one domain in a subfolder, such as `style_guides/sql.md`.
 - 📁 **Working Folders:** start a folder you or a component adds to the Claude config directory with `_`, such as `_claude_kaizen/`, and leave the ones Claude Code makes, such as `memory/`, as they are.
 - 🔽 **Child Files:** start a file with `_` when only its parent rule links to it, as in `terraform/_terraform_naming.md`, and make the rest of the name read alone, without its folder.
-- 💤 **On-Demand Files:** name them the same way, and put them in the repo's `rules/on_demand/`, which installs to `_on_demand/`.
+- 💤 **On-Demand Files:** name them the same way, and put them in the repo's `rules/on_demand/`, which installs to `_rules_on_demand/`.
 
 ## 📞 Called By
 

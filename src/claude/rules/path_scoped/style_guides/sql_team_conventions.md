@@ -21,4 +21,4 @@ FROM employee
 
 ## 📚 Read on Demand
 
-[`_on_demand/style_guides/sql/snowflake.md`](../../on_demand/style_guides/sql/snowflake.md), in your Claude config directory, when sizing a warehouse, setting `AUTO_SUSPEND`, or when a SQLFluff rule fails.
+[`_rules_on_demand/style_guides/sql/snowflake.md`](../../on_demand/style_guides/sql/snowflake.md), in your Claude config directory, when sizing a warehouse, setting `AUTO_SUSPEND`, or when a SQLFluff rule fails.

@@ -79,4 +79,4 @@ stages:
 
 ## 📚 Read on Demand
 
-[`_on_demand/style_guides/cicd/azure_devops/_python_jobs_team_conventions.md`](../../../on_demand/style_guides/cicd/azure_devops/_python_jobs_team_conventions.md), in your Claude config directory, when a job sets up Python or installs packages.
+[`_rules_on_demand/style_guides/cicd/azure_devops/_python_jobs_team_conventions.md`](../../../on_demand/style_guides/cicd/azure_devops/_python_jobs_team_conventions.md), in your Claude config directory, when a job sets up Python or installs packages.

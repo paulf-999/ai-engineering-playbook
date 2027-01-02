@@ -7,5 +7,5 @@
 
 ## 📚 Read on Demand
 
-- [`_on_demand/02_preferences/claude_working_files/_todo_logging.md`](../../on_demand/02_preferences/claude_working_files/_todo_logging.md), when the user asks to add or complete a TODO.
-- [`_on_demand/02_preferences/claude_working_files/_claude_draft_save_locations.md`](../../on_demand/02_preferences/claude_working_files/_claude_draft_save_locations.md), before saving a draft or an error write-up.
+- [`_rules_on_demand/02_preferences/claude_working_files/_todo_logging.md`](../../on_demand/02_preferences/claude_working_files/_todo_logging.md), when the user asks to add or complete a TODO.
+- [`_rules_on_demand/02_preferences/claude_working_files/_claude_draft_save_locations.md`](../../on_demand/02_preferences/claude_working_files/_claude_draft_save_locations.md), before saving a draft or an error write-up.

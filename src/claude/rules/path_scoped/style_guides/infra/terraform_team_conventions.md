@@ -75,5 +75,5 @@ This pattern keeps permission management co-located with the resource it governs
 
 ## 📚 Read on Demand
 
-- [`_on_demand/style_guides/infra/terraform/_layout_team_conventions.md`](../../../on_demand/style_guides/infra/terraform/_layout_team_conventions.md), in your Claude config directory, when adding a module or environment.
-- [`_on_demand/style_guides/infra/terraform/_ci_and_tooling_team_conventions.md`](../../../on_demand/style_guides/infra/terraform/_ci_and_tooling_team_conventions.md), when a pre-commit hook or pipeline stage fails.
+- [`_rules_on_demand/style_guides/infra/terraform/_layout_team_conventions.md`](../../../on_demand/style_guides/infra/terraform/_layout_team_conventions.md), in your Claude config directory, when adding a module or environment.
+- [`_rules_on_demand/style_guides/infra/terraform/_ci_and_tooling_team_conventions.md`](../../../on_demand/style_guides/infra/terraform/_ci_and_tooling_team_conventions.md), when a pre-commit hook or pipeline stage fails.

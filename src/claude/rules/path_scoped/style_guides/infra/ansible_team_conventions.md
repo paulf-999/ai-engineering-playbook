@@ -46,6 +46,6 @@ paths:
 
 ## 📚 Read on Demand
 
-- [`_on_demand/style_guides/infra/ansible/_repo_structure_team_conventions.md`](../../../on_demand/style_guides/infra/ansible/_repo_structure_team_conventions.md), in your Claude config directory, before adding a file or folder to the repo.
-- [`_on_demand/style_guides/infra/ansible/_playbooks_team_conventions.md`](../../../on_demand/style_guides/infra/ansible/_playbooks_team_conventions.md), when adding a playbook or its folder or tags.
-- [`_on_demand/style_guides/infra/ansible/_variables_team_conventions.md`](../../../on_demand/style_guides/infra/ansible/_variables_team_conventions.md), when adding variables to `group_vars`.
+- [`_rules_on_demand/style_guides/infra/ansible/_repo_structure_team_conventions.md`](../../../on_demand/style_guides/infra/ansible/_repo_structure_team_conventions.md), in your Claude config directory, before adding a file or folder to the repo.
+- [`_rules_on_demand/style_guides/infra/ansible/_playbooks_team_conventions.md`](../../../on_demand/style_guides/infra/ansible/_playbooks_team_conventions.md), when adding a playbook or its folder or tags.
+- [`_rules_on_demand/style_guides/infra/ansible/_variables_team_conventions.md`](../../../on_demand/style_guides/infra/ansible/_variables_team_conventions.md), when adding variables to `group_vars`.

@@ -10,7 +10,7 @@
 |---|---|
 | 🔁 [`always_on/`](always_on/) | Each session, as it has no `paths:` list, so it always costs context |
 | 📂 [`path_scoped/`](path_scoped/) | Only when Claude reads or edits a file matching its frontmatter's `paths:` list |
-| 💤 [`on_demand/`](on_demand/) | Only when a rule's "Read on Demand" link or a hook sends Claude there, so it installs as `_on_demand/`, outside `rules/` |
+| 💤 [`on_demand/`](on_demand/) | Only when a rule's "Read on Demand" link or a hook sends Claude there, so it installs as `_rules_on_demand/`, outside `rules/` |
 
 ## 🧪 Evals
 

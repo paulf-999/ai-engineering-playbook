@@ -43,6 +43,8 @@ These can be slimmed, but not removed or made opt-in.
 
 | Item | Why it's protected |
 |---|---|
+| [`CONTRIBUTING.md`](../.github/CONTRIBUTING.md) | Stays short, so new detail goes in [`docs/guides/`](../docs/guides/) with a one-line pointer |
+| [`docs/decisions/adr/`](../docs/decisions/adr/) | ADRs record rejected options and which decisions still apply, which change plans don't |
 | [`CODEOWNERS`](../.github/CODEOWNERS) | Kept for using this repo at work, though today it has one owner |
 | [`src/claude/_templates/`](../src/claude/_templates/) | The skill and agent templates are kept for porting |
 | [`src/sh/shell_utils.sh`](../src/sh/shell_utils.sh) and its copies in [`_templates/utils/`](../src/claude/_templates/utils/) | Separate copies by choice |

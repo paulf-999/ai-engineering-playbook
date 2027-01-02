@@ -12,6 +12,8 @@
 | ✏️ [Writing and Docs](#️-writing-and-docs) | Style, layout and audience |
 | 📛 [Naming](#-naming) | Names and dates |
 
+**Order:** topics are ranked by how much they matter to someone maintaining the config, and technology style guides are left out.
+
 **Three Kinds:** always-on rules load every session, though some install only with `PREFERENCES=1`, and path-scoped ones when Claude reads a matching file. The rest are on-demand, read only when a rule or hook points to them.
 
 ## 🔄 Workflow and Planning

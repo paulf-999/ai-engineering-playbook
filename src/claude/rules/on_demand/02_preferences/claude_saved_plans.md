@@ -103,7 +103,7 @@ Each status has its own folder in `_plans/`, holding its plans by year and month
 
 ## 📚 Read on Demand
 
-[`_on_demand/02_preferences/claude_plan_file_layouts.md`](claude_plan_file_layouts.md), in your Claude config directory, before saving `spec.md` or `plan.md`, or working out the measures.
+[`_rules_on_demand/02_preferences/claude_plan_file_layouts.md`](claude_plan_file_layouts.md), in your Claude config directory, before saving `spec.md` or `plan.md`, or working out the measures.
 
 ## 📞 Called By
 

@@ -54,5 +54,5 @@ The project uses a four-layer architecture. Each layer has a distinct responsibi
 
 ## 📚 Read on Demand
 
-- [`_on_demand/style_guides/dbt/_macros_and_keys_team_conventions.md`](../../on_demand/style_guides/dbt/_macros_and_keys_team_conventions.md), in your Claude config directory, before writing logic a team macro or package may already cover, or using the team's key column or audit fields.
-- [`_on_demand/style_guides/dbt/_layout_team_conventions.md`](../../on_demand/style_guides/dbt/_layout_team_conventions.md), when adding a folder or placing a model or YAML file.
+- [`_rules_on_demand/style_guides/dbt/_macros_and_keys_team_conventions.md`](../../on_demand/style_guides/dbt/_macros_and_keys_team_conventions.md), in your Claude config directory, before writing logic a team macro or package may already cover, or using the team's key column or audit fields.
+- [`_rules_on_demand/style_guides/dbt/_layout_team_conventions.md`](../../on_demand/style_guides/dbt/_layout_team_conventions.md), when adding a folder or placing a model or YAML file.

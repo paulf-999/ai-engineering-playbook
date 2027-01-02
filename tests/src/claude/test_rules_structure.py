@@ -18,8 +18,8 @@ MAX_LINES = 110
 MIN_CHILD_LINES = 40
 # a pointer is a Read on Demand line, bulleted when there are several, that opens with its target in backticks,
 # such as `_templates/README.md`, which a rule wraps in a link to the target's place in the repo;
-# on-demand targets install to _on_demand/, so a pointer names that folder
-POINTER = re.compile(r"^(?:- )?\[?`((?:_on_demand|_templates)/[^`]+|README\.md)`", re.MULTILINE)
+# on-demand targets install to _rules_on_demand/, so a pointer names that folder
+POINTER = re.compile(r"^(?:- )?\[?`((?:_rules_on_demand|_templates)/[^`]+|README\.md)`", re.MULTILINE)
 LINKED_POINTER = re.compile(r"^(?:- )?\[`([^`]+)`\]\(([^)]+)\)")
 
 
@@ -195,8 +195,8 @@ def pointer_targets():
 
 
 def resolve(target):
-    """Return where a pointer's target lives in the repo, since files in rules/on_demand/ install to _on_demand/."""
-    return RULES_DIR / target.removeprefix("_") if target.startswith("_on_demand/") else CONFIG_DIR / target
+    """Return where a pointer's target lives in the repo, as rules/on_demand/ files install to _rules_on_demand/."""
+    return RULES_DIR / target.removeprefix("_rules_") if target.startswith("_rules_on_demand/") else CONFIG_DIR / target
 
 
 def test_child_is_named_by_its_parent():
@@ -232,13 +232,13 @@ def test_on_demand_rule_has_an_inbound_pointer():
     assert_no_problems(entry_points, inbound_pointer_problems)
 
 
-# a mention names the installed path, _on_demand/<file>, and captures the file's path under rules/
-ON_DEMAND_MENTION = re.compile(r"_(on_demand/[\w/.-]+?\.md)")
+# a mention names the installed path, _rules_on_demand/<file>, and captures the file's path under rules/
+ON_DEMAND_MENTION = re.compile(r"_rules_(on_demand/[\w/.-]+?\.md)")
 CALLER_BULLET = re.compile(r"^(- |This rule is invoked by )\[`([^`]+)`\]\(([^)]+)\), (.+)$")
 CALLER_LEAD_IN = "This rule is invoked by:"
 # a pointer's trigger follows its path and the install-location phrase, such as "in your Claude config directory"
 POINTER_TRIGGER = re.compile(
-    r"^- \[?`_(on_demand/[^`]+)`(?:\]\([^)]+\))?, (?:in your Claude config directory(?: \([^)]*\))?, )?(.+)$"
+    r"^- \[?`_rules_(on_demand/[^`]+)`(?:\]\([^)]+\))?, (?:in your Claude config directory(?: \([^)]*\))?, )?(.+)$"
 )
 
 
@@ -307,9 +307,9 @@ def test_a_missing_caller_or_stale_trigger_is_reported(tmp_path):
     (tmp_path / "hooks").mkdir()
     rule = tmp_path / "rules" / "on_demand" / "guide.md"
     (tmp_path / "rules" / "caller.md").write_text(
-        "- [`_on_demand/guide.md`](on_demand/guide.md), in your Claude config directory, before acting.\n"
+        "- [`_rules_on_demand/guide.md`](on_demand/guide.md), in your Claude config directory, before acting.\n"
     )
-    (tmp_path / "hooks" / "block.sh").write_text("echo 'read _on_demand/guide.md first'\n")
+    (tmp_path / "hooks" / "block.sh").write_text("echo 'read _rules_on_demand/guide.md first'\n")
     caller = "- [`rules/caller.md`](../caller.md), before acting.\n"
     hook = "- [`hooks/block.sh`](../../hooks/block.sh), when it blocks.\n"
     rule.write_text(f"{CALLED_BY}\n\n{CALLER_LEAD_IN}\n\n{caller}{hook}")
@@ -382,9 +382,9 @@ def test_rule_pointers_link_to_their_target():
 def test_an_unlinked_or_misdirected_pointer_is_reported():
     """A pointer in backticks only, or linked to the wrong file, is reported, and a correct link isn't."""
     target = "on_demand/01_standards/git.md"
-    good = f"- [`_{target}`](../../{target}), before git."
-    bare = f"- `_{target}`, before git."
-    wrong = f"- [`_{target}`](../{target}), before git."
+    good = f"- [`_rules_{target}`](../../{target}), before git."
+    bare = f"- `_rules_{target}`, before git."
+    wrong = f"- [`_rules_{target}`](../{target}), before git."
     folder = RULES_DIR / "always_on" / "01_standards"
     assert unlinked_pointers("\n".join([good, bare, wrong]), folder) == [bare, wrong]
 
@@ -401,7 +401,7 @@ def preference_paths(text):
 # the one preference path a standard file may name, as the workflow rule says when to read it, "if installed"
 ALLOWED_PREFERENCE_PATH = (
     "rules/always_on/01_standards/ai_sdlc_workflow.md",
-    "`_on_demand/02_preferences/claude_saved_plans.md`",
+    "`_rules_on_demand/02_preferences/claude_saved_plans.md`",
 )
 
 

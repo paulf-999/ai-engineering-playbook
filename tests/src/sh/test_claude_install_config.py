@@ -78,9 +78,9 @@ def run_install(target, answer=None, cwd=None, **extra_env):
 
 
 def installed_path(source):
-    """Return where a src/claude/ file should install, with on-demand files in _on_demand/ and skills flattened."""
+    """Return where a src/claude/ file should install: on-demand files in _rules_on_demand/, skills flattened."""
     if source.startswith("rules/on_demand/"):
-        return "_" + source.removeprefix("rules/")
+        return "_rules_" + source.removeprefix("rules/")
     return re.sub(r"^skills/_[^/]+/", "skills/", source)
 
 
@@ -138,7 +138,7 @@ BOOKKEEPING = {".playbook_install_manifest", ".playbook_install_deny_rules", "se
 
 
 def test_install_copies_every_tracked_file(full_install):
-    """Each tracked file, preferences included, and nothing else installs, with on-demand files in _on_demand/ and
+    """Each tracked file, preferences included, and nothing else installs, with on-demand files in _rules_on_demand/ and
     grouped skills flat."""
     sources = tracked_config_files()
     assert sources, "git should list at least one file under src/claude/"
@@ -155,8 +155,8 @@ def test_install_copies_every_tracked_file(full_install):
             # install corrects the paths of relative links, which their own test checks
             copied, original = (re.sub(rb"\]\(\.\./[^)#\s]+", b"](", text) for text in (copied, original))
         assert copied == original, f"{target} should match {source}"
-    assert (full_install / "_on_demand" / "01_standards" / "claude_config" / "guiding_principles.md").is_file(), (
-        "on-demand files should install to _on_demand/"
+    assert (full_install / "_rules_on_demand" / "01_standards" / "claude_config" / "guiding_principles.md").is_file(), (
+        "on-demand files should install to _rules_on_demand/"
     )
     assert not (full_install / "rules" / "on_demand").exists(), "no on-demand file should install under rules/"
     assert not (full_install / "on_demand").exists(), "no on-demand file should install to on_demand/"
@@ -167,7 +167,7 @@ def test_install_copies_every_tracked_file(full_install):
 
 @pytest.mark.parametrize("install", ["full_install", "default_project_install"])
 def test_no_installed_file_points_at_a_bare_on_demand_path(install, request):
-    """Each pointer names _on_demand/, where on-demand files install, never the bare on_demand/ folder."""
+    """Each pointer names _rules_on_demand/, where on-demand files install, never the bare on_demand/ folder."""
     target = request.getfixturevalue(install)
     target = target[1] if isinstance(target, tuple) else target
     stale = [
@@ -175,7 +175,7 @@ def test_no_installed_file_points_at_a_bare_on_demand_path(install, request):
         for path in target.rglob("*")
         if path.is_file() and "backups" not in path.parts and b"`on_demand/" in path.read_bytes()
     ]
-    assert not stale, f"these files name `on_demand/ rather than `_on_demand/: {stale}"
+    assert not stale, f"these files name `on_demand/ rather than `_rules_on_demand/: {stale}"
 
 
 def climbing_links(path):
@@ -464,7 +464,7 @@ def test_project_install_writes_only_into_the_repo(default_project_install):
     """With PROJECT set, the config lands in the repo's .claude/ folder without preferences, and yours gets nothing."""
     config, target = default_project_install
     assert (target / "CLAUDE.md").is_file(), "CLAUDE.md should install into the repo's .claude/ folder"
-    assert (target / "_on_demand" / "01_standards" / "claude_config" / "guiding_principles.md").is_file(), (
+    assert (target / "_rules_on_demand" / "01_standards" / "claude_config" / "guiding_principles.md").is_file(), (
         "on-demand files should too"
     )
     assert installed_files(config) == set(), "nothing but backups should land in your own config directory"
@@ -591,12 +591,13 @@ def commit_config(repo, env, files):
     subprocess.run(["git", "commit", "-q", "-m", "release"], cwd=repo, env=env, check=True)
 
 
-# an always-on rule and an on-demand one, which installs to _on_demand/, each with a pointer a project install rewrites
+# an always-on rule and an on-demand one, which installs to _rules_on_demand/, each with a
+# pointer a project install rewrites
 RULES = {
     "rules/always_on/rule.md": "rule {}: see it in your Claude config directory\n",
     "rules/on_demand/detail.md": "detail {}: see it in your Claude config directory\n",
 }
-INSTALLED = ["rules/always_on/rule.md", "_on_demand/detail.md"]
+INSTALLED = ["rules/always_on/rule.md", "_rules_on_demand/detail.md"]
 
 
 def release(version):

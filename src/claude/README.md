@@ -27,7 +27,7 @@ The rest of this page covers:
 
 Every rule costs context, so its top folder, `always_on/`, `path_scoped/` or `on_demand/`, decides how often it loads, per the [rules README](rules/README.md).
 
-- 📍 **Install Location:** `on_demand/` installs as `_on_demand/`, outside `rules/`, since Claude Code loads files in `rules/` by itself.
+- 📍 **Install Location:** `on_demand/` installs as `_rules_on_demand/`, outside `rules/`, since Claude Code loads files in `rules/` by itself.
 - 🧩 **Child Files:** a name starting with `_` marks detail split from a parent rule, read only when the parent points to it.
 
 ## 🧭 Three Kinds of Rule

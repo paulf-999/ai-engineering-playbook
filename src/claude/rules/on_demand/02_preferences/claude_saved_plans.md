@@ -1,6 +1,6 @@
 # 📤 Saved Plans
 
-**Purpose:** where to keep a plan, with its `intent.md` and `spec.md`, once the user approves it, so approved plans aren't lost in plan mode's scratch folder, and how to track it until it ends.
+**Purpose:** where to keep a plan awaiting approval, and one the user has approved, with its `intent.md` and `spec.md`, so neither is lost, and how to track it until it ends.
 
 - 🔗 **Spec Link:** open the plan's Spec section with a **spec.md** bullet linking the absolute path it will be saved to, marked "(saved on approval)".
 - 🔎 **Self-Check:** before submitting a plan, check it against the scoring in [`hook_enforcement_plan_review.sh`](../../../hooks/02_preferences/hook_enforcement_plan_review.sh), and ask the user about any material choice they haven't made, rather than listing it under Assumptions.

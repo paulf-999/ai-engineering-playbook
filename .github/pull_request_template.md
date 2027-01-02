@@ -3,7 +3,7 @@
 # :pencil2: Pull Request Summary
 
 - [**Keyword:** what the change does, in up to 3 one-line bullets with up to 2 child bullets each, so it stays scannable.]
-- [Give the full URL of each GitHub issue, Jira ticket or PR this names, and write "Closes #<number>" if it fixes a GitHub issue.]
+- [Give the full URL of each GitHub issue, Jira ticket or PR this names, and list any it closes under a "**Git issues closed:**" bullet, with one "Closes <issue URL>" child bullet each.]
 
 **:thinking: Why Is This Change Needed?**
 

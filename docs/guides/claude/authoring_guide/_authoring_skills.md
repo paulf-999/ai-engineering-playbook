@@ -45,6 +45,7 @@ An experimental skill, such as [`claude-kaizen`](../../../../src/claude/skills/_
 
 - 🔑 **Handling:** read secrets from the environment, validate input before it reaches a shell or API, and hard-code no paths.
 - 💾 **Files It Writes:** keep any that a skill or hook saves in `_<name>/` in the Claude config directory, never in `memory/`.
+- 📝 **Drafts:** in a skill that installs by default, say "save it as a draft, following any drafts rule your config has, and otherwise keep the temporary file", rather than naming `_drafts/`, which only an opt-in preference sets up.
 
 ## 🏁 Before Merging
 

@@ -13,7 +13,13 @@ sys.path.insert(0, str(REPO_ROOT / "src" / "py"))
 manage_plans = importlib.import_module("claude_manage_plans")
 
 TODAY = date(2026, 11, 24)
-STATUS_FOLDERS = [("🟢 Active", "active"), ("⏸️ Parked", "parked"), ("✅ Done", "done"), ("🗑️ Dropped", "dropped")]
+STATUS_FOLDERS = [
+    ("📝 Draft", "draft"),
+    ("🟢 Active", "active"),
+    ("⏸️ Parked", "parked"),
+    ("✅ Done", "done"),
+    ("🗑️ Dropped", "dropped"),
+]
 
 
 @pytest.fixture(autouse=True)
@@ -256,7 +262,7 @@ def test_list_groups_by_status_and_moves_nothing(home, capsys):
     misfiled = make_plan(home, "active", "finished", status_line("✅ Done"))
     run("list")
     out = capsys.readouterr().out
-    headings = ["Active (1)", "Parked (1)", "Done (2)", "Dropped (1)"]
+    headings = ["Draft (1)", "Active (1)", "Parked (1)", "Done (2)", "Dropped (1)"]
     positions = [out.index(heading) for heading in headings]
     assert positions == sorted(positions)
     assert out.index("Done (2)") < out.index("finished") < out.index("Dropped (1)")
@@ -274,10 +280,11 @@ def test_list_finds_plans_in_month_folders(home, capsys):
 
 
 @pytest.mark.parametrize(
-    ("status", "age", "flagged"), [("🟢 Active", 13, False), ("🟢 Active", 14, True), ("⏸️ Parked", 30, False)]
+    ("status", "age", "flagged"),
+    [("📝 Draft", 14, True), ("🟢 Active", 13, False), ("🟢 Active", 14, True), ("⏸️ Parked", 30, False)],
 )
-def test_list_flags_active_plans_not_updated_for_14_days(home, capsys, status, age, flagged):
-    """Only an Active plan whose status line is 14 or more days old is flagged."""
+def test_list_flags_draft_and_active_plans_not_updated_for_14_days(home, capsys, status, age, flagged):
+    """Only a Draft or Active plan whose status line is 14 or more days old is flagged."""
     folder = dict(STATUS_FOLDERS)[status]
     make_plan(home, folder, "x", status_line(status, TODAY - timedelta(days=age)))
     run("list")

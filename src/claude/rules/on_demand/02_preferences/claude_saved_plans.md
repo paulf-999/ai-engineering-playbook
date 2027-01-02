@@ -1,11 +1,13 @@
 # 📤 Saved Plans
 
-**Purpose:** where to keep a plan, with its `intent.md` and `spec.md`, once the user approves it, so approved plans aren't lost in plan mode's scratch folder, and how to track it until it ends.
+**Purpose:** where to keep a plan awaiting approval, and one the user has approved, with its `intent.md` and `spec.md`, so neither is lost, and how to track it until it ends.
 
 - 🔗 **Spec Link:** open the plan's Spec section with a **spec.md** bullet linking the absolute path it will be saved to, marked "(saved on approval)".
 - 🔎 **Self-Check:** before submitting a plan, check it against the scoring in [`hook_enforcement_plan_review.sh`](../../../hooks/02_preferences/hook_enforcement_plan_review.sh), and ask the user about any material choice they haven't made, rather than listing it under Assumptions.
 - 📂 **Change Folder:** before starting work, make `_plans/active/YYYY/MM/YYYY_MM_DD_<topic>/` in your Claude config directory (`$CLAUDE_CONFIG_DIR`, or `~/.claude` when unset), rather than in the repo you're working in.
   - **Month:** take `YYYY/MM` from the date in the folder's name, such as `2026/12/2026_12_01_add_login/`, and keep it when the status changes.
+- 📝 **Draft Plans:** save a plan written outside plan mode and not yet approved, such as one for a new session to run, as `plan.md` in `_plans/draft/YYYY/MM/YYYY_MM_DD_<topic>/`, with the status `📝 Draft`. On approval, set the status to `🟢 Active` and move the folder to `active/`, then split the plan as below.
+- 📤 **Copies to Share:** keep a version cleaned up for others in the plan's own folder, such as `issue.md` for a GitHub issue.
 - ✂️ **Split It:** write the plan's Intent section to `intent.md` in the [layout below](#-intent-layout), its Spec section to `spec.md` in the [Spec layout](claude_plan_file_layouts.md#-spec-layout), and the rest to `plan.md` in the [Plan layout](claude_plan_file_layouts.md#-plan-layout), which links to both. Wait until approval, since plan mode lets Claude write only its own plan file.
 - 📝 **Copy in Full:** copy each section's text as approved, without shortening or rewording it.
 - 🔹 **Bullets:** in all three files, turn a paragraph of more than one sentence into a list, with a bullet for each sentence and its wording unchanged.
@@ -84,7 +86,7 @@ Write `intent.md` in this layout, with one to three lines per cell, and "none" f
 ```
 
 - ✍️ **Recording:** fill in every field on saving, with **Started** as the time of the first conversation, taken from its transcript, or "unknown" when there isn't one.
-- ✅ **Decision:** approving a plan accepts its intent. When the user abandons a plan before approving it, save its intent in `_plans/dropped/YYYY/MM/YYYY_MM_DD_<topic>/` with `**Decision:** closed`, once plan mode allows writes, beside a short `plan.md` with status `🗑️ Dropped`.
+- ✅ **Decision:** approving a plan accepts its intent. When the user abandons a plan before approving it, save its intent in `_plans/dropped/YYYY/MM/YYYY_MM_DD_<topic>/` with `**Decision:** closed`, once plan mode allows writes, beside a short `plan.md` with status `🗑️ Dropped`. If the plan has a folder in `draft/`, move that one instead of making another.
 - 🔢 **Edits:** add 1 to **Edits after Spec** for each change to `intent.md` after `spec.md` is first saved, and to **Edits after Plan** for each change to `spec.md` after `plan.md` is first saved.
 - ❓ **Open Questions:** list only minor or deferred points, since material choices are settled first.
 
@@ -94,6 +96,7 @@ Each status has its own folder in `_plans/`, holding its plans by year and month
 
 | Status | Folder | Set it when |
 |---|---|---|
+| 📝 Draft | `draft/` | The plan is written outside plan mode and awaits approval |
 | 🟢 Active | `active/` | The user approves the plan |
 | ⏸️ Parked | `parked/` | The user says to pause it |
 | ✅ Done | `done/` | The last step passes its check |

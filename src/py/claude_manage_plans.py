@@ -5,7 +5,8 @@ status line, and the month from the date its folder name starts with; a plan wit
 folder.
 Plan mode's own scratch plans live in <Claude config>/plans/, and drafts in <Claude config>/_drafts/, where
 <Claude config> is $CLAUDE_CONFIG_DIR, or ~/.claude when unset. No file is deleted or overwritten: anything that can't
-be moved safely is reported and left in place.
+be moved safely is reported and left in place. With --yes, as make install runs it, clean also creates any missing
+status folder.
 
 Usage: claude_manage_plans.py list | clean [--yes]
 """
@@ -77,6 +78,12 @@ def days_since_changed(path, today):
 def status_folders():
     """Return the folder for each status."""
     return [saved_plans_dir() / folder for folder in STATUSES.values()]
+
+
+def create_status_folders():
+    """Create any missing status folder, so the full sequence shows before each has a plan."""
+    for folder in status_folders():
+        folder.mkdir(parents=True, exist_ok=True)
 
 
 def saved_plans():
@@ -226,6 +233,8 @@ def main(argv=None, today=None):
     if args.command == "list":
         list_plans(today)
     else:
+        if args.yes:
+            create_status_folders()
         clean_plans(today, args.yes)
 
 

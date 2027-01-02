@@ -307,11 +307,17 @@ def test_list_dates_a_plan_without_a_date_by_its_file(home, capsys):
     assert "not updated for 14 days" in capsys.readouterr().out
 
 
-@pytest.mark.parametrize("args", [["list"], ["clean", "--yes"]])
-def test_no_plan_folders_is_not_an_error(home, args):
+def test_list_with_no_plan_folders_is_not_an_error(home):
     """A machine with no plans yet gets no error and no new folders."""
-    run(*args)
+    run("list")
     assert list(Path(home).iterdir()) == []
+
+
+def test_clean_with_yes_creates_every_status_folder(home):
+    """The installer's run creates each status folder, even on a machine with no plans yet."""
+    run("clean", "--yes")
+    folders = sorted(path.name for path in (home / "config/_plans").iterdir())
+    assert folders == [folder for _, folder in STATUS_FOLDERS]
 
 
 def test_clean_with_yes_prints_only_the_count(home, capsys):

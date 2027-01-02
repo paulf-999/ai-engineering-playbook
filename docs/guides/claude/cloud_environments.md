@@ -29,15 +29,20 @@ Keep the default, **Limited** with **Allow package managers** checked. It reache
 | Host | Needed For |
 |---|---|
 | ❄️ `<account>.snowflakecomputing.com` | Any dbt command that connects to Snowflake |
-| 📦 `hub.getdbt.com` | `dbt deps`, to look up packages, though [downloading them may still fail](#-dbt-packages) |
-| 🏗️ `registry.terraform.io` | `terraform init`, to find providers and modules |
+| 📦 `hub.getdbt.com` | `dbt deps`, to look up packages, though [downloading them may still fail](#-downloads-from-github) |
+| 🏗️ `registry.terraform.io` | `terraform init`, to look up providers and modules, with the same caveat |
 
 - 🚫 **Full Access:** avoid it, since it lets a session send data to any domain.
 - 🧱 **Blocked Host:** `curl` reports `CONNECT tunnel failed, response 403`, so check the host is listed.
 
-### 📦 dbt Packages
+### 📦 Downloads from GitHub
 
-Expect `dbt deps` to fail for packages from dbt's hub, though nobody has tested it in a cloud session. dbt downloads them as GitHub source archives, and cloud sessions [refuse those](https://code.claude.com/docs/en/cloud-environments#github-proxy) with a 403 unless the package's repo is attached to the session. If it fails, add that repo to the session, or keep work that needs those packages on your own machine.
+Cloud sessions [refuse GitHub source archives](https://code.claude.com/docs/en/cloud-environments#github-proxy) with a 403, unless the repo they come from is attached to the session. Nobody has tested these in a cloud session yet:
+
+- 📦 **dbt Packages:** expect `dbt deps` to fail for packages from dbt's hub, since dbt downloads them as source archives.
+- 🏗️ **Terraform Providers and Modules:** some, such as Snowflake's provider, also download from GitHub. Providers come as release files, which the docs don't say are refused, so try `terraform init` early.
+
+If a download is refused, attach its repo to the session, or keep that work on your own machine.
 
 ## 🛠️ Setup Script
 
@@ -101,5 +106,7 @@ Ask Claude in a new session:
 Run these and show me the output: terraform version, dbt --version, sqlfluff --version,
 pre-commit --version and shellcheck --version. Then run: command -v terraform dbt
 ```
+
+If you set `AIRFLOW_VERSION`, ask for `airflow version` too.
 
 Each should print the version in your script, though ShellCheck leaves off the last number of its package version. If a tool is missing, add `set -x` at the top of the script to show which command failed, then start a new session.

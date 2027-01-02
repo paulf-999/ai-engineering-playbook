@@ -166,16 +166,17 @@ def test_install_copies_every_tracked_file(full_install):
 
 
 @pytest.mark.parametrize("install", ["full_install", "default_project_install"])
-def test_no_installed_file_points_at_a_bare_on_demand_path(install, request):
-    """Each pointer names _rules_on_demand/, where on-demand files install, never the bare on_demand/ folder."""
+def test_no_installed_file_points_at_another_on_demand_folder(install, request):
+    """Each pointer names _rules_on_demand/, where on-demand files install, never on_demand/ with any other start."""
     target = request.getfixturevalue(install)
     target = target[1] if isinstance(target, tuple) else target
+    other_folder = re.compile(rb"(?<!_rules)[`_]on_demand/")
     stale = [
         str(path.relative_to(target))
         for path in target.rglob("*")
-        if path.is_file() and "backups" not in path.parts and b"`on_demand/" in path.read_bytes()
+        if path.is_file() and "backups" not in path.parts and other_folder.search(path.read_bytes())
     ]
-    assert not stale, f"these files name `on_demand/ rather than `_rules_on_demand/: {stale}"
+    assert not stale, f"these files name an on_demand/ folder other than _rules_on_demand/: {stale}"
 
 
 def climbing_links(path):

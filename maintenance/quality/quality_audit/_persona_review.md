@@ -25,7 +25,7 @@ Ranked by number of readers, then impact. No issue tracks the open ones yet:
 | 📖 **The README doesn't say** it's for dbt, Airflow and Snowflake teams, or what it costs | All three | Kept by choice, to keep the README [short and plain](https://github.com/paulf-999/ai-engineering-playbook/pull/404). The getting-started guide says both |
 | 🔧 **No one place to swap in your own conventions:** a reinstall overwrites edits | Engineer, manager | Open |
 | 📦 **No smaller install**, such as data engineering only, or safety and workflow only | Engineer, manager | Open |
-| 📂 **Rules may not load when expected:** dbt rules skip `snapshots/` and `macros/`, and SQL asked for in chat may get none | Engineer, analyst | Open |
+| 📂 **Rules may not load when expected:** Airflow rules skip a DAG's `config.yaml`, and SQL asked for in chat may get none | Engineer, analyst | Open |
 | 🔢 **`limit_rows()` makes dev totals wrong by design** | Engineer, analyst | Partly fixed: the [macro's rule](../../../src/claude/rules/on_demand/style_guides/dbt/_macros_and_keys_team_conventions.md) has Claude warn you, but the guide doesn't |
 | 🔑 **Claude can't read `~/.dbt/profiles.yml`**, but the guide mentions only `.env` | Engineer, analyst | Open |
 | 📸 **The snapshot convention scored lowest** in blind review, at 2 out of 5 | Engineer, manager | Open, as the [governance audit](../governance_audit.md#-what-needs-a-decision) notes |

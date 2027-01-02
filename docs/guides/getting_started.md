@@ -81,7 +81,7 @@ The [before-and-after example](../other/rules_evidence/dbt_before_and_after.md) 
 
 - 📂 **Check the Files Landed:** look for `.claude/rules/` and `.claude/.playbook_install_manifest` in the repo, or the same in `~/.claude` for an "Everywhere" install.
 - 🔄 **Start a New Session:** Claude Code reads the instructions when a session starts.
-- 📄 **Open a Matching File:** dbt rules load only once Claude works on a file under `models/`, so ask about a specific model.
+- 📄 **Open a Matching File:** dbt rules load only once Claude works on a file under `models/`, `snapshots/` or `macros/`, or on `dbt_project.yml`, so ask about a specific model.
 - 🏛️ **Check for Your Own Style:** in a project with a clear style of its own, [Claude follows that](#-what-the-rules-assume), so its dbt and Airflow work may look much the same as before.
 
 ## ↩️ 6. Undo It

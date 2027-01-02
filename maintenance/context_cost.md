@@ -35,13 +35,13 @@ This page belongs to the repo's maintenance records. `make context_cost` writes 
 |---|---|---|
 | 1 | `rules/always_on/02_preferences/claude_output_format.md` | ~227 |
 | 2 | `rules/always_on/02_preferences/claude_pr_review.md` | ~68 |
-| 3 | `rules/always_on/02_preferences/claude_working_files.md` | ~185 |
+| 3 | `rules/always_on/02_preferences/claude_working_files.md` | ~231 |
 | 4 | `rules/always_on/02_preferences/claude_working_habits.md` | ~163 |
 | 5 | `rules/always_on/02_preferences/claude_writing_style.md` | ~271 |
 | 6 | `skills/_claude_skills/claude-capture-session-prompts/SKILL.md` (description) | ~39 |
 | 7 | `skills/_claude_skills/claude-kaizen/SKILL.md` (description) | ~0 |
 | 8 | `skills/_claude_skills/daily-focus/SKILL.md` (description) | ~0 |
-| | **Subtotal** | **~955** |
+| | **Subtotal** | **~1000** |
 
 ## 💤 Only When Needed
 

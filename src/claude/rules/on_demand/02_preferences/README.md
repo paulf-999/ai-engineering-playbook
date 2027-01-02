@@ -9,5 +9,5 @@
 | 🧱 [`claude_markdown_style.md`](claude_markdown_style.md) | Heading, list and table layout, so every page scans the same way |
 | 📐 [`claude_plan_file_layouts.md`](claude_plan_file_layouts.md) | The headings and fields in a saved plan's `spec.md` and `plan.md`, and the measures from them |
 | 🔁 [`claude_pr_review_loop.md`](claude_pr_review_loop.md) | Reviewing and fixing a new PR in a capped loop, and which ones get a single review |
-| 📤 [`claude_saved_plans.md`](claude_saved_plans.md) | Where approved plans are saved, and how they're tracked until they end |
+| 📤 [`claude_saved_plans.md`](claude_saved_plans.md) | Where draft and approved plans are saved, and how they're tracked until they end |
 | 🗂️ [`claude_working_files/`](claude_working_files/) | Saving drafts, error write-ups and TODOs |

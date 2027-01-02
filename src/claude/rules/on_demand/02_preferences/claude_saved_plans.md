@@ -6,6 +6,8 @@
 - 🔎 **Self-Check:** before submitting a plan, check it against the scoring in [`hook_enforcement_plan_review.sh`](../../../hooks/02_preferences/hook_enforcement_plan_review.sh), and ask the user about any material choice they haven't made, rather than listing it under Assumptions.
 - 📂 **Change Folder:** before starting work, make `_plans/active/YYYY/MM/YYYY_MM_DD_<topic>/` in your Claude config directory (`$CLAUDE_CONFIG_DIR`, or `~/.claude` when unset), rather than in the repo you're working in.
   - **Month:** take `YYYY/MM` from the date in the folder's name, such as `2026/12/2026_12_01_add_login/`, and keep it when the status changes.
+- 📝 **Draft Plans:** save a plan written outside plan mode and not yet approved, such as one for a new session to run, as `plan.md` in `_plans/draft/YYYY/MM/YYYY_MM_DD_<topic>/`, with the status `📝 Draft`. On approval, move the folder to `active/`, then split the plan as below.
+- 📤 **Copies to Share:** keep a version cleaned up for others in the plan's own folder, such as `issue.md` for a GitHub issue.
 - ✂️ **Split It:** write the plan's Intent section to `intent.md` in the [layout below](#-intent-layout), its Spec section to `spec.md` in the [Spec layout](claude_plan_file_layouts.md#-spec-layout), and the rest to `plan.md` in the [Plan layout](claude_plan_file_layouts.md#-plan-layout), which links to both. Wait until approval, since plan mode lets Claude write only its own plan file.
 - 📝 **Copy in Full:** copy each section's text as approved, without shortening or rewording it.
 - 🔹 **Bullets:** in all three files, turn a paragraph of more than one sentence into a list, with a bullet for each sentence and its wording unchanged.
@@ -94,6 +96,7 @@ Each status has its own folder in `_plans/`, holding its plans by year and month
 
 | Status | Folder | Set it when |
 |---|---|---|
+| 📝 Draft | `draft/` | The plan is written outside plan mode and awaits approval |
 | 🟢 Active | `active/` | The user approves the plan |
 | ⏸️ Parked | `parked/` | The user says to pause it |
 | ✅ Done | `done/` | The last step passes its check |

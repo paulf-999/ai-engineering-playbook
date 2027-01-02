@@ -15,7 +15,7 @@ import re
 from datetime import date
 from pathlib import Path
 
-STATUSES = ["Active", "Parked", "Done", "Dropped"]
+STATUSES = ["Draft", "Active", "Parked", "Done", "Dropped"]
 MAX_AGE_DAYS = 14
 STATUS_LINE = re.compile(r"^\*\*Plan status:\*\*(.*)$", re.MULTILINE | re.IGNORECASE)
 # The emoji before the status word is optional
@@ -158,7 +158,7 @@ def list_plans(today):
         flags = []
         if folder != filed_path(folder, status):
             flags.append(f"misfiled in {folder.parent.relative_to(config_dir())}/")
-        if status == "Active" and days >= MAX_AGE_DAYS:
+        if status in ("Draft", "Active") and days >= MAX_AGE_DAYS:
             flags.append(f"not updated for {days} days")
         groups[status].append(f"{folder.name}{' — ' if flags else ''}{', '.join(flags)}")
     groups["Missing or unrecognised status"] = unknown

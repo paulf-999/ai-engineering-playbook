@@ -1,6 +1,6 @@
 ---
 name: Claude plan
-about: Share an approved Claude plan for a change to this repo
+about: Share a Claude plan for a change to this repo
 title: 'Claude Plan: '
 labels: 'claude-plan'
 assignees: ''

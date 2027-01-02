@@ -1,4 +1,4 @@
-# 📌 Plan Issues
+# 📌 Claude Plan GitHub Issues
 
 **Purpose:** how to share approved plans as GitHub issues, only in a repo with `.github/ISSUE_TEMPLATE/claude_plan.md`. In any other repo, skip this rule.
 

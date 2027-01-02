@@ -1,4 +1,4 @@
-"""daily-focus' script sets up its data folder outside Git repos, logs ideas and time boxes, and gathers the brief."""
+"""claude-daily-focus' script sets up its data folder outside Git, logs ideas and time boxes, and gathers the brief."""
 
 import configparser
 import importlib.util
@@ -9,7 +9,7 @@ from datetime import date, datetime, timedelta
 import pytest
 from _paths import REPO_ROOT
 
-SCRIPT = REPO_ROOT / "src/claude/skills/_claude_skills/daily-focus/scripts/daily_focus.py"
+SCRIPT = REPO_ROOT / "src/claude/skills/_claude_skills/claude-daily-focus/scripts/daily_focus.py"
 spec = importlib.util.spec_from_file_location("daily_focus", SCRIPT)
 daily_focus = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(daily_focus)
@@ -31,7 +31,7 @@ def read_files(folder):
 def test_setup_creates_the_config_and_logs(config_dir):
     """A first setup creates 3 files in the default folder, with a config that parses."""
     assert daily_focus.main(["setup"]) == 0
-    folder = config_dir / "_skill_data" / "daily_focus"
+    folder = config_dir / "_skill_data" / "claude_daily_focus"
     assert set(read_files(folder)) == {"config.ini", "ideas.md", "timebox_log.md"}
     config = configparser.ConfigParser(interpolation=None)
     config.read(folder / "config.ini", encoding="utf-8")
@@ -95,7 +95,7 @@ def logs(config_dir, monkeypatch):
         monkeypatch.setattr("sys.stdin", io.StringIO(text))
         return daily_focus.main(list(arguments))
 
-    return config_dir / "_skill_data" / "daily_focus", run
+    return config_dir / "_skill_data" / "claude_daily_focus", run
 
 
 def stamp(minutes_ago):
@@ -158,7 +158,7 @@ def test_logging_refuses_empty_text_a_missing_file_or_a_repo(logs, capsys):
     assert read_files(folder) == before, "a refused idea was written"
     (folder / "ideas.md").unlink()
     assert run("idea", "quick", text="x") == 1
-    assert "Run /daily-focus setup" in capsys.readouterr().err
+    assert "Run /claude-daily-focus setup" in capsys.readouterr().err
 
 
 @pytest.mark.parametrize("minutes", ["0", "-5", "1.5", "soon"])

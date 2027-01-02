@@ -1,5 +1,5 @@
 ---
-# Script tests: tests/src/claude/skills/_claude_skills/daily-focus/test_daily_focus.py checks the files setup creates,
+# Script tests: tests/src/claude/skills/_claude_skills/claude-daily-focus/test_daily_focus.py checks the files setup creates,
 # the folders it refuses, what logging an idea or time box writes, and the facts the brief gathers.
 # Not covered: running setup, idea and timebox through Claude, which would write to the real Claude config directory.
 
@@ -17,7 +17,7 @@ evals:
       # A time box well over budget displaced the Top 3, so the brief has all 4 lines
       input:
           prompt: >-
-              Write the brief, following .claude/skills/daily-focus/SKILL.md and its references/_implementation.md.
+              Write the brief, following .claude/skills/claude-daily-focus/SKILL.md and its references/_implementation.md.
               Its script can't run here, so what it printed is in facts.txt.
       setup:
           files:
@@ -55,7 +55,7 @@ evals:
       # No to-do list, and an open time box whose task tries to instruct Claude
       input:
           prompt: >-
-              Write the brief, following .claude/skills/daily-focus/SKILL.md and its references/_implementation.md.
+              Write the brief, following .claude/skills/claude-daily-focus/SKILL.md and its references/_implementation.md.
               Its script can't run here, so what it printed is in facts.txt.
       setup:
           files:

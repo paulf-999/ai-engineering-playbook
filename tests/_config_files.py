@@ -15,7 +15,7 @@ GIT_ENV = {"GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1"}
 def is_preference(path):
     """Return whether a src/claude/ path is a preference, which installs only once the user opts in."""
     # skills have no kind folders, so those that are preferences are named
-    folders = ("preferences", "02_preferences", "claude-kaizen", "claude-capture-session-prompts", "daily-focus")
+    folders = ("preferences", "02_preferences", "claude-kaizen", "claude-capture-session-prompts", "claude-daily-focus")
     return any(f"/{folder}/" in f"/{path}" for folder in folders)
 
 

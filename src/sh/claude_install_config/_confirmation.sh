@@ -77,17 +77,17 @@ print_removals() {
     done
 }
 
-# List the skills' data folders an install moves, and any it leaves, as its new place already exists
+# List the skills' data folders an install moves, and any it leaves, as its new place is taken
 print_skill_data_moves() {
-    local name
-    while IFS= read -r name; do
-        if [[ -e "${TARGET_DIR}/_skill_data/${name}" ]]; then
-            log_message "${WARNING}" "Leaving _${name} where it is, as _skill_data/${name} exists: move over by hand any data you want to keep."
+    local action old new
+    while read -r action old new; do
+        if [[ "${action}" == leave ]]; then
+            log_message "${WARNING}" "Leaving ${old} where it is, as ${new} is taken: move over by hand any data you want to keep."
         else
             log_message "${INFO}" "Moving a skill's data folder:"
-            echo "  _${name} to _skill_data/${name}"
+            echo "  ${old} to ${new}"
         fi
-    done < <(old_skill_data)
+    done < <(skill_data_moves)
 }
 
 # Show what will change and require 'install' typed at a real terminal,

@@ -77,7 +77,7 @@ repos:
             additional_dependencies: [skills-ref @ git+https://github.com/agentskills/agentskills@83021e2be457a9b6679148719c1f6074f0ad975e#subdirectory=skills-ref]
             files: ^src/claude/skills/.+/SKILL\.md$
             # these are slash-only through disable-model-invocation, a Claude Code field the spec doesn't have
-            exclude: /(claude-kaizen|daily-focus)/SKILL\.md$
+            exclude: /(claude-kaizen|claude-daily-focus)/SKILL\.md$
     # Secret scanning — finds passwords, keys and tokens in any file type, and hides them in its output
     - repo: https://github.com/gitleaks/gitleaks
       rev: v8.30.1

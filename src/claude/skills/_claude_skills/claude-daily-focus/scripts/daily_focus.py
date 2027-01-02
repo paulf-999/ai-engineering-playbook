@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Log ideas and time boxes, in a data folder that never enters Git, and gather the facts for a daily brief.
 
-The data folder is ``DAILY_FOCUS_DIR``, or ``_skill_data/daily_focus/`` in the Claude config directory
+The data folder is ``DAILY_FOCUS_DIR``, or ``_skill_data/claude_daily_focus/`` in the Claude config directory
 (``CLAUDE_CONFIG_DIR``, or ``~/.claude`` when unset).
 
 Usage::
@@ -62,7 +62,7 @@ class TimeBox(NamedTuple):
 
 
 CONFIG_TEMPLATE = """\
-# Settings for /daily-focus brief.
+# Settings for /claude-daily-focus brief.
 # Lines starting with # are notes.
 
 [paths]
@@ -105,7 +105,7 @@ def config_dir() -> Path:
 
 def data_dir() -> Path:
     """Return the folder that holds the config and logs, whether or not it exists yet."""
-    return Path(os.environ.get("DAILY_FOCUS_DIR") or config_dir() / "_skill_data" / "daily_focus").expanduser()
+    return Path(os.environ.get("DAILY_FOCUS_DIR") or config_dir() / "_skill_data" / "claude_daily_focus").expanduser()
 
 
 def enclosing_repo(folder: Path) -> Path | None:
@@ -213,7 +213,9 @@ def log(args: argparse.Namespace) -> int:
     """Run a logging action, returning 1 without writing when it can't be logged."""
     folder = data_dir()
     path = folder / ("ideas.md" if args.action == "idea" else "timebox_log.md")
-    problem = folder_problem(folder) or (None if path.exists() else f"{path} doesn't exist. Run /daily-focus setup.")
+    problem = folder_problem(folder) or (
+        None if path.exists() else f"{path} doesn't exist. Run /claude-daily-focus setup."
+    )
     closing = args.action == "timebox" and args.minutes == "done"
     text = "" if problem or closing else table_cell(sys.stdin.read())
     if not (problem or closing or text):

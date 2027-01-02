@@ -10,14 +10,14 @@
 | A PR conflicts on `context_cost.md` | [Context Cost Conflicts](#-context-cost-conflicts) |
 | Every check passed, but GitHub won't merge | [Green PR That Won't Merge](#-green-pr-that-wont-merge) |
 | A workflow needs a new trigger | [New Workflow Events](#-new-workflow-events) |
-| Claude needs to check where an install puts files | [Install Previews](#-install-previews) |
+| Claude needs to check what an install would change | [Install Previews](#-install-previews) |
 
 ## 💰 Context Cost Conflicts
 
 [`context_cost.md`](context_cost.md) is generated, so two open PRs that change `src/claude/` can conflict on it. Merge them one at a time. To fix a conflict:
 
 1. Merge `main` into the branch.
-2. Run `git checkout --theirs maintenance/context_cost.md`, then `make context_cost`.
+2. Run `git checkout --theirs maintenance/context_cost.md`, then `make context_cost` and `git add maintenance/context_cost.md`.
 3. Run `make test` and `pre-commit run --all-files`, then commit and push.
 
 ## 🚦 Green PR That Won't Merge
@@ -35,4 +35,4 @@ That policy allows only `pull_request`, `pull_request_target`, `push`, `schedule
 
 ## 📦 Install Previews
 
-Claude never runs the real install, and the script refuses `YES=1` inside Claude Code. To check where files would land, Claude sets `CLAUDE_CONFIG_DIR` to a scratch folder, runs `make install` in a pseudo-terminal and answers `n`. That lists every path and writes nothing.
+Claude never runs the real install, and the script refuses `YES=1` inside Claude Code. To check what it would change, Claude sets `CLAUDE_CONFIG_DIR` to a scratch folder, runs `make install` in a pseudo-terminal and answers `n`. That shows the target folder, the number of files and any it would replace, remove or move, and writes nothing there.

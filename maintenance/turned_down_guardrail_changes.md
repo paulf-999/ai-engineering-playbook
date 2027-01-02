@@ -3,7 +3,7 @@
 > [!NOTE]
 > **For Repo Maintainers Only:** you don't need this page to install or use the Claude Code instructions.
 
-**Purpose:** changes to the [AI guardrails](../docs/guides/claude/ai_guardrails.md) that the maintainer turned down between 2026-11-18 and 2027-01-02, so nobody suggests them again without new evidence.
+**Purpose:** changes to the [AI guardrails](../docs/guides/claude/ai_guardrails.md), and the reviews around them, that the maintainer turned down between 2026-11-18 and 2027-01-02, so nobody suggests them again without new evidence.
 
 | Guardrail | Change turned down | Reason |
 |---|---|---|

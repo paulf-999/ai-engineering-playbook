@@ -56,6 +56,8 @@ def commit(repo, message, **env):
 def write_transcript(tmp_path, *calls, failed=(), started=None, cwd=None):
     """Write a session transcript of an Edit call per path and a Bash call per string or input, and return its path.
 
+    An input with no command is a Read call's.
+
     A Bash call listed in failed gets an error result, and started is the session's first timestamp. Call number n runs
     for 5 seconds from 10 * n seconds after CALLS_START, and a file an Edit call names is dated 3 seconds into it.
     """
@@ -67,7 +69,7 @@ def write_transcript(tmp_path, *calls, failed=(), started=None, cwd=None):
         if isinstance(call_for, str):
             call = {"type": "tool_use", "name": "Bash", "input": {"command": call_for}}
         elif isinstance(call_for, dict):
-            call = {"type": "tool_use", "name": "Bash", "input": call_for}
+            call = {"type": "tool_use", "name": "Bash" if "command" in call_for else "Read", "input": call_for}
         else:
             call = {"type": "tool_use", "name": "Edit", "input": {"file_path": str(call_for)}}
             # date the file to when this call edited it, unless the test has already given it an older date
@@ -174,10 +176,12 @@ def test_a_further_change_is_blocked_again(tmp_path, repo):
     assert result.returncode == BLOCKED, f"a further change should be blocked:\n{result.stderr}"
 
 
-def test_changes_this_session_didnt_make_are_left_alone(tmp_path, repo):
-    """With a transcript showing no edit to a changed file, such as another session's change, the stop is allowed."""
+@pytest.mark.parametrize("call", ["edit_elsewhere", "read_it"])
+def test_changes_this_session_didnt_make_are_left_alone(tmp_path, repo, call):
+    """With a transcript showing no edit to a changed file, or only a Read of it, the stop is allowed."""
     (repo / "app.py").write_text("print('changed elsewhere')\n")
-    result = run_hook(tmp_path, repo, transcript=write_transcript(tmp_path, tmp_path / "elsewhere.py"))
+    made = {"edit_elsewhere": tmp_path / "elsewhere.py", "read_it": {"file_path": str(repo / "app.py")}}[call]
+    result = run_hook(tmp_path, repo, transcript=write_transcript(tmp_path, made))
     assert result.returncode == 0, f"another session's change shouldn't block this one:\n{result.stderr}"
 
 
@@ -311,6 +315,7 @@ def test_a_failed_or_skipped_check_is_blocked_until_all_pass(tmp_path, repo, run
         ("(make test; git status) |& tail -1", BLOCKED),
         ("make test | tail -1; echo 'set -o pipefail'", BLOCKED),
         ("make test | tail -1; set -o pipefail", BLOCKED),
+        ("make test | tail -1 && echo pipefail", BLOCKED),
         ("set -o pipefail; make test 2>&1 | tail -1 && git status", 0),
         ("set -euo pipefail\nmake test | tail -1", 0),
         ("git status | head -1; make test", 0),

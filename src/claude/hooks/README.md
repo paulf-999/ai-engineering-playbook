@@ -19,9 +19,9 @@ When Claude stops after changing files other than markdown, committed or not, th
 - ⏩ **Markdown:** `.md` files never trigger it, as they rarely break a check. In this repo, GitHub still runs the tests and linters on the PR.
 - 🌳 **Worktrees:** it tests each worktree of the repo this session changed. A check counts for the last worktree named before it in its command, or else the one it started in.
 - 📝 **Changed Files:** git lists them, and one counts if it changed after the session started and its name appears in one of Claude's edits or commands.
-- 🧪 **Checks That Count:** each check's latest run must succeed, and end after the newest change. One with a pipe after it, such as `make test | tail`, counts only if the command sets `pipefail`, and one followed by `&`, or by `;`, a new line or `||` and another command, doesn't count, since each can hide a failure.
-- 🔔 **Extra Reminders:** it may ask again after a check inside a wrapper, such as `timeout 60 make test`, after one command checks two worktrees, or when a later command, such as `git pull`, rewrites a checked file.
-- 🕳️ **Rare Misses:** it can accept a check run in the wrong folder or only named in a commit message, or miss a failed rerun inside a wrapper.
+- 🧪 **Checks That Count:** each check's latest run must succeed, and end after the newest change. One with a pipe after it, such as `make test | tail`, counts only if the command sets `pipefail` first, and one followed by `&`, or by `;`, a new line or `||` and another command, doesn't count, since each can hide a failure.
+- 🔔 **Extra Reminders:** it may ask again after a check run through a wrapper or path, such as `timeout 60 make test` or `.venv/bin/pre-commit`, after one command checks two worktrees, or when a later command, such as `git pull`, rewrites a checked file.
+- 🕳️ **Rare Misses:** it can accept a check run in the wrong folder or only named in quoted text, such as a commit message, or miss a failed rerun through a wrapper or path.
 
 ## 🔍 Plan Review
 

@@ -23,12 +23,12 @@ STATE_DIR="${TMPDIR:-/tmp}/claude_done_checks"
 # Functions
 #=======================================================================
 
-# Print the session's tool calls in the transcript at $1 as a JSON list, each with its text, outcome and end time
+# Print the edits and commands in the transcript at $1 as a JSON list, each with its text, outcome and end time
 session_calls() {
     jq -nc '
         [inputs | select(.type | IN("assistant", "user")) | {timestamp, cwd} + (.message.content[]? | objects)] as $all
         | (reduce ($all[] | select(.type == "tool_result")) as $item ({}; .[$item.tool_use_id] = $item)) as $results
-        | [$all[] | select(.type == "tool_use") | $results[.id] as $result
+        | [$all[] | select(.type == "tool_use" and (.name | test("Bash|Edit|Write"))) | $results[.id] as $result
             | {cwd, text: (.input.command // .input.file_path // .input.notebook_path // "" | tostring),
                 passed: (.name == "Bash" and .input.run_in_background != true and $result.is_error != true),
                 end: ($result.timestamp // "" | sub("\\.[0-9]+Z$"; "Z") | try fromdateiso8601 catch 0)}]' \
@@ -84,7 +84,8 @@ checks_passed() {
         . as $calls | all($commands | split("\n")[]; . as $check
             | ("(^|[;&|(\n])\\s*(\\w+=\\S*\\s+)*" + gsub("(?<c>[^\\w ])"; "\\\(.c)") + "(?![\\w-])") as $run
             | [$calls[] | select((.text | test($run)) and place($run) == $root)] | last
-            | . != null and .passed and .end >= $newest and (.text | contains("pipefail") as $pipes | after($run)
+            | . != null and .passed and .end >= $newest and (.text
+                | test("(^|[;&(\n])\\s*set\\s+-[^;&|\n]*pipefail[\\s\\S]*" + $run) as $pipes | after($run)
                 | gsub("-m\\s+(\"[^\"]*\"|\u0027[^\u0027]*\u0027)|\\\\\n|\\d?>&\\d|&>|&&\\s*"; " ")
                 | if $pipes then gsub("\\|(?!\\|)"; " ") else . end
                 | test("^[^|;&\n]*[;)\\s]*$")))' <<< "${2}" > /dev/null 2>&1
@@ -105,8 +106,7 @@ REPO="$(field cwd)"
 ROOT="$(git -C "${REPO}" rev-parse --show-toplevel 2> /dev/null)" || exit 0
 
 # stop_hook_active is true once a stop hook has sent Claude back this turn, so any other stop starts the count again
-BLOCKS_FILE="${STATE_DIR}/${SESSION}_blocks"
-BLOCKS=0
+BLOCKS_FILE="${STATE_DIR}/${SESSION}_blocks" BLOCKS=0
 [[ "$(field stop_hook_active)" != "true" ]] || BLOCKS="$(cat "${BLOCKS_FILE}" 2> /dev/null || echo 0)"
 
 TRANSCRIPT="$(field transcript_path)"

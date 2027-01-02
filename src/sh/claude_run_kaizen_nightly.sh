@@ -2,7 +2,7 @@
 set -euo pipefail  # Fail fast, including on unset variables and errors anywhere in a pipeline.
 
 # Description: Run claude-kaizen unattended: draft one rule from the playbook's feedback notes in a scratch worktree,
-#              A/B test it, and open a draft PR only when it helps, logging every exit to _claude_kaizen/nightly.log
+#              A/B test it, and open a draft PR only when it helps, logging every exit to _skill_data/claude_kaizen/nightly.log
 # Usage: src/sh/claude_run_kaizen_nightly.sh (KAIZEN_REPO and KAIZEN_MEMORY_DIR override the repo and notes folder)
 
 # Load reusable shell script vars & functions
@@ -21,7 +21,7 @@ REPO="${KAIZEN_REPO:-$(dirname "$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-pa
 CONFIG_DIR="${CLAUDE_CONFIG_DIR:-${HOME}/.claude}"
 # auto-memory names a project's folder after its path, with every other character turned into a dash
 MEMORY_DIR="${KAIZEN_MEMORY_DIR:-${CONFIG_DIR}/projects/${REPO//[^A-Za-z0-9]/-}/memory}"
-KAIZEN_DIR="${CONFIG_DIR}/_claude_kaizen"
+KAIZEN_DIR="${CONFIG_DIR}/_skill_data/claude_kaizen"
 TODAY="$(date +%Y-%m-%d)"
 BRANCH="feature/kaizen_rule_${TODAY//-/_}"
 # new feedback notes needed before a run
@@ -113,6 +113,11 @@ EOF
 #=======================================================================
 print_section_header "${DEBUG}" "Script execution started."
 
+# creating the new folder here would stop make install moving the old logs into it, so the run would forget past rejections
+if [[ -d "${CONFIG_DIR}/_claude_kaizen" && ! -e "${KAIZEN_DIR}" ]]; then
+    log_message "${ERROR}" "Run make install first, to move _claude_kaizen to _skill_data/claude_kaizen."
+    exit 1
+fi
 mkdir -p "${KAIZEN_DIR}/locks"
 # mkdir is atomic, and the lock stays, so a second start the same day exits even after the first has finished
 mkdir "${KAIZEN_DIR}/locks/nightly_${TODAY}" 2> /dev/null || finish already_ran

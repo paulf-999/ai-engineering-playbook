@@ -31,7 +31,7 @@ def read_files(folder):
 def test_setup_creates_the_config_and_logs(config_dir):
     """A first setup creates 3 files in the default folder, with a config that parses."""
     assert daily_focus.main(["setup"]) == 0
-    folder = config_dir / "_daily_focus"
+    folder = config_dir / "_skill_data" / "daily_focus"
     assert set(read_files(folder)) == {"config.ini", "ideas.md", "timebox_log.md"}
     config = configparser.ConfigParser(interpolation=None)
     config.read(folder / "config.ini", encoding="utf-8")
@@ -95,7 +95,7 @@ def logs(config_dir, monkeypatch):
         monkeypatch.setattr("sys.stdin", io.StringIO(text))
         return daily_focus.main(list(arguments))
 
-    return config_dir / "_daily_focus", run
+    return config_dir / "_skill_data" / "daily_focus", run
 
 
 def stamp(minutes_ago):

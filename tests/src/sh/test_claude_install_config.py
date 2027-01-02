@@ -255,6 +255,55 @@ def test_files_the_repo_removed_are_backed_up_then_removed_and_outside_paths_lef
     assert (target / "CLAUDE.md").is_file(), "the config should be installed"
 
 
+def old_layout(target):
+    """Write a config from before skills shared _skill_data/, and return its skills' data by new path."""
+    data = {"daily_focus/ideas.md": "an idea\n", "claude_kaizen/locks/nightly": "", "claude_kaizen/runs.log": "a run\n"}
+    files = {f"_{path}": text for path, text in data.items()}
+    files |= {"_on_demand/old.md": "old rule\n", ".playbook_install_manifest": "_on_demand/old.md\n"}
+    for path, text in files.items():
+        (target / path).parent.mkdir(parents=True, exist_ok=True)
+        (target / path).write_text(text)
+    return {f"_skill_data/{path}": text for path, text in data.items()}
+
+
+def test_an_upgrade_ends_with_a_new_installs_layout_and_keeps_skill_data(tmp_path):
+    """Upgrading an old layout gives a new install's files, plus each skill's data, moved into _skill_data/."""
+    new, upgraded = tmp_path / "new", tmp_path / "upgraded"
+    new.mkdir()
+    data = old_layout(upgraded)
+    for target in (new, upgraded):
+        result = run_install(target, answer="install")
+        assert result.returncode == 0, f"install should succeed:\n{result.stdout}{result.stderr}"
+    assert installed_files(upgraded) == installed_files(new) | set(data), "only the skills' data should differ"
+    assert {path: (upgraded / path).read_text() for path in data} == data, "the data should move unchanged"
+    left = [name for name in ("_on_demand", "_daily_focus", "_claude_kaizen") if (upgraded / name).exists()]
+    assert not left, f"no old folder should stay: {left}"
+
+
+def test_skill_data_moves_are_listed_before_you_confirm(tmp_path):
+    """The prompt names each data folder it would move, and cancelling moves nothing."""
+    old_layout(tmp_path)
+    result = run_install(tmp_path, answer="no")
+    for name in ("daily_focus", "claude_kaizen"):
+        assert f"  _{name} to _skill_data/{name}\n" in result.stdout, result.stdout
+        assert (tmp_path / f"_{name}").is_dir(), "nothing should move before you confirm"
+    assert not (tmp_path / "_skill_data").exists(), "cancelling should create nothing"
+
+
+def test_moving_skill_data_never_overwrites(tmp_path):
+    """A data folder whose new place exists stays where it is, with a warning, and the other still moves."""
+    old_layout(tmp_path)
+    newer = tmp_path / "_skill_data" / "daily_focus" / "ideas.md"
+    newer.parent.mkdir(parents=True)
+    newer.write_text("a newer idea\n")
+    result = run_install(tmp_path, answer="install")
+    assert result.returncode == 0, f"install should succeed:\n{result.stdout}{result.stderr}"
+    assert "Leaving _daily_focus where it is" in result.stdout, result.stdout
+    assert newer.read_text() == "a newer idea\n", "the data at the new place should be untouched"
+    assert (tmp_path / "_daily_focus" / "ideas.md").read_text() == "an idea\n", "the old data should stay"
+    assert (tmp_path / "_skill_data" / "claude_kaizen" / "runs.log").is_file(), "the other folder should still move"
+
+
 def plan_hook_commands(target, hook_file="hook_enforcement_plan_sections.sh"):
     """Return the ExitPlanMode hook commands in the target's settings.json that run hook_file, default plan sections."""
     settings = json.loads((target / "settings.json").read_text())

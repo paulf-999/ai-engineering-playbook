@@ -77,6 +77,19 @@ print_removals() {
     done
 }
 
+# List the skills' data folders an install moves, and any it leaves, as its new place already exists
+print_skill_data_moves() {
+    local name
+    while IFS= read -r name; do
+        if [[ -e "${TARGET_DIR}/_skill_data/${name}" ]]; then
+            log_message "${WARNING}" "Leaving _${name} where it is, as _skill_data/${name} exists: move over by hand any data you want to keep."
+        else
+            log_message "${INFO}" "Moving a skill's data folder:"
+            echo "  _${name} to _skill_data/${name}"
+        fi
+    done < <(old_skill_data)
+}
+
 # Show what will change and require 'install' typed at a real terminal,
 # unless YES=1 opts out outside Claude Code, which sets CLAUDECODE in its Bash tool
 confirm_install() {
@@ -88,6 +101,7 @@ confirm_install() {
     log_message "${INFO}" "Installing ${#SOURCE_FILES[@]} file(s) into ${TARGET_DIR}."
     print_replacements
     print_removals
+    print_skill_data_moves
     print_opt_in_note
     echo
     echo "It also updates settings.json, backing up anything it changes to $(dirname "${BACKUP_DIR}")."

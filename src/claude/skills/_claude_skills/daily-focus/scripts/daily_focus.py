@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Log ideas and time boxes, in a data folder that never enters Git, and gather the facts for a daily brief.
 
-The data folder is ``DAILY_FOCUS_DIR``, or ``_daily_focus/`` in the Claude config directory (``CLAUDE_CONFIG_DIR``, or
-``~/.claude`` when unset).
+The data folder is ``DAILY_FOCUS_DIR``, or ``_skill_data/daily_focus/`` in the Claude config directory
+(``CLAUDE_CONFIG_DIR``, or ``~/.claude`` when unset).
 
 Usage::
 
@@ -105,7 +105,7 @@ def config_dir() -> Path:
 
 def data_dir() -> Path:
     """Return the folder that holds the config and logs, whether or not it exists yet."""
-    return Path(os.environ.get("DAILY_FOCUS_DIR") or config_dir() / "_daily_focus").expanduser()
+    return Path(os.environ.get("DAILY_FOCUS_DIR") or config_dir() / "_skill_data" / "daily_focus").expanduser()
 
 
 def enclosing_repo(folder: Path) -> Path | None:

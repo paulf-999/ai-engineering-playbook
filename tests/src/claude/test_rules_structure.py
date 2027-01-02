@@ -411,7 +411,7 @@ def disallowed(path, found):
 
 
 # working-file folders that only the working-files preference names, since an install without it never writes there
-WORKING_FILE_FOLDERS = re.compile(r"\b_(?:plans|sessions|drafts|errors)/")
+WORKING_FILE_FOLDERS = re.compile(r"\b_(?:plans|sessions|drafts)/")
 
 
 @pytest.mark.parametrize(

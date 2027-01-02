@@ -55,6 +55,8 @@ run_install() {
     register_settings
     # Source: this script
     file_plans
+    # Source: _file_changes.sh
+    prune_backups
 }
 
 # Remove what the last install added, after a typed confirmation

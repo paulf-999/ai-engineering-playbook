@@ -7,7 +7,7 @@
 | Test | What it checks |
 |---|---|
 | 📦 [test_claude_install_config.py](test_claude_install_config.py) | The install script copies `src/claude/` into a Claude config directory, correcting links, after a typed `install`, and uninstalls it |
-| 🗂️ [claude_install_config/test_file_handling.py](claude_install_config/test_file_handling.py) | The install's file libraries pick, render, compare and back up files |
+| 🗂️ [claude_install_config/test_file_handling.py](claude_install_config/test_file_handling.py) | The install's file libraries pick, render, compare and back up files, and delete old backups |
 | ⌨️ [claude_install_config/test_confirmation.py](claude_install_config/test_confirmation.py) | Install confirmations accept only the exact word and explain each removal |
 | ⚙️ [claude_install_config/test_settings.py](claude_install_config/test_settings.py) | The install merges hooks and deny rules into `settings.json`, strips dead hooks and keeps everything else |
 | 📊 [test_claude_report_context_cost.py](test_claude_report_context_cost.py) | The context cost report tables each `src/claude/` file's tokens and when it loads |

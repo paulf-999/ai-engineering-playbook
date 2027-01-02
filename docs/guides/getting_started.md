@@ -43,7 +43,7 @@ Don't download a zip, since the installer copies only the files git tracks.
 Run the command you chose in your own terminal, since the installer asks you to type `install` and refuses to run inside Claude Code.
 
 - 📋 **It Lists First:** how many files it will install, any of your own it will replace, such as a `CLAUDE.md`, and any it will remove. It doesn't list a copy from an earlier install that you've since edited.
-- 💾 **It Backs Up:** nothing changes until you confirm, and any file it replaces is first copied to `backups/` in your [Claude config directory](#-words-youll-meet). Each install then deletes older backups of the config's own files and of `settings.json`, keeping the newest 5 of each, while backups of your own files stay.
+- 💾 **It Backs Up:** nothing changes until you confirm, and any file it replaces is first copied to `backups/` in your [Claude config directory](#-words-youll-meet). Each install then deletes older backups of the config's own files, including your edits to them, and of `settings.json`. It keeps the newest 5 of each, the oldest `settings.json` and any file you had before installing.
 
 ### ✅ Add the Test Check to One Repo
 

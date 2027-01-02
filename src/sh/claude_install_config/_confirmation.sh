@@ -91,7 +91,7 @@ confirm_install() {
     print_opt_in_note
     echo
     echo "It also updates settings.json, backing up anything it changes to $(dirname "${BACKUP_DIR}")."
-    echo "It then deletes older backups of the config's own files and of settings.json, keeping the newest ${BACKUPS_KEPT} of each. Backups of your own files stay."
+    echo "It then deletes older backups of the config's own files, including your edits to them, and of settings.json, keeping the newest ${BACKUPS_KEPT} of each and the oldest settings.json. Backups of files you had before installing stay."
     if [[ "${PREFERENCES}" == 1 ]]; then
         echo "It then files saved plans by their status and month, and archives drafts and plan mode's own plans unchanged for 14 days."
     fi

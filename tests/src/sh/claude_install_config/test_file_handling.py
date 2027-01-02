@@ -143,16 +143,16 @@ def seed_backups(backups, prefix, count, *files):
 
 
 @pytest.mark.parametrize("prefix", ["install_", "project_repo_0123456789ab_"])
-def test_prune_backups_keeps_the_newest_five_of_each_kind(tmp_path, prefix):
-    """Past 5 upgrade or settings-only folders, the oldest go, and 5 or fewer all stay."""
-    for count in (5, 7):
+def test_prune_backups_keeps_the_newest_five_of_each_kind_and_the_oldest_settings(tmp_path, prefix):
+    """Past 5 upgrade folders, or 5 settings-only ones besides the oldest, the older ones go, and the rest stay."""
+    for count in (5, 6, 7):
         backups = tmp_path / str(count)
         upgrades = seed_backups(backups, f"{prefix}upgrade_", count, "rules/a.md", "settings.json")
         settings = seed_backups(backups, prefix, count, "settings.json")
         result = run_library("prune_backups", BACKUP_PREFIX=backups / prefix)
         assert result.returncode == 0, result.stderr
         kept = {path.name for path in backups.iterdir()}
-        assert kept == {*upgrades[-5:], *settings[-5:]}, f"the newest 5 of each should stay out of {count}"
+        assert kept == {*upgrades[-5:], settings[0], *settings[-5:]}, f"the wrong folders stayed out of {count}"
 
 
 def test_prune_backups_leaves_every_other_backup(tmp_path):

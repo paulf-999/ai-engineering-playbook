@@ -8,7 +8,7 @@
 # Variables
 #=======================================================================
 
-# how many upgrade folders, and how many holding only settings.json, prune_backups keeps
+# how many upgrade folders, and how many holding only settings.json besides the oldest, prune_backups keeps
 BACKUPS_KEPT=5
 # matches the whole date that ends a backup folder's name, so a prefix can't match another kind of backup
 BACKUP_DATE_GLOB="[0-9][0-9][0-9][0-9]_[0-9][0-9]_[0-9][0-9]_[0-9][0-9][0-9][0-9][0-9][0-9]"
@@ -152,7 +152,8 @@ delete_older_folders() {
 }
 
 # Delete this target's older backups of two kinds that uninstall never restores: upgrade folders, and folders holding
-# only settings.json. Any other folder stays, since it may hold the user's own file
+# only settings.json, except the oldest, which may be from before the first install. Any other folder stays, since it
+# may hold the user's own file
 prune_backups() {
     local folder upgrades=() settings=()
     # the globs expand in date order
@@ -163,5 +164,6 @@ prune_backups() {
         if [[ -d "${folder}" && "$(ls -A "${folder}")" == settings.json ]]; then settings+=("${folder}"); fi
     done
     delete_older_folders "${upgrades[@]+"${upgrades[@]}"}"
-    delete_older_folders "${settings[@]+"${settings[@]}"}"
+    # bash 3.2 can count an empty slice as unset, so slice only a list long enough to prune
+    if [[ "${#settings[@]}" -gt "${BACKUPS_KEPT}" ]]; then delete_older_folders "${settings[@]:1}"; fi
 }

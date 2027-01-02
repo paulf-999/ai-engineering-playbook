@@ -113,6 +113,11 @@ EOF
 #=======================================================================
 print_section_header "${DEBUG}" "Script execution started."
 
+# creating the new folder here would stop make install moving the old logs into it, so the run would forget past rejections
+if [[ -d "${CONFIG_DIR}/_claude_kaizen" && ! -e "${KAIZEN_DIR}" ]]; then
+    log_message "${ERROR}" "Run make install first, to move _claude_kaizen to _skill_data/claude_kaizen."
+    exit 1
+fi
 mkdir -p "${KAIZEN_DIR}/locks"
 # mkdir is atomic, and the lock stays, so a second start the same day exits even after the first has finished
 mkdir "${KAIZEN_DIR}/locks/nightly_${TODAY}" 2> /dev/null || finish already_ran

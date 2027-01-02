@@ -154,6 +154,16 @@ def test_no_candidate_counts_as_a_run(tmp_path):
 # --- early exit tests ---
 
 
+def test_logs_still_at_the_old_place_stop_the_run(tmp_path):
+    """With logs only in _claude_kaizen/, it says to install first, and creates nothing that would stop the move."""
+    env = _make_env(tmp_path)
+    config = Path(env["CLAUDE_CONFIG_DIR"])
+    (config / "_claude_kaizen").mkdir(parents=True)
+    result = subprocess.run([str(SCRIPT)], env=env, capture_output=True, text=True, check=False)
+    assert result.returncode == 1 and "Run make install first" in result.stdout, result.stdout + result.stderr
+    assert not (config / "_skill_data").exists(), "the new folder should be left for the install to create"
+
+
 def test_a_missing_notes_folder_is_logged(tmp_path):
     """A missing notes folder logs its own result, rather than failing the note count."""
     env = _make_env(tmp_path)

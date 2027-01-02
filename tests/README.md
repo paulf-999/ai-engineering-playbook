@@ -47,3 +47,4 @@ The [tests checklist](../maintenance/quality/quality_rubrics/_repo.md#-rules-and
 |---|---|
 | 🔠 [`test_markdown_title_case.py`](test_markdown_title_case.py) | Headings and opening bold labels use Title Case, in the paths its `CHECKED_PATHS` lists |
 | ⏱️ [`test_claude_run_limits.py`](src/test_claude_run_limits.py) | Every scripted `claude -p` run in `src/` sets a turn or time limit |
+| ☁️ [`test_cloud_environment_setup.py`](docs/guides/claude/cloud_environments/test_cloud_environment_setup.py) | The cloud environment setup script stops when a required tool fails, and only warns for an optional one |

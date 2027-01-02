@@ -5,7 +5,7 @@
 Most changes add nothing here, as one that ships in one PR has its reasons in its ticket, issue or PR. In this repo:
 
 - 📝 **Committed Here:** only a plan that needs line-by-line review.
-- 🐙 **In a [GitHub Issue](../../../src/claude/rules/on_demand/01_standards/plan_issues.md):** other plans of 15 lines or more, or that a later Claude session will build from.
+- 🐙 **In a [GitHub Issue](../../../src/claude/rules/on_demand/01_standards/claude_plan_github_issues.md):** other plans of 15 lines or more, or that a later Claude session will build from.
 
 ## 📂 What's in a Plan
 

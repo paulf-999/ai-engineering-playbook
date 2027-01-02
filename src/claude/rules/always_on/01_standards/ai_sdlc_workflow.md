@@ -45,5 +45,5 @@ A plan is the proposal the user approves before Claude edits anything. If it's 1
 ## 📚 Read on Demand
 
 - [`_rules_on_demand/01_standards/ai_sdlc_stages.md`](../../on_demand/01_standards/ai_sdlc_stages.md), in your Claude config directory (`~/.claude` by default), before work on an SDLC stage.
-- [`_rules_on_demand/01_standards/plan_issues.md`](../../on_demand/01_standards/plan_issues.md), before asking for a plan's approval or building unattended, in a repo with `.github/ISSUE_TEMPLATE/claude_plan.md`.
+- [`_rules_on_demand/01_standards/claude_plan_github_issues.md`](../../on_demand/01_standards/claude_plan_github_issues.md), before asking for a plan's approval or building unattended, in a repo with `.github/ISSUE_TEMPLATE/claude_plan.md`.
 - [`_rules_on_demand/02_preferences/claude_saved_plans.md`](../../on_demand/02_preferences/claude_saved_plans.md), when writing a plan, if installed.

@@ -387,6 +387,7 @@ def test_a_one_word_name_on_the_done_means_line_is_skipped(tmp_path, repo):
         ("repo", ["edit", "cd {worktree} && make test"], 0),
         ("repo", ["edit", "cd .claude/worktrees/other/lib/.. && make test"], 0),
         ("repo", ["edit", 'R={repo}; W="$R/.claude/worktrees/other"\ncd "$W" && make test'], 0),
+        ("repo", ["edit", "W={repo}/.claude/worktrees; cd $W/other && make test"], 0),
         ("repo", ["edit", "cd {worktree} && cd {repo} && make test"], BLOCKED),
         ("repo", ["edit", "cd {worktree} && PATH={repo}/.venv/bin:$PATH make test"], 0),
         ("repo", ["edit", "cd {worktree} && make test; cd {repo} && make test"], BLOCKED),

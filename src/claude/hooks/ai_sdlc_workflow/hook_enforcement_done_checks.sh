@@ -68,8 +68,8 @@ done_commands() {
 }
 
 # Succeed when the calls in $2 show the latest run of every done command in the repo at $1 passed, and ended after $3
-# A run belongs to the last worktree its command names, or else to the one it started in, where a path inside the main
-# folder, such as its .venv, doesn't name the main folder
+# A run belongs to the last worktree whose folder name its command gives, or else to the one it started in, where a path
+# inside the main folder, such as its .venv, doesn't name the main folder
 # Outside a commit message, only && may follow the check, or a pipe if the command sets pipefail, as others can hide it
 checks_passed() {
     local commands; commands="$(done_commands "${1}")"
@@ -77,8 +77,8 @@ checks_passed() {
     jq -e --arg root "${1}" --arg roots "${ROOTS}" --arg commands "${commands}" --argjson newest "${3}" '
         ($roots | split("\n")) as $roots
         | def place: (.cwd // "") as $cwd | (.text | split($roots[0] + "/") | join("")) as $text
-            | ([$roots[] | . as $path | {$path, at: ($text | rindex($path | ltrimstr($roots[0] + "/")))}
-                | select(.at)] | max_by([.at, (.path | length)]) | .path)
+            | ([$roots[] | {path: ., at: (if . == $roots[0] then . else "/" + (split("/") | last) end)}
+                | .at |= (. as $name | $text | rindex($name)) | select(.at)] | max_by([.at, (.path | length)]) | .path)
             // ([$roots[] | select(. as $path | $cwd + "/" | startswith($path + "/"))] | max_by(length));
         def after($run): .[[match($run; "g") | .offset + .length] | last:];
         . as $calls | all($commands | split("\n")[]; . as $check

@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Description: Copy files into the target, and back up, remove and restore the ones already there
+# Description: Copy files into the target, back up, remove and restore the ones already there, and delete old backups
 # Usage: source "$(dirname "${BASH_SOURCE[0]}")/claude_install_config/_file_changes.sh",
 #        from claude_install_config.sh, once _paths.sh sets the paths and inputs these functions read
 
@@ -8,7 +8,10 @@
 # Variables
 #=======================================================================
 
-# no variables of its own
+# how many upgrade folders, and how many holding only settings.json, prune_backups keeps
+BACKUPS_KEPT=5
+# matches the whole date that ends a backup folder's name, so a prefix can't match another kind of backup
+BACKUP_DATE_GLOB="[0-9][0-9][0-9][0-9]_[0-9][0-9]_[0-9][0-9]_[0-9][0-9][0-9][0-9][0-9][0-9]"
 
 #=======================================================================
 # Functions
@@ -114,7 +117,7 @@ oldest_backup() {
     local prefix backup
     for prefix in "${BACKUP_PREFIX}" ${OLD_BACKUP_PREFIX:+"${OLD_BACKUP_PREFIX}"}; do
         # the globs expand in date order, and matching the whole date skips uninstall and upgrade backups
-        for backup in "${prefix}"[0-9][0-9][0-9][0-9]_[0-9][0-9]_[0-9][0-9]_[0-9][0-9][0-9][0-9][0-9][0-9]/"${1}"; do
+        for backup in "${prefix}"${BACKUP_DATE_GLOB}/"${1}"; do
             if file_exists "${backup}"; then
                 echo "${backup}"
                 return 0
@@ -138,4 +141,27 @@ uninstall_files() {
     rm -f "${MANIFEST}"
     remove_emptied_folders
     log_message "${INFO}" "Removed ${#REMOVED_FILES[@]} file(s), restoring ${restored} from backups."
+}
+
+# Delete all but the newest BACKUPS_KEPT of the folders given, listed oldest first
+delete_older_folders() {
+    while [[ "$#" -gt "${BACKUPS_KEPT}" ]]; do
+        rm -r "${1}"
+        shift
+    done
+}
+
+# Delete this target's older backups of two kinds that uninstall never restores: upgrade folders, and folders holding
+# only settings.json. Any other folder stays, since it may hold the user's own file
+prune_backups() {
+    local folder upgrades=() settings=()
+    # the globs expand in date order
+    for folder in "${BACKUP_PREFIX}upgrade_"${BACKUP_DATE_GLOB}; do
+        if [[ -d "${folder}" ]]; then upgrades+=("${folder}"); fi
+    done
+    for folder in "${BACKUP_PREFIX}"${BACKUP_DATE_GLOB}; do
+        if [[ -d "${folder}" && "$(ls -A "${folder}")" == settings.json ]]; then settings+=("${folder}"); fi
+    done
+    delete_older_folders "${upgrades[@]+"${upgrades[@]}"}"
+    delete_older_folders "${settings[@]+"${settings[@]}"}"
 }

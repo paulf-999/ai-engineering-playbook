@@ -130,3 +130,39 @@ def test_backup_dir_for_matches_whole_manifest_paths(tmp_path):
     (tmp_path / "manifest").write_text("rules/a.md\n")
     folders = {"MANIFEST": tmp_path / "manifest", "BACKUP_DIR": "usual", "UPGRADE_BACKUP_DIR": "upgrade"}
     assert run_library("backup_dir_for rules/a.md; backup_dir_for a.md", **folders).stdout == "upgrade\nusual\n"
+
+
+def seed_backups(backups, prefix, count, *files):
+    """Create count backup folders, a day apart, each holding the files, and return their names, oldest first."""
+    names = [f"{prefix}2026_01_{day:02}_120000" for day in range(1, count + 1)]
+    for name in names:
+        for file in files:
+            (backups / name / file).parent.mkdir(parents=True, exist_ok=True)
+            (backups / name / file).write_text("x\n")
+    return names
+
+
+@pytest.mark.parametrize("prefix", ["install_", "project_repo_0123456789ab_"])
+def test_prune_backups_keeps_the_newest_five_of_each_kind(tmp_path, prefix):
+    """Past 5 upgrade or settings-only folders, the oldest go, and 5 or fewer all stay."""
+    for count in (5, 7):
+        backups = tmp_path / str(count)
+        upgrades = seed_backups(backups, f"{prefix}upgrade_", count, "rules/a.md", "settings.json")
+        settings = seed_backups(backups, prefix, count, "settings.json")
+        result = run_library("prune_backups", BACKUP_PREFIX=backups / prefix)
+        assert result.returncode == 0, result.stderr
+        kept = {path.name for path in backups.iterdir()}
+        assert kept == {*upgrades[-5:], *settings[-5:]}, f"the newest 5 of each should stay out of {count}"
+
+
+def test_prune_backups_leaves_every_other_backup(tmp_path):
+    """Folders holding the user's own files, uninstall backups, another repo's and hand-made ones all stay."""
+    kept = [
+        *seed_backups(tmp_path, "install_", 7, "CLAUDE.md", "settings.json"),
+        *seed_backups(tmp_path, "install_uninstall_", 7, "settings.json"),
+        *seed_backups(tmp_path, "project_repo_0123456789ab_", 7, "settings.json"),
+        *seed_backups(tmp_path, "by_hand_", 7, "settings.json"),
+    ]
+    result = run_library("prune_backups", BACKUP_PREFIX=tmp_path / "install_")
+    assert result.returncode == 0, result.stderr
+    assert sorted(path.name for path in tmp_path.iterdir()) == sorted(kept), "nothing should be deleted"

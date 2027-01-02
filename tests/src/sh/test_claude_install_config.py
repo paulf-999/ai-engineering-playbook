@@ -654,6 +654,28 @@ def test_uninstall_restores_the_oldest_backup(tmp_path):
     assert (tmp_path / "CLAUDE.md").read_text() == "2025_01_01_000000", "the oldest install backup should be restored"
 
 
+def test_an_install_prunes_old_backups_but_uninstall_still_restores_the_users_file(tmp_path):
+    """Install says it deletes older backups, then does, but keeps the one holding the user's own file."""
+    backups = tmp_path / "backups"
+    (backups / "install_2025_01_01_000000").mkdir(parents=True)
+    (backups / "install_2025_01_01_000000" / "CLAUDE.md").write_text("my own config\n")
+    for day in range(1, 7):
+        (backups / f"install_2026_01_0{day}_000000").mkdir()
+        (backups / f"install_2026_01_0{day}_000000" / "settings.json").write_text("{}\n")
+    (tmp_path / "CLAUDE.md").write_text("an earlier version\n")
+    (tmp_path / ".playbook_install_manifest").write_text("CLAUDE.md\n")
+
+    cancelled = run_install(tmp_path, answer="no")
+    assert "keeping the newest 5" in cancelled.stdout, "the deletion should be named before you confirm"
+    assert len(list(backups.iterdir())) == 7, "cancelling should delete nothing"
+
+    assert run_install(tmp_path, answer="install").returncode == 0, "the install should work"
+    assert not (backups / "install_2026_01_01_000000").exists(), "the oldest settings backup should be deleted"
+
+    assert run_install(tmp_path, answer="uninstall", UNINSTALL="1").returncode == 0, "the uninstall should work"
+    assert (tmp_path / "CLAUDE.md").read_text() == "my own config\n", "the user's file should be restored"
+
+
 def test_a_wrong_answer_cancels_uninstall(tmp_path):
     """Typing anything other than 'uninstall' cancels with exit 1 and changes nothing."""
     (tmp_path / "CLAUDE.md").write_text("installed\n")

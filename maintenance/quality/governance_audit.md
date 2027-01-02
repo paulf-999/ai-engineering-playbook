@@ -3,7 +3,7 @@
 > [!NOTE]
 > **For Repo Maintainers Only:** you don't need this page to install or use the Claude Code instructions.
 
-**Purpose:** the latest verdict on each recurring review and test file: the problem it prevents, the evidence that it fired or helped, and whether to keep, slim or drop it. Use it before proposing to cut one. Claude's hooks, rules, skills and agents are ranked by need on the pages linked from [AI Guardrails](../../docs/guides/claude/ai_guardrails.md).
+**Purpose:** the latest verdict on each recurring review, and on 19 test files judged in November 2026: the problem it prevents, the evidence that it fired or helped, and whether to keep, slim or drop it. Use it before proposing to cut one, and judge any other test file against the [keep or delete criteria](../../tests/README.md#️-which-tests-to-keep). Claude's hooks, rules, skills and agents are ranked by need on the pages linked from [AI Guardrails](../../docs/guides/claude/ai_guardrails.md).
 
 | Section | What it covers |
 |---|---|
@@ -39,7 +39,7 @@ How many of the 23 recurring reviews and test files in this audit got each verdi
 
 ## 🧪 Tests
 
-Each test file is judged against the [keep or delete criteria](../../tests/README.md#️-which-tests-to-keep). The count is the number of sessions where one of its tests failed, and a count of 0 is no reason to drop a test that guards a core promise.
+Each test file here was judged against the keep or delete criteria. The count is the number of sessions where one of its tests failed, and a count of 0 is no reason to drop a test that guards a core promise.
 
 | Test file | What it protects | Tests | Sessions failed | Verdict |
 |---|---|---|---|---|

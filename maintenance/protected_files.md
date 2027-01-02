@@ -21,6 +21,7 @@ Their content stays as it is, so bloat and always-on trims come from other files
 | [`01_principles.md`](../docs/target_architecture/design_principles/01_principles.md) | Sets the principles the rest of the repo is built on |
 | [`_budget_and_guards.md`](../docs/target_architecture/architecture/_budget_and_guards.md) | Describes the always-on budget and the guards that enforce it |
 | Each skill's `skill.contract.yaml` and [its template](../src/claude/_templates/skills/skill.contract.yaml.template), with every field | Sets the skill's scope, written before its `SKILL.md`, and its fields are kept for future use |
+| The two built change plans, [`2026_12_28_slim_test/`](../docs/decisions/claude_change_plans/2026/12/2026_12_28_slim_test/) and [`2026_12_28_tidy_docs_folder/`](../docs/decisions/claude_change_plans/2026/12/2026_12_28_tidy_docs_folder/) | [ADR 0012](../docs/decisions/adr/log/0012_selective_change_plans.md) keeps committed plans as dated records |
 
 ## 🧰 Never Removed
 

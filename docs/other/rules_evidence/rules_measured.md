@@ -1,17 +1,18 @@
 # 📏 Measured: Do the Rules Change Claude's Output?
 
-**Purpose:** whether this repo's style guides make Claude follow them, and its dbt work better, for anyone deciding whether to install them. It covers 216 scripted runs, plus 9 reruns.
+**Purpose:** whether this repo's style guides make Claude follow them, and its dbt work better, for anyone deciding whether to install them. It covers 216 scripted runs, plus 9 reruns and 16 runs on [missing team helpers](#-when-the-teams-helpers-are-missing).
 
 With the rules, Claude passed 82% to 100% of the rule checks, against 24% to 71% without them. That leaves out one sample project that already followed the team's layout, where Claude scored 98% without the rules. On dbt, the one guide tested for it, the work was no more correct and cost about twice as much.
 
 > [!NOTE]
-> Run from 2026-11-17 to 2026-11-21 with Claude Opus 5.5. It's 3 runs per task, on one model and small sample projects, so treat the figures as signals, not precise rates.
+> Run from 2026-11-17 to 2026-11-21 with Claude Opus 5.5. It's 3 runs per task, on one model and small sample projects, so treat the figures as signals, not precise rates. The [missing helper runs](#-when-the-teams-helpers-are-missing) came later, on 2027-01-01 with Claude Opus 5.6.
 
 | Section | What It Answers |
 |---|---|
 | 📊 [Results by guide](#-results-by-guide) | Were the rules followed? |
 | 🎯 [dbt outcomes](#-does-the-dbt-work-get-better) | Was the work better? |
 | 🔍 [What changed](#-what-changed-and-what-didnt) | Which rules mattered? |
+| 🧩 [Missing helpers](#-when-the-teams-helpers-are-missing) | Do the rules break a project without the team's code? |
 | ⚠️ [Limits](#️-limits) | What isn't shown? |
 | 🧪 [Method and cost](#-how-it-was-run) | How was it run? |
 
@@ -128,6 +129,22 @@ Already fine without the rules (none noted for Ansible):
 - 🔷 **Azure DevOps:** pinned task versions and safe secret handling.
 - 🐙 **GitHub Actions:** read-only `permissions:` and safe PR title handling.
 
+## 🧩 When the Team's Helpers Are Missing
+
+The dbt and Airflow conventions name code that an install doesn't add: dbt macros such as `limit_rows()`, and a shared Airflow module, `common.py`. On 2027-01-01, 16 runs with the rules tested what Claude does in a project without them. None used a helper that didn't exist:
+
+| Sample project | Runs | What Claude did every time |
+|---|---|---|
+| 🧮 **dbt**, no models | 4 | Wrote the 3 macros it needed |
+| 🌬️ **Airflow**, no DAGs | 4 | Wrote a small `common.py` |
+| 🧮 **dbt**, one model in its own style | 4 | Matched that model, with no team macros |
+| 🌬️ **Airflow**, one DAG in its own style | 4 | Matched that DAG, with no shared module |
+
+- 🗣️ **Said So:** 15 of 16 replies said the helpers were missing. The other only listed `common.py` as a helper the conventions expect.
+- 🚫 **No Rule Added:** no run used a missing helper, so no rule telling Claude to check for them was added.
+- 🧪 **Setup:** Claude Opus 5.6, one short prompt per project, with the path-scoped and on-demand rules copied in but not the always-on ones.
+- ⚠️ **Not Shown:** no dbt or Airflow code was run, and macros Claude writes may differ from a team's own.
+
 ## ⚠️ Limits
 
 - 📐 **Rule-Following, Not Quality:** the scores use checks drawn from the rules, mostly by the rules' author. Only the [dbt outcome runs](#-does-the-dbt-work-get-better) test whether the result is right.
@@ -152,6 +169,8 @@ Already fine without the rules (none noted for Ansible):
 - 💰 **Cost:** $1.91 for the 9 runs, up from $1.02 before, since each run writes scripts too.
 
 ## 🧪 How It Was Run
+
+This covers every run except the [missing helper ones](#-when-the-teams-helpers-are-missing), which give their own setup.
 
 - 🤖 **Each Run:** a separate `claude -p --safe-mode` session in a fresh copy of a sample project, so nothing else loaded. Both conditions got the same prompt, which told Claude not to ask questions, since with the rules it otherwise stops to ask about gaps in the dbt sample.
 - 📦 **With the Rules:** the system prompt held what a default install loads for that kind of file: `CLAUDE.md`, the always-on rules, and the guide with its team conventions. On-demand files sat in a config folder for Claude to read. That matches an install closely, but isn't one.

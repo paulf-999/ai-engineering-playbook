@@ -13,13 +13,15 @@ Those in [`02_preferences/`](02_preferences/) install only with the [preferences
 
 ## ✅ Done Checks
 
-When Claude stops after changing files other than markdown, committed or not, this hook sends it back to run the checks the repo's `CLAUDE.md` says define done, unless every one has passed since its last edit. Its message names the files that triggered it.
+When Claude stops after changing files other than markdown, committed or not, this hook sends it back to run the checks the repo's `CLAUDE.md` says define done, unless every one has passed since those files last changed. Its message names the files that triggered it.
 
 - 🔁 **Limit:** after 3 times in a turn it lets Claude finish, and tells you which folders' checks weren't shown to pass. If `CLAUDE.md` names no check command, it sends Claude back only once.
 - ⏩ **Markdown:** `.md` files never trigger it, as they rarely break a check. In this repo, GitHub still runs the tests and linters on the PR.
-- 🌳 **Worktrees:** it tests each worktree of the repo this session changed, and a check counts only for the one it ran in.
-- 📝 **Changed Files:** a file named in a shell command counts, unless it last changed before the session started. After the checks pass, it counts only if it changed while the command ran.
-- 🧪 **Checks That Count:** the check must run, not just be mentioned. One with a pipe after it, such as `make test | tail`, counts only if the command sets `pipefail`, and one followed by `&`, or by `;`, a new line or `||` and another command, doesn't count, since each can hide a failure.
+- 🌳 **Worktrees:** it tests each worktree of the repo this session changed. A check counts for the last worktree its command names, or else the one it started in.
+- 📝 **Changed Files:** git lists them, and one counts if it changed after the session started and its name appears in one of Claude's edits or commands.
+- 🧪 **Checks That Count:** each check's latest run must succeed, and end after the newest change. One with a pipe after it, such as `make test | tail`, counts only if the command sets `pipefail`, and one followed by `&`, or by `;`, a new line or `||` and another command, doesn't count, since each can hide a failure.
+- 🔔 **Extra Reminders:** it may ask again after a check inside a wrapper, such as `timeout 60 make test`, or when a later command, such as `git pull`, rewrites a checked file.
+- 🕳️ **Rare Misses:** it can accept a check run in the wrong folder or only named in a commit message, or miss a failed rerun inside a wrapper.
 
 ## 🔍 Plan Review
 
